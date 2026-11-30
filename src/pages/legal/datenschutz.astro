@@ -40,8 +40,10 @@ const html = edited.markdown.trim() === "" ? null : renderMarkdown(edited.markdo
         ← Zurück
       </a>
 
+      {/* Same scale as LegalDocPage: "Datenschutzerklärung" is one word and
+          overflowed a 375px viewport by 27px at text-4xl. */}
       <h1
-        class="text-4xl md:text-5xl font-[var(--font-display)] font-medium text-[var(--color-black)] mb-4"
+        class="text-3xl sm:text-4xl md:text-5xl font-[var(--font-display)] font-medium text-[var(--color-black)] mb-4 hyphens-auto"
       >
         Datenschutzerklärung
       </h1>
