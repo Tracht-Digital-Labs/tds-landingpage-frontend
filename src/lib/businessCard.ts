@@ -241,7 +241,7 @@ export function businessCardLinks(lang: Lang): BusinessCardLink[] {
     },
   ];
 
-  // Both socials are optional in `siteConfig` and the card must survive one of
+  // Every profile is optional in `siteConfig` and the card must survive one of
   // them being emptied — the same guard the contact aside makes.
   if (socials.linkedin) {
     links.push({
@@ -260,6 +260,16 @@ export function businessCardLinks(lang: Lang): BusinessCardLink[] {
       label: "GitHub",
       meta: "Tracht-Digital-Labs",
       href: socials.github,
+      external: true,
+    });
+  }
+  if (socials.freelancermap) {
+    links.push({
+      id: "freelancermap",
+      group: "more",
+      label: "Freelancermap",
+      meta: de ? "Projektprofil" : "Project profile",
+      href: socials.freelancermap,
       external: true,
     });
   }
