@@ -18,7 +18,7 @@
  * answer engine resolving the author of a page, for instance — was told the
  * person has no profiles anywhere.
  *
- * Both profiles belong on both entities here, which is unusual and correct for
+ * All profiles belong on both entities here, which is unusual and correct for
  * this business: it is a sole proprietorship, `legalName` IS "Julian Tracht",
  * so the person and the organisation are the same legal entity. `socials.test.ts`
  * holds the Organization's `sameAs` to the same list the page renders.
@@ -29,6 +29,7 @@
 const PROFILES = {
   linkedin: "https://www.linkedin.com/in/julian-tracht/",
   github: "https://github.com/Tracht-Digital-Labs",
+  freelancermap: "https://www.freelancermap.de/profil/fullstack-entwickler-und-projektmanager",
 } as const;
 
 export const siteConfig = {
@@ -144,6 +145,7 @@ export const siteConfig = {
   socials: { ...PROFILES } as {
     linkedin?: string;
     github?: string;
+    freelancermap?: string;
     whatsapp?: string;
   },
   /** Default OG image (1200×630), generated at /og/default.png. */

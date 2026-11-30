@@ -31,6 +31,13 @@ describe("social links", () => {
     for (const href of profiles) expect(org.sameAs).toContain(href);
   });
 
+  it("list the Freelancermap profile as an absolute https URL (2026-11-30)", () => {
+    // The badge Freelancermap hands out links relatively ("/profil/…"); on
+    // this site that would resolve to a 404 on tracht-digital.de.
+    const link = socialLinks(siteConfig.telephone).find((l) => l.id === "freelancermap");
+    expect(link?.href).toBe("https://www.freelancermap.de/profil/fullstack-entwickler-und-projektmanager");
+  });
+
   it("link WhatsApp as E.164 digits without the plus", () => {
     expect(whatsappHref("+49 178 8224022")).toBe("https://wa.me/491788224022");
   });

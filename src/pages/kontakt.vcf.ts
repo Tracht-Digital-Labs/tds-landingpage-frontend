@@ -93,6 +93,7 @@ export const GET: APIRoute = () => {
     "item3.X-ABLabel:Freelancer-Profil",
     socials.linkedin ? `X-SOCIALPROFILE;TYPE=linkedin:${socials.linkedin}` : "",
     socials.github ? `X-SOCIALPROFILE;TYPE=github:${socials.github}` : "",
+    socials.freelancermap ? `X-SOCIALPROFILE;TYPE=freelancermap:${socials.freelancermap}` : "",
     `CATEGORIES:${esc("Digitalisierung")},${esc("Kundenportale")},${esc("Software")},${esc("Webentwicklung")}`,
     `NOTE:${esc(`Digitale Lösungen für Unternehmen: Kundenportale, digitale Abläufe, individuelle Software und Websites. USt-IdNr. ${vatID}`)}`,
     photoLine() ?? "",
