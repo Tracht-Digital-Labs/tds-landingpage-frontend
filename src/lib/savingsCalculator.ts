@@ -99,6 +99,9 @@ export function formatSavings(value: number, lang: Lang): string {
 export interface SavingsCopy {
   headline: string;
   headlineAccent: string;
+  /** The band titles of the two cards: the questions about one task, and the estimate. */
+  formTitle: string;
+  resultTitle: string;
   pending: string;
   /** While answers are missing: one left, two left. Nothing is numbered. */
   pendingOne: string;
@@ -130,6 +133,8 @@ const copy: Record<Lang, SavingsCopy> = {
   de: {
     headline: "Was Digitalisierung",
     headlineAccent: "an Zeit spart.",
+    formTitle: "Ein wiederkehrender Vorgang",
+    resultTitle: "Geschätzte Ersparnis",
     pending: "Nach drei Antworten steht hier die Schätzung.",
     pendingOne: "Noch eine Antwort bis zur Schätzung.",
     pendingTwo: "Noch zwei Antworten bis zur Schätzung.",
@@ -154,6 +159,8 @@ const copy: Record<Lang, SavingsCopy> = {
   en: {
     headline: "How much time",
     headlineAccent: "digitalization saves.",
+    formTitle: "One recurring task",
+    resultTitle: "Estimated saving",
     pending: "The estimate appears here after three answers.",
     pendingOne: "One more answer to the estimate.",
     pendingTwo: "Two more answers to the estimate.",

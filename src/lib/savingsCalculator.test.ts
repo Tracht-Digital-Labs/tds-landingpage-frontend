@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   SAVINGS_QUESTIONS,
@@ -65,5 +67,18 @@ describe("time-savings questionnaire", () => {
     }
     expect(getSavingsCopy("de").handoff).toMatch(/Kontaktformular/);
     expect(getSavingsCopy("en").handoff).toMatch(/contact form/);
+  });
+
+  // Until 2026-12-01 the questions and the estimate shared one tinted plate,
+  // and the estimate's half read as empty space. Now each is a card with a
+  // navy band, like the process steps.
+  it("shows the questions and the estimate as two titled cards", () => {
+    const section = readFileSync(join(__dirname, "../components/sections/TimeSavings.astro"), "utf8");
+    expect(section.match(/<div class="savings-card[ "]/g)).toHaveLength(2);
+    expect(section.match(/<h3 class="savings-band">/g)).toHaveLength(2);
+    for (const lang of ["de", "en"] as const) {
+      expect(getSavingsCopy(lang).formTitle).not.toBe("");
+      expect(getSavingsCopy(lang).resultTitle).not.toBe("");
+    }
   });
 });
