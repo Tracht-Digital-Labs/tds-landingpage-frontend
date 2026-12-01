@@ -18,6 +18,8 @@ describe("social links", () => {
     const contact = src("components/sections/Contact.astro");
     expect(contact).not.toContain("<SocialLinks");
     expect(contact).toContain("whatsappHref(contact.phone)");
+    // The row holds WhatsApp alone, so its label names no profiles.
+    expect(contact.match(/channelsLabel: "Messenger",/g)).toHaveLength(2);
     // No hand-written copy of a profile URL in either component.
     expect(contact).not.toContain("linkedin.com");
     expect(footer).not.toContain("linkedin.com");

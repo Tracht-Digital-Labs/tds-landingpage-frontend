@@ -123,14 +123,6 @@ const phoneHref = phoneDisplay.replace(/\s/g, "");
 const landlineHref = siteConfig.telephone.replace(/\s/g, "");
 
 /**
- * Profiles only. WhatsApp is a way to reach a person and has its own row in the
- * card above the seam; `lib/socials.ts` already treats it as a messenger deep
- * link rather than a profile (it is absent from the JSON-LD `sameAs` for the
- * same reason). Listing it in both places would be one label for two identical
- * links a centimetre apart.
- */
-
-/**
  * The WhatsApp glyph, taken from the shared icon set rather than copied: the row
  * in the card needs it at a different size than `SocialLinks` renders, and two
  * copies of a brand path is how one of them ends up a version behind.
@@ -145,7 +137,7 @@ const ui =
     ? {
         reachTitle: "Direkt erreichbar",
         landlineLabel: "Telefon",
-        channelsLabel: "Messenger und Profile",
+        channelsLabel: "Messenger",
         region: "bei Hamburg · Kreis Herzogtum Lauenburg",
         businessCard: "Visitenkarte",
         saveContact: "Kontakt speichern",
@@ -154,7 +146,7 @@ const ui =
     : {
         reachTitle: "Direct contact",
         landlineLabel: "Phone",
-        channelsLabel: "Messenger and profiles",
+        channelsLabel: "Messenger",
         region: "near Hamburg · District of Herzogtum Lauenburg",
         businessCard: "Business card",
         saveContact: "Save contact",
@@ -242,7 +234,8 @@ const ui =
       </div>
 
       {/* Top to bottom (2026-10-12): e-mail and phone as full rows, one under
-          the other; WhatsApp and the profiles side by side; the business card
+          the other; WhatsApp under "Messenger" (the profiles are in the footer
+          only, 2026-12-01); the business card
           and the .vcf; the town with its map bubble last.
 
           WhatsApp appears ONCE, as a messenger, not again among the profile
