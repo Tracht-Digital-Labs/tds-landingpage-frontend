@@ -18,11 +18,16 @@
  * measured figure, no promise: the note calls the result a rough estimate.
  *
  * Light since 2026-11-03 (asked for: friendlier, brighter, easier to read):
- * the card is the page's card fill, each question a tinted row, and the result
- * a donut chart of one working year: the hours saved as a slice of it, the
- * working days saved in the middle (asked for). The ring is drawn with
- * `stroke-dasharray` (no gradients); its numbers also stand in the legend, so
- * nothing depends on telling two colours apart.
+ * each question a tinted row, and the result a donut chart of one working
+ * year: the hours saved as a slice of it, the working days saved in the middle
+ * (asked for). The ring is drawn with `stroke-dasharray` (no gradients); its
+ * numbers also stand in the legend, so nothing depends on telling two colours
+ * apart.
+ *
+ * Two cards since 2026-12-01 (asked for: fit the page's design): the questions
+ * and the estimate are separate cards in the process steps' language, a navy
+ * band over a soft body, and on a wide screen the estimate stays in view
+ * beside the questions.
  *
  * Motion since 2026-11-10 (asked for: pleasant motion, more enquiries):
  * - Each question's answers are one pressed-in track; with JS one pill in the
@@ -63,6 +68,9 @@ const ICONS: Record<string, string> = {
   // Stacked layers: how much is routine.
   share: '<path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/>',
 };
+// The two card bands: a checklist for the task, a pie for the estimate.
+const TASK_ICON = '<path d="M9 6h11"/><path d="M9 12h11"/><path d="M9 18h11"/><path d="m3.5 6 1 1 2-2"/><path d="m3.5 12 1 1 2-2"/><path d="m3.5 18 1 1 2-2"/>';
+const RESULT_ICON = '<path d="M21 12a9 9 0 1 1-9-9v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/>';
 // A parcel: which product.
 const PRODUCT_ICON = '<path d="m21 8-9-5-9 5v8l9 5 9-5V8Z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/>';
 
@@ -83,124 +91,140 @@ const productGroups = CATEGORY_IDS.map((id) => ({
       headingClass="mb-10 md:mb-12"
     />
 
-    <div class="savings-card" data-reveal>
-      <form
-        class="savings-form"
-        data-savings
-        data-lang={lang}
-        data-draft={copy.draft}
-        data-chart-label={copy.chartLabel}
-        data-work-hours={WORK_YEAR_HOURS}
-        data-pending-one={copy.pendingOne}
-        data-pending-two={copy.pendingTwo}
-      >
-        <div class="savings-product">
-          <label class="savings-product__label" for="savings-product">
-            <span class="savings-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={PRODUCT_ICON} />
-            </span>
-            {copy.productLabel}
-          </label>
-          <div class="savings-product__well">
-            <select id="savings-product" name="product" class="savings-product__select" aria-describedby="savings-product-hint" data-savings-product>
-              <option value="">{copy.productOpen}</option>
-              {productGroups.map((group) => (
-                <optgroup label={group.name}>
-                  {group.products.map((product) => (
-                    <option value={product.id} data-contact={group.contact}>{product.title[lang]}</option>
-                  ))}
-                </optgroup>
-              ))}
-            </select>
-            <svg class="savings-product__chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
-          </div>
-          <p id="savings-product-hint" class="savings-product__hint" data-savings-product-hint hidden>{copy.productHint}</p>
-        </div>
-        {
-          SAVINGS_QUESTIONS.map((question) => (
-            <fieldset class="savings-question" data-tone={TONES[question.id]}>
-              <legend>
-                <span class="savings-icon" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={ICONS[question.id]} />
-                </span>
-                {question.question[lang]}
-              </legend>
-              <div class="savings-answers" data-savings-track data-count={question.answers.length} style={`--n: ${question.answers.length}`}>
-                <span class="savings-thumb" aria-hidden="true" data-savings-thumb></span>
-                {question.answers.map((answer) => (
-                  <label class="savings-answer">
-                    <input type="radio" name={question.id} value={answer.value} />
-                    <span>{answer.label[lang]}</span>
-                  </label>
-                ))}
-              </div>
-            </fieldset>
-          ))
-        }
-      </form>
-
-      <div class="savings-result" data-savings-result-plate>
-        <p class="sr-only" aria-live="polite" data-savings-announce></p>
-        <div class="savings-chart-row">
-          <figure class="savings-chart">
-            <svg viewBox="0 0 120 120" role="img" aria-labelledby="savings-chart-label">
-              <title id="savings-chart-label" data-savings-chart-label>{copy.pending}</title>
-              <circle class="savings-ring savings-ring--rest" cx="60" cy="60" r="48" />
-              <circle
-                class="savings-ring savings-ring--saved"
-                cx="60"
-                cy="60"
-                r="48"
-                stroke-dasharray={`0 ${RING}`}
-                data-ring={RING}
-                data-savings-arc
-              />
-            </svg>
-            <span class="savings-chart__centre" aria-hidden="true">
-              <span class="savings-dots">
-                {SAVINGS_QUESTIONS.map((question) => (
-                  <i data-tone={TONES[question.id]} data-savings-dot={question.id}></i>
-                ))}
+    <div class="savings-layout">
+      <div class="savings-card" data-reveal>
+        <h3 class="savings-band">
+          <span class="savings-band__icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={TASK_ICON} />
+          </span>
+          {copy.formTitle}
+        </h3>
+        <form
+          class="savings-form"
+          data-savings
+          data-lang={lang}
+          data-draft={copy.draft}
+          data-chart-label={copy.chartLabel}
+          data-work-hours={WORK_YEAR_HOURS}
+          data-pending-one={copy.pendingOne}
+          data-pending-two={copy.pendingTwo}
+        >
+          <div class="savings-product">
+            <label class="savings-product__label" for="savings-product">
+              <span class="savings-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={PRODUCT_ICON} />
               </span>
-              <span class="savings-chart__days" data-savings-count="days">–</span>
-              <span class="savings-chart__unit">{copy.centre}</span>
-            </span>
-          </figure>
+              {copy.productLabel}
+            </label>
+            <div class="savings-product__well">
+              <select id="savings-product" name="product" class="savings-product__select" aria-describedby="savings-product-hint" data-savings-product>
+                <option value="">{copy.productOpen}</option>
+                {productGroups.map((group) => (
+                  <optgroup label={group.name}>
+                    {group.products.map((product) => (
+                      <option value={product.id} data-contact={group.contact}>{product.title[lang]}</option>
+                    ))}
+                  </optgroup>
+                ))}
+              </select>
+              <svg class="savings-product__chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+            </div>
+            <p id="savings-product-hint" class="savings-product__hint" data-savings-product-hint hidden>{copy.productHint}</p>
+          </div>
+          {
+            SAVINGS_QUESTIONS.map((question) => (
+              <fieldset class="savings-question" data-tone={TONES[question.id]}>
+                <legend>
+                  <span class="savings-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={ICONS[question.id]} />
+                  </span>
+                  {question.question[lang]}
+                </legend>
+                <div class="savings-answers" data-savings-track data-count={question.answers.length} style={`--n: ${question.answers.length}`}>
+                  <span class="savings-thumb" aria-hidden="true" data-savings-thumb></span>
+                  {question.answers.map((answer) => (
+                    <label class="savings-answer">
+                      <input type="radio" name={question.id} value={answer.value} />
+                      <span>{answer.label[lang]}</span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+            ))
+          }
+        </form>
+      </div>
 
-          <div class="savings-summary">
-            <p class="savings-pending" data-savings-pending>{copy.pending}</p>
-            <div class="savings-figures" data-savings-figures aria-hidden="true" hidden>
-              <p class="savings-figure savings-figure--year">
-                <span class="savings-prefix">{copy.resultPrefix}</span>
-                <span class="savings-number" aria-hidden="true" data-savings-count="year"></span>
-                <span>{copy.year}</span>
-              </p>
-              <p class="savings-figure">
-                <span class="savings-number" aria-hidden="true" data-savings-count="days"></span>
-                <span>{copy.days}</span>
-              </p>
+      <div class="savings-card savings-card--result" data-reveal>
+        <h3 class="savings-band">
+          <span class="savings-band__icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={RESULT_ICON} />
+          </span>
+          {copy.resultTitle}
+        </h3>
+        <div class="savings-result" data-savings-result-plate>
+          <p class="sr-only" aria-live="polite" data-savings-announce></p>
+          <div class="savings-chart-row">
+            <figure class="savings-chart">
+              <svg viewBox="0 0 120 120" role="img" aria-labelledby="savings-chart-label">
+                <title id="savings-chart-label" data-savings-chart-label>{copy.pending}</title>
+                <circle class="savings-ring savings-ring--rest" cx="60" cy="60" r="48" />
+                <circle
+                  class="savings-ring savings-ring--saved"
+                  cx="60"
+                  cy="60"
+                  r="48"
+                  stroke-dasharray={`0 ${RING}`}
+                  data-ring={RING}
+                  data-savings-arc
+                />
+              </svg>
+              <span class="savings-chart__centre" aria-hidden="true">
+                <span class="savings-dots">
+                  {SAVINGS_QUESTIONS.map((question) => (
+                    <i data-tone={TONES[question.id]} data-savings-dot={question.id}></i>
+                  ))}
+                </span>
+                <span class="savings-chart__days" data-savings-count="days">–</span>
+                <span class="savings-chart__unit">{copy.centre}</span>
+              </span>
+            </figure>
+
+            <div class="savings-summary">
+              <p class="savings-pending" data-savings-pending>{copy.pending}</p>
+              <div class="savings-figures" data-savings-figures aria-hidden="true" hidden>
+                <p class="savings-figure savings-figure--year">
+                  <span class="savings-prefix">{copy.resultPrefix}</span>
+                  <span class="savings-number" aria-hidden="true" data-savings-count="year"></span>
+                  <span>{copy.year}</span>
+                </p>
+                <p class="savings-figure">
+                  <span class="savings-number" aria-hidden="true" data-savings-count="days"></span>
+                  <span>{copy.days}</span>
+                </p>
+              </div>
             </div>
           </div>
-        </div>
 
-        <dl class="savings-legend" data-savings-legend hidden>
-          <div>
-            <dt><span class="savings-swatch savings-swatch--saved" aria-hidden="true"></span>{copy.sliceSaved}</dt>
-            <dd><span data-savings-value="year"></span> h</dd>
-          </div>
-          <div>
-            <dt><span class="savings-swatch savings-swatch--rest" aria-hidden="true"></span>{copy.sliceRest}</dt>
-            <dd><span data-savings-value="rest"></span> h</dd>
-          </div>
-        </dl>
+          <dl class="savings-legend" data-savings-legend hidden>
+            <div>
+              <dt><span class="savings-swatch savings-swatch--saved" aria-hidden="true"></span>{copy.sliceSaved}</dt>
+              <dd><span data-savings-value="year"></span> h</dd>
+            </div>
+            <div>
+              <dt><span class="savings-swatch savings-swatch--rest" aria-hidden="true"></span>{copy.sliceRest}</dt>
+              <dd><span data-savings-value="rest"></span> h</dd>
+            </div>
+          </dl>
 
-        <p class="savings-small">{copy.note}</p>
-        <div class="savings-action">
-          <a href={contactHref} class="savings-cta" data-cta data-savings-cta data-track="savings-first-call">
-            <span data-savings-cta-label data-ready={copy.ctaReady}>{copy.cta}</span>
-            <span class="savings-cta__arrow" aria-hidden="true"><Arrow dir="right" /></span>
-          </a>
-          <p class="savings-handoff" data-savings-handoff hidden>{copy.handoff}</p>
+          <p class="savings-small">{copy.note}</p>
+          <div class="savings-action">
+            <a href={contactHref} class="savings-cta" data-cta data-savings-cta data-track="savings-first-call">
+              <span data-savings-cta-label data-ready={copy.ctaReady}>{copy.cta}</span>
+              <span class="savings-cta__arrow" aria-hidden="true"><Arrow dir="right" /></span>
+            </a>
+            <p class="savings-handoff" data-savings-handoff hidden>{copy.handoff}</p>
+          </div>
         </div>
       </div>
     </div>
@@ -208,21 +232,63 @@ const productGroups = CATEGORY_IDS.map((id) => ({
 </section>
 
 <style>
-  /* The page's own card: light in the light theme, lifted in the dark one. */
-  .savings-card {
+  /* Two cards on the page ground, built like the process steps below: a navy
+     band with a pink icon disc, a soft body and the hard offset shadow. Until
+     2026-12-01 both sat on one wide tinted plate whose result half had almost
+     the plate's own colour, so the estimate read as empty space. */
+  .savings-layout {
     display: grid;
-    gap: 1.5rem;
-    padding: clamp(1.25rem, 3vw, 2.25rem);
+    gap: 2rem;
+  }
+  @media (min-width: 64rem) {
+    .savings-layout {
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: clamp(2rem, 3vw, 3rem);
+      align-items: start;
+    }
+    /* The estimate stays beside the questions while they scroll past. */
+    .savings-card--result {
+      position: sticky;
+      top: calc(var(--lp-header-clearance) + 1rem);
+    }
+  }
+  .savings-card {
+    --savings-fill: var(--color-soft);
+    overflow: hidden;
     border-radius: 6px;
-    background: var(--lp-surface-card);
+    background: var(--savings-fill);
     color: var(--color-black);
     box-shadow: var(--tds-shadow-hard);
   }
-  /* A phone: the rows and the result plate reach almost to the card's edge,
-     and the answers take a smaller pill, so two fit per line. */
+  .savings-band {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    margin: 0;
+    padding: 0.875rem 1.25rem;
+    background: var(--color-surface-navy);
+    color: #fff;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+  }
+  .savings-band__icon {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 100px;
+    background: var(--color-accent-pink);
+    color: #050f68;
+  }
+  /* A phone: the rows reach almost to the card's edge, and the answers take
+     a smaller pill, so two fit per line. */
   @media (max-width: 40rem) {
-    .savings-card {
-      gap: 1rem;
+    .savings-form {
       padding: 0.625rem;
     }
     .savings-question {
@@ -244,29 +310,22 @@ const productGroups = CATEGORY_IDS.map((id) => ({
       padding-inline: 1.25rem;
     }
   }
-  @media (min-width: 64rem) {
-    .savings-card {
-      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-      gap: clamp(2rem, 4vw, 3rem);
-      align-items: stretch;
-    }
-  }
-
   .savings-form {
     display: grid;
     gap: 0.875rem;
+    padding: clamp(1rem, 2vw, 1.25rem);
   }
 
   /* The product row: optional, so it is tinted in the page's navy rather than
      a question colour, and its native select sits in the same pressed-in
      well as the answers. */
   .savings-product {
-    --savings-tone: #050f68;
+    --savings-tone: var(--color-surface-navy);
     display: grid;
     gap: 0.75rem;
     padding: 1rem 1.125rem 1.125rem;
     border-radius: 6px;
-    background: color-mix(in srgb, var(--savings-tone) 7%, var(--lp-surface-card));
+    background: color-mix(in srgb, var(--savings-tone) 7%, var(--savings-fill));
   }
   .savings-product .savings-icon {
     color: #fff;
@@ -335,7 +394,7 @@ const productGroups = CATEGORY_IDS.map((id) => ({
     border: 0;
     border-radius: 6px;
     min-width: 0;
-    background: color-mix(in srgb, var(--savings-tone) 14%, var(--lp-surface-card));
+    background: color-mix(in srgb, var(--savings-tone) 14%, var(--savings-fill));
   }
   .savings-question[data-tone="gold"] {
     --savings-tone: #f5c04a;
@@ -484,15 +543,12 @@ const productGroups = CATEGORY_IDS.map((id) => ({
     background: transparent;
   }
 
-  /* The result: a soft rosé plate with the chart, the figures and the way on. */
+  /* The result card's body: the chart, the figures and the way on. */
   .savings-result {
     display: flex;
     flex-direction: column;
-    justify-content: center;
     gap: 1rem;
     padding: clamp(1.25rem, 2.5vw, 1.75rem);
-    border-radius: 6px;
-    background: color-mix(in srgb, var(--color-accent-pink) 12%, var(--color-paper));
   }
   .savings-chart-row {
     display: flex;
