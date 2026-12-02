@@ -1,55 +1,63 @@
-import { actionTarget, CURSOR_ABSORB_ATTR, tintForFill, type Rgba } from "~/lib/cursorAbsorb";
+import {
+  CURSOR_ABSORB_ATTR,
+  INTERACTIVE_SELECTOR,
+  TEXT_SELECTOR,
+  hugs,
+  magnetOffset,
+  magnetic,
+} from "~/lib/cursorAbsorb";
 
 /**
- * The site's cursor: a small dot pinned to the pointer plus a larger ring
- * that trails it. The ring squashes/stretches along the movement vector
- * (faster = more stretch), grows over interactive elements and pinches on
- * press. Its colour flips between the brand accent (over light surfaces) and
- * a light pink (over dark ones) by sampling the background under the pointer.
+ * The site's cursor (2026-12-02): an ARROW pinned to the pointer, its tip the
+ * hotspot, plus a FRAME that reacts to what is under it. The dot with a
+ * trailing ring it replaces did not read as a mouse pointer.
  *
- * It IS the cursor (2026-10-05): while it runs the native pointer is hidden
- * on the whole page (`data-cursor-absorb` in `styles/global.css`), and the
- * dot — pinned to the pointer, so it is the hotspot — is what the visitor
- * aims with. Ring and dot are MANUAL POPOVERS so they live in the top layer:
- * a modal dialog or the accessibility popover is in the top layer too and
- * would otherwise cover the only visible cursor. Each time something enters
- * the top layer they are re-shown, which puts them back on top of it.
+ * - Over something clickable up to `HUG_MAX` the frame glides onto the
+ *   element and hugs it with its own corner radius. A larger link (a whole
+ *   card) gets a halo at the arrow's tip instead.
+ * - A small control (`MAGNET_MAX`) leans up to `MAGNET_REACH` px towards the
+ *   pointer through the CSS `translate` property, so its own `transform`
+ *   (hover lift, press) keeps working. A control that already sets
+ *   `translate` in CSS is left alone. Leaving it springs back.
+ * - Over a text field the arrow becomes a text bar.
+ * - Pressing pinches arrow and frame.
+ * - Navy with a white edge on a light surface, white with a navy edge on a
+ *   dark one, by sampling the fill under the pointer.
  *
- * Over an action control it turns WHITE on a dark control and BLUE on a
- * light one (`lib/cursorAbsorb.ts`) and stays on the pointer — it used to fly
- * into the control, then took its inverted colour; Julian dropped both.
+ * The native pointer is hidden on the whole page while this runs
+ * (`data-cursor-absorb` in `styles/global/cursor.css`). Arrow and frame are
+ * MANUAL POPOVERS so they live in the top layer: a modal dialog or the
+ * accessibility popover is in the top layer too and would otherwise cover the
+ * only visible cursor. Each time something enters the top layer they are
+ * re-shown, which puts them back on top of it.
  *
  * POINTER events, not mouse events. The floating scrollbar (and anything
  * else that calls `preventDefault()` on `pointerdown`) suppresses the
- * compatibility mouse events for the rest of that press: on `mousemove` the
- * cursor froze where a scrollbar drag began. Pointer events keep coming, and
- * under pointer capture they still bubble to the window.
+ * compatibility mouse events for the rest of that press. Pointer events keep
+ * coming, and under pointer capture they still bubble to the window.
  *
- * Bails out on coarse pointers (touch) and under `prefers-reduced-motion`;
- * matching CSS hides it there too. Mounted at idle from `Layout.astro`; the two
- * elements are server-rendered there (`data-theme-preview="skip"` keeps them out of
- * the theme toggle's hover preview: a script positions them, so a copy freezes).
- * Returns the teardown.
+ * Bails out on coarse pointers (touch), under `prefers-reduced-motion` and
+ * the site's own motion switch (`data-a11y-motion`); matching CSS hides it
+ * there too. Mounted at idle from `lib/chrome.ts`; the two elements are
+ * server-rendered in `Layout.astro`. Returns the teardown.
  */
-export function mountCustomCursor(ring: HTMLElement, dot: HTMLElement): () => void {
+export function mountCustomCursor(frame: HTMLElement, arrow: HTMLElement): () => void {
   const fine = window.matchMedia("(pointer: fine)").matches;
   const reduce =
     window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
     document.documentElement.hasAttribute("data-a11y-motion");
   if (!fine || reduce) return () => {};
 
-  // Hides the native pointer — only while this runs, so touch and reduced
-  // motion keep it.
   const root = document.documentElement;
   root.setAttribute(CURSOR_ABSORB_ATTR, "");
 
   // Into the top layer, and back on top whenever a dialog or popover opens
   // after them. No popover support: they stay ordinary fixed elements, and
-  // the CSS keeps the native pointer over a modal (see global.css).
-  const canPopover = typeof ring.showPopover === "function";
+  // the CSS keeps the native pointer over a modal.
+  const canPopover = typeof frame.showPopover === "function";
   const raise = () => {
     if (!canPopover) return;
-    for (const el of [ring, dot]) {
+    for (const el of [frame, arrow]) {
       try {
         if (el.matches(":popover-open")) el.hidePopover();
         el.showPopover();
@@ -59,46 +67,45 @@ export function mountCustomCursor(ring: HTMLElement, dot: HTMLElement): () => vo
     }
   };
   raise();
-  // A modal opened with showModal() sets `open`; popovers fire `toggle`,
-  // which does not bubble — hence capture.
   const topLayerWatch = new MutationObserver((records) => {
     if (records.some((r) => r.target instanceof HTMLDialogElement && r.target.open)) raise();
   });
   topLayerWatch.observe(document.body, { subtree: true, attributes: true, attributeFilter: ["open"] });
+  // Popovers fire `toggle`, which does not bubble — hence capture.
   const onToggle = (event: Event) => {
-    const target = event.target;
-    if (target === ring || target === dot) return;
+    if (event.target === frame || event.target === arrow) return;
     if ((event as ToggleEvent).newState === "open") raise();
   };
   document.addEventListener("toggle", onToggle, true);
 
   let mouseX = window.innerWidth / 2;
   let mouseY = window.innerHeight / 2;
-  let ringX = mouseX;
-  let ringY = mouseY;
-  let prevX = ringX;
-  let prevY = ringY;
   let visible = false;
-  let hovering = false;
   let onDark = false;
-  /** The action control under the pointer, and the tint last given for it. */
-  let action: HTMLElement | null = null;
-  let actionTint = "";
+  let textMode = false;
 
-  const interactiveSelector =
-    "a, button, [role='tab'], [role='button'], input, textarea, select, label, summary, .process-step-item";
+  /** The clickable element under the pointer, and whether the frame hugs it. */
+  let target: HTMLElement | null = null;
+  let hugging = false;
+  /** The control currently leaning towards the pointer. */
+  let magnet: HTMLElement | null = null;
+
+  // The frame's drawn box, eased towards its goal every frame.
+  const box = { x: mouseX, y: mouseY, w: 0, h: 0, r: 0 };
+  const PAD = 6;
+  const HALO = 44;
+  const EASE = 0.3;
+  const SETTLED = 0.1;
 
   // --- Colour reading --------------------------------------------------
-  // Computed colours come back as rgb(), oklab(), color(srgb …) — whatever
-  // the stylesheet mixed them in. A 1×1 canvas turns every one into RGBA;
-  // the old regex read only rgb() and silently judged every oklab fill
-  // "not dark". Memoised: a page has a few dozen distinct fills.
+  // Computed colours come back as rgb(), oklab(), color(srgb …). A 1×1
+  // canvas turns every one into RGBA. Memoised: a page has a few dozen fills.
   const canvas = document.createElement("canvas");
   canvas.width = 1;
   canvas.height = 1;
   const ctx = canvas.getContext("2d", { willReadFrequently: true });
-  const cache = new Map<string, Rgba | null>();
-  const toRgba = (value: string): Rgba | null => {
+  const cache = new Map<string, number[] | null>();
+  const toRgba = (value: string): number[] | null => {
     if (!ctx || !value || value === "transparent") return null;
     const known = cache.get(value);
     if (known !== undefined) return known;
@@ -107,45 +114,62 @@ export function mountCustomCursor(ring: HTMLElement, dot: HTMLElement): () => vo
     ctx.fillStyle = value;
     ctx.fillRect(0, 0, 1, 1);
     const [r = 0, g = 0, b = 0, a = 0] = ctx.getImageData(0, 0, 1, 1).data;
-    const rgba: Rgba = [r, g, b, a / 255];
+    const rgba = [r, g, b, a / 255];
     cache.set(value, rgba);
     return rgba;
   };
-  const isDark = ([r, g, b]: Rgba) => 0.2126 * r + 0.7152 * g + 0.0722 * b < 115;
-
-  /** The first opaque fill under the pointer (from `start` if given). */
-  const fillUnderPointer = (start?: Element): Rgba | null => {
-    const els = document.elementsFromPoint(mouseX, mouseY);
-    const list = start ? [start, ...els] : els;
-    for (const el of list) {
-      if (el === ring || el === dot) continue;
+  const fillUnderPointer = (): number[] | null => {
+    for (const el of document.elementsFromPoint(mouseX, mouseY)) {
       const rgba = toRgba(getComputedStyle(el).backgroundColor);
-      if (rgba && rgba[3] > 0.5) return rgba;
+      if (rgba && (rgba[3] ?? 0) > 0.5) return rgba;
     }
     return toRgba(getComputedStyle(document.body).backgroundColor);
   };
+  const isDark = ([r = 0, g = 0, b = 0]: number[]) => 0.2126 * r + 0.7152 * g + 0.0722 * b < 115;
 
-  /** Over an action: white or blue by how bright its fill (or what shows
-   *  through it) is. */
-  const tintForAction = () => {
-    const next = action ? tintForFill(fillUnderPointer(action) ?? [255, 255, 255, 1]) : "";
-    if (next === actionTint) return;
-    actionTint = next;
-    for (const el of [ring, dot]) {
-      if (next) el.style.setProperty("--cursor-tint", next);
-      else el.style.removeProperty("--cursor-tint");
-      el.classList.toggle("is-action", next !== "");
-    }
+  // --- Leaning controls -------------------------------------------------
+  const release = (el: HTMLElement) => {
+    const from = el.style.translate;
+    el.style.translate = "";
+    if (from) el.animate([{ translate: from }, { translate: "0px 0px" }], { duration: 260, easing: "cubic-bezier(.2,.9,.3,1.4)" });
   };
-  // A control's hover colour arrives on a transition: read it again while
-  // it settles, or the cursor keeps the inverse of the resting colour.
-  let retint: number[] = [];
-  const setAction = (next: HTMLElement | null) => {
-    if (next === action) return;
-    action = next;
-    for (const id of retint) window.clearTimeout(id);
-    tintForAction();
-    retint = next ? [90, 200, 360].map((ms) => window.setTimeout(tintForAction, ms)) : [];
+  const lean = () => {
+    if (!magnet) return;
+    const rect = magnet.getBoundingClientRect();
+    // The rect already includes the lean; measure from the resting centre.
+    const [ox = 0, oy = 0] = magnet.style.translate.split(" ").map((v) => Number.parseFloat(v) || 0);
+    const [x, y] = magnetOffset(mouseX - (rect.left - ox + rect.width / 2), mouseY - (rect.top - oy + rect.height / 2));
+    magnet.style.translate = `${x}px ${y}px`;
+  };
+
+  /** Point the cursor at whatever is under the pointer. */
+  const aimAt = (el: Element | null) => {
+    const text = !!el?.closest(TEXT_SELECTOR);
+    if (text !== textMode) {
+      textMode = text;
+      arrow.classList.toggle("is-text", text);
+      placeArrow();
+    }
+    const next = text ? null : (el?.closest<HTMLElement>(INTERACTIVE_SELECTOR) ?? null);
+    if (next === target) return;
+    if (magnet) release(magnet);
+    magnet = null;
+    target = next;
+    hugging = false;
+    if (next) {
+      const { width, height } = next.getBoundingClientRect();
+      hugging = hugs(width, height);
+      if (magnetic(width, height) && getComputedStyle(next).translate === "none") magnet = next;
+    }
+    frame.classList.toggle("is-hug", !!next && hugging);
+    frame.classList.toggle("is-halo", !!next && !hugging);
+    wake();
+  };
+
+  // The arrow's tip and the text bar's middle sit on the pointer.
+  const placeArrow = () => {
+    const [hx, hy] = textMode ? [12, 12] : [3, 2];
+    arrow.style.transform = `translate3d(${mouseX - hx}px, ${mouseY - hy}px, 0)`;
   };
 
   const onMove = (e: PointerEvent) => {
@@ -153,94 +177,81 @@ export function mountCustomCursor(ring: HTMLElement, dot: HTMLElement): () => vo
     mouseX = e.clientX;
     mouseY = e.clientY;
     moved = true;
-    wake();
-    dot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
+    placeArrow();
     if (!visible) {
       visible = true;
-      ring.style.opacity = "1";
-      dot.style.opacity = "1";
+      frame.style.opacity = "";
+      arrow.style.opacity = "1";
     }
-    // Under pointer capture `e.target` is the capturing element, not what
-    // is under the pointer. While a button is held (a drag) the hit test is
-    // left to the post-frame sample below: `elementFromPoint` here forced a
-    // layout on every move of every drag (2026-10-12).
-    if (e.buttons) {
-      moved = true;
-      return;
-    }
-    const target = e.target as Element | null;
-    setAction(actionTarget(target));
-    const next = !!target?.closest(interactiveSelector);
-    if (next !== hovering) {
-      hovering = next;
-      ring.classList.toggle("is-hover", next);
-    }
+    // Under pointer capture `e.target` is the capturing element: while a
+    // button is held the hit test is left to the post-frame sample.
+    if (!e.buttons) aimAt(e.target as Element | null);
+    lean();
+    wake();
   };
 
   const onLeave = () => {
     visible = false;
-    ring.style.opacity = "0";
-    dot.style.opacity = "0";
+    frame.style.opacity = "0";
+    arrow.style.opacity = "0";
+    aimAt(null);
   };
   const onDown = (e: PointerEvent) => {
-    if (e.pointerType === "mouse") ring.classList.add("is-down");
+    if (e.pointerType !== "mouse") return;
+    frame.classList.add("is-down");
+    arrow.classList.add("is-down");
   };
-  const onUp = () => ring.classList.remove("is-down");
+  const onUp = () => {
+    frame.classList.remove("is-down");
+    arrow.classList.remove("is-down");
+  };
 
-  // How often the background under the pointer is re-sampled. It used to be
-  // "every 6th frame", which is ~100ms only while the loop happens to be
-  // running at 60fps; as a wall-clock interval it also survives the loop
-  // parking itself below.
+  // Re-sample a few times a second, AFTER the frame and only after the
+  // pointer or the page moved: a scroll carries other elements and other
+  // fills under a still pointer. Inside rAF the hit test forced a style and
+  // layout pass while the hero's animations had just dirtied it (2026-10-12).
   const SAMPLE_MS = 100;
-  // Distance at which the trailing ring counts as having caught up. The
-  // follow is a lerp, so it approaches asymptotically and never
-  // arrives exactly.
-  const SETTLED_PX = 0.05;
-  const FOLLOW = 0.5;
-
-  let raf = 0;
   let lastSample = -Infinity;
-  /** Whether the pointer or the page moved since the last sample. */
   let moved = true;
   let sampleQueued = false;
   const sample = () => {
     sampleQueued = false;
     if (!visible) return;
-    setAction(actionTarget(document.elementFromPoint(mouseX, mouseY)));
+    aimAt(document.elementFromPoint(mouseX, mouseY));
     const under = fillUnderPointer();
     const next = under ? isDark(under) : false;
     if (next !== onDark) {
       onDark = next;
-      ring.classList.toggle("is-on-dark", next);
-      dot.classList.toggle("is-on-dark", next);
+      frame.classList.toggle("is-on-dark", next);
+      arrow.classList.toggle("is-on-dark", next);
     }
   };
 
+  let raf = 0;
   const loop = (now: number) => {
-    // Follow. 0.5 per frame (2026-10-05, was 0.28): the ring trailed far
-    // enough behind a quick move to read as lag; at 0.5 it closes 97 % of
-    // the gap in five frames and still shows the squash of a fast stroke.
-    ringX += (mouseX - ringX) * FOLLOW;
-    ringY += (mouseY - ringY) * FOLLOW;
+    if (target && !target.isConnected) aimAt(null);
+    let goal: typeof box;
+    if (target && hugging) {
+      const rect = target.getBoundingClientRect();
+      const h = rect.height + PAD * 2;
+      const radius = Number.parseFloat(getComputedStyle(target).borderTopLeftRadius) || 0;
+      goal = { x: rect.left - PAD, y: rect.top - PAD, w: rect.width + PAD * 2, h, r: Math.min(radius + PAD, h / 2) };
+    } else if (target) {
+      goal = { x: mouseX - HALO / 2, y: mouseY - HALO / 2, w: HALO, h: HALO, r: HALO / 2 };
+    } else {
+      goal = { x: mouseX, y: mouseY, w: 0, h: 0, r: 0 };
+    }
+    let settled = true;
+    for (const key of ["x", "y", "w", "h", "r"] as const) {
+      const gap = goal[key] - box[key];
+      if (Math.abs(gap) > SETTLED) settled = false;
+      box[key] += gap * EASE;
+    }
+    frame.style.transform = `translate3d(${box.x}px, ${box.y}px, 0)`;
+    frame.style.width = `${box.w}px`;
+    frame.style.height = `${box.h}px`;
+    frame.style.borderRadius = `${box.r}px`;
 
-    // Velocity → directional squash/stretch.
-    const vx = ringX - prevX;
-    const vy = ringY - prevY;
-    prevX = ringX;
-    prevY = ringY;
-    const speed = Math.hypot(vx, vy);
-    const stretch = Math.min(speed / 28, 0.45);
-    const angle = (Math.atan2(vy, vx) * 180) / Math.PI;
-    const sx = (1 + stretch).toFixed(3);
-    const sy = (1 - stretch * 0.6).toFixed(3);
-    ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%) rotate(${angle}deg) scale(${sx}, ${sy})`;
-
-    // Re-sample a few times a second: a scroll can carry a dark band or a
-    // button under a still pointer. Only after the pointer moved or the page
-    // scrolled, and AFTER the frame (a task queued from here runs once it is
-    // painted): inside rAF the hit test and `getComputedStyle` forced a full
-    // style + layout pass while the hero's animations had just dirtied it —
-    // 30+ ms per frame at CPU ×4 under a moving pointer (2026-10-12).
     if (visible && moved && !sampleQueued && now - lastSample >= SAMPLE_MS) {
       lastSample = now;
       moved = false;
@@ -248,40 +259,34 @@ export function mountCustomCursor(ring: HTMLElement, dot: HTMLElement): () => vo
       window.setTimeout(sample, 0);
     }
 
-    // Park once the ring has caught up. Nothing about how it looks depends
-    // on the loop still spinning while everything is stationary.
-    if (Math.abs(mouseX - ringX) < SETTLED_PX && Math.abs(mouseY - ringY) < SETTLED_PX) {
+    // Park once the frame has arrived; a move or a scroll wakes it.
+    if (settled && !sampleQueued) {
       raf = 0;
       return;
     }
     raf = requestAnimationFrame(loop);
   };
-
-  // Anything that can change what the cursor should look like restarts it.
-  // SCROLL is in the list for a reason that is invisible in a diff: the
-  // pointer can sit perfectly still while the page moves a dark section
-  // underneath it, and that is exactly when the ring has to flip colour.
   const wake = () => {
     if (!raf) raf = requestAnimationFrame(loop);
   };
   wake();
 
+  const onScroll = () => {
+    moved = true;
+    wake();
+  };
   window.addEventListener("pointermove", onMove, { passive: true });
   document.addEventListener("mouseleave", onLeave);
   window.addEventListener("pointerdown", onDown, { passive: true });
   window.addEventListener("pointerup", onUp, { passive: true });
   window.addEventListener("pointercancel", onUp, { passive: true });
-  const onScroll = () => {
-    moved = true;
-    wake();
-  };
   window.addEventListener("scroll", onScroll, { passive: true });
 
   return () => {
     root.removeAttribute(CURSOR_ABSORB_ATTR);
+    if (magnet) release(magnet);
     topLayerWatch.disconnect();
     document.removeEventListener("toggle", onToggle, true);
-    for (const id of retint) window.clearTimeout(id);
     cancelAnimationFrame(raf);
     window.removeEventListener("pointermove", onMove);
     document.removeEventListener("mouseleave", onLeave);

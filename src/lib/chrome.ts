@@ -33,9 +33,9 @@ export function bootChrome(): void {
     if (document.body.dataset.lenis === undefined) {
       void import("./smoothScroll").then(({ mountSmoothScroll }) => mountSmoothScroll());
     }
-    const ring = document.querySelector<HTMLElement>("[data-cursor-ring]");
-    const dot = document.querySelector<HTMLElement>("[data-cursor-dot]");
-    if (ring && dot) void import("./customCursor").then(({ mountCustomCursor }) => mountCustomCursor(ring, dot));
+    const frame = document.querySelector<HTMLElement>("[data-cursor-frame]");
+    const arrow = document.querySelector<HTMLElement>("[data-cursor-arrow]");
+    if (frame && arrow) void import("./customCursor").then(({ mountCustomCursor }) => mountCustomCursor(frame, arrow));
     const track = document.querySelector<HTMLElement>("[data-scroll-progress]");
     const bar = document.querySelector<HTMLElement>("[data-scroll-progress-bar]");
     if (track && bar) void import("./scrollProgress").then(({ mountScrollProgress }) => mountScrollProgress(track, bar));

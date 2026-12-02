@@ -62,7 +62,7 @@ an internal navigation), and nothing under reduced motion. `src/__tests__/motion
 | Bookmarks | `propertyTabs.ts` | Slide-in springs, neighbours lean |
 | Brand bars | `brandbar.ts` | Each `.tds-brandbar` is split into three `aria-hidden` key spans coloured from the bar's computed layers (`.lp-brandbar-keys` hides the layers) and played like keys: the key under the pointer jumps and stretches on a stiff spring, neighbours follow, all drop back with a crisp bounce. Only the spans' `transform`, `height` and `box-shadow` are written (height, not `scaleY`, so every key stays a pill). A rising key casts the hard flat shadow in a dark shade of its colour and leans up-left into it (2026-11-03), drawn per frame, never transitioned |
 | Cards in depth (`[data-motion-tilt]`) | `tilt.ts` | Price packages and project tiles lean up to 6° toward a fine pointer (`rotateX`/`rotateY`, perspective 900 px) and spring back flat with a light bounce. Delegated from `document`. No glare, no shadow animation. Never on a seam mosaic cell (service tiles): the tilted cell tears the 1 px seams |
-| Drawn cursor | `lib/customCursor.ts`, `lib/cursorAbsorb.ts` | See below |
+| Drawn cursor (arrow) | `lib/customCursor.ts`, `lib/cursorAbsorb.ts` | See below |
 | Page scroll bar | `pageScrollbar.ts`, `components/PageScrollbar.astro` | See below |
 | Generated photos (`[data-motion-image]`) | `images.ts` | Settle from a larger scale on scroll-in, then drift ±20 px; transform only |
 | Page ground shapes | `groundScroll.ts`, `components/PageGround.astro` | A passive scroll listener writes `--lp-ground-y` (px, unitless) onto `.page-ground`, never `<html>`. CSS slides each depth plane by `mod(y × speed, tile)` (speeds 0.14/0.3/0.5: parallax, seamless) and turns each body 2.5–7° per 100 px. In the hero the pointer adds a lean (see [Hero](#hero)). The motion switch removes the listeners and the bodies return to their resting pose |
@@ -101,16 +101,21 @@ it holds no image and its type is small, so `h1#hero-heading` stays the LCP elem
 
 ### Drawn cursor
 
-While it runs (`data-cursor-absorb` on `<html>`) the native pointer is `cursor: none !important` on the whole
-page; the dot is the hotspot.
+An arrow since 2026-12-02 (the dot with a trailing ring did not read as a mouse pointer). While it runs
+(`data-cursor-absorb` on `<html>`) the native pointer is `cursor: none !important` on the whole page; the arrow's
+tip is the hotspot.
 
-- Dot and ring are `popover="manual"` and re-shown when a dialog or popover opens, or a modal would cover them.
-- Over an action control (button, `[role=button]`, submit, `summary`, `.btn`, `[data-cta]`) it turns white on a
-  dark control and brand blue on a light one, and stays on the pointer. The ring follows at 0.5 per frame.
+- Over something clickable up to 560 × 240 px a frame glides onto the element and hugs it with its corner radius;
+  a larger link (a whole card) gets a halo at the tip. Over a text field the arrow becomes a text bar.
+- Controls up to 360 × 96 px lean up to 5 px towards the pointer through the CSS `translate` property, so their
+  own `transform` keeps working; a control whose CSS already sets `translate` is left alone. Sizes and reach
+  live in `lib/cursorAbsorb.ts` with their tests.
+- Navy with a white edge on light fills, white with a navy edge on dark ones, by sampling the fill under the pointer
+  (through a 1×1 canvas; computed fills come back as `oklab()` / `color()`).
+- Arrow and frame are `popover="manual"` and re-shown when a dialog or popover opens.
 - It listens to **pointer** events: a `preventDefault()` on `pointerdown` (the floating scroll bar) suppresses
   mouse events for the whole press.
-- Colours are read through a 1×1 canvas; computed fills come back as `oklab()` / `color()`.
-- Touch and reduced motion keep the native pointer.
+- Touch, reduced motion and the site's motion switch keep the native pointer.
 
 ### Floating page scroll bar
 

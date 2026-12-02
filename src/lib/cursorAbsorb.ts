@@ -1,61 +1,70 @@
 /**
- * What the drawn cursor does over a control (2026-10-05).
+ * The rules of the drawn cursor that need no DOM (2026-12-02).
  *
- * First version, same day: the cursor flew into an action control and shrank
- * to nothing; the second took the control's INVERTED colour (a navy button
- * gave a pale yellow cursor, a pink one a mint one). Julian wanted neither:
- * the cursor stays on the pointer and turns WHITE on a dark control and the
- * brand BLUE on a light one (`lib/customCursor.ts`) — two colours that
- * belong to the site, chosen by how bright the control is.
+ * The cursor is an arrow since 2026-12-02 (`lib/customCursor.ts`): a dot with
+ * a trailing ring did not read as a mouse pointer. Over something clickable a
+ * frame hugs the element, and a small control leans a few pixels towards the
+ * pointer. Over a text field the arrow becomes a text bar.
  *
  * The native pointer is hidden on the whole page while the drawn cursor runs
- * (`html[data-cursor-absorb]` in `styles/global.css`); the attribute keeps
- * its name because the CSS and the docs key on it.
- *
- * "Control" means something that does an action, not navigation and not a
- * field: buttons, button roles, submit inputs, disclosure summaries, and the
- * links that are DRAWN as buttons (`.btn`, the CTAs).
+ * (`html[data-cursor-absorb]` in `styles/global/cursor.css`); the attribute
+ * keeps its name because the CSS and the docs key on it.
  */
 
 /** The attribute on <html> while the drawn cursor is the only cursor. */
 export const CURSOR_ABSORB_ATTR = "data-cursor-absorb";
 
-export const ACTION_SELECTOR = [
+/** Everything that reacts to a click: the frame hugs it. */
+export const INTERACTIVE_SELECTOR = [
+  "a[href]",
   "button:not(:disabled)",
   "[role='button']",
+  "[role='tab']",
+  "summary",
+  "label",
+  "select",
+  "input[type='checkbox']",
+  "input[type='radio']",
   "input[type='submit']:not(:disabled)",
   "input[type='button']:not(:disabled)",
-  "input[type='reset']:not(:disabled)",
-  "summary",
-  ".btn",
-  "[data-cta]",
-  // Links DRAWN as buttons that carry no `data-cta` — the same controls the
-  // shadow list in global.css names. The hero's second button was missed.
-  ".hero-cta",
-  ".svc-explorer__more",
-  ".first-call__cta",
-  ".faq-cta",
-  ".property-tab",
-  ".lp-ink",
+  ".process-step-item",
 ].join(", ");
 
-/** The action control the pointer is over, or null. */
-export function actionTarget(el: Element | null): HTMLElement | null {
-  return el?.closest<HTMLElement>(ACTION_SELECTOR) ?? null;
-}
+/** Where the arrow becomes a text bar. */
+export const TEXT_SELECTOR = [
+  "textarea",
+  "[contenteditable='true']",
+  "input:not([type])",
+  ...["text", "email", "tel", "search", "url", "number", "password"].map((t) => `input[type='${t}']`),
+].join(", ");
 
-export type Rgba = [r: number, g: number, b: number, a: number];
+/** Up to this size the frame hugs the element; a whole card gets a halo at
+ *  the pointer instead, so a large link does not light up edge to edge. */
+export const HUG_MAX = { width: 560, height: 240 } as const;
 
-/** The cursor over a dark control. */
-export const CURSOR_ON_DARK = "#ffffff";
-/** The cursor over a light control: the brand navy. */
-export const CURSOR_ON_LIGHT = "#050f68";
+/** Up to this size a control leans towards the pointer (buttons, pills, icons). */
+export const MAGNET_MAX = { width: 360, height: 96 } as const;
 
-/** Relative luminance below which a fill counts as dark (0..255 scale). */
-const DARK_BELOW = 140;
+/** The furthest a control leans, in pixels. */
+export const MAGNET_REACH = 5;
 
-/** White on a dark control, blue on a light one. */
-export function tintForFill([r, g, b]: Rgba): string {
-  const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
-  return luminance < DARK_BELOW ? CURSOR_ON_DARK : CURSOR_ON_LIGHT;
+/** The share of the pointer's distance from the centre a control follows. */
+const MAGNET_PULL = 0.18;
+
+const fits = (width: number, height: number, max: { width: number; height: number }) =>
+  width > 0 && height > 0 && width <= max.width && height <= max.height;
+
+/** Whether the frame hugs a box of this size. */
+export const hugs = (width: number, height: number): boolean => fits(width, height, HUG_MAX);
+
+/** Whether a box of this size leans towards the pointer. */
+export const magnetic = (width: number, height: number): boolean => fits(width, height, MAGNET_MAX);
+
+/**
+ * How far a control leans, given the pointer's offset from its centre:
+ * a fraction of that offset, never more than `MAGNET_REACH` on either axis.
+ */
+export function magnetOffset(dx: number, dy: number): [x: number, y: number] {
+  const lean = (v: number) => Math.round(Math.max(-MAGNET_REACH, Math.min(MAGNET_REACH, v * MAGNET_PULL)) * 10) / 10;
+  return [lean(dx), lean(dy)];
 }

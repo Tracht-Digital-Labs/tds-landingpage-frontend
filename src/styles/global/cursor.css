@@ -1,8 +1,10 @@
-/* Custom cursor — an additive dot + trailing ring layered over the native
-   pointer (see lib/customCursor.ts). Both start hidden and fade in on
-   first pointer move. */
-.tds-cursor-ring,
-.tds-cursor-dot {
+/* The drawn cursor (lib/customCursor.ts, 2026-12-02): an arrow pinned to the
+   pointer and a frame that hugs what is clickable under it. Both start hidden;
+   the arrow fades in on the first pointer move, the frame only over a control.
+   Navy with a white edge on a light surface, white with a navy edge on a dark
+   one (.is-on-dark, set by sampling the fill under the pointer). */
+.tds-cursor-frame,
+.tds-cursor-arrow {
   position: fixed;
   top: 0;
   left: 0;
@@ -10,54 +12,87 @@
   z-index: 9999;
   opacity: 0;
   will-change: transform;
-  /* Brand accent over light surfaces; the JS flips this to a light pink
-     over dark surfaces (see lib/customCursor.ts → .is-on-dark). */
+  --cursor-fill: #050f68;
+  --cursor-edge: #ffffff;
   --cursor-tint: var(--color-accent);
 }
-.tds-cursor-ring.is-on-dark,
-.tds-cursor-dot.is-on-dark {
+.tds-cursor-frame.is-on-dark,
+.tds-cursor-arrow.is-on-dark {
+  --cursor-fill: #ffffff;
+  --cursor-edge: #050f68;
   --cursor-tint: #ff9ab6;
 }
-.tds-cursor-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 9999px;
-  background-color: var(--cursor-tint);
-  transition:
-    opacity 200ms ease,
-    background-color 200ms ease;
-}
-.tds-cursor-ring {
-  width: 34px;
-  height: 34px;
-  border-radius: 9999px;
-  /* Flat design — a solid, borderless translucent fill (no outline, no
-     shadow). The rAF loop drives transform every frame, so no transform
-     transition here. */
-  background-color: color-mix(in srgb, var(--cursor-tint) 20%, transparent);
-  transition:
-    opacity 200ms ease,
-    width 180ms var(--lp-ease-bounce),
-    height 180ms var(--lp-ease-bounce),
-    background-color 200ms ease;
-}
-.tds-cursor-ring.is-hover {
-  width: 54px;
-  height: 54px;
-  background-color: color-mix(in srgb, var(--cursor-tint) 30%, transparent);
-}
-.tds-cursor-ring.is-down {
+
+.tds-cursor-arrow {
   width: 24px;
   height: 24px;
-  background-color: color-mix(in srgb, var(--cursor-tint) 42%, transparent);
+  transition: opacity 150ms ease;
 }
-/* The drawn cursor IS the cursor (2026-10-05): while the drawn cursor (`lib/customCursor.ts`) runs,
-   the native pointer is hidden on the whole page, descendants and
-   pseudo-elements included — `!important` because components set their own
-   `cursor` (grab, pointer, text) and every one of them would bring the
-   arrow back. Over an action control the drawn cursor turns white or blue
-   by the control's brightness (lib/cursorAbsorb.ts). Without popover support the drawn cursor cannot
-   rise above a modal, so there the native pointer stays while one is open. */
+.tds-cursor-arrow svg {
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / 0.28));
+  /* The arrow's tip (3, 2) stays put while it pinches. */
+  transform-origin: 3px 2px;
+  transition: transform 120ms ease;
+}
+.tds-cursor-arrow.is-down svg {
+  transform: scale(0.86);
+}
+.tds-cursor-arrow__tip {
+  fill: var(--cursor-fill);
+  stroke: var(--cursor-edge);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+.tds-cursor-arrow__bar {
+  display: none;
+  fill: none;
+  stroke: var(--cursor-fill);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.tds-cursor-arrow.is-text svg {
+  transform-origin: 12px 12px;
+}
+.tds-cursor-arrow.is-text .tds-cursor-arrow__tip {
+  display: none;
+}
+.tds-cursor-arrow.is-text .tds-cursor-arrow__bar {
+  display: inline;
+}
+
+/* The frame's box (position, size, radius) is eased by the script every
+   frame, so only colour and opacity transition here. */
+.tds-cursor-frame {
+  box-sizing: border-box;
+  width: 0;
+  height: 0;
+  border: 2px solid color-mix(in srgb, var(--cursor-tint) 75%, transparent);
+  background-color: color-mix(in srgb, var(--cursor-tint) 10%, transparent);
+  transition:
+    opacity 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+.tds-cursor-frame.is-hug,
+.tds-cursor-frame.is-halo {
+  opacity: 1;
+}
+.tds-cursor-frame.is-halo {
+  border-width: 1.5px;
+  background-color: color-mix(in srgb, var(--cursor-tint) 16%, transparent);
+}
+.tds-cursor-frame.is-down {
+  background-color: color-mix(in srgb, var(--cursor-tint) 24%, transparent);
+}
+
+/* The drawn cursor IS the cursor: while it runs the native pointer is hidden
+   on the whole page, descendants and pseudo-elements included — `!important`
+   because components set their own `cursor` (grab, pointer, text) and every
+   one of them would bring the native pointer back. Without popover support the
+   drawn cursor cannot rise above a modal, so there the native pointer stays
+   while one is open. */
 html[data-cursor-absorb],
 html[data-cursor-absorb] *,
 html[data-cursor-absorb] *::before,
@@ -70,45 +105,26 @@ html[data-cursor-absorb] *::after {
     cursor: auto !important;
   }
 }
-/* The two cursor parts are manual popovers (top layer). Undo the UA popover
-   box — centred, bordered, padded, painted — so they stay what they were. */
-.tds-cursor-ring[popover],
-.tds-cursor-dot[popover] {
+
+/* Both parts are manual popovers (top layer). Undo the UA popover box —
+   centred, padded, painted — so they stay what they are. */
+.tds-cursor-frame[popover],
+.tds-cursor-arrow[popover] {
   inset: 0 auto auto 0;
   margin: 0;
   padding: 0;
-  border: 0;
   overflow: visible;
   color: inherit;
 }
-.tds-cursor-ring[popover] {
-  background-color: color-mix(in srgb, var(--cursor-tint) 20%, transparent);
+.tds-cursor-arrow[popover] {
+  border: 0;
+  background: none;
 }
-.tds-cursor-ring[popover].is-hover {
-  background-color: color-mix(in srgb, var(--cursor-tint) 30%, transparent);
-}
-.tds-cursor-ring[popover].is-down {
-  background-color: color-mix(in srgb, var(--cursor-tint) 42%, transparent);
-}
-.tds-cursor-dot[popover] {
-  background-color: var(--cursor-tint);
-}
-/* Over an action control the tint is white (dark control) or the brand blue
-   (light control), set inline by lib/customCursor.ts, and the ring is fuller so
-   it reads against the button instead of washing out at 30 %. */
-.tds-cursor-ring[popover].is-action {
-  background-color: color-mix(in srgb, var(--cursor-tint) 55%, transparent);
-}
-/* No custom cursor where there's no fine pointer or motion is reduced. */
-@media (pointer: coarse) {
-  .tds-cursor-ring,
-  .tds-cursor-dot {
-    display: none;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .tds-cursor-ring,
-  .tds-cursor-dot {
+
+/* No drawn cursor where there's no fine pointer or motion is reduced. */
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .tds-cursor-frame,
+  .tds-cursor-arrow {
     display: none;
   }
 }
