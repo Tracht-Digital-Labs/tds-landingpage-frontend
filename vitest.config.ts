@@ -18,11 +18,21 @@ import { mediaVersionsPlugin } from "./scripts/media-versions.mjs";
  *
  * `src/lib/scrollLock.test.ts` is the current example.
  */
+
+/**
+ * Node 25+ ships its own `localStorage` global, empty and without a backing
+ * file, and it shadows jsdom's: every suite that touches storage failed with
+ * "reading 'clear'" (a11yPrefs, splash). The flag switches Node's off; CI on
+ * Node 22 has no such global and gets no flag.
+ */
+const nodeMajor = Number(process.versions.node.split(".")[0]);
+const execArgv = nodeMajor >= 25 ? ["--no-experimental-webstorage"] : [];
 export default defineConfig({
   plugins: [mediaVersionsPlugin(fileURLToPath(new URL("./public", import.meta.url)))],
   test: {
     include: ["src/**/*.test.{ts,tsx}"],
     environment: "node",
+    execArgv,
   },
   resolve: {
     alias: {
