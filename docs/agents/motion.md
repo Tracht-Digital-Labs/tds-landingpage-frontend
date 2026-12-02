@@ -76,15 +76,12 @@ an internal navigation), and nothing under reduced motion. `src/__tests__/motion
 
 Scroll reveal stays `lib/reveal.ts` (`[data-reveal]`).
 
-## First-visit splash (2026-11-13)
+## First-load splash (tds-shared, 2026-12-02)
 
-`lib/splash.ts` + `components/Splash.astro`: an inline head script sets `html[data-splash]` on every entry from outside
-(it stores nothing; until 2026-12-02 an answered cookie notice hid it for good), never on a reload or
-after a same-origin referrer, never under reduced motion, the motion switch, after an internal navigation, on
-`bare` pages or without JS. A navy layer with the wordmark covers the finished page until fonts and the images in
-the first screen have loaded (min 450 ms, max 1.6 s), then fades. It is a layer ON TOP: nothing underneath is hidden,
-it holds no image and its type is small, so `h1#hero-heading` stays the LCP element (`audit:perf`). Tests:
-`splash.test.ts`.
+`splashScript` from `@tracht-digital-labs/tds-shared/astro`, inline in `<head>` after `A11Y_BOOT_SCRIPT` (it reads the
+motion switch); not on `bare` pages. The same splash on every TDS frontend, once per tab session (a reload
+included), 1.2 s to 2 s; a layer on top, so `h1#hero-heading` stays the LCP element. Behaviour and tests live in
+tds-shared (`docs/agents/theme-motion-app.md`).
 
 - **Switches slide by hand** (2026-10-19, `lib/slideSwitch.ts`): the net/gross switches (price list and
   calculator) and the accessibility toggles follow a sideways drag (mouse and touch, capture after 6 px,
