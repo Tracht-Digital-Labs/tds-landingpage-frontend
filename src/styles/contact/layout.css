@@ -1,32 +1,19 @@
 /* The two cards, their seam and the section grid. */
 
-/* The form's own glass, same recipe as the card beside it so the two read as
-   one pair rather than a panel next to bare fields. A touch lighter: it holds
-   input text, and the card holds links. */
-/* Both cards (2026-10-11): a solid lifted navy with the site's hard offset
-   in coral — the card language every other box on the page speaks, instead
-   of a glass veil that let the photo through unevenly. Navy fill, so coral
-   shade, never a navy one (design.md). */
+/* No card (2026-12-02, asked for): the form and the ways to reach a person
+   stand on the section's own navy, parted by one hairline, so the form reads
+   as part of the page rather than a box placed on it. */
 #contact .contact-panel {
   display: grid;
-  border-radius: 6px;
-  background: color-mix(in srgb, #fff 7%, var(--color-surface-navy));
-  box-shadow: 6px 6px 0 0 var(--color-accent-pink);
 }
 #contact .contact-panel__form,
 #contact .contact-card {
   min-width: 0;
-  padding: 1.5rem;
+  padding: 1.5rem 0;
 }
 /* The seam between the two halves: horizontal while stacked. */
 #contact .contact-card {
   border-top: 1px solid rgb(255 255 255 / 0.14);
-}
-@media (min-width: 48rem) {
-  #contact .contact-panel__form,
-  #contact .contact-card {
-    padding: 2rem;
-  }
 }
 /* The card's grid (2026-11-03, reordered because the stepper left a large
    empty field under the form): the emergency row on top, the form and the
@@ -40,16 +27,15 @@
       "form card"
       "foot foot";
   }
-  /* More air around the fields (2026-11-03: the form read squeezed). */
   #contact .contact-panel__form {
     grid-area: form;
-    padding: 2.75rem 3rem 2.75rem 2.75rem;
+    padding: 0.5rem clamp(2.5rem, 4vw, 4rem) 2.5rem 0;
   }
   #contact .contact-card {
     grid-area: card;
     border-top: 0;
     border-left: 1px solid rgb(255 255 255 / 0.14);
-    padding: 2.75rem 2.75rem 2.75rem 3rem;
+    padding: 0.5rem 0 2.5rem clamp(2.5rem, 4vw, 4rem);
   }
   #contact .contact-foot {
     grid-area: foot;

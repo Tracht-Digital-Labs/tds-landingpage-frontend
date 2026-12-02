@@ -45,6 +45,17 @@ export function mountHeroCarousel(): void {
 
     const hero = root.closest<HTMLElement>(".hero") ?? root.parentElement ?? root;
     const links = cards.map((card) => card.querySelector<HTMLElement>(".hero-carousel__link"));
+    /** The H1's first words: the front card's service (2026-12-02). */
+    const topic = hero.querySelector<HTMLElement>("[data-hero-topic-target]");
+    const showTopic = (card: HTMLElement) => {
+      const next = card.dataset.heroTopic;
+      if (!topic || !next || topic.textContent === next) return;
+      topic.textContent = next;
+      if (lessMotion()) return;
+      topic.classList.remove("is-swapping");
+      void topic.offsetWidth;
+      topic.classList.add("is-swapping");
+    };
 
     /** Never a card cut off by an edge (2026-11-04): the hero clips at its own
         box and the window at its width, so a card fades out as it nears
@@ -76,7 +87,10 @@ export function mountHeroCarousel(): void {
         else card.dataset.side = nearest < 0 ? "left" : "right";
         const front = nearest === 0;
         card.querySelector("a")?.setAttribute("tabindex", front ? "0" : "-1");
-        if (front) card.removeAttribute("aria-hidden");
+        if (front) {
+          card.removeAttribute("aria-hidden");
+          showTopic(card);
+        }
         else card.setAttribute("aria-hidden", "true");
       });
       fadeAtEdges();

@@ -5,14 +5,13 @@
 - **Short and clear:** one statement per sentence, about three points per list, four questions on a platform
   page, six on the home page, no filler. Cut before adding. SEO duties stay: summaries 81–160 characters, an
   answer-first paragraph (who, what, where), question headings, sources for facts.
-- **No direct address** (2026-10-12, replacing the "du" of 2026-09-15): the copy is about Tracht Digital
-  Solutions and the work ("Tracht Digital Solutions übernimmt …", "Die Auswahl landet …"), never "du" or
-  "Sie". FAQ questions are phrased the way a search asks them ("Übernimmt Tracht Digital Solutions …?") and
-  answered in the first sentence. Only the legal register stays formal (Impressum, Datenschutzerklärung, AGB,
-  tds-shared's consent dialog). Formal sentences shipped by tds-shared are overridden locally
-  (`lib/contactCopy.ts`, `lib/processContent.ts`). `addressForm.test.ts` fails on "Sie/Ihnen/Ihr…" anywhere
-  and on "du/dein/dir/dich" inside string literals outside `pages/legal/`. Panel blocks saved before the switch
-  override defaults until cleared. The About section's motivation stays in Julian's first person.
+- **Customers are addressed with "Sie"** (2026-12-02, asked for: more personal, easier to read; replacing the
+  neutral voice of 2026-10-12): "Sie erhalten …", "Ihr Betrieb". Never "du". FAQ questions stay phrased the way
+  a search asks them ("Übernimmt Tracht Digital Solutions …?"); the answers speak to the reader and answer in
+  the first sentence. The About section and the process steps may use Julian's "ich"/"wir".
+  `addressForm.test.ts` fails on "du/dein/dir/dich" inside string literals. The whole site speaks this way: home page,
+  service and platform pages, all FAQ, the contact form and the assistant. Panel blocks saved earlier override
+  defaults until cleared.
 - **Vorgehen cards** carry three to four sentences each (2026-10-12): what happens in the step at Tracht
   Digital Solutions and what stands afterwards, quotable on their own. The step titles stay short.
 - **"echt" and "wirklich" never appear**, in any inflection. `bannedWords.test.ts` scans copy sources and the
@@ -97,6 +96,5 @@ Asymmetries:
 
 The home framing is the `references_home` block (defaults in `homeContent.ts`); `block` cache events already
 rebuild home and service pages for any block id.
-- Service pages (2026-10-12, Julian): neutral, professional voice — no "du", no "Sie", little "ich";
-  section headings "Typische Ausgangslagen / Leistungsumfang / Ergebnis / Nicht enthalten / Vorgehen".
-  Since 2026-10-12 the whole site, platform pages included, uses this voice and these headings.
+- Service pages: section headings "Typische Ausgangslagen / Leistungsumfang / Ergebnis / Nicht enthalten /
+  Vorgehen", platform pages included.

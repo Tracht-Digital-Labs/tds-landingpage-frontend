@@ -15,9 +15,11 @@ import CardActions from "~/components/ui/CardActions.astro";
 interface Props {
   project: OwnProject;
   lang: Lang;
+  /** The project's detail page (freelance profile); replaces the card's own destination. */
+  detail?: CardAction | null;
 }
 
-const { project, lang } = Astro.props;
+const { project, lang, detail = null } = Astro.props;
 const copy = project.copy[lang];
 const service = getServiceById(project.service);
 const serviceLink: CardAction = { label: service.fallback[lang].title, href: serviceHref(service, lang) };
@@ -39,6 +41,6 @@ import ProjectCard from "~/components/ui/ProjectCard.astro";
     slot="actions"
     lang={lang}
     service={serviceLink}
-    cta={{ href: project.href[lang], label: copy.cta, external: true, hreflang: project.hreflang[lang], detail: copy.title }}
+    cta={detail ?? { href: project.href[lang], label: copy.cta, external: true, hreflang: project.hreflang[lang], detail: copy.title }}
   />
 </ProjectCard>

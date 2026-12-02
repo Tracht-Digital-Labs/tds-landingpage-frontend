@@ -58,9 +58,11 @@ interface Props {
    * visitor is standing on.
    */
   serviceLink?: CardAction | null;
+  /** The project's detail page (freelance profile); replaces the card's own destination. */
+  detail?: CardAction | null;
 }
 
-const { demo, lang, serviceLink = null } = Astro.props;
+const { demo, lang, serviceLink = null, detail = null } = Astro.props;
 const ui = demoUi[lang];
 
 const { definition, favicon, preview, previewWidth, previewHeight } = demo;
@@ -125,7 +127,7 @@ import ProjectCard from "~/components/ui/ProjectCard.astro";
     slot="actions"
     lang={lang}
     service={serviceLink}
-    cta={{
+    cta={detail ?? {
       href: url,
       label: ui.visit,
       external: true,

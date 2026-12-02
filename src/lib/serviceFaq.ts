@@ -26,11 +26,11 @@ const FAQ: Record<ServiceId, Record<Lang, ServiceFaqItem[]>> = {
       },
       {
         q: "Was lässt sich in einem Panel automatisieren?",
-        a: "Wiederkehrende Schritte wie Erinnerungen, Status-Mails, Aufgaben nach festen Regeln oder das Ablegen von Unterlagen. Was automatisiert wird, ergibt sich aus den Abläufen des Betriebs.",
+        a: "Wiederkehrende Schritte wie Erinnerungen, Status-Mails, Aufgaben nach festen Regeln oder das Ablegen von Unterlagen. Was automatisiert wird, ergibt sich aus den Abläufen Ihres Betriebs.",
       },
       {
         q: "Ersetzt das Panel die Buchhaltungssoftware?",
-        a: "Nein. Buchhaltung und Lohn bleiben in den dafür gemachten Programmen. Das Panel strukturiert Projekte, Kunden und Abläufe rund herum.",
+        a: "Nein. Buchhaltung und Lohn bleiben in Ihren bewährten Programmen. Das Panel strukturiert Projekte, Kunden und Abläufe rund herum.",
       },
     ],
     en: [
@@ -40,11 +40,11 @@ const FAQ: Record<ServiceId, Record<Lang, ServiceFaqItem[]>> = {
       },
       {
         q: "What can be automated in a panel?",
-        a: "Recurring steps such as reminders, status emails, tasks created by fixed rules or filing documents. What gets automated follows from the business's workflows.",
+        a: "Recurring steps such as reminders, status emails, tasks created by fixed rules or filing documents. What gets automated follows from your workflows.",
       },
       {
         q: "Does the panel replace accounting software?",
-        a: "No. Accounting and payroll stay in the programs made for them. The panel structures the projects, customers and workflows around them.",
+        a: "No. Accounting and payroll stay in the programs you already trust. The panel structures the projects, customers and workflows around them.",
       },
     ],
   },
@@ -56,11 +56,11 @@ const FAQ: Record<ServiceId, Record<Lang, ServiceFaqItem[]>> = {
       },
       {
         q: "Welche Werkzeuge kommen infrage?",
-        a: "Das hängt vom Betrieb ab. Für die Buchführung zählt, was die Kanzlei unterstützt; für Projekte, wie das Team arbeitet. Empfohlen wird erst nach dem Blick auf die bestehenden Abläufe.",
+        a: "Das hängt von Ihrem Betrieb ab. Für die Buchführung zählt, was Ihre Kanzlei unterstützt; für Projekte, wie Ihr Team arbeitet. Eine Empfehlung erhalten Sie erst nach dem Blick auf Ihre bestehenden Abläufe.",
       },
       {
         q: "Übernimmt Tracht Digital Solutions die Buchführung?",
-        a: "Nein. Eingerichtet wird die Technik: der Weg von Belegen und Rechnungen bis zur Kanzlei. Buchführung und Steuerberatung bleiben bei der Kanzlei.",
+        a: "Nein. Eingerichtet wird die Technik: der Weg Ihrer Belege und Rechnungen bis zu Ihrer Kanzlei. Buchführung und Steuerberatung bleiben bei Ihrer Kanzlei.",
       },
     ],
     en: [
@@ -70,11 +70,11 @@ const FAQ: Record<ServiceId, Record<Lang, ServiceFaqItem[]>> = {
       },
       {
         q: "Which tools are an option?",
-        a: "That depends on the business. For bookkeeping, what the accountant supports counts; for projects, how the team works. A recommendation comes only after looking at the existing workflows.",
+        a: "That depends on your business. For bookkeeping, what your accountant supports counts; for projects, how your team works. You get a recommendation only after a look at your existing workflows.",
       },
       {
         q: "Does Tracht Digital Solutions do the bookkeeping?",
-        a: "No. What gets set up is the technology: the path of receipts and invoices to the accountant. Bookkeeping and tax advice stay with the accountant.",
+        a: "No. What gets set up is the technology: the path of your receipts and invoices to your accountant. Bookkeeping and tax advice stay with your accountant.",
       },
     ],
   },
@@ -82,7 +82,7 @@ const FAQ: Record<ServiceId, Record<Lang, ServiceFaqItem[]>> = {
     de: [
       {
         q: "Was umfasst Beratung und Konzeption?",
-        a: "Die Beratung klärt, was ein Betrieb digital braucht, was es kostet und in welcher Reihenfolge es sinnvoll ist. Ergebnis ist ein Konzept mit umsetzbarem Fahrplan.",
+        a: "Die Beratung klärt, was Ihr Betrieb digital braucht, was es kostet und in welcher Reihenfolge es sinnvoll ist. Ergebnis ist ein Konzept mit umsetzbarem Fahrplan.",
       },
       {
         q: "Für wen lohnt sich eine Beratung?",
@@ -90,13 +90,13 @@ const FAQ: Record<ServiceId, Record<Lang, ServiceFaqItem[]>> = {
       },
       {
         q: "Muss die Umsetzung danach bei Tracht Digital Solutions liegen?",
-        a: "Nein. Die Umsetzung wird getrennt vereinbart. Der Fahrplan ist so geschrieben, dass ihn auch ein anderer Dienstleister umsetzen kann.",
+        a: "Nein. Die Umsetzung wird getrennt vereinbart. Ihr Fahrplan ist so geschrieben, dass ihn auch ein anderer Dienstleister umsetzen kann.",
       },
     ],
     en: [
       {
         q: "What does consulting and planning cover?",
-        a: "Consulting works out what a business needs digitally, what it costs and in which order it makes sense. The result is a concept with an actionable roadmap.",
+        a: "Consulting works out what your business needs digitally, what it costs and in which order it makes sense. The result is a concept with an actionable roadmap.",
       },
       {
         q: "Who benefits from consulting?",
@@ -104,7 +104,7 @@ const FAQ: Record<ServiceId, Record<Lang, ServiceFaqItem[]>> = {
       },
       {
         q: "Does the implementation have to stay with Tracht Digital Solutions?",
-        a: "No. Implementation is agreed separately. The roadmap is written so that another provider can carry it out as well.",
+        a: "No. Implementation is agreed separately. Your roadmap is written so that another provider can carry it out as well.",
       },
     ],
   },
@@ -116,7 +116,7 @@ const FAQ: Record<ServiceId, Record<Lang, ServiceFaqItem[]>> = {
       },
       {
         q: "Welche Aufgaben eignen sich für ein Skript?",
-        a: "Aufgaben, die regelmäßig gleich ablaufen: Daten von einem Programm ins andere übertragen, Listen abgleichen, Berichte erstellen oder immer gleiche Schritte im Browser. Je öfter eine Aufgabe anfällt, desto eher lohnt sich ein Skript.",
+        a: "Aufgaben, die regelmäßig gleich ablaufen: Daten von einem Programm ins andere übertragen, Listen abgleichen, Berichte erstellen oder immer gleiche Schritte im Browser. Je öfter eine Aufgabe bei Ihnen anfällt, desto eher lohnt sich ein Skript.",
       },
       {
         q: "Was kostet ein individuelles Tool?",
@@ -130,7 +130,7 @@ const FAQ: Record<ServiceId, Record<Lang, ServiceFaqItem[]>> = {
       },
       {
         q: "Which tasks suit a script?",
-        a: "Tasks that run the same way again and again: moving data from one program to another, matching lists, building reports or the same steps in a browser. The more often a task comes up, the sooner a script pays off.",
+        a: "Tasks that run the same way again and again: moving data from one program to another, matching lists, building reports or the same steps in a browser. The more often a task comes up for you, the sooner a script pays off.",
       },
       {
         q: "What does a custom tool cost?",
@@ -146,11 +146,11 @@ const FAQ: Record<ServiceId, Record<Lang, ServiceFaqItem[]>> = {
       },
       {
         q: "Werden die Texte mit KI geschrieben?",
-        a: "Nicht ungeprüft. KI ist ein Werkzeug für Recherche und Routine; was online geht, ist geprüft und auf den Betrieb abgestimmt.",
+        a: "Nicht ungeprüft. KI ist ein Werkzeug für Recherche und Routine; was online geht, ist geprüft und auf Ihren Betrieb abgestimmt.",
       },
       {
         q: "Was kostet eine Website?",
-        a: "Die Preise stehen im Shop: jede Website-Leistung mit ihrem Ab-Preis. Alles andere wird als eigenes Angebot kalkuliert, bevor die Arbeit beginnt.",
+        a: "Die Preise finden Sie im Shop: jede Website-Leistung mit ihrem Ab-Preis. Für alles andere erhalten Sie ein eigenes Angebot, bevor die Arbeit beginnt.",
       },
     ],
     en: [
@@ -160,11 +160,11 @@ const FAQ: Record<ServiceId, Record<Lang, ServiceFaqItem[]>> = {
       },
       {
         q: "Is the copy written by AI?",
-        a: "Not unchecked. AI is a tool for research and routine; what goes online is checked and fitted to the business.",
+        a: "Not unchecked. AI is a tool for research and routine; what goes online is checked and fitted to your business.",
       },
       {
         q: "What does a website cost?",
-        a: "Prices are listed in the shop: every website service with its starting price. Everything else is quoted individually before work begins.",
+        a: "You find the prices in the shop: every website service with its starting price. For everything else you receive a quote of its own before work begins.",
       },
     ],
   },

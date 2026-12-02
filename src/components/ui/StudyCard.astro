@@ -39,9 +39,11 @@ interface Props {
   lang: Lang;
   /** The service page this study is evidence for. See `DemoCard`'s note. */
   serviceLink?: CardAction | null;
+  /** The project's detail page (freelance profile); replaces the card's own destination. */
+  detail?: CardAction | null;
 }
 
-const { study, lang, serviceLink = null } = Astro.props;
+const { study, lang, serviceLink = null, detail = null } = Astro.props;
 const ui = studyUi[lang];
 
 const cover = coverView(study);
@@ -108,7 +110,7 @@ import ProjectCard from "~/components/ui/ProjectCard.astro";
     slot="actions"
     lang={lang}
     service={serviceLink}
-    cta={{
+    cta={detail ?? {
       label: ui.open,
       // "Design ansehen" alone would read identically on every card.
       detail: study.title,

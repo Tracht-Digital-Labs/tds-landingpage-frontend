@@ -52,7 +52,7 @@ describe("the home page and the overview", () => {
   });
 
   it("links to the overview under the tiles", () => {
-    expect(section.indexOf("projects-more__link")).toBeGreaterThan(section.indexOf("projects-grid"));
+    expect(section.indexOf("<MoreLink")).toBeGreaterThan(section.indexOf("projects-grid"));
     expect(section).toMatch(/href=\{projectsHref\(lang\)\}/);
   });
 

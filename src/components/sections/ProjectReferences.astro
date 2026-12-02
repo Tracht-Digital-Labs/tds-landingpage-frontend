@@ -14,7 +14,7 @@
  *
  * The id stays `cases`: the navigation and the trust facts link to it.
  */
-import Arrow from "~/components/ui/Arrow.astro";
+import MoreLink from "~/components/ui/MoreLink.astro";
 import { resolveLang } from "~/lib/i18n";
 import { getCaseCards } from "~/lib/caseCards";
 import { getDemos } from "~/lib/demos";
@@ -61,12 +61,7 @@ const serviceLink = { label: webPresence.fallback[lang].title, href: serviceHref
       }
     </div>
 
-    <div class="projects-more">
-      <a class="projects-more__link" href={projectsHref(lang)} data-cta data-track="projects-more">
-        {copy.more}
-        <span aria-hidden="true"><Arrow dir="right" /></span>
-      </a>
-    </div>
+    <MoreLink href={projectsHref(lang)} label={copy.more} track="projects-more" />
   </div>
 
   <PreviewLightbox lang={lang} />
@@ -122,35 +117,4 @@ const serviceLink = { label: webPresence.fallback[lang].title, href: serviceHref
     }
   }
 
-  .projects-more {
-    display: flex;
-    justify-content: center;
-    margin-top: 2.5rem;
-  }
-  /* No `.btn`: unlayered tds-shared beats a custom fill (see the FAQ's pill). */
-  .projects-more__link {
-    --lp-fill: var(--color-accent);
-    --lp-shade: initial;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    min-height: 2.75rem;
-    padding: 0.75rem 1.75rem;
-    border-radius: 100px;
-    background: var(--lp-fill);
-    /* The paper colour: white fails contrast here in dark mode, where the accent lightens. */
-    color: var(--color-paper);
-    font-size: 0.9375rem;
-    font-weight: 600;
-    text-decoration: none;
-    transition: background-color 200ms var(--tds-ease-out);
-  }
-  .projects-more__link:hover {
-    --lp-fill: var(--color-surface-navy);
-    --lp-shade: var(--color-accent-pink);
-  }
-  .projects-more__link:focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 3px;
-  }
 </style>

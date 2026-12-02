@@ -17,7 +17,8 @@ import ContactForm from "~/components/islands/ContactForm.tsx";
 import { headingText } from "~/lib/heading";
 import PlaceBubble from "~/components/ui/PlaceBubble.astro";
 import PhoneIcon from "~/components/ui/PhoneIcon.astro";
-import { socialLinks, whatsappHref } from "~/lib/socials";
+import { socialLinks } from "~/lib/socials";
+import SocialLinks from "~/components/ui/SocialLinks.astro";
 import { siteConfig } from "~/lib/seo";
 import type { ServiceId } from "~/lib/services";
 
@@ -122,13 +123,8 @@ const phoneHref = phoneDisplay.replace(/\s/g, "");
 // The business landline (2026-11-03), code-owned; the CMS number above is the mobile.
 const landlineHref = siteConfig.telephone.replace(/\s/g, "");
 
-/**
- * The WhatsApp glyph, taken from the shared icon set rather than copied: the row
- * in the card needs it at a different size than `SocialLinks` renders, and two
- * copies of a brand path is how one of them ends up a version behind.
- */
-const WHATSAPP_ICON =
-  socialLinks(contact.phone).find((link) => link.id === "whatsapp")?.icon ?? "";
+/** WhatsApp is a contact channel: it sits here, the profiles in the footer. */
+const messengers = socialLinks(contact.phone).filter((link) => link.id === "whatsapp");
 
 // Card chrome, localized here rather than in the CMS block: these are labels
 // for links, not copy an editor should be able to empty.
@@ -216,12 +212,11 @@ const ui =
         further down — and it pushed the form itself below the fold. The form's
         confirmation carries it now, which is where it is actually an answer. */}
 
-    {/* ONE card (2026-10-12): the form and the ways to reach a person, side
-        by side from `lg` and parted by a vertical seam (a horizontal one when
-        stacked). Solid lifted navy with the hard coral offset, the card
-        language of the page. The form sits in a WRAPPER rather than a class
-        inside the island: the island has two roots, the form and the success
-        view, and both belong on the same surface. Form 3 parts, contacts 2. */}
+    {/* No card since 2026-12-02 (asked for): the form and the ways to reach a
+        person stand on the section's navy, side by side from `lg` and parted
+        by a vertical hairline (a horizontal one when stacked). The form sits
+        in a WRAPPER rather than a class inside the island: the island has two
+        roots, the form and the success view. Form 3 parts, contacts 2. */}
     <div class="contact-panel">
       <div class="contact-panel__form">
         <ContactForm
@@ -297,22 +292,7 @@ const ui =
 
         <div class="contact-card__group contact-card__social">
           <p class="contact-way__label contact-card__group-label">{ui.channelsLabel}</p>
-          <div class="contact-card__social-row">
-            {/* `target`/`rel` because it leaves for a messenger, like every
-                link in `SocialLinks`. Icon only (2026-10-19, asked for), like
-                the footer's profiles; the name is the accessible label. */}
-            <a
-              class="contact-action contact-action--whatsapp"
-              href={whatsappHref(contact.phone)}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="WhatsApp"
-            >
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d={WHATSAPP_ICON} />
-              </svg>
-            </a>
-          </div>
+          <SocialLinks links={messengers} />
         </div>
       </aside>
 

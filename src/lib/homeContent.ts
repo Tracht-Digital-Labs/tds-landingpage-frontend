@@ -42,12 +42,6 @@ export interface HomeHeroContent {
    * group belongs in the first line it reads.
    */
   eyebrow: string;
-  /**
-   * The H1 since 2026-11-13: what the business does, in the words a search
-   * uses ("Kundenportale", "Websites"). The slogan moved to the line above it.
-   * Code-owned: no panel field yet, so a stored block cannot blank it.
-   */
-  title: string;
   /** One sentence under the H1: who, where, what happens after the launch. */
   lead: string;
   headline: string;
@@ -187,6 +181,8 @@ export interface ContactHeadingContent {
 export interface JournalHeadingContent {
   headline: string;
   headlineAccent: string;
+  /** The link to the journal under the cards (2026-12-02: "Mehr Artikel", like "Mehr Projekte"). */
+  more: string;
 }
 
 /**
@@ -262,11 +258,10 @@ interface HomeContent {
 const content: Record<Lang, HomeContent> = {
   de: {
     hero: {
-      // Seit 2026-10-12 spricht die Seite niemanden direkt an: Sie erzählt,
-      // was Tracht Digital Solutions macht, nicht, was "du bekommst".
+      // Seit 2026-12-02 spricht die Seite ihre Kunden mit "Sie" an. Die H1
+      // nennt die Leistung des Projekts vorn im Karussell (lib/heroExamples.ts).
       eyebrow: "Digitale Lösungen für kleine und mittlere Betriebe",
-      title: "Kundenportale, digitale Abläufe und Websites für Betriebe",
-      lead: "Tracht Digital Solutions aus Schwarzenbek bei Hamburg baut sie neu, übernimmt bestehende Systeme und betreut sie nach dem Start weiter.",
+      lead: "Tracht Digital Solutions aus Schwarzenbek bei Hamburg baut Ihr System neu oder übernimmt das bestehende und bleibt auch nach dem Start Ihr Ansprechpartner.",
       // Der Umbruch ist gewollt: Zeile eins benennt das Ziel, der Akzentteil
       // beginnt Zeile zwei. `text-wrap: balance` zöge das Akzentwort sonst
       // nach oben.
@@ -285,7 +280,7 @@ const content: Record<Lang, HomeContent> = {
       headlineAccent: "",
       lead: "*Ein Ansprechpartner* statt fünf Anbieter.",
       p1: "Tracht Digital Solutions baut auf dem auf, was schon da ist, statt alles neu zu machen.",
-      p2: "Hinter Tracht Digital Solutions steht Julian Tracht aus Schwarzenbek bei Hamburg. Er arbeitet für Betriebe in ganz Deutschland.",
+      p2: "Ich bin Julian Tracht aus Schwarzenbek bei Hamburg und stehe hinter Tracht Digital Solutions. Sie haben bei mir einen festen Ansprechpartner, vom ersten Gespräch bis zur Betreuung nach dem Start, wo in Deutschland Ihr Betrieb auch sitzt.",
       portfolioLink: "Freelancer-Portfolio ansehen",
       motivation: {
         title: "Warum ich das mache",
@@ -350,11 +345,12 @@ const content: Record<Lang, HomeContent> = {
     contactHeading: {
       headline: "Kontakt",
       headlineAccent: "",
-      sub: "Eine kurze Nachricht genügt. Die Antwort kommt in der Regel innerhalb von 24 Stunden.",
+      sub: "Eine kurze Nachricht genügt. Sie erhalten in der Regel innerhalb von 24 Stunden eine Antwort.",
     },
     journalHeading: {
       headline: "Ratgeber für Betriebe",
       headlineAccent: "",
+      more: "Mehr Artikel",
     },
     trust: {
       title: "Worauf Verlass ist",
@@ -424,8 +420,7 @@ const content: Record<Lang, HomeContent> = {
   en: {
     hero: {
       eyebrow: "Digital solutions for small and mid-sized businesses",
-      title: "Customer portals, digital workflows and websites for businesses",
-      lead: "Tracht Digital Solutions, based in Schwarzenbek near Hamburg, builds them, takes over existing systems and looks after them after the launch.",
+      lead: "Tracht Digital Solutions, based in Schwarzenbek near Hamburg, builds your system from scratch or takes over the one you have, and stays your point of contact after the launch.",
       headline: "Everything in one place.",
       headlineAccent: "A panel of",
       headlineSuffix: "its own.",
@@ -441,7 +436,7 @@ const content: Record<Lang, HomeContent> = {
       portfolioLink: "View freelance portfolio",
       lead: "*One point of contact* instead of five suppliers.",
       p1: "Tracht Digital Solutions builds on what already exists instead of starting from scratch.",
-      p2: "Behind Tracht Digital Solutions is Julian Tracht, based in Schwarzenbek near Hamburg. He works with businesses across Germany.",
+      p2: "I am Julian Tracht from Schwarzenbek near Hamburg, the person behind Tracht Digital Solutions. You have one steady point of contact with me, from the first conversation to support after the launch, wherever in Germany your business is.",
       motivation: {
         title: "Why I do this",
         body: [
@@ -505,11 +500,12 @@ const content: Record<Lang, HomeContent> = {
     contactHeading: {
       headline: "Contact",
       headlineAccent: "",
-      sub: "A short message is enough. Replies usually arrive within 24 hours.",
+      sub: "A short message is enough. You usually receive a reply within 24 hours.",
     },
     journalHeading: {
       headline: "Guides for businesses",
       headlineAccent: "",
+      more: "More articles",
     },
     trust: {
       title: "What to rely on",
