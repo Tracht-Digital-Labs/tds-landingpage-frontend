@@ -78,8 +78,3 @@
   --lp-fill: var(--color-accent);
   --lp-shade: initial;
 }
-.cookie-notice-btn--ghost,
-.cookie-notice-btn--ghost:hover {
-  --lp-fill: transparent;
-  --lp-shade: initial;
-}
