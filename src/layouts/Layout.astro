@@ -280,8 +280,13 @@ const showCookieNotice = !bare;
         so a copy would freeze a second cursor). */}
     {!bare && (
       <>
-        <div popover="manual" class="tds-cursor-ring" aria-hidden="true" data-theme-preview="skip" data-cursor-ring></div>
-        <div popover="manual" class="tds-cursor-dot" aria-hidden="true" data-theme-preview="skip" data-cursor-dot></div>
+        <div popover="manual" class="tds-cursor-frame" aria-hidden="true" data-theme-preview="skip" data-cursor-frame></div>
+        <div popover="manual" class="tds-cursor-arrow" aria-hidden="true" data-theme-preview="skip" data-cursor-arrow>
+          <svg viewBox="0 0 24 24" width="24" height="24" focusable="false">
+            <path class="tds-cursor-arrow__tip" d="M3 2v17.5l4.6-4.3 3 6.4 3-1.4-2.9-6.2H17Z" />
+            <path class="tds-cursor-arrow__bar" d="M9 4h6M12 4v16M9 20h6" />
+          </svg>
+        </div>
       </>
     )}
     {/* The reading progress sits on the top edge of the window again
