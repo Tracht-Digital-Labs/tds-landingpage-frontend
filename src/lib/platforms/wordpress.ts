@@ -11,7 +11,7 @@ export const wordpress: PlatformDefinition = {
     de: "WordPress: Website, Wartung & Fehlerhilfe | Tracht Digital",
     en: "WordPress: Websites, Maintenance and Fixes | Tracht Digital",
   },
-  updatedAt: "2026-10-12",
+  updatedAt: "2026-12-02",
   wikipedia: {
     de: "https://de.wikipedia.org/wiki/WordPress",
     en: "https://en.wikipedia.org/wiki/WordPress",
@@ -32,9 +32,9 @@ export const wordpress: PlatformDefinition = {
         "Tracht Digital Solutions ist ein Unternehmen aus Schwarzenbek bei Hamburg. Es betreut WordPress-Websites: Fehler beheben, Updates, neue Seiten, Themes und Umzüge. WordPress läuft laut W3Techs auf *40,3 % aller Websites* (September 2026).",
       situationsTitle: "Typische Ausgangslagen",
       situations: [
-        "Statt der Website erscheint eine weiße Seite oder ein kritischer Fehler.",
-        "Updates stehen seit Monaten aus, weil danach etwas kaputtgehen könnte.",
-        "Die Seite ist veraltet, langsam oder auf dem Handy schwer zu bedienen.",
+        "Statt Ihrer Website erscheint eine weiße Seite oder ein kritischer Fehler.",
+        "Ihre Updates stehen seit Monaten aus, weil danach etwas kaputtgehen könnte.",
+        "Ihre Seite ist veraltet, langsam oder auf dem Handy schwer zu bedienen.",
       ],
       offersTitle: "Leistungsumfang",
       offers: [
@@ -93,19 +93,19 @@ export const wordpress: PlatformDefinition = {
       },
       outcomesTitle: "Ergebnis",
       outcomes: [
-        "Die Seite läuft wieder und bleibt aktuell",
+        "Ihre Seite läuft wieder und bleibt aktuell",
         "Updates mit Sicherung vorher",
         "Eine Seite, die auf dem Handy funktioniert",
       ],
       boundariesTitle: "Nicht enthalten",
       boundaries: [
-        "Texte, Bilder und Rechtstexte kommen vom Kunden.",
-        "Hosting, Domain und Premium-Plugins werden direkt an den Anbieter gezahlt.",
+        "Texte, Bilder und Rechtstexte kommen von Ihnen.",
+        "Hosting, Domain und Premium-Plugins zahlen Sie direkt an den Anbieter.",
         "Tracht Digital Solutions arbeitet unabhängig und ist nicht mit WordPress.org oder Automattic verbunden.",
       ],
       processTitle: "Vorgehen",
       process: [
-        "Kurze Beschreibung des Problems, ein Link genügt",
+        "Sie beschreiben kurz das Problem, ein Link genügt",
         "Prüfung der Seite mit Ursache und Aufwand",
         "Vor jedem Eingriff entsteht eine Sicherung",
       ],
@@ -117,7 +117,7 @@ export const wordpress: PlatformDefinition = {
       faq: [
         {
           q: "Eine WordPress-Seite zeigt einen kritischen Fehler, was tun?",
-          a: "Meist steckt ein Plugin, das Theme oder ein Update dahinter. Tracht Digital Solutions findet die Ursache und bringt die Seite wieder zum Laufen.",
+          a: "Meist steckt ein Plugin, das Theme oder ein Update dahinter. Tracht Digital Solutions findet die Ursache und bringt Ihre Seite wieder zum Laufen.",
         },
         {
           q: "Wer übernimmt Updates und Wartung für WordPress?",
@@ -129,7 +129,7 @@ export const wordpress: PlatformDefinition = {
         },
         {
           q: "Lässt sich eine Seite vom Baukasten zu WordPress umziehen?",
-          a: "Ja. Inhalte und Bilder werden übernommen, Weiterleitungen sorgen dafür, dass alte Links funktionieren.",
+          a: "Ja. Ihre Inhalte und Bilder werden übernommen, Weiterleitungen sorgen dafür, dass alte Links funktionieren.",
         },
       ],
       ctaTitle: "Die WordPress-Seite braucht Hilfe?",
@@ -145,9 +145,9 @@ export const wordpress: PlatformDefinition = {
         "Tracht Digital Solutions is a company based in Schwarzenbek near Hamburg. It looks after WordPress websites: fixing errors, updates, new sites, themes and migrations. According to W3Techs, WordPress runs *40.3% of all websites* (September 2026).",
       situationsTitle: "Typical situations",
       situations: [
-        "Instead of the website there is a white page or a critical error.",
-        "Updates have been waiting for months because something might break.",
-        "The site is outdated, slow or hard to use on a phone.",
+        "Instead of your website there is a white page or a critical error.",
+        "Your updates have been waiting for months because something might break.",
+        "Your site is outdated, slow or hard to use on a phone.",
       ],
       offersTitle: "Scope of services",
       offers: [
@@ -206,19 +206,19 @@ export const wordpress: PlatformDefinition = {
       },
       outcomesTitle: "Results",
       outcomes: [
-        "The site works again, and stays up to date",
+        "Your site works again, and stays up to date",
         "Updates with a backup first",
         "A site that works on phones",
       ],
       boundariesTitle: "Not included",
       boundaries: [
-        "Copy, images and legal texts come from the client.",
-        "Hosting, domain and premium plugins go to the provider directly.",
+        "Copy, images and legal texts come from you.",
+        "You pay hosting, domain and premium plugins to the provider directly.",
         "Tracht Digital Solutions works independently and is not affiliated with WordPress.org or Automattic.",
       ],
       processTitle: "Approach",
       process: [
-        "A short description of the problem, a link is enough",
+        "You describe the problem briefly, a link is enough",
         "A review of the site with cause and effort",
         "A backup before every change",
       ],
@@ -230,7 +230,7 @@ export const wordpress: PlatformDefinition = {
       faq: [
         {
           q: "A WordPress site shows a critical error, what now?",
-          a: "Usually a plugin, the theme or an update is behind it. Tracht Digital Solutions finds the cause and gets the site running again.",
+          a: "Usually a plugin, the theme or an update is behind it. Tracht Digital Solutions finds the cause and gets your site running again.",
         },
         {
           q: "Who takes care of WordPress updates and maintenance?",
@@ -242,7 +242,7 @@ export const wordpress: PlatformDefinition = {
         },
         {
           q: "Can a site move from a site builder to WordPress?",
-          a: "Yes. Content and images are carried over, and redirects keep old links working.",
+          a: "Yes. Your content and images are carried over, and redirects keep old links working.",
         },
       ],
       ctaTitle: "WordPress site needs help?",

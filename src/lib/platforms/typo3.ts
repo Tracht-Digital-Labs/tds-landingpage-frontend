@@ -11,7 +11,7 @@ export const typo3: PlatformDefinition = {
     de: "TYPO3: Update, Relaunch & Wartung | Tracht Digital",
     en: "TYPO3: Upgrades, Relaunches and Maintenance | Tracht Digital",
   },
-  updatedAt: "2026-10-12",
+  updatedAt: "2026-12-02",
   wikipedia: {
     de: "https://de.wikipedia.org/wiki/TYPO3",
     en: "https://en.wikipedia.org/wiki/TYPO3",
@@ -32,9 +32,9 @@ export const typo3: PlatformDefinition = {
         "Tracht Digital Solutions ist ein Unternehmen aus Schwarzenbek bei Hamburg. Es betreut TYPO3-Websites: Upgrades, Fehlerbehebung, Templates und Relaunches. Wichtig: TYPO3 v12 bekommt *seit dem 1. Mai 2026 keine Community-Updates mehr*.",
       situationsTitle: "Typische Ausgangslagen",
       situations: [
-        "Die Seite läuft noch auf TYPO3 v12 oder älter.",
+        "Ihre Seite läuft noch auf TYPO3 v12 oder älter.",
         "Nach einem Update funktioniert eine Extension nicht mehr.",
-        "Die Agentur, die die Seite gebaut hat, betreut sie nicht mehr.",
+        "Die Agentur, die Ihre Seite gebaut hat, betreut sie nicht mehr.",
       ],
       offersTitle: "Leistungsumfang",
       offers: [
@@ -93,13 +93,13 @@ export const typo3: PlatformDefinition = {
       },
       outcomesTitle: "Ergebnis",
       outcomes: [
-        "Die Seite läuft auf einer unterstützten Version",
+        "Ihre Seite läuft auf einer unterstützten Version",
         "Sicherheitsupdates kommen wieder regelmäßig",
-        "Ein Ansprechpartner, auch ohne die alte Agentur",
+        "Sie haben einen Ansprechpartner, auch ohne die alte Agentur",
       ],
       boundariesTitle: "Nicht enthalten",
       boundaries: [
-        "ELTS und Premium-Extensions werden direkt an den Anbieter gezahlt.",
+        "ELTS und Premium-Extensions zahlen Sie direkt an den Anbieter.",
         "Sehr alte Extensions werden nach Absprache ersetzt.",
         "Tracht Digital Solutions arbeitet unabhängig und ist kein offizieller TYPO3-Partner.",
       ],
@@ -145,9 +145,9 @@ export const typo3: PlatformDefinition = {
         "Tracht Digital Solutions is a company based in Schwarzenbek near Hamburg. It looks after TYPO3 websites: upgrades, fixing errors, templates and relaunches. Important: TYPO3 v12 has had *no community updates since 1 May 2026*.",
       situationsTitle: "Typical situations",
       situations: [
-        "The site still runs on TYPO3 v12 or older.",
+        "Your site still runs on TYPO3 v12 or older.",
         "An extension stopped working after an update.",
-        "The agency that built the site no longer looks after it.",
+        "The agency that built your site no longer looks after it.",
       ],
       offersTitle: "Scope of services",
       offers: [
@@ -206,13 +206,13 @@ export const typo3: PlatformDefinition = {
       },
       outcomesTitle: "Results",
       outcomes: [
-        "The site runs on a supported version",
+        "Your site runs on a supported version",
         "Security updates arrive regularly again",
-        "One point of contact, even without the old agency",
+        "You have one point of contact, even without the old agency",
       ],
       boundariesTitle: "Not included",
       boundaries: [
-        "ELTS and premium extensions go to the provider directly.",
+        "You pay ELTS and premium extensions to the provider directly.",
         "Very old extensions are replaced by agreement.",
         "Tracht Digital Solutions works independently and is not an official TYPO3 partner.",
       ],

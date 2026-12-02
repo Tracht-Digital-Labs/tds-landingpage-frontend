@@ -1,6 +1,6 @@
 ---
 import { siteConfig } from "~/lib/seo";
-import Arrow from "~/components/ui/Arrow.astro";
+import MoreLink from "~/components/ui/MoreLink.astro";
 import { tFor, resolveLang } from "~/lib/i18n";
 import { fetchTopics, fetchPostsBySlug, type ContentPost } from "~/lib/content";
 import { fetchBlocks } from "~/lib/cms";
@@ -109,15 +109,7 @@ const gridCols = colClass[Math.min(posts.length, 3)] ?? "sm:grid-cols-3";
       ))}
     </div>
 
-    {/* One "all articles" link at every width (2026-11-13; a second copy for
-        desktop repeated the anchor text). */}
-    <a
-      href={blogHome}
-      class="mt-8 inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--color-card)] px-5 py-2.5 text-sm font-medium text-[var(--color-primary)]"
-    >
-      {t.blog.allPosts}
-      <span aria-hidden="true"><Arrow dir="up-right" /></span>
-    </a>
+    <MoreLink href={blogHome} label={heading.more} external track="journal-more" />
   </div>
 </section>
 

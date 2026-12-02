@@ -22,7 +22,7 @@ export const processService = {
   },
   // 2026-10-12: named by what gets brought in — digital bookkeeping and a
   // project management system — with the workflow around it.
-  updatedAt: "2026-10-12",
+  updatedAt: "2026-12-02",
   keywords: {
     de: ["Digitale Buchführung", "Projektmanagement", "Prozessoptimierung", "Automatisierung"],
     en: ["Digital bookkeeping", "Project management", "Process optimization", "Automation"],
@@ -37,14 +37,14 @@ export const processService = {
       label: "Alle Leistungen",
       title: "Abläufe digitalisieren",
       summary:
-        "Digitale Werkzeuge im Betrieb einbinden, zum Beispiel digitale Buchführung oder ein Projektmanagementsystem, samt passender Abläufe.",
+        "Digitale Werkzeuge in Ihrem Betrieb einbinden, zum Beispiel digitale Buchführung oder ein Projektmanagementsystem, samt passender Abläufe.",
       intro:
-        "Digitalisierung heißt nicht, alles neu zu machen. Oft fehlt nur ein passendes Werkzeug, *richtig eingebunden*: Belege und Rechnungen laufen digital in die Buchführung, Projekte und Aufgaben stehen in einem System statt in Mails. Auswahl, Einrichtung und die Einführung im Team gehören dazu.",
+        "Digitalisierung heißt nicht, alles neu zu machen. Oft fehlt nur ein passendes Werkzeug, *richtig eingebunden*: Belege und Rechnungen laufen digital in die Buchführung, Projekte und Aufgaben stehen in einem System statt in Mails. Auswahl, Einrichtung und die Einführung in Ihrem Team gehören dazu.",
       situationsTitle: "Typische Ausgangslagen",
       situations: [
-        "Belege und Rechnungen wandern auf Papier oder per Mail hin und her.",
+        "Ihre Belege und Rechnungen wandern auf Papier oder per Mail hin und her.",
         "Projekte und Aufgaben stehen in Mails, auf Zetteln und in Köpfen.",
-        "Dieselben Daten werden mehrfach eingetippt.",
+        "Sie tippen dieselben Daten mehrfach ein.",
       ],
       responsibilitiesTitle: "Leistungsumfang",
       responsibilities: [
@@ -55,13 +55,13 @@ export const processService = {
       ],
       outcomesTitle: "Ergebnis",
       outcomes: [
-        "Keine doppelte Dateneingabe mehr",
+        "Sie geben Daten nur noch einmal ein",
         "Weniger Fehler durch Handarbeit",
-        "Mehr Zeit für die eigentliche Arbeit",
+        "Mehr Zeit für Ihre eigentliche Arbeit",
       ],
       boundariesTitle: "Nicht enthalten",
       boundaries: [
-        "Die Buchführung selbst und die Steuerberatung bleiben bei der Kanzlei.",
+        "Die Buchführung selbst und die Steuerberatung bleiben bei Ihrer Kanzlei.",
         "Nicht jeder Sonderfall lohnt eine Automatisierung.",
       ],
       processTitle: "Vorgehen",
@@ -76,21 +76,21 @@ export const processService = {
       referencesHeadline: "Einblicke aus der Praxis",
       references: [],
       ctaTitle: "Welcher Ablauf kostet jede Woche Zeit?",
-      ctaText: "Eine kurze Beschreibung genügt. Im Erstgespräch zeigt sich, ob sich eine Vereinfachung lohnt.",
+      ctaText: "Eine kurze Beschreibung genügt. Im Erstgespräch sehen Sie, ob sich eine Vereinfachung lohnt.",
       ctaButton: "Erstgespräch vereinbaren",
     },
     en: {
       label: "All services",
       title: "Digitalizing Workflows",
       summary:
-        "Bringing digital tools into the business, for example digital bookkeeping or a project management system, with the workflows to match.",
+        "Bringing digital tools into your business, for example digital bookkeeping or a project management system, with the workflows to match.",
       intro:
-        "Digitalizing does not mean starting over. Often all that is missing is a fitting tool, *properly integrated*: receipts and invoices flow digitally into the bookkeeping, projects and tasks live in one system instead of in emails. Selection, setup and team onboarding are part of it.",
+        "Digitalizing does not mean starting over. Often all that is missing is a fitting tool, *properly integrated*: receipts and invoices flow digitally into the bookkeeping, projects and tasks live in one system instead of in emails. Selection, setup and onboarding your team are part of it.",
       situationsTitle: "Typical situations",
       situations: [
-        "Receipts and invoices travel back and forth on paper or by email.",
+        "Your receipts and invoices travel back and forth on paper or by email.",
         "Projects and tasks live in emails, on notes and in people's heads.",
-        "The same data gets typed in more than once.",
+        "You type the same data in more than once.",
       ],
       responsibilitiesTitle: "Scope of services",
       responsibilities: [
@@ -101,13 +101,13 @@ export const processService = {
       ],
       outcomesTitle: "Results",
       outcomes: [
-        "No more double data entry",
+        "You enter data only once",
         "Fewer mistakes from manual work",
-        "More time for the actual work",
+        "More time for your actual work",
       ],
       boundariesTitle: "Not included",
       boundaries: [
-        "The bookkeeping itself and tax advice stay with the accountant.",
+        "The bookkeeping itself and tax advice stay with your accountant.",
         "Not every exception is worth automating.",
       ],
       processTitle: "Approach",
@@ -122,7 +122,7 @@ export const processService = {
       referencesHeadline: "Examples from practice",
       references: [],
       ctaTitle: "Which routine costs time every week?",
-      ctaText: "A short description is enough. An initial consultation shows whether simplifying it pays off.",
+      ctaText: "A short description is enough. In an initial consultation you see whether simplifying it pays off.",
       ctaButton: "Arrange an initial consultation",
     },
   },

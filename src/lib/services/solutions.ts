@@ -16,7 +16,7 @@ export const solutions = {
   },
   // 2026-10-12: leads with contract programming — small tools and scripts
   // that take over dull data handling and repetitive clicking.
-  updatedAt: "2026-10-12",
+  updatedAt: "2026-12-02",
   keywords: {
     de: ["Auftragsprogrammierung", "Automatisierung", "Schnittstellen", "Eigene Tools"],
     en: ["Contract programming", "Automation", "Integrations", "Custom tools"],
@@ -33,12 +33,12 @@ export const solutions = {
       summary:
         "Auftragsprogrammierung für Betriebe: Tools und Automatisierungsskripte übernehmen stumpfe Datenverarbeitung und Klickarbeit.",
       intro:
-        "Daten abtippen, Listen abgleichen, jeden Tag dieselben Klicks: Solche Arbeit kann ein Tool oder Skript übernehmen. Entwickelt wird es im Auftrag, passend zum jeweiligen Ablauf. Die vorhandene Technik bleibt, ergänzt wird *nur, was fehlt*.",
+        "Daten abtippen, Listen abgleichen, jeden Tag dieselben Klicks: Solche Arbeit kann ein Tool oder Skript übernehmen. Es wird in Ihrem Auftrag entwickelt, passend zu Ihrem Ablauf. Ihre vorhandene Technik bleibt, ergänzt wird *nur, was fehlt*.",
       situationsTitle: "Typische Ausgangslagen",
       situations: [
-        "Daten werden abgetippt oder jeden Tag dieselben Schritte geklickt.",
-        "Mehrere Programme arbeiten nicht zusammen.",
-        "Die Standardsoftware kann eine Besonderheit des Betriebs nicht.",
+        "Sie tippen Daten ab oder klicken jeden Tag dieselben Schritte.",
+        "Ihre Programme arbeiten nicht zusammen.",
+        "Ihre Standardsoftware kann eine Besonderheit Ihres Betriebs nicht.",
       ],
       responsibilitiesTitle: "Leistungsumfang",
       responsibilities: [
@@ -51,7 +51,7 @@ export const solutions = {
       outcomesTitle: "Ergebnis",
       outcomes: [
         "Stumpfe Handarbeit erledigt ein Skript",
-        "Die Programme arbeiten zusammen",
+        "Ihre Programme arbeiten zusammen",
         "Lesbarer, dokumentierter Quellcode",
       ],
       boundariesTitle: "Nicht enthalten",
@@ -71,7 +71,7 @@ export const solutions = {
       referencesHeadline: "Einblicke aus der Praxis",
       references: [],
       ctaTitle: "Zu viel Handarbeit am Bildschirm?",
-      ctaText: "Eine kurze Beschreibung des Ablaufs genügt. Im Erstgespräch wird geklärt, was sich automatisieren lässt.",
+      ctaText: "Eine kurze Beschreibung Ihres Ablaufs genügt. Im Erstgespräch klären wir, was sich automatisieren lässt.",
       ctaButton: "Erstgespräch vereinbaren",
     },
     en: {
@@ -80,12 +80,12 @@ export const solutions = {
       summary:
         "Contract programming for businesses: tools and automation scripts take over dull data handling and repetitive clicking.",
       intro:
-        "Typing data over, matching lists, the same clicks every day: a tool or script can take over that work. It is developed to order, fitted to the workflow. Existing technology stays; only *what is missing* is added.",
+        "Typing data over, matching lists, the same clicks every day: a tool or script can take over that work. It is developed to your order, fitted to your workflow. Your existing technology stays; only *what is missing* is added.",
       situationsTitle: "Typical situations",
       situations: [
-        "Data is typed over or the same steps are clicked every day.",
-        "Several programs do not work together.",
-        "Standard software cannot handle a quirk of the business.",
+        "You type data over or click the same steps every day.",
+        "Your programs do not work together.",
+        "Your standard software cannot handle a quirk of your business.",
       ],
       responsibilitiesTitle: "Scope of services",
       responsibilities: [
@@ -98,7 +98,7 @@ export const solutions = {
       outcomesTitle: "Results",
       outcomes: [
         "A script does the dull manual work",
-        "The programs work together",
+        "Your programs work together",
         "Readable, documented source code",
       ],
       boundariesTitle: "Not included",
@@ -118,7 +118,7 @@ export const solutions = {
       referencesHeadline: "Examples from practice",
       references: [],
       ctaTitle: "Too much manual work at the screen?",
-      ctaText: "A short description of the workflow is enough. The initial consultation settles what can be automated.",
+      ctaText: "A short description of your workflow is enough. In the initial consultation we settle what can be automated.",
       ctaButton: "Arrange an initial consultation",
     },
   },

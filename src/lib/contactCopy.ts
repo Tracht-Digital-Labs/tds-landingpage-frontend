@@ -5,11 +5,10 @@ import type { Lang } from "./i18n";
  * The contact form's words, for this site.
  *
  * Labels, placeholders and the consent sentence come from tds-shared, like
- * before — they address nobody ("Name", "Nachricht senden", "Ich willige …
- * ein"). The sentences that DO address the visitor are overridden here: the
- * shared bundle says "Bitte geben Sie …" for every site, and since 2026-10-12
- * this one addresses no one directly. Overriding them locally keeps the other sites' tone
- * untouched and needs no shared release.
+ * before. The sentences that address the visitor are this site's own: since
+ * 2026-12-02 they say "Sie" in this site's wording ("Bitte geben Sie Ihren
+ * Namen an."), and the form's own fields (reason, hint, steps) are not in the
+ * shared bundle at all.
  *
  * **Runtime import allowed:** the island bundles this, and it already bundled
  * the translations it reads.
@@ -65,12 +64,12 @@ export function contactFormCopy(lang: Lang): ContactFormCopy {
     return {
       form: t.contact.form,
       errors: t.errors,
-      failure: "The message could not be sent just now. Please try again later or send an email directly: ",
+      failure: "Your message could not be sent just now. Please try again later or send an email directly: ",
       email: t.contact.info.email,
-      reasonLabel: "What is it about?",
+      reasonLabel: "What is it about for you?",
       reasonEmpty: "Please choose",
       messageHint:
-        "Two or three sentences are enough: what is not working, since when, and the address of the site.",
+        "Two or three sentences are enough: what is not working, since when, and the address of your site.",
       urgentLabel: "Emergency",
       urgentSubject: "Emergency",
       steps: ["Contact details", "Your request", "Message"],
@@ -86,13 +85,13 @@ export function contactFormCopy(lang: Lang): ContactFormCopy {
   return {
     form: {
       ...t.contact.form,
-      successMessage: "Vielen Dank für die Nachricht. Die Antwort kommt in der Regel innerhalb von 24 Stunden.",
-      errorMessage: "Etwas ist schiefgelaufen. Bitte noch einmal versuchen.",
+      successMessage: "Vielen Dank für Ihre Nachricht. Sie erhalten in der Regel innerhalb von 24 Stunden eine Antwort.",
+      errorMessage: "Etwas ist schiefgelaufen. Bitte versuchen Sie es noch einmal.",
     },
-    reasonLabel: "Worum geht es?",
+    reasonLabel: "Worum geht es Ihnen?",
     reasonEmpty: "Bitte auswählen",
     messageHint:
-      "Zwei, drei Sätze genügen: was nicht funktioniert, seit wann, und die Adresse der Seite.",
+      "Zwei, drei Sätze genügen: was nicht funktioniert, seit wann, und die Adresse Ihrer Seite.",
     urgentLabel: "Notfall",
     urgentSubject: "Notfall",
     steps: ["Kontaktdaten", "Anliegen", "Nachricht"],
@@ -105,13 +104,13 @@ export function contactFormCopy(lang: Lang): ContactFormCopy {
     },
     errors: {
       ...t.errors,
-      name: "Bitte einen Namen angeben.",
-      email: "Bitte eine gültige E-Mail-Adresse angeben.",
+      name: "Bitte geben Sie Ihren Namen an.",
+      email: "Bitte geben Sie eine gültige E-Mail-Adresse an.",
       message: "Mindestens 20 Zeichen, bitte.",
-      consent: "Bitte die Einwilligung bestätigen.",
+      consent: "Bitte bestätigen Sie die Einwilligung.",
     },
     failure:
-      "Die Nachricht konnte gerade nicht gesendet werden. Bitte später noch einmal versuchen oder direkt per E-Mail schreiben: ",
+      "Ihre Nachricht konnte gerade nicht gesendet werden. Bitte versuchen Sie es später noch einmal oder schreiben Sie direkt per E-Mail: ",
     email: t.contact.info.email,
   };
 }

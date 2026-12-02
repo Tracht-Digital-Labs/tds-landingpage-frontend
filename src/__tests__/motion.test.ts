@@ -43,8 +43,8 @@ describe("motion on the landing page", () => {
     expect(hero).toContain("<h1");
     // No photo ground since 2026-11-03: it covered the page ground's shapes.
     expect(hero).not.toContain("<picture>");
-    // Title, lead, slogan and two buttons (2026-11-13), nothing else.
-    for (const field of ["{title}", "{lead}", "{slogan}", "{cta1}", "{cta2}"]) {
+    // Topic and title, lead, slogan and two buttons (2026-12-02), nothing else.
+    for (const field of ["{topic}", "{heroTitleSuffix[lang]}", "{lead}", "{slogan}", "{cta1}", "{cta2}"]) {
       expect(hero, `${field} must render in Astro`).toContain(field);
     }
     expect(hero).not.toMatch(/hero-trust|hero-sub|hero-eyebrow|hero-note/);

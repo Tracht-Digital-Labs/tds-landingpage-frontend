@@ -9,6 +9,9 @@
 import type { CardAction } from "~/lib/cardActions";
 import type { Lang } from "~/lib/i18n";
 import type { ProjectEntry } from "~/lib/projects";
+import { projectDetailHref, projectDetailLabel } from "~/lib/projectDetails";
+import { demoTextFor } from "~/lib/demos";
+import { businessCardCopy } from "~/lib/businessCard";
 import BusinessCardTile from "~/components/ui/BusinessCardTile.astro";
 import DemoCard from "~/components/ui/DemoCard.astro";
 import OwnProjectCard from "~/components/ui/OwnProjectCard.astro";
@@ -24,10 +27,22 @@ interface Props {
 
 const { entry, lang, serviceLink } = Astro.props;
 const clientBadge = lang === "de" ? "Kundenprojekt" : "Client project";
+
+// Every project's one detail page is its page on the freelance profile.
+const titleOf = (e: ProjectEntry): string =>
+  e.kind === "case" ? e.card.reference.title
+  : e.kind === "project" ? e.project.copy[lang].title
+  : e.kind === "demo" ? demoTextFor(e.demo, lang).title
+  : e.kind === "study" ? e.study.title
+  : businessCardCopy[lang].title;
+const detailHref = projectDetailHref(entry.key, lang);
+const detail: CardAction | null = detailHref
+  ? { href: detailHref, label: projectDetailLabel[lang], external: true, detail: titleOf(entry) }
+  : null;
 ---
 
-{entry.kind === "case" && <ReferenceCard card={entry.card} lang={lang} badge={clientBadge} />}
-{entry.kind === "project" && <OwnProjectCard project={entry.project} lang={lang} />}
-{entry.kind === "demo" && <DemoCard demo={entry.demo} lang={lang} serviceLink={serviceLink} />}
-{entry.kind === "study" && <StudyCard study={entry.study} lang={lang} serviceLink={serviceLink} />}
-{entry.kind === "business-card" && <BusinessCardTile serviceLink={serviceLink} />}
+{entry.kind === "case" && <ReferenceCard card={entry.card} lang={lang} badge={clientBadge} detail={detail} />}
+{entry.kind === "project" && <OwnProjectCard project={entry.project} lang={lang} detail={detail} />}
+{entry.kind === "demo" && <DemoCard demo={entry.demo} lang={lang} serviceLink={serviceLink} detail={detail} />}
+{entry.kind === "study" && <StudyCard study={entry.study} lang={lang} serviceLink={serviceLink} detail={detail} />}
+{entry.kind === "business-card" && <BusinessCardTile serviceLink={serviceLink} detail={detail} />}

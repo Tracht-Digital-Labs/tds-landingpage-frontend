@@ -21,7 +21,7 @@ export const panels = {
   },
   // 2026-10-12: the point is structure — from project management to
   // automation, in one system the business runs on.
-  updatedAt: "2026-10-12",
+  updatedAt: "2026-12-02",
   keywords: {
     de: ["Kundenportal", "Projektmanagement", "Automatisierung", "Verwaltungspanel"],
     en: ["Customer portal", "Project management", "Automation", "Admin panel"],
@@ -36,14 +36,14 @@ export const panels = {
       label: "Alle Leistungen",
       title: "Kundenportale & Verwaltungspanels",
       summary:
-        "Ein eigenes Panel, das den Betrieb strukturiert: von Projektmanagement über Kunden und Aufträge bis zu Automatisierungen.",
+        "Ein eigenes Panel, das Ihren Betrieb strukturiert: von Projektmanagement über Kunden und Aufträge bis zu Automatisierungen.",
       intro:
-        "In vielen Betrieben laufen Tabellen, Mails und Notizen nebeneinander. Ein Panel bringt *Struktur* hinein: Projekte, Aufgaben, Kunden und Unterlagen an einem Ort, wiederkehrende Schritte laufen automatisch. Das Team sieht, was zu tun ist, Kunden finden ihre Unterlagen selbst. Grundlage ist ein erprobtes System, das Tracht Digital Solutions selbst einsetzt, kein Neubau von null.",
+        "Laufen in Ihrem Betrieb Tabellen, Mails und Notizen nebeneinander? Ein Panel bringt *Struktur* hinein: Projekte, Aufgaben, Kunden und Unterlagen an einem Ort, wiederkehrende Schritte laufen automatisch. Ihr Team sieht, was zu tun ist, Ihre Kunden finden ihre Unterlagen selbst. Grundlage ist ein erprobtes System, das Tracht Digital Solutions selbst einsetzt, kein Neubau von null.",
       situationsTitle: "Typische Ausgangslagen",
       situations: [
-        "Aufträge und Kundendaten liegen verteilt in Tabellen, Mails und Ordnern.",
-        "Kunden fragen nach Informationen, die sie selbst abrufen könnten.",
-        "Ein Überblick über den aktuellen Stand fehlt.",
+        "Ihre Aufträge und Kundendaten liegen verteilt in Tabellen, Mails und Ordnern.",
+        "Ihre Kunden fragen nach Informationen, die sie selbst abrufen könnten.",
+        "Ihnen fehlt ein Überblick über den aktuellen Stand.",
       ],
       responsibilitiesTitle: "Leistungsumfang",
       responsibilities: [
@@ -54,13 +54,13 @@ export const panels = {
       ],
       outcomesTitle: "Ergebnis",
       outcomes: [
-        "Eine klare Struktur: der aktuelle Stand auf einen Blick",
-        "Alle wichtigen Informationen an einem Ort, auch mobil",
-        "Kunden erledigen Anfragen selbst im Portal",
+        "Sie sehen den aktuellen Stand auf einen Blick",
+        "Sie finden alle wichtigen Informationen an einem Ort, auch mobil",
+        "Ihre Kunden erledigen Anfragen selbst im Portal",
       ],
       boundariesTitle: "Nicht enthalten",
       boundaries: [
-        "Buchhaltung und Lohn bleiben in den dafür gemachten Programmen.",
+        "Buchhaltung und Lohn bleiben in Ihren bewährten Programmen.",
         "Was ein fertiges Programm gut kann, wird nicht nachgebaut.",
       ],
       processTitle: "Vorgehen",
@@ -75,21 +75,21 @@ export const panels = {
       referencesHeadline: "Einblicke aus der Praxis",
       references: [],
       ctaTitle: "Zu viele Informationen an zu vielen Orten?",
-      ctaText: "Im Erstgespräch zeigt sich, wie ein Panel für den eigenen Betrieb aussehen kann.",
+      ctaText: "Im Erstgespräch sehen Sie, wie ein Panel für Ihren Betrieb aussehen kann.",
       ctaButton: "Erstgespräch vereinbaren",
     },
     en: {
       label: "All services",
       title: "Customer Portals & Admin Panels",
       summary:
-        "A panel of its own that structures the business: from project management through customers and orders to automation.",
+        "A panel of your own that structures your business: from project management through customers and orders to automation.",
       intro:
-        "Many businesses run spreadsheets, emails and notes side by side. A panel brings *structure*: projects, tasks, customers and documents in one place, recurring steps run automatically. The team sees what needs doing, customers find their documents themselves. It is built on a proven system that Tracht Digital Solutions runs itself, not from scratch.",
+        "Does your business run spreadsheets, emails and notes side by side? A panel brings *structure*: projects, tasks, customers and documents in one place, recurring steps run automatically. Your team sees what needs doing, your customers find their documents themselves. It is built on a proven system that Tracht Digital Solutions runs itself, not from scratch.",
       situationsTitle: "Typical situations",
       situations: [
-        "Orders and customer data are spread across spreadsheets, emails and folders.",
-        "Customers ask for information they could look up themselves.",
-        "There is no overview of where things stand.",
+        "Your orders and customer data are spread across spreadsheets, emails and folders.",
+        "Your customers ask for information they could look up themselves.",
+        "You lack an overview of where things stand.",
       ],
       responsibilitiesTitle: "Scope of services",
       responsibilities: [
@@ -100,13 +100,13 @@ export const panels = {
       ],
       outcomesTitle: "Results",
       outcomes: [
-        "A clear structure: where things stand at a glance",
-        "All important information in one place, on mobile too",
-        "Customers handle requests themselves in the portal",
+        "You see where things stand at a glance",
+        "You find all important information in one place, on mobile too",
+        "Your customers handle requests themselves in the portal",
       ],
       boundariesTitle: "Not included",
       boundaries: [
-        "Accounting and payroll stay in the programs made for them.",
+        "Accounting and payroll stay in the programs you already trust.",
         "What a ready-made program does well is not rebuilt.",
       ],
       processTitle: "Approach",
@@ -121,7 +121,7 @@ export const panels = {
       referencesHeadline: "Examples from practice",
       references: [],
       ctaTitle: "Too much information in too many places?",
-      ctaText: "An initial consultation shows what a panel for the business can look like.",
+      ctaText: "In an initial consultation you see what a panel for your business can look like.",
       ctaButton: "Arrange an initial consultation",
     },
   },

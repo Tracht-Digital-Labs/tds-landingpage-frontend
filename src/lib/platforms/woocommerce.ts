@@ -11,7 +11,7 @@ export const woocommerce: PlatformDefinition = {
     de: "WooCommerce: Shop erstellen & Fehler beheben | Tracht Digital",
     en: "WooCommerce: Shop Builds, Themes and Fixes | Tracht Digital",
   },
-  updatedAt: "2026-10-12",
+  updatedAt: "2026-12-02",
   wikipedia: {
     de: "https://de.wikipedia.org/wiki/WooCommerce",
     en: "https://en.wikipedia.org/wiki/WooCommerce",
@@ -32,9 +32,9 @@ export const woocommerce: PlatformDefinition = {
         "Tracht Digital Solutions ist ein Unternehmen aus Schwarzenbek bei Hamburg. Für WooCommerce richtet es Shops ein, behebt Fehler und passt Themes so an, dass Updates möglich bleiben, mit *einem festen Ansprechpartner*.",
       situationsTitle: "Typische Ausgangslagen",
       situations: [
-        "Nach einem Update zeigt der Shop eine weiße Seite oder einen kritischen Fehler.",
-        "Kunden brechen im Checkout ab, weil Zahlung oder Versand nicht funktionieren.",
-        "Der Shop lädt langsam, und niemand weiß, warum.",
+        "Nach einem Update zeigt Ihr Shop eine weiße Seite oder einen kritischen Fehler.",
+        "Ihre Kunden brechen im Checkout ab, weil Zahlung oder Versand nicht funktionieren.",
+        "Ihr Shop lädt langsam, und niemand weiß, warum.",
       ],
       offersTitle: "Leistungsumfang",
       offers: [
@@ -72,19 +72,19 @@ export const woocommerce: PlatformDefinition = {
       comparison: SHOP_COMPARISON.de,
       outcomesTitle: "Ergebnis",
       outcomes: [
-        "Der Shop läuft wieder, mit klarer Ursache",
-        "Kunden kommen ohne Hürden durch den Checkout",
+        "Ihr Shop läuft wieder, mit klarer Ursache",
+        "Ihre Kunden kommen ohne Hürden durch den Checkout",
         "Das Design übersteht das nächste Update",
       ],
       boundariesTitle: "Nicht enthalten",
       boundaries: [
         "Rechtstexte liefert eine Kanzlei oder ein Rechtstexte-Dienst, eingebaut werden sie hier.",
-        "Gebühren und Premium-Plugins werden direkt an den Anbieter gezahlt.",
+        "Gebühren und Premium-Plugins zahlen Sie direkt an den Anbieter.",
         "Tracht Digital Solutions arbeitet unabhängig und ist kein offizieller Partner von WooCommerce oder Automattic.",
       ],
       processTitle: "Vorgehen",
       process: [
-        "Kurze Beschreibung des Problems, gern mit Link",
+        "Sie beschreiben kurz das Problem, gern mit Link",
         "Prüfung des Shops mit Ursache und Aufwand",
         "Änderungen werden auf einer Kopie getestet, dann gehen sie live",
       ],
@@ -124,9 +124,9 @@ export const woocommerce: PlatformDefinition = {
         "Tracht Digital Solutions is a company based in Schwarzenbek near Hamburg. For WooCommerce it sets up shops, fixes errors and customises themes so that updates stay possible, with *one steady point of contact*.",
       situationsTitle: "Typical situations",
       situations: [
-        "After an update the shop shows a white page or a critical error.",
-        "Customers abandon checkout because payment or shipping does not work.",
-        "The shop loads slowly, and nobody knows why.",
+        "After an update your shop shows a white page or a critical error.",
+        "Your customers abandon checkout because payment or shipping does not work.",
+        "Your shop loads slowly, and nobody knows why.",
       ],
       offersTitle: "Scope of services",
       offers: [
@@ -164,19 +164,19 @@ export const woocommerce: PlatformDefinition = {
       comparison: SHOP_COMPARISON.en,
       outcomesTitle: "Results",
       outcomes: [
-        "The shop works again, with a clear cause",
-        "Customers get through checkout without obstacles",
+        "Your shop works again, with a clear cause",
+        "Your customers get through checkout without obstacles",
         "The design survives the next update",
       ],
       boundariesTitle: "Not included",
       boundaries: [
         "Legal texts come from a law firm or a legal text service, they are put in place here.",
-        "Fees and premium plugins go to the provider directly.",
+        "You pay fees and premium plugins to the provider directly.",
         "Tracht Digital Solutions works independently and is not an official partner of WooCommerce or Automattic.",
       ],
       processTitle: "Approach",
       process: [
-        "A short description of the problem, a link helps",
+        "You describe the problem briefly, a link helps",
         "A review of the shop with cause and effort",
         "Changes are tested on a copy, then they go live",
       ],

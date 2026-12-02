@@ -28,6 +28,11 @@ Preise (`sections/Pricing.astro`, with the assistant's second button) → FAQ �
 - The FAQ stays directly above the navy contact block.
 - Removed for good (don't bring back): positioning band, pricing teaser with drawer, hero slider,
   TechMarquee, Currently. Portfolio stays hidden.
+- **Project detail pages live on the freelance profile** (2026-12-02): `lib/projectDetails.ts` maps each entry
+  key to its id in tds-freelance-frontend's `projects.json`; tiles, the hero carousel and `/projekte` link
+  there ("Projektdetails"). This site has no project detail routes of its own.
+- **"Mehr …" links** (Leistungen, Projekte, Ratgeber: "Mehr Artikel") are one component, `ui/MoreLink.astro`,
+  centred at every width.
 - **Client work and samples share one section, told apart by badges** (2026-11-02). `ProjectReferences` shows six
   tiles (three on a phone, `selectHomeProjects` in `lib/projects.ts`): cases with the badge "Kundenprojekt", then
   samples with an origin badge (`DEMO_ORIGINS`). "Mehr Projekte" leads to `/projekte`, `/en/projects`
@@ -65,18 +70,10 @@ Preise (`sections/Pricing.astro`, with the assistant's second button) → FAQ �
   the line counts down the missing answers), and once the estimate stands the CTA turns from quiet to full,
   reads "Diesen Ablauf besprechen" and says that the answers go into the contact form. The plate's
   `data-state` (pending/ready) is written by the script only, so the page without it keeps the full button.
-- **Product picker in the Zeitersparnis** (asked for): an optional native `<select>` above the questions with the
-  Shop catalogue by category (`CATALOGUE_PRODUCTS`). It does not change the estimate; the chosen product goes into
-  the draft ("Produkt: …") and sets the contact reason (`CATALOGUE[category].contact`). The script preselects the
-  product this visit looked at most, until the visitor picks one, and shows "Vorausgewählt nach den zuvor
-  angesehenen Seiten." The weights are `lib/productInterest.ts`, mounted on every page from `Layout.astro`:
-  - a service or platform page's products (`data-interest-products` on `<main>`, mapped in
-    `lib/productInterestPages.ts`) count 1, or 3 when the visit arrived on it from a search engine;
-  - a followed product tile (`data-interest-product`) counts 2; the assistant's result 3 for its strongest match,
-    1 for the others.
-  - **Only with the "Komfort" (`functional`) consent** is anything stored (localStorage `tds-product-interest`,
-    ≤ 12 products); without it the weights last for the page, and withdrawing deletes the record. Nothing is sent,
-    and the server-rendered page stays the same for everyone (cache). The banner offers `functional` for this.
+- **Only the three questions** (2026-12-02): the product picker that stood above them (2026-11-24) changed
+  nothing in the estimate and was removed, with `lib/productInterest.ts`, the page weights and the "Komfort"
+  (`functional`) consent category. `Layout.astro` deletes a stored `tds-product-interest` record. The form card
+  opens with a lead that says what a recurring task is, with examples (`formLead`).
 - **Vorgehen** (0.97.0): the step title sits in the navy head. From 40rem all four steps show; on a phone
   the heads are buttons of an accordion, one open at a time (`hidden` only set by the script; on desktop the
   heads are disabled buttons, no tab stop). No "Schritt n" label; an arrow points from step to step (right in
@@ -86,9 +83,13 @@ Preise (`sections/Pricing.astro`, with the assistant's second button) → FAQ �
 
 ## Hero (`sections/Hero.astro`)
 
-- **The slogan and two buttons, nothing else.** The H1 is `footer.slogan` ("Digitale Lösungen, die passen."),
-  read from the `footer` block (one source); button labels stay in `home_hero`. Eyebrow, sub, ctaNote and the
-  trust card no longer render; their fields stay so stored blocks load.
+- **Slogan, H1, lead and two buttons.** The slogan is `footer.slogan`, read from the `footer` block (one
+  source). The H1 is "<Leistung> für Ihren Betrieb" (2026-12-02): the topic is the service of the project in
+  front of the carousel (`heroTopics` in `lib/heroExamples.ts`); the server renders the first card's, and
+  `lib/heroCarousel.ts` swaps it as the wheel turns. Without the carousel (below 64rem) the first topic stays.
+- **The carousel shows every project** the overview shows (cases with an approved screenshot, own projects,
+  the business card, demos, studies), in the overview's order, not a random sample. Every card links to the
+  project's detail page on the freelance profile.
 - The page is written for businesses that **already have** a website or shop: taking over, repairing and
   maintaining it is the lead story.
 - The copy is server-rendered. The hero has no background of its own since 2026-11-03 (no photo, no shapes):
@@ -157,8 +158,10 @@ live in `lib/serviceFinder.ts`, its words in `lib/serviceFinderCopy.ts`. `Servic
   purpose.
 - Layout (2026-10-11): name/e-mail and company/reason are pairs (`.contact-form-pair`, two columns from 40rem);
   every field is a rounded, pressed-in dark well with no underline; the send button is a solid pink pill.
-  Since 2026-10-12 form and contacts are **one card** (`.contact-panel`, lifted navy, hard coral offset), side by
-  side from `lg` with a vertical 1px seam (horizontal when stacked). `contact.sub` is no longer rendered.
+  **No card** since 2026-12-02 (asked for): form and contacts stand on the section's navy (`.contact-panel` is a
+  plain grid), side by side from `lg` with a vertical 1px seam (horizontal when stacked). WhatsApp renders
+  through `ui/SocialLinks.astro`, the same component as the footer's profiles: a fixed 2.75rem disc, one icon
+  size. `contact.sub` is no longer rendered.
   From `lg` the message field grows to fill the form column down to the contacts' height (every wrapper
   between the column and the form, `<astro-island>` included, is a flex column).
 - The closed dropdown wears the text fields' class (`fieldClass` + `.contact-select`); only the open list keeps
@@ -284,6 +287,6 @@ cookie-, session- or `Accept-Language`-dependent content on a cached route.**
 ## Services and prices (2026-11-02)
 
 - The home page shows the most important services as products (`lib/serviceProducts.ts`) and states no amount. The Pricing section, its calculator and the `pricingSchema` call are gone; `/preise` and its twins 301 to the Shop.
-- "Alle Leistungen" leads to the shop's `?art=own`. A tile links to its product page only when the API lists the slug; otherwise to that filtered list.
+- "Mehr Leistungen" leads to the shop's `?art=own`. A tile with a `landing` service links to that service page (the Shop redirects the product there too, 2026-12-02); any other tile links to its product page only when the API lists the slug, otherwise to that filtered list.
 - The shop's "Angebot anfordern" arrives as `?anfrage=` (`lib/quoteRequest.ts`) and becomes a draft in the contact form. It never changes what the server renders.
 - `/bildrechte` is where every image's `license` points (tds-shared `imageRights`).

@@ -56,8 +56,8 @@ Every section, the header and footer sit in `.lp-container`: full width, gutter
 
 ## Home cards (0.101.0)
 
-- Services: masthead "Digitale Lösungen" (code-owned in `Services.astro`), link "Mehr Leistungen", tiles 4:5 from
-  `md`. The tile body is exactly eyebrow plus two title lines, the words at its bottom, so a one-line title leaves
+- Services: masthead "Leistungen" (code-owned in `Services.astro`), link "Mehr Leistungen" centred like "Mehr
+  Projekte" (`ui/MoreLink.astro`), tiles 4:5 from `md`. The tile body is exactly eyebrow plus two title lines, the words at its bottom, so a one-line title leaves
   no padding under the text.
 - Projects (`ui/ProjectCard.astro`): 16:9 shot, text clamped to two lines, `labels` as chips at the foot of the
   body. Labels are code-owned: `DemoDefinition.labels`, `OwnProject.labels`, a study's sector split at " · ", the

@@ -16,7 +16,6 @@
 :where(
   [class*="rounded-[6px]"],
   .credential-card,
-  .about-portrait__card,
   .post-card,
   .reference-card,
   .faq-item,

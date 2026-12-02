@@ -42,13 +42,13 @@ describe("time-savings questionnaire", () => {
     expect(draft).not.toMatch(/\{\w+\}/);
   });
 
-  it("names the chosen product in the draft, and none when no product was chosen", () => {
+  it("ends the draft's facts with the estimate, before the visitor's own words", () => {
     const input = { minutes: 10, perWeek: 20, share: 50 };
-    const withProduct = savingsDraft(getSavingsCopy("de").draft, input, "de", "Online-Formular statt Papier");
-    expect(withProduct).toContain("Stunden pro Jahr. Produkt: Online-Formular statt Papier.\n\n");
-    const without = savingsDraft(getSavingsCopy("en").draft, input, "en");
-    expect(without).toContain("hours per year.\n\n");
-    expect(without).not.toMatch(/Product|\{\w+\}/);
+    for (const lang of ["de", "en"] as const) {
+      const draft = savingsDraft(getSavingsCopy(lang).draft, input, lang);
+      expect(draft).toMatch(lang === "de" ? /Stunden pro Jahr\.\n\n/ : /hours per year\.\n\n/);
+      expect(draft).not.toMatch(/Produkt|Product|\{\w+\}/);
+    }
   });
 
   it("calls the result an estimate and makes no promise in both languages", () => {

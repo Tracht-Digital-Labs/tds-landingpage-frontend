@@ -11,7 +11,7 @@ export const shopware: PlatformDefinition = {
     de: "Shopware 6: Shop, Theme & Fehlerbehebung | Tracht Digital",
     en: "Shopware 6: Shops, Themes and Fixes | Tracht Digital",
   },
-  updatedAt: "2026-10-12",
+  updatedAt: "2026-12-02",
   wikipedia: {
     de: "https://de.wikipedia.org/wiki/Shopware",
     en: "https://en.wikipedia.org/wiki/Shopware",
@@ -33,8 +33,8 @@ export const shopware: PlatformDefinition = {
       situationsTitle: "Typische Ausgangslagen",
       situations: [
         "Nach einem Update lädt die Storefront oder die Administration nicht mehr richtig.",
-        "Eine Erweiterung verträgt sich nicht mit der neuen Version.",
-        "Der Shop läuft noch auf Shopware 5, ohne Sicherheitsupdates.",
+        "Eine Ihrer Erweiterungen verträgt sich nicht mit der neuen Version.",
+        "Ihr Shop läuft noch auf Shopware 5, ohne Sicherheitsupdates.",
       ],
       offersTitle: "Leistungsumfang",
       offers: [
@@ -72,19 +72,19 @@ export const shopware: PlatformDefinition = {
       comparison: SHOP_COMPARISON.de,
       outcomesTitle: "Ergebnis",
       outcomes: [
-        "Der Shop läuft auf einer unterstützten Version",
-        "Updates sind wieder planbar",
-        "Das Design passt zur Marke und übersteht Updates",
+        "Ihr Shop läuft auf einer unterstützten Version",
+        "Sie können Updates wieder planen",
+        "Das Design passt zu Ihrer Marke und übersteht Updates",
       ],
       boundariesTitle: "Nicht enthalten",
       boundaries: [
-        "Lizenzen für Shopware-Pläne und Erweiterungen werden direkt an den Anbieter gezahlt.",
+        "Lizenzen für Shopware-Pläne und Erweiterungen zahlen Sie direkt an den Anbieter.",
         "Beim Umstieg von Shopware 5 ziehen die Daten um, Theme und Erweiterungen entstehen neu.",
         "Tracht Digital Solutions arbeitet unabhängig und ist kein offizieller Shopware-Partner.",
       ],
       processTitle: "Vorgehen",
       process: [
-        "Kurze Beschreibung des Problems, mit Shop-Version, falls bekannt",
+        "Sie beschreiben kurz das Problem, mit Shop-Version, falls bekannt",
         "Prüfung des Shops mit Ursache und Aufwand",
         "Updates werden auf einer Kopie getestet, dann gehen sie live",
       ],
@@ -125,8 +125,8 @@ export const shopware: PlatformDefinition = {
       situationsTitle: "Typical situations",
       situations: [
         "After an update the storefront or the administration no longer loads properly.",
-        "An extension does not work with the new version.",
-        "The shop still runs on Shopware 5, without security updates.",
+        "One of your extensions does not work with the new version.",
+        "Your shop still runs on Shopware 5, without security updates.",
       ],
       offersTitle: "Scope of services",
       offers: [
@@ -164,19 +164,19 @@ export const shopware: PlatformDefinition = {
       comparison: SHOP_COMPARISON.en,
       outcomesTitle: "Results",
       outcomes: [
-        "The shop runs on a supported version",
-        "Updates are plannable again",
-        "The design fits the brand and survives updates",
+        "Your shop runs on a supported version",
+        "You can plan updates again",
+        "The design fits your brand and survives updates",
       ],
       boundariesTitle: "Not included",
       boundaries: [
-        "Licences for Shopware plans and extensions go to the provider directly.",
+        "You pay licences for Shopware plans and extensions to the provider directly.",
         "Moving from Shopware 5 carries the data across; theme and extensions are rebuilt.",
         "Tracht Digital Solutions works independently and is not an official Shopware partner.",
       ],
       processTitle: "Approach",
       process: [
-        "A short description of the problem, with the shop version if known",
+        "You describe the problem briefly, with the shop version if known",
         "A review of the shop with cause and effort",
         "Updates are tested on a copy, then they go live",
       ],

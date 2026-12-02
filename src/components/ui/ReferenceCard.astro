@@ -46,9 +46,11 @@ interface Props {
    * asked there.
    */
   badge?: string;
+  /** The project's detail page (freelance profile); replaces the card's own destination. */
+  detail?: CardAction | null;
 }
 
-const { card, lang, badge } = Astro.props;
+const { card, lang, badge, detail = null } = Astro.props;
 
 const ui =
   lang === "de"
@@ -144,7 +146,7 @@ import ProjectCard from "~/components/ui/ProjectCard.astro";
     slot="actions"
     lang={lang}
     service={primaryService ? { href: primaryService.href, label: primaryService.label } : null}
-    cta={cta}
+    cta={detail ?? cta}
   />
 </ProjectCard>
 

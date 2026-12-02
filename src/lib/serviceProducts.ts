@@ -3,6 +3,7 @@ import { contentApiBase } from "./connection";
 import { memoisedOr } from "./contentCache";
 import type { Lang } from "./i18n";
 import { CATEGORY_IDS } from "./serviceFinder";
+import { getServiceById, serviceHref, type ServiceId } from "./services";
 import { readContentJson } from "./siteKey";
 
 /**
@@ -22,6 +23,12 @@ export interface ServiceProduct {
   kind: Record<Lang, string>;
   /** What the tile's picture shows (every image has a text alternative). */
   alt: Record<Lang, string>;
+  /**
+   * The service whose page is this product's one page (2026-12-02). The Shop
+   * sends the product there too (tds-shop-frontend `lib/landingPages.ts`);
+   * change both together.
+   */
+  landing?: ServiceId;
 }
 
 export const SERVICE_PRODUCTS: readonly ServiceProduct[] = [
@@ -29,6 +36,7 @@ export const SERVICE_PRODUCTS: readonly ServiceProduct[] = [
     id: "business-website",
     slug: { de: "firmenwebsite-bis-5-seiten", en: "business-website-up-to-5-pages" },
     title: { de: "Firmenwebsite", en: "Business website" },
+    landing: "web-presence",
     kind: { de: "Webauftritt", en: "Web presence" },
     image: "/images/products/firmenwebsite.webp",
     alt: {
@@ -40,6 +48,7 @@ export const SERVICE_PRODUCTS: readonly ServiceProduct[] = [
     id: "one-pager",
     slug: { de: "onepager-website", en: "one-page-website" },
     title: { de: "Onepager", en: "One-page website" },
+    landing: "web-presence",
     kind: { de: "Webauftritt", en: "Web presence" },
     image: "/images/products/onepager.webp",
     alt: {
@@ -73,6 +82,7 @@ export const SERVICE_PRODUCTS: readonly ServiceProduct[] = [
     id: "online-form",
     slug: { de: "online-formular-statt-papier", en: "online-form-instead-of-paper" },
     title: { de: "Online-Formular", en: "Online form" },
+    landing: "process",
     kind: { de: "Digitalisierung", en: "Digitalisation" },
     image: "/images/products/online-formular.webp",
     alt: {
@@ -116,11 +126,13 @@ export interface ServiceProductTile extends ServiceProduct {
   href: string;
 }
 
-/** The tiles, each linked to its product page once the shop has released it. */
+/** The tiles: a service's landing page, else the product page once the shop has released it. */
 export async function getServiceProducts(lang: Lang): Promise<ServiceProductTile[]> {
   const released = await releasedSlugs(lang);
   return SERVICE_PRODUCTS.map((product) => ({
     ...product,
-    href: shopProductHref(product.slug[lang], lang, released),
+    href: product.landing
+      ? serviceHref(getServiceById(product.landing), lang)
+      : shopProductHref(product.slug[lang], lang, released),
   }));
 }

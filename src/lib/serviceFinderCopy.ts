@@ -46,12 +46,12 @@ export const FINDER_COPY: Record<Lang, FinderCopy> = {
   de: {
     progress: (step, total) => `Schritt ${step} von ${total}`,
     resultLabel: "Ergebnis",
-    topicsQuestion: "Worum geht es vor allem?",
+    topicsQuestion: "Worum geht es Ihnen vor allem?",
     topicsHelp: "Mehrfachauswahl möglich.",
     unsure: { label: "Noch unklar", hint: "Dann wird zuerst gemeinsam sortiert." },
-    situationsQuestion: "Was davon kommt im Betrieb vor?",
+    situationsQuestion: "Was davon kommt in Ihrem Betrieb vor?",
     situationsHelp: "Mehrfachauswahl möglich oder einfach weiter.",
-    stageQuestion: "Wie weit ist das Vorhaben?",
+    stageQuestion: "Wie weit ist Ihr Vorhaben?",
     stageHelp: "Eine Antwort.",
     stages: {
       clear: { label: "Klar umrissen", hint: "Ziel und Umfang stehen fest." },
@@ -94,9 +94,9 @@ export const FINDER_COPY: Record<Lang, FinderCopy> = {
     topicsQuestion: "What matters most?",
     topicsHelp: "Choose as many as apply.",
     unsure: { label: "Not clear yet", hint: "Then things get sorted out together first." },
-    situationsQuestion: "Which of these happen in the business?",
+    situationsQuestion: "Which of these happen in your business?",
     situationsHelp: "Choose as many as apply, or just continue.",
-    stageQuestion: "How far along is the project?",
+    stageQuestion: "How far along is your project?",
     stageHelp: "One answer.",
     stages: {
       clear: { label: "Clearly defined", hint: "Goal and scope are settled." },

@@ -10,6 +10,7 @@ import { avifSrcSet, imageHints } from "~/lib/imageCatalog";
 import { getServiceProducts, shopServicesHref } from "~/lib/serviceProducts";
 import SectionHeader from "~/components/ui/SectionHeader.astro";
 import AssistantCard from "~/components/ui/AssistantCard.astro";
+import MoreLink from "~/components/ui/MoreLink.astro";
 
 const lang = resolveLang(Astro.currentLocale);
 
@@ -40,7 +41,7 @@ const ui =
       {
         products.map((product) => (
           <li class="product-tile" data-reveal>
-            <a class="product-tile__link" href={product.href} data-track="service-product" data-interest-product={product.slug.de}>
+            <a class="product-tile__link" href={product.href} data-track="service-product">
               <span class="product-tile__media">
                 <picture class="product-tile__picture">
                   {avifSrcSet(product.image, lang) && (
@@ -79,12 +80,7 @@ const ui =
       </li>
     </ul>
 
-    <div class="product-more">
-      <a class="product-more__link lp-ink" href={shopServicesHref(lang)} data-cta data-track="services-more">
-        {ui.more}
-        <span aria-hidden="true"><Arrow dir="right" /></span>
-      </a>
-    </div>
+    <MoreLink href={shopServicesHref(lang)} label={ui.more} track="services-more" />
   </div>
 </section>
 
@@ -254,38 +250,4 @@ const ui =
     }
   }
 
-  .product-more {
-    display: flex;
-    justify-content: center;
-    margin-top: 2.5rem;
-  }
-  @media (min-width: 48rem) {
-    .product-more {
-      justify-content: flex-start;
-    }
-  }
-  .product-more__link {
-    --lp-fill: var(--color-accent);
-    --lp-shade: initial;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    min-height: 2.75rem;
-    padding: 0.75rem 1.75rem;
-    border-radius: 100px;
-    background: var(--lp-fill);
-    color: var(--color-paper);
-    font-size: 0.9375rem;
-    font-weight: 600;
-    text-decoration: none;
-    transition: background-color 200ms var(--tds-ease-out);
-  }
-  .product-more__link:hover {
-    --lp-fill: var(--color-surface-navy);
-    --lp-shade: var(--color-accent-pink);
-  }
-  .product-more__link:focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 3px;
-  }
 </style>

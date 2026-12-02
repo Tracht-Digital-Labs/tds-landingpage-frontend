@@ -56,9 +56,11 @@ interface Props {
    * service and a link back to it is a dead end. See `DemoCard`, same rule.
    */
   serviceLink?: CardAction | null;
+  /** The project's detail page (freelance profile); replaces the card's own destination. */
+  detail?: CardAction | null;
 }
 
-const { serviceLink = null } = Astro.props;
+const { serviceLink = null, detail = null } = Astro.props;
 const lang = resolveLang(Astro.currentLocale);
 const copy = businessCardCopy[lang];
 const href = businessCardHref(lang);
@@ -76,5 +78,5 @@ import ProjectCard from "~/components/ui/ProjectCard.astro";
   text={copy.text}
   labels={lang === "de" ? ["QR-Code", "Kontakt speichern"] : ["QR code", "Save contact"]}
 >
-  <CardActions slot="actions" lang={lang} service={serviceLink} cta={{ href, label: copy.cta, detail: copy.title }} />
+  <CardActions slot="actions" lang={lang} service={serviceLink} cta={detail ?? { href, label: copy.cta, detail: copy.title }} />
 </ProjectCard>

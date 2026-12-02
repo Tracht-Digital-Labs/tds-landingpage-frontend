@@ -1,0 +1,59 @@
+---
+/**
+ * The "Mehr …" link under a home section's tiles (Leistungen, Projekte,
+ * Ratgeber): one coral pill, centred at every width (2026-12-02, asked for).
+ *
+ * No `.btn`: unlayered tds-shared beats a custom fill.
+ */
+import Arrow from "~/components/ui/Arrow.astro";
+
+interface Props {
+  href: string;
+  label: string;
+  /** Leaves this site (the journal): the outward arrow instead of the inward one. */
+  external?: boolean;
+  track?: string;
+}
+
+const { href, label, external = false, track } = Astro.props;
+---
+
+<div class="more-link">
+  <a class="more-link__a lp-ink" href={href} data-cta data-track={track}>
+    {label}
+    <span aria-hidden="true"><Arrow dir={external ? "up-right" : "right"} /></span>
+  </a>
+</div>
+
+<style>
+  .more-link {
+    display: flex;
+    justify-content: center;
+    margin-top: 2.5rem;
+  }
+  .more-link__a {
+    --lp-fill: var(--color-accent);
+    --lp-shade: initial;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.75rem 1.75rem;
+    border-radius: 100px;
+    background: var(--lp-fill);
+    /* The paper colour: white fails contrast in dark mode, where the accent lightens. */
+    color: var(--color-paper);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 200ms var(--tds-ease-out);
+  }
+  .more-link__a:hover {
+    --lp-fill: var(--color-surface-navy);
+    --lp-shade: var(--color-accent-pink);
+  }
+  .more-link__a:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+</style>
