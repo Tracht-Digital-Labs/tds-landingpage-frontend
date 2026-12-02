@@ -8,19 +8,16 @@ import { socialLinks, whatsappHref } from "./socials";
 const src = (path: string) => readFileSync(join(__dirname, "..", path), "utf8");
 
 describe("social links", () => {
-  it("give every destination ONE link on the home page (2026-11-13)", () => {
-    // Profiles live in the footer, WhatsApp in the contact card. Both rows
-    // used to carry all three, which doubled the external links and repeated
-    // their anchor texts for every SEO checker.
+  it("show every profile and WhatsApp in the contact card, the profiles in the footer (2026-12-02)", () => {
     const footer = src("components/Footer.astro");
     expect(footer).toContain("<SocialLinks");
     expect(footer).toContain('socialLinks(contact.phone).filter((link) => link.id !== "whatsapp")');
     const contact = src("components/sections/Contact.astro");
-    // Both rows are the one social component (2026-12-02), WhatsApp alone here.
-    expect(contact).toContain("<SocialLinks links={messengers} />");
-    expect(contact).toContain('.filter((link) => link.id === "whatsapp")');
-    // The row holds WhatsApp alone, so its label names no profiles.
-    expect(contact.match(/channelsLabel: "Messenger",/g)).toHaveLength(2);
+    // Both rows are the one social component, the full list here.
+    expect(contact).toContain("<SocialLinks links={socials} />");
+    expect(contact).toContain("const socials = socialLinks(contact.phone);");
+    expect(contact).toContain('channelsLabel: "Profile und Messenger",');
+    expect(socialLinks(siteConfig.telephone).map((l) => l.id)).toEqual(["linkedin", "github", "freelancermap", "whatsapp"]);
     // No hand-written copy of a profile URL in either component.
     expect(contact).not.toContain("linkedin.com");
     expect(footer).not.toContain("linkedin.com");

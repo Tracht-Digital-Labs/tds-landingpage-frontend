@@ -209,8 +209,8 @@ const systemsTitle = lang === "de" ? "Shopsysteme & CMS" : "Shop systems & CMS";
       <p class="footer-bottom__copy">{footer.copyright}</p>
       {/* The same row as the contact section (lib/socials.ts), so a reader
           who scrolled past the form still finds the profiles. */}
-      {/* Profiles only (2026-11-13): WhatsApp is a contact channel and sits in the
-          contact card; one link per destination keeps the page's link count honest. */}
+      {/* Profiles only: WhatsApp is a contact channel. The contact card shows the
+          profiles too (2026-12-02); this row serves the pages without one. */}
       <SocialLinks
         links={socialLinks(contact.phone).filter((link) => link.id !== "whatsapp")}
         class="footer-bottom__social"
