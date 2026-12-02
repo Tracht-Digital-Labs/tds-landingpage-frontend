@@ -215,12 +215,14 @@ const credentialsUi =
     }
   }
 
+  /* A phone keeps the portrait small, so the heading follows within one screen. */
   .about-portrait {
-    width: min(100%, 22rem);
+    width: min(100%, 13rem);
     margin: 0 auto;
   }
   @media (min-width: 48rem) {
     .about-portrait {
+      width: min(100%, 22rem);
       position: sticky;
       top: 7rem;
       margin: 0;
