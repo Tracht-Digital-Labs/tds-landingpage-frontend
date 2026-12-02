@@ -415,10 +415,28 @@ try {
 
   // Redirects and deep links.
   console.log("\nredirects & deep links");
+  // The prices live in the Shop since 0.93.0; the old addresses answer a 301
+  // there. Checked by the Location header so the audit never loads the Shop.
+  const shop = "https://shop.tracht-digital.de";
+  const redirects = [
+    ["/preise", `${shop}/?art=own`],
+    ["/en/preise", `${shop}/en/?art=own`],
+    ["/en/pricing", `${shop}/en/?art=own`],
+  ];
+  {
+    const context = await contextFor(1440, 900, false);
+    for (const [from, to] of redirects) {
+      const answer = await context.request.get(base + from, { maxRedirects: 0 });
+      const location = answer.headers().location;
+      if (answer.status() !== 301 || location !== to) fail(`${from}: ${answer.status()} → ${location ?? "–"} (want 301 → ${to})`);
+      else info(`${from}: 301 → ${location}`);
+    }
+    await context.close();
+  }
+  // Sections land with their edge on the top of the screen and clear the
+  // header with their own padding (HomePage.astro, 2026-10-12), so what has
+  // to sit below the header is the section's heading, not its edge.
   const deepLinks = [
-    ["/preise", "/", "#preise"],
-    ["/en/preise", "/en/", "#preise"],
-    ["/en/pricing", "/en/", "#preise"],
     ["/kontakt", "/", "#contact"],
     ["/en/contact", "/en/", "#contact"],
     ["/#faq", "/", "#faq"],
@@ -431,19 +449,21 @@ try {
       await page.waitForTimeout(2_000);
       const landed = await page.evaluate((id) => {
         const target = document.getElementById(id);
+        const heading = target?.querySelector("h1, h2") ?? target;
         const header = document.getElementById("site-header");
         return {
           pathname: location.pathname,
           hash: location.hash,
-          top: target ? Math.round(target.getBoundingClientRect().top) : null,
+          top: heading ? Math.round(heading.getBoundingClientRect().top) : null,
           headerBottom: header ? Math.round(header.getBoundingClientRect().bottom) : 0,
         };
       }, hash.slice(1));
       const tag = `${from} @${width}`;
       if (!response || response.status() !== 200) fail(`${tag}: final status ${response?.status()}`);
       else if (landed.pathname !== pathname || landed.hash !== hash) fail(`${tag}: landed on ${landed.pathname}${landed.hash}`);
-      else if (landed.top === null || landed.top < landed.headerBottom - 2) fail(`${tag}: ${hash} under the header (top ${landed.top}, header ${landed.headerBottom})`);
-      else info(`${tag}: ${landed.pathname}${landed.hash} top ${landed.top}px`);
+      else if (landed.top === null || landed.top < landed.headerBottom - 2) fail(`${tag}: ${hash} heading under the header (top ${landed.top}, header ${landed.headerBottom})`);
+      else if (landed.top > height / 2) fail(`${tag}: ${hash} heading in the lower half (top ${landed.top})`);
+      else info(`${tag}: ${landed.pathname}${landed.hash} heading top ${landed.top}px`);
       await context.close();
     }
   }
