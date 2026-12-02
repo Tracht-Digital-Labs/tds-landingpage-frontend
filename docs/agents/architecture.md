@@ -178,7 +178,7 @@ live in `lib/serviceFinder.ts`, its words in `lib/serviceFinderCopy.ts`. `Servic
   `ContactForm.test.tsx` renders it (steps, payload, failure, drafts); source-level rules read the whole
   island through `__tests__/contactIslandSource.ts`.
 - The card's grid (2026-11-03): the emergency row on top; the form and "Direkt erreichbar" (e-mail, landline,
-  mobile, then "Messenger und Profile") side by side from `lg`; one row across the bottom (`.contact-foot`) with
+  mobile, then "Profile und Messenger") side by side from `lg`; one row across the bottom (`.contact-foot`) with
   the map (`ui/PlaceBubble.astro` with `inline`: the drawn map, the live OSM map over it from the first hover,
   focus or tap), the town (no postal code, `contactForm.test.ts`) and the business card and .vcf buttons. The map
   moved out of the right column because the stepper left a large empty field beside it. The footer uses the same component as a

@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
 import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { SPLASH_ATTR, SPLASH_FADE_MS, SPLASH_MAX_MS, SPLASH_SCRIPT, SPLASH_SEEN_KEY } from "./splash";
+import { CONSENT_KEY } from "@tracht-digital-labs/tds-shared/consent/store";
+import { SPLASH_ATTR, SPLASH_FADE_MS, SPLASH_MAX_MS, SPLASH_SCRIPT } from "./splash";
 
 const root = () => document.documentElement;
 
@@ -18,16 +19,16 @@ describe("first-visit splash", () => {
   });
   afterEach(() => vi.useRealTimers());
 
-  it("shows on the first visit and stores nothing itself (storage only after consent)", () => {
+  it("shows on a fresh entry and stores nothing itself", () => {
     run();
     expect(root().hasAttribute(SPLASH_ATTR)).toBe(true);
     expect(localStorage.length).toBe(0);
   });
 
-  it("stays away once the cookie notice has been answered", () => {
-    localStorage.setItem(SPLASH_SEEN_KEY, "{}");
+  it("shows again on a later entry, also after the cookie notice was answered (2026-12-02)", () => {
+    localStorage.setItem(CONSENT_KEY, "{}");
     run();
-    expect(root().hasAttribute(SPLASH_ATTR)).toBe(false);
+    expect(root().hasAttribute(SPLASH_ATTR)).toBe(true);
   });
 
   it("stays away on a reload and after a link from this site", () => {

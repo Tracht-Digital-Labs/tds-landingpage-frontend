@@ -78,8 +78,8 @@ Scroll reveal stays `lib/reveal.ts` (`[data-reveal]`).
 
 ## First-visit splash (2026-11-13)
 
-`lib/splash.ts` + `components/Splash.astro`: an inline head script sets `html[data-splash]` while the cookie notice is unanswered
-(no `tds-consent` record; the splash itself stores nothing, so nothing is kept before consent), never on a reload or
+`lib/splash.ts` + `components/Splash.astro`: an inline head script sets `html[data-splash]` on every entry from outside
+(it stores nothing; until 2026-12-02 an answered cookie notice hid it for good), never on a reload or
 after a same-origin referrer, never under reduced motion, the motion switch, after an internal navigation, on
 `bare` pages or without JS. A navy layer with the wordmark covers the finished page until fonts and the images in
 the first screen have loaded (min 450 ms, max 1.6 s), then fades. It is a layer ON TOP: nothing underneath is hidden,
