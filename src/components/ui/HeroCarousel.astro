@@ -144,8 +144,12 @@ const ui =
     .hero-carousel {
       /* The wheel's measurements: one card width, the step between two slots
          on the rim, and the rim's two radii (wider than tall: a flat arc). */
-      /* Larger since 2026-10-12 (21vw → 24vw, front bump 0.18 → 0.2). */
-      --hc-card: clamp(15rem, 24vw, 30rem);
+      /* Larger since 2026-10-12 (21vw → 24vw, front bump 0.18 → 0.2). From
+         1536px the root size grows with the screen (tds-shared Full-HD
+         scale, 2026-12-03) and the card's text with it; `(1rem - 16px) *
+         28.8` grows the card by the same factor, so its title still fits
+         one line on Full HD (576px there instead of 461px). */
+      --hc-card: clamp(15rem, 24vw + (1rem - 16px) * 28.8, 30rem);
       --hc-step: 34deg;
       /* A steep arc, as in the sketch: the neighbours drop far enough that
          the left one lies under the hero's buttons, never beside the slogan
