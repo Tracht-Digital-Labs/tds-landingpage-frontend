@@ -14,6 +14,7 @@ import { forLanguages, type EventMap } from "@tracht-digital-labs/tds-shared/cac
 import { BUSINESS_CARD_SLUG } from "./businessCard";
 import { CREDENTIALS_SLUG } from "./credentials";
 import { FAQ_PAGE_SLUG, faqPageHref } from "./faq";
+import { REGION_SLUG } from "./region";
 import { platformDefinitions, platformHref } from "./platforms";
 import { PROJECTS_SLUG, projectsHref } from "./projects";
 import { serviceDefinitions, serviceHref } from "./services";
@@ -156,5 +157,7 @@ export const alwaysPaths = [
   "/en/image-rights",
   FAQ_PAGE_SLUG.de,
   FAQ_PAGE_SLUG.en,
+  REGION_SLUG.de,
+  REGION_SLUG.en,
   ...SITEMAP_PATHS,
 ];

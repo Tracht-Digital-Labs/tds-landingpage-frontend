@@ -334,7 +334,7 @@ interface FaqItem {
  * answer text must match the visible answer 1:1 or Google strips the
  * rich result.
  */
-export function faqPageSchema(items: readonly FaqItem[]): object {
+export function faqPageSchema(items: readonly Pick<FaqItem, "q" | "a">[]): object {
   return {
     "@type": "FAQPage",
     mainEntity: items.map((item) => ({

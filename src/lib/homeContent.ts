@@ -281,7 +281,7 @@ const content: Record<Lang, HomeContent> = {
       lead: "*Ein Ansprechpartner* statt fünf Anbieter.",
       p1: "Tracht Digital Solutions baut auf dem auf, was schon da ist, statt alles neu zu machen.",
       p2: "Ich bin Julian Tracht aus Schwarzenbek bei Hamburg und stehe hinter Tracht Digital Solutions. Sie haben bei mir einen festen Ansprechpartner, vom ersten Gespräch bis zur Betreuung nach dem Start, wo in Deutschland Ihr Betrieb auch sitzt.",
-      portfolioLink: "Freelancer-Portfolio ansehen",
+      portfolioLink: "Als Freelancer buchen: C#/.NET, TypeScript, Projektmanagement",
       motivation: {
         title: "Warum ich das mache",
         body: [
@@ -433,7 +433,7 @@ const content: Record<Lang, HomeContent> = {
     whyMe: {
       headline: "About Julian Tracht",
       headlineAccent: "",
-      portfolioLink: "View freelance portfolio",
+      portfolioLink: "Book me as a freelancer: C#/.NET, TypeScript, project management",
       lead: "*One point of contact* instead of five suppliers.",
       p1: "Tracht Digital Solutions builds on what already exists instead of starting from scratch.",
       p2: "I am Julian Tracht from Schwarzenbek near Hamburg, the person behind Tracht Digital Solutions. You have one steady point of contact with me, from the first conversation to support after the launch, wherever in Germany your business is.",
