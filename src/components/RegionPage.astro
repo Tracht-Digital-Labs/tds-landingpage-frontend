@@ -1,0 +1,245 @@
+---
+/**
+ * The region page (2026-12-03): IT and websites for businesses around
+ * Schwarzenbek. Content and the reasons for ONE page instead of one per town
+ * live in `lib/region.ts`; the layout follows `QuestionsPage.astro`.
+ *
+ * Structured data: the page as a dated `WebPage`, its breadcrumb, the three
+ * questions it shows as `FAQPage`, and the organisation with its address and
+ * `areaServed`.
+ */
+import Layout from "~/layouts/Layout.astro";
+import Header from "~/components/Header.astro";
+import Footer from "~/components/Footer.astro";
+import PlaceMap from "~/components/ui/PlaceMap.astro";
+import FaqAccordion from "~/components/ui/FaqAccordion.astro";
+import DetailMeta from "~/components/detail/DetailMeta.astro";
+import { headingText } from "~/lib/heading";
+import { localizePath, type Lang } from "~/lib/i18n";
+import { asGraph, breadcrumbNode, faqPageSchema, organizationSchema, webPageNode } from "~/lib/jsonld";
+import { absolute } from "~/lib/sitemap";
+import { REGION_PLACES, REGION_UPDATED_AT, getRegionCopy, regionHref } from "~/lib/region";
+import { serviceDefinitions, serviceHref } from "~/lib/services";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const ui = getRegionCopy(lang);
+
+// The NAME is load-bearing: `seo.test.ts` reads `pageDescriptions` literals off
+// disk to hold every indexable page inside one length budget.
+const pageDescriptions = {
+  de: "Websites, Kundenportale und Digitalisierung für Betriebe im Kreis Herzogtum Lauenburg, in Hamburg-Ost und Lüneburg, mit Terminen vor Ort.",
+  en: "Websites, customer portals and digitalisation for businesses in Kreis Herzogtum Lauenburg, east Hamburg and Lüneburg, with meetings on site.",
+};
+
+const homeHref = localizePath("/", lang);
+const contactHref = `${homeHref}#contact`;
+
+const pageUrl = absolute(regionHref(lang));
+const breadcrumbId = `${pageUrl}#breadcrumb`;
+const graph = asGraph(
+  webPageNode({
+    url: pageUrl,
+    name: ui.seoTitle,
+    description: pageDescriptions[lang],
+    lang,
+    dateModified: REGION_UPDATED_AT,
+    breadcrumbId,
+  }),
+  breadcrumbNode(breadcrumbId, [
+    { name: lang === "de" ? "Startseite" : "Home", url: absolute(homeHref) },
+    { name: ui.breadcrumb, url: pageUrl },
+  ]),
+  faqPageSchema(ui.faq),
+  organizationSchema(),
+);
+---
+
+<Layout
+  title={ui.seoTitle}
+  description={pageDescriptions[lang]}
+  lang={lang}
+  alternates={{ de: regionHref("de"), en: regionHref("en") }}
+  jsonLd={graph}
+>
+  <Header />
+
+  <main id="main">
+    <section class="relative pt-36 pb-12 md:pt-44 md:pb-16" aria-labelledby="region-title">
+      <div class="tds-decor" aria-hidden="true">
+        <span
+          class="tds-shape tds-shape--quarter-tl tds-shape--navy"
+          style="right: -8rem; bottom: -11rem; width: 29rem; height: 29rem; --tds-decor-shape-alpha: 0.12;"
+        ></span>
+      </div>
+      <div class="relative lp-container">
+        <nav aria-label={lang === "de" ? "Seitenpfad" : "Breadcrumb"} class="mb-10">
+          <a
+            href={homeHref}
+            class="inline-flex items-center gap-2 text-sm text-[var(--color-muted)] hover:text-[var(--color-primary)] transition-colors [@media(pointer:coarse)]:min-h-11"
+          >
+            <span aria-hidden="true">←</span>
+            {ui.backLabel}
+          </a>
+        </nav>
+        <div class="max-w-3xl">
+          <h1
+            id="region-title"
+            class="display text-4xl sm:text-5xl md:text-6xl text-[var(--color-black)] leading-[1.04] mb-6"
+          >
+            {headingText(ui.headline, ui.headlineAccent)}
+          </h1>
+          <span aria-hidden="true" class="tds-brandbar mb-8"></span>
+          {/* Answer first: who, what, for whom, where. */}
+          <p class="lead text-[var(--color-ink)] mb-5">{ui.answer}</p>
+          <DetailMeta lang={lang} updatedAt={REGION_UPDATED_AT} />
+        </div>
+      </div>
+    </section>
+
+    <section class="pb-12 md:pb-16" aria-labelledby="region-places">
+      <div class="lp-container region-grid">
+        <div>
+          <h2 id="region-places" class="display text-2xl md:text-3xl text-[var(--color-black)] mb-4">
+            {ui.placesTitle}
+          </h2>
+          <p class="text-[var(--color-muted)] mb-4">{ui.placesText}</p>
+          <ul class="region-places">
+            {REGION_PLACES.map((place) => <li>{place}</li>)}
+          </ul>
+        </div>
+        <PlaceMap lang={lang} class="region-map" />
+      </div>
+    </section>
+
+    <section class="pb-12 md:pb-16" aria-labelledby="region-services">
+      <div class="lp-container">
+        <h2 id="region-services" class="display text-2xl md:text-3xl text-[var(--color-black)] mb-6">
+          {ui.servicesTitle}
+        </h2>
+        <ul class="region-services">
+          {
+            serviceDefinitions.map((service) => (
+              <li>
+                <a href={serviceHref(service, lang)}>{service.fallback[lang].title}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section class="pb-12 md:pb-16" aria-labelledby="region-steps">
+      <div class="lp-container">
+        <h2 id="region-steps" class="display text-2xl md:text-3xl text-[var(--color-black)] mb-6">
+          {ui.stepsTitle}
+        </h2>
+        <ol class="region-steps">
+          {ui.steps.map((step) => <li>{step}</li>)}
+        </ol>
+      </div>
+    </section>
+
+    <section class="pb-12 md:pb-16" aria-labelledby="region-faq">
+      <div class="lp-container region-faq">
+        <h2 id="region-faq" class="display text-2xl md:text-3xl text-[var(--color-black)]">
+          {ui.faqTitle}
+        </h2>
+        <div>
+          <FaqAccordion items={ui.faq} name="faq-region" />
+        </div>
+      </div>
+    </section>
+
+    <section class="pb-20 md:pb-28" aria-labelledby="region-cta">
+      <div class="lp-container">
+        <div class="region-cta">
+          <h2 id="region-cta" class="display text-2xl text-[var(--color-black)]">{ui.ctaTitle}</h2>
+          <a class="btn btn-primary" href={contactHref} data-track="region-contact">{ui.ctaButton}</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .region-grid,
+  .region-faq {
+    display: grid;
+    gap: 2rem;
+  }
+  @media (min-width: 64rem) {
+    .region-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center;
+      column-gap: 4rem;
+    }
+    .region-faq {
+      grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
+      column-gap: 4rem;
+      align-items: start;
+    }
+  }
+  .region-places {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .region-places li {
+    padding: 0.35rem 0.9rem;
+    border-radius: var(--tds-radius-chip);
+    background: var(--color-soft);
+    font-size: 0.95rem;
+  }
+  .region-services {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  @media (min-width: 48rem) {
+    .region-services {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .region-services a {
+    display: block;
+    padding: 1rem 1.25rem;
+    border-radius: 6px;
+    background: var(--color-card);
+    box-shadow: var(--tds-shadow-hard);
+    font-weight: 600;
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+  .region-services a:hover,
+  .region-services a:focus-visible {
+    box-shadow: var(--tds-shadow-hard-hover, var(--tds-shadow-hard));
+  }
+  .region-steps {
+    list-style: decimal;
+    display: grid;
+    gap: 0.75rem;
+    max-width: 48rem;
+    padding-left: 1.25rem;
+  }
+  .region-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 2rem;
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--color-accent-pink) 16%, var(--color-paper));
+  }
+</style>

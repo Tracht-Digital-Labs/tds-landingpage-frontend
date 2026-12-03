@@ -18,6 +18,7 @@
 import { BUSINESS_CARD_SLUG } from "./businessCard";
 import { CREDENTIALS_SLUG, CREDENTIALS_UPDATED_AT } from "./credentials";
 import { FAQ_PAGE_SLUG, FAQ_PAGE_UPDATED_AT } from "./faq";
+import { REGION_SLUG, REGION_UPDATED_AT } from "./region";
 import { platformDefinitions, platformHref } from "./platforms";
 import { PROJECTS_SLUG, PROJECTS_UPDATED_AT } from "./projects";
 import { siteConfig } from "./seo";
@@ -107,6 +108,15 @@ export const SITEMAP_ENTRIES: SitemapEntry[] = [
     changefreq: "monthly",
     priority: 0.6,
     lastmod: FAQ_PAGE_UPDATED_AT,
+  },
+  // The businesses served on site (2026-12-03): a real destination for local
+  // searches, below the service pages it links to.
+  {
+    de: REGION_SLUG.de,
+    en: REGION_SLUG.en,
+    changefreq: "monthly",
+    priority: 0.7,
+    lastmod: REGION_UPDATED_AT,
   },
   ...serviceDefinitions.map((service) => ({
     de: serviceHref(service, "de"),

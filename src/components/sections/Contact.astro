@@ -21,6 +21,7 @@ import { socialLinks } from "~/lib/socials";
 import SocialLinks from "~/components/ui/SocialLinks.astro";
 import { siteConfig } from "~/lib/seo";
 import type { ServiceId } from "~/lib/services";
+import type { QuoteSource } from "~/lib/quoteRequest";
 
 const lang = resolveLang(Astro.currentLocale);
 const t = tFor(Astro.currentLocale);
@@ -66,6 +67,7 @@ const contact = await cmsFor("contact", lang, {
           "Fehler auf einer laufenden Seite",
           "Pflege und Wartung",
           "Abläufe digitalisieren",
+          "Projekteinsatz als Freelancer",
           "Etwas anderes",
         ]
       : [
@@ -75,6 +77,7 @@ const contact = await cmsFor("contact", lang, {
           "A fault on a live site",
           "Maintenance and upkeep",
           "Digitalize workflows",
+          "Freelance project engagement",
           "Something else",
         ],
 });
@@ -98,11 +101,13 @@ const contact = await cmsFor("contact", lang, {
  * editor who replaces the whole list in the panel simply gets no preselection
  * instead of a wrong one (the form checks the value is actually an option).
  */
-const reasonForService: Partial<Record<ServiceId, number>> = {
+const reasonForService: Partial<Record<ServiceId | QuoteSource, number>> = {
   panels: 0,
   "web-presence": 1,
   process: 5,
   solutions: 5,
+  // A project request from the freelance portfolio (2026-12-03).
+  freelance: 6,
 };
 const assistantReasons = Object.fromEntries(
   Object.entries(reasonForService)
@@ -343,14 +348,17 @@ const ui =
 
 <script>
   import { handOffContactDraft } from "~/lib/contactDraft";
-  import { QUOTE_PARAM, readQuoteRequest } from "~/lib/quoteRequest";
+  import { QUOTE_PARAM, QUOTE_SOURCE_PARAM, readQuoteRequest, readQuoteSource } from "~/lib/quoteRequest";
 
   const quote = readQuoteRequest(window.location.search);
   if (quote) {
-    handOffContactDraft({ message: quote, service: "web-presence" });
+    // The shop's quotes are website work; the freelance portfolio names itself.
+    const service = readQuoteSource(window.location.search) ?? "web-presence";
+    handOffContactDraft({ message: quote, service });
     // A reload must not write over what the visitor has changed since.
     const url = new URL(window.location.href);
     url.searchParams.delete(QUOTE_PARAM);
+    url.searchParams.delete(QUOTE_SOURCE_PARAM);
     window.history.replaceState(null, "", url);
   }
 </script>

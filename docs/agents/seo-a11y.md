@@ -21,6 +21,17 @@
   `/sitemap-0.xml` renders on demand and is in `alwaysPaths` and on the `sitemap` cache event.
 - Redirects and legal routes stay out of the public sitemap.
 
+## Region page (2026-12-03)
+
+`/region` and `/en/region` (`lib/region.ts`, `components/RegionPage.astro`): ONE page for the businesses served on
+site (Kreis Herzogtum Lauenburg, Hamburg-Ost, Lüneburg). Never one page per town: near-identical town pages are doorway
+pages (`region.test.ts`). It restates only facts the site already makes; no travel costs, no response times.
+
+## Freelance requests (2026-12-03)
+
+The freelance portfolio links to `/?anfrage=…&anlass=freelance#contact`. `readQuoteSource` (`lib/quoteRequest.ts`)
+maps `anlass=freelance` to the reason "Projekteinsatz als Freelancer" (`reasonForService` in `sections/Contact.astro`).
+
 ## Titles and descriptions
 
 Distinct, truthful and within the limits enforced by `src/lib/seo.test.ts`, `services.test.ts` and
