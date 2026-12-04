@@ -7,10 +7,12 @@ import { resolveSnapshotDemos } from "./demos";
 import { designStudies } from "./designStudies";
 import {
   LOGO,
+  PORTRAIT_FACE_WIDTHS,
   PORTRAIT_WIDTHS,
   PREVIEW_VARIANT_WIDTHS,
   SERVICE_PHOTO_VARIANT_WIDTHS,
   logoSrc,
+  portraitFaceSrc,
   portraitSrc,
   srcsetFor,
   variantSrc,
@@ -95,6 +97,12 @@ describe("every srcset candidate is committed", () => {
   it("for the portrait", async () => {
     for (const width of PORTRAIT_WIDTHS) {
       await expect(onDisk(portraitSrc(width)), portraitSrc(width)).resolves.toBeUndefined();
+    }
+  });
+
+  it("for the portrait's face crop", async () => {
+    for (const width of PORTRAIT_FACE_WIDTHS) {
+      await expect(onDisk(portraitFaceSrc(width)), portraitFaceSrc(width)).resolves.toBeUndefined();
     }
   });
 
