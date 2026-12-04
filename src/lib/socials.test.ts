@@ -17,7 +17,7 @@ describe("social links", () => {
     expect(contact).toContain("<SocialLinks links={socials} />");
     expect(contact).toContain("const socials = socialLinks(contact.phone);");
     expect(contact).toContain('channelsLabel: "Profile und Messenger",');
-    expect(socialLinks(siteConfig.telephone).map((l) => l.id)).toEqual(["linkedin", "github", "freelancermap", "whatsapp"]);
+    expect(socialLinks(siteConfig.telephone).map((l) => l.id)).toEqual(["linkedin", "github", "freelancermap", "google", "whatsapp"]);
     // No hand-written copy of a profile URL in either component.
     expect(contact).not.toContain("linkedin.com");
     expect(footer).not.toContain("linkedin.com");
@@ -36,6 +36,12 @@ describe("social links", () => {
     // this site that would resolve to a 404 on tracht-digital.de.
     const link = socialLinks(siteConfig.telephone).find((l) => l.id === "freelancermap");
     expect(link?.href).toBe("https://www.freelancermap.de/profil/fullstack-entwickler-und-projektmanager");
+  });
+
+  it("link the Google Business Profile by its stable Knowledge Graph id (2026-12-04)", () => {
+    // Not the share.google short link: that is a redirect with tracking params.
+    const link = socialLinks(siteConfig.telephone).find((l) => l.id === "google");
+    expect(link?.href).toBe("https://www.google.com/search?kgmid=/g/11lzbmp0c2");
   });
 
   it("link WhatsApp as E.164 digits without the plus", () => {

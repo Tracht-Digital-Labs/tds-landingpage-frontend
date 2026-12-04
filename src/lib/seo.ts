@@ -30,6 +30,10 @@ const PROFILES = {
   linkedin: "https://www.linkedin.com/in/julian-tracht/",
   github: "https://github.com/Tracht-Digital-Labs",
   freelancermap: "https://www.freelancermap.de/profil/fullstack-entwickler-und-projektmanager",
+  // The Google Business Profile (2026-12-04). Julian's share link
+  // (share.google/…) resolves to this Knowledge Graph id; the bare `kgmid`
+  // search URL is the stable form, without the share link's tracking params.
+  google: "https://www.google.com/search?kgmid=/g/11lzbmp0c2",
 } as const;
 
 export const siteConfig = {
@@ -146,6 +150,7 @@ export const siteConfig = {
     linkedin?: string;
     github?: string;
     freelancermap?: string;
+    google?: string;
     whatsapp?: string;
   },
   /** Default OG image (1200×630), generated at /og/default.png. */

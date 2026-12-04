@@ -273,6 +273,16 @@ export function businessCardLinks(lang: Lang): BusinessCardLink[] {
       external: true,
     });
   }
+  if (socials.google) {
+    links.push({
+      id: "google",
+      group: "more",
+      label: "Google",
+      meta: de ? "Unternehmensprofil" : "Business profile",
+      href: socials.google,
+      external: true,
+    });
+  }
 
   return links;
 }
