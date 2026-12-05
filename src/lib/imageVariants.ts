@@ -30,30 +30,11 @@ export const PREVIEW_VARIANT_WIDTHS = [480, 960] as const;
 /** The service tiles' photo band, half the page wide at most. */
 export const SERVICE_PHOTO_VARIANT_WIDTHS = [800] as const;
 
-/** The portrait, from a 13rem phone column up to a 22rem column at 3×. */
+/** The portrait, from the business card's 7.5rem up to a 24rem column at 2×+. */
 export const PORTRAIT_WIDTHS = [360, 720, 1080] as const;
 
 /** The committed portrait's own size, for the tag's `width`/`height`. */
-export const PORTRAIT_SIZE = { width: 1254, height: 1254 } as const;
-
-/**
- * Head and shoulders, cut from the square original. The full portrait shows
- * the upper body; at the business card's 6.5rem and in a contacts app the
- * face would be a thumbnail inside a thumbnail. The vCard JPEG and the face
- * copies below are both cut from this one rectangle (`scripts/image-variants.ts`).
- */
-export const PORTRAIT_FACE_CROP = { left: 230, top: 60, width: 760, height: 760 } as const;
-
-/** The face crop for the business card: 6.5rem at 1× and 3×. */
-export const PORTRAIT_FACE_WIDTHS = [120, 320] as const;
-
-export function portraitFaceSrc(width: (typeof PORTRAIT_FACE_WIDTHS)[number]): string {
-  return `/images/portrait/portrait-face-${width}.webp`;
-}
-
-export function portraitFaceSrcset(): string {
-  return PORTRAIT_FACE_WIDTHS.map((width) => `${portraitFaceSrc(width)} ${width}w`).join(", ");
-}
+export const PORTRAIT_SIZE = { width: 1500, height: 2100 } as const;
 
 /** `/x/name.webp` → `/x/name-480.webp`. */
 export function variantSrc(src: string, width: number): string {

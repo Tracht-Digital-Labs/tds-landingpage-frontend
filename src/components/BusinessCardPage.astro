@@ -66,7 +66,7 @@ import {
   businessCardHref,
   businessCardLinks,
 } from "~/lib/businessCard";
-import { LOGO, PORTRAIT_FACE_CROP, logoSrc, logoSrcset, portraitFaceSrc, portraitFaceSrcset } from "~/lib/imageVariants";
+import { LOGO, PORTRAIT_SIZE, logoSrc, logoSrcset, portraitSrc, portraitSrcset } from "~/lib/imageVariants";
 
 interface Props {
   lang: Lang;
@@ -268,15 +268,16 @@ const profileSchema = {
                 <h1 class="card__name">{founder.name}</h1>
                 <p class="card__role">{founder.jobTitles[lang]}</p>
               </div>
-              {/* The face crop (`lib/imageVariants.ts`): at 6.5rem the full
-                  portrait would shrink the face to a thumbnail. It is this
-                  page's largest image, hence eager and high priority. */}
+              {/* The same pre-sized copies `About.astro` uses
+                  (`lib/imageVariants.ts`). It is this page's largest image,
+                  hence eager and high priority. NOT `assets/portrait-vcard.jpg`
+                  — that one is the square crop the vCard embeds. */}
               <img
-                src={portraitFaceSrc(320)}
-                srcset={portraitFaceSrcset()}
+                src={portraitSrc(360)}
+                srcset={portraitSrcset()}
                 sizes="6.5rem"
-                width={PORTRAIT_FACE_CROP.width}
-                height={PORTRAIT_FACE_CROP.height}
+                width={PORTRAIT_SIZE.width}
+                height={PORTRAIT_SIZE.height}
                 alt={founder.name}
                 loading="eager"
                 fetchpriority="high"
@@ -670,9 +671,11 @@ const profileSchema = {
   .card__portrait {
     flex: none;
     width: clamp(4.5rem, 24cqi, 6.5rem);
-    aspect-ratio: 1;
+    aspect-ratio: 4 / 5;
     height: auto;
     border-radius: 6px;
+    object-fit: cover;
+    object-position: top center;
     background: var(--color-soft);
   }
   .card__plate-foot {

@@ -21,12 +21,9 @@ import { CREDENTIAL_ASSET_DIR } from "../src/lib/credentialMeta";
 import { STUDY_ASSET_DIR } from "../src/lib/designStudyMeta";
 import {
   LOGO,
-  PORTRAIT_FACE_CROP,
-  PORTRAIT_FACE_WIDTHS,
   PORTRAIT_WIDTHS,
   SERVICE_PHOTO_VARIANT_WIDTHS,
   logoSrc,
-  portraitFaceSrc,
   portraitSrc,
   variantSrc,
   type LogoPart,
@@ -53,18 +50,6 @@ async function main(): Promise<void> {
   for (const width of PORTRAIT_WIDTHS) {
     await resize(portrait, fromPublic(portraitSrc(width)), width);
   }
-
-  // The face crop: the business card's copies and the vCard's 400×400 JPEG.
-  for (const width of PORTRAIT_FACE_WIDTHS) {
-    const target = fromPublic(portraitFaceSrc(width));
-    await sharp(portrait).extract(PORTRAIT_FACE_CROP).resize({ width }).webp({ quality: 82 }).toFile(target);
-    // eslint-disable-next-line no-console
-    console.log(`  ${path.relative(root, target)}`);
-  }
-  const vcard = path.join(root, "src/assets/portrait-vcard.jpg");
-  await sharp(portrait).extract(PORTRAIT_FACE_CROP).resize({ width: 400 }).jpeg({ quality: 86, mozjpeg: true }).toFile(vcard);
-  // eslint-disable-next-line no-console
-  console.log(`  ${path.relative(root, vcard)}`);
 
   // The header logo. Both originals stay where they are; the served copies are
   // LOSSLESS WebP, because a wordmark with hard edges and an alpha channel is
