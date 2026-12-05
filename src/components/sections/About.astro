@@ -233,16 +233,10 @@ const credentialsUi =
   .about-portrait__img {
     display: block;
     width: 100%;
-    /* The square original, cut to 4:5 around the face; the cut only loses
-       backdrop at the sides. */
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 3 / 4;
     object-fit: cover;
-    object-position: 50% 0;
+    object-position: top center;
     border-radius: 6px;
-    /* The backdrop is a pale grey close to the page ground; a hairline keeps
-       the edge readable without a frame. */
-    outline: 1px solid color-mix(in srgb, var(--color-black) 8%, transparent);
-    outline-offset: -1px;
   }
   .about-portrait__caption {
     display: flex;
