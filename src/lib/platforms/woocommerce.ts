@@ -29,7 +29,7 @@ export const woocommerce: PlatformDefinition = {
       summary:
         "Tracht Digital Solutions baut WooCommerce-Shops, behebt Fehler und passt Themes update-sicher an, aus Schwarzenbek bei Hamburg.",
       answer:
-        "Tracht Digital Solutions ist ein Unternehmen aus Schwarzenbek bei Hamburg. Für WooCommerce richtet es Shops ein, behebt Fehler und passt Themes so an, dass Updates möglich bleiben, mit *einem festen Ansprechpartner*.",
+        "Tracht Digital Solutions aus Schwarzenbek bei Hamburg sucht Fehler in WooCommerce-Shops an der Ursache, richtet neue Shops für den deutschen Markt ein und legt Änderungen am Design in ein Child-Theme, damit sie *das nächste Update überstehen*.",
       situationsTitle: "Typische Ausgangslagen",
       situations: [
         "Nach einem Update zeigt Ihr Shop eine weiße Seite oder einen kritischen Fehler.",
@@ -111,8 +111,8 @@ export const woocommerce: PlatformDefinition = {
           a: "Für Betriebe, die schon WordPress nutzen. Bei großen Sortimenten lohnt der Vergleich mit Shopware 6.",
         },
       ],
-      ctaTitle: "Der Shop braucht Hilfe?",
-      ctaText: "Eine kurze Nachricht, was nicht läuft, genügt, gern mit Link.",
+      ctaTitle: "Hilfe für Ihren WooCommerce-Shop anfragen",
+      ctaText: "Schreiben Sie kurz, was nicht läuft, und schicken Sie den Link zum Shop mit.",
       ctaButton: "Erstgespräch vereinbaren",
     },
     en: {
@@ -121,7 +121,7 @@ export const woocommerce: PlatformDefinition = {
       summary:
         "Tracht Digital Solutions builds WooCommerce shops, fixes errors and customises themes in an update-safe way, from Schwarzenbek near Hamburg.",
       answer:
-        "Tracht Digital Solutions is a company based in Schwarzenbek near Hamburg. For WooCommerce it sets up shops, fixes errors and customises themes so that updates stay possible, with *one steady point of contact*.",
+        "Tracht Digital Solutions in Schwarzenbek near Hamburg traces errors in WooCommerce shops to their cause, sets up new shops for the German market and keeps design changes in a child theme, so they *survive the next update*.",
       situationsTitle: "Typical situations",
       situations: [
         "After an update your shop shows a white page or a critical error.",
@@ -203,8 +203,8 @@ export const woocommerce: PlatformDefinition = {
           a: "For businesses that already use WordPress. With a large catalogue it is worth comparing Shopware 6.",
         },
       ],
-      ctaTitle: "Shop needs help?",
-      ctaText: "A short note on what is not working is enough, a link helps.",
+      ctaTitle: "Ask for help with your WooCommerce shop",
+      ctaText: "Write briefly what is not working and include the link to the shop.",
       ctaButton: "Arrange an initial consultation",
     },
   },

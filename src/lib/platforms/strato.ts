@@ -29,10 +29,10 @@ export const strato: PlatformDefinition = {
       summary:
         "Homepage-Baukasten oder WordPress bei STRATO? Tracht Digital Solutions hilft bei Aufbau, Fehlern und Design und beim Umzug zu WordPress.",
       answer:
-        "Tracht Digital Solutions ist ein Unternehmen aus Schwarzenbek bei Hamburg. Es hilft bei Websites auf STRATO, ob Homepage-Baukasten oder WordPress: bei Aufbau, Fehlern und Gestaltung und *beim Umzug zu WordPress*.",
+        "Tracht Digital Solutions aus Schwarzenbek bei Hamburg hilft bei STRATO-Websites im Homepage-Baukasten und mit WordPress: beim Aufbau, bei Fehlern, bei der Gestaltung und *beim Umzug zu WordPress*.",
       situationsTitle: "Typische Ausgangslagen",
       situations: [
-        "Ihr Homepage-Baukasten ist eingerichtet, aber die Seite wirkt nicht professionell.",
+        "Ihre Seite im Homepage-Baukasten ist online, sieht aber nach Standardvorlage aus.",
         "Ihre WordPress-Seite bei STRATO zeigt Fehler oder lädt langsam.",
         "Der Baukasten kann nicht, was Sie brauchen.",
       ],
@@ -65,7 +65,7 @@ export const strato: PlatformDefinition = {
           points: [
             "Passende Vorlage auswählen",
             "Farben und Schriften nach der Marke",
-            "Einheitliche Seiten statt Flickenteppich",
+            "Alle Seiten im gleichen Aufbau und Stil",
           ],
         },
         {
@@ -94,7 +94,7 @@ export const strato: PlatformDefinition = {
       },
       outcomesTitle: "Ergebnis",
       outcomes: [
-        "Ihre Seite wirkt professionell",
+        "Ihre Seite sieht nach Ihrem Betrieb aus, nicht nach Vorlage",
         "Fehler sind behoben, mit klarer Ursache",
         "Ein Umzug zu WordPress, bei dem Domain und E-Mail mitkommen",
       ],
@@ -133,8 +133,8 @@ export const strato: PlatformDefinition = {
           a: "Abgerechnet wird nach Aufwand oder zum Festpreis. Kosten entstehen erst, wenn wir einen Auftrag vereinbaren. Ihr STRATO-Tarif läuft wie bisher direkt über STRATO.",
         },
       ],
-      ctaTitle: "Die STRATO-Website soll mehr können?",
-      ctaText: "Eine kurze Nachricht zu System und Vorhaben genügt, ein Link reicht.",
+      ctaTitle: "Hilfe für Ihre STRATO-Website anfragen",
+      ctaText: "Schreiben Sie kurz, ob Sie den Baukasten oder WordPress nutzen und was die Seite können soll. Ein Link genügt.",
       ctaButton: "Erstgespräch vereinbaren",
     },
     en: {
@@ -143,10 +143,10 @@ export const strato: PlatformDefinition = {
       summary:
         "STRATO website builder or WordPress at STRATO? Tracht Digital Solutions helps with setup, errors and design, and with moving to WordPress.",
       answer:
-        "Tracht Digital Solutions is a company based in Schwarzenbek near Hamburg. It helps with websites at STRATO, on the Homepage-Baukasten website builder or WordPress: with setup, errors and design, and *with moving to WordPress*.",
+        "Tracht Digital Solutions in Schwarzenbek near Hamburg helps with STRATO websites on the Homepage-Baukasten website builder and on WordPress: with setup, errors, design and *moving to WordPress*.",
       situationsTitle: "Typical situations",
       situations: [
-        "Your website builder is set up, but the site does not look professional.",
+        "Your website builder site is online but looks like a stock template.",
         "Your WordPress site at STRATO shows errors or loads slowly.",
         "The builder cannot do what you need.",
       ],
@@ -179,7 +179,7 @@ export const strato: PlatformDefinition = {
           points: [
             "Choosing a suitable template",
             "Colours and fonts to match the brand",
-            "Consistent pages instead of a patchwork",
+            "Every page in the same layout and style",
           ],
         },
         {
@@ -208,7 +208,7 @@ export const strato: PlatformDefinition = {
       },
       outcomesTitle: "Results",
       outcomes: [
-        "Your site looks professional",
+        "Your site looks like your business, not like a template",
         "Errors are fixed, with a clear cause",
         "A move to WordPress in which domain and email come along",
       ],
@@ -247,8 +247,8 @@ export const strato: PlatformDefinition = {
           a: "Work is billed by effort or at a fixed price. Costs only arise once we agree on an assignment. Your STRATO plan stays billed by STRATO.",
         },
       ],
-      ctaTitle: "STRATO website should do more?",
-      ctaText: "A short note on the system and the plan is enough, a link will do.",
+      ctaTitle: "Ask for help with your STRATO website",
+      ctaText: "Write briefly whether you use the website builder or WordPress and what the site should do. A link is enough.",
       ctaButton: "Arrange an initial consultation",
     },
   },

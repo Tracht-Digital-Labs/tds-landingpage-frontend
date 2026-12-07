@@ -39,7 +39,7 @@ export const processService = {
       summary:
         "Digitale Werkzeuge in Ihrem Betrieb einbinden, zum Beispiel digitale Buchführung oder ein Projektmanagementsystem, samt passender Abläufe.",
       intro:
-        "Digitalisierung heißt nicht, alles neu zu machen. Oft fehlt nur ein passendes Werkzeug, *richtig eingebunden*: Belege und Rechnungen laufen digital in die Buchführung, Projekte und Aufgaben stehen in einem System statt in Mails. Auswahl, Einrichtung und die Einführung in Ihrem Team gehören dazu.",
+        "Meist reicht ein passendes Werkzeug, *richtig eingebunden*: Belege und Rechnungen laufen digital in die Buchführung, Projekte und Aufgaben stehen in einem System statt in Mails. Auswahl, Einrichtung und die Einführung in Ihrem Team gehören dazu.",
       situationsTitle: "Typische Ausgangslagen",
       situations: [
         "Ihre Belege und Rechnungen wandern auf Papier oder per Mail hin und her.",
@@ -56,8 +56,8 @@ export const processService = {
       outcomesTitle: "Ergebnis",
       outcomes: [
         "Sie geben Daten nur noch einmal ein",
-        "Weniger Fehler durch Handarbeit",
-        "Mehr Zeit für Ihre eigentliche Arbeit",
+        "Abtippfehler fallen weg",
+        "Belege und Aufgaben finden Sie im System statt im Postfach",
       ],
       boundariesTitle: "Nicht enthalten",
       boundaries: [
@@ -85,7 +85,7 @@ export const processService = {
       summary:
         "Bringing digital tools into your business, for example digital bookkeeping or a project management system, with the workflows to match.",
       intro:
-        "Digitalizing does not mean starting over. Often all that is missing is a fitting tool, *properly integrated*: receipts and invoices flow digitally into the bookkeeping, projects and tasks live in one system instead of in emails. Selection, setup and onboarding your team are part of it.",
+        "Usually one fitting tool is enough, *properly integrated*: receipts and invoices flow digitally into the bookkeeping, projects and tasks live in one system instead of in emails. Selection, setup and onboarding your team are part of it.",
       situationsTitle: "Typical situations",
       situations: [
         "Your receipts and invoices travel back and forth on paper or by email.",
@@ -102,8 +102,8 @@ export const processService = {
       outcomesTitle: "Results",
       outcomes: [
         "You enter data only once",
-        "Fewer mistakes from manual work",
-        "More time for your actual work",
+        "Typing errors disappear",
+        "You find receipts and tasks in the system, not in your inbox",
       ],
       boundariesTitle: "Not included",
       boundaries: [

@@ -29,7 +29,7 @@ export const shopware: PlatformDefinition = {
       summary:
         "Tracht Digital Solutions richtet Shopware-6-Shops ein, behebt Fehler nach Updates und baut Themes, auch beim Umstieg von Shopware 5.",
       answer:
-        "Tracht Digital Solutions ist ein Unternehmen aus Schwarzenbek bei Hamburg. Für Shopware 6 richtet es Shops ein, behebt Fehler und baut Themes. Es begleitet auch den Umstieg von Shopware 5, dessen Sicherheitsupdates *am 31. Juli 2024 endeten*.",
+        "Tracht Digital Solutions aus Schwarzenbek bei Hamburg richtet Shopware-6-Shops ein, behebt Fehler nach Updates und baut Themes auf Storefront. Shops auf Shopware 5 ziehen auf Version 6 um, denn für Version 5 gibt es *seit dem 31. Juli 2024 keine Sicherheitsupdates mehr*.",
       situationsTitle: "Typische Ausgangslagen",
       situations: [
         "Nach einem Update lädt die Storefront oder die Administration nicht mehr richtig.",
@@ -111,8 +111,8 @@ export const shopware: PlatformDefinition = {
           a: "Nicht besser, sondern anders: Shopware 6 ist ein eigenständiges Shopsystem, WooCommerce erweitert WordPress.",
         },
       ],
-      ctaTitle: "Der Shopware-Shop braucht Hilfe?",
-      ctaText: "Eine kurze Nachricht, was nicht läuft, genügt, gern mit Shop-Version und Link.",
+      ctaTitle: "Hilfe für Ihren Shopware-Shop anfragen",
+      ctaText: "Schreiben Sie kurz, was nicht läuft. Shop-Version und Link helfen bei der ersten Einschätzung.",
       ctaButton: "Erstgespräch vereinbaren",
     },
     en: {
@@ -121,7 +121,7 @@ export const shopware: PlatformDefinition = {
       summary:
         "Tracht Digital Solutions sets up Shopware 6 shops, fixes errors after updates and builds themes, including the move from Shopware 5.",
       answer:
-        "Tracht Digital Solutions is a company based in Schwarzenbek near Hamburg. For Shopware 6 it sets up shops, fixes errors and builds themes. It also handles the move from Shopware 5, whose security updates *ended on 31 July 2024*.",
+        "Tracht Digital Solutions in Schwarzenbek near Hamburg sets up Shopware 6 shops, fixes errors after updates and builds themes on Storefront. Shops on Shopware 5 move to version 6, because version 5 has had *no security updates since 31 July 2024*.",
       situationsTitle: "Typical situations",
       situations: [
         "After an update the storefront or the administration no longer loads properly.",
@@ -203,8 +203,8 @@ export const shopware: PlatformDefinition = {
           a: "Not better, different: Shopware 6 is a standalone shop system, WooCommerce extends WordPress.",
         },
       ],
-      ctaTitle: "Shopware shop needs help?",
-      ctaText: "A short note on what is not working is enough, shop version and a link help.",
+      ctaTitle: "Ask for help with your Shopware shop",
+      ctaText: "Write briefly what is not working. The shop version and a link help with the first assessment.",
       ctaButton: "Arrange an initial consultation",
     },
   },

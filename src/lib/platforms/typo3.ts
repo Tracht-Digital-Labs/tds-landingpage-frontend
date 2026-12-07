@@ -29,7 +29,7 @@ export const typo3: PlatformDefinition = {
       summary:
         "Tracht Digital Solutions bringt TYPO3-Websites auf eine unterstützte Version, behebt Fehler und übernimmt die Pflege, aus Schwarzenbek bei Hamburg.",
       answer:
-        "Tracht Digital Solutions ist ein Unternehmen aus Schwarzenbek bei Hamburg. Es betreut TYPO3-Websites: Upgrades, Fehlerbehebung, Templates und Relaunches. Wichtig: TYPO3 v12 bekommt *seit dem 1. Mai 2026 keine Community-Updates mehr*.",
+        "Tracht Digital Solutions aus Schwarzenbek bei Hamburg hebt TYPO3-Websites auf eine unterstützte Version, behebt Fehler und übernimmt Seiten, die eine Agentur nicht mehr betreut. Für TYPO3 v12 gibt es *seit dem 1. Mai 2026 keine Community-Updates mehr*.",
       situationsTitle: "Typische Ausgangslagen",
       situations: [
         "Ihre Seite läuft noch auf TYPO3 v12 oder älter.",
@@ -132,8 +132,8 @@ export const typo3: PlatformDefinition = {
           a: "Ja. Nach einem Überblick über die Installation geht es um Fehler, Updates und Weiterentwicklung.",
         },
       ],
-      ctaTitle: "Die TYPO3-Seite braucht ein Update?",
-      ctaText: "Link und TYPO3-Version genügen, danach ist klar, welcher Weg sinnvoll ist.",
+      ctaTitle: "TYPO3-Upgrade anfragen",
+      ctaText: "Schicken Sie den Link und die TYPO3-Version. Danach erfahren Sie, welcher Upgrade-Weg passt.",
       ctaButton: "Erstgespräch vereinbaren",
     },
     en: {
@@ -142,7 +142,7 @@ export const typo3: PlatformDefinition = {
       summary:
         "Tracht Digital Solutions brings TYPO3 websites onto a supported version, fixes errors and takes over the upkeep, from Schwarzenbek near Hamburg.",
       answer:
-        "Tracht Digital Solutions is a company based in Schwarzenbek near Hamburg. It looks after TYPO3 websites: upgrades, fixing errors, templates and relaunches. Important: TYPO3 v12 has had *no community updates since 1 May 2026*.",
+        "Tracht Digital Solutions in Schwarzenbek near Hamburg brings TYPO3 websites to a supported version, fixes errors and takes over sites an agency no longer looks after. TYPO3 v12 has had *no community updates since 1 May 2026*.",
       situationsTitle: "Typical situations",
       situations: [
         "Your site still runs on TYPO3 v12 or older.",
@@ -245,8 +245,8 @@ export const typo3: PlatformDefinition = {
           a: "Yes. After an overview of the installation, the work covers errors, updates and further development.",
         },
       ],
-      ctaTitle: "TYPO3 site needs an upgrade?",
-      ctaText: "The link and the TYPO3 version are enough, then it is clear which way makes sense.",
+      ctaTitle: "Ask for a TYPO3 upgrade",
+      ctaText: "Send the link and the TYPO3 version. You then hear which upgrade path fits.",
       ctaButton: "Arrange an initial consultation",
     },
   },

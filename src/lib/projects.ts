@@ -84,7 +84,7 @@ export const projectsCopy = {
       answer:
         "Tracht Digital Solutions aus Schwarzenbek bei Hamburg zeigt hier Kundenprojekte, eigene Projekte, Beispielseiten und Designstudien. Jede Kachel nennt ihre Herkunft.",
       jump: "Zu den Gruppen springen",
-      ctaLead: "Was steht bei Ihnen als Nächstes an?",
+      ctaLead: "Ein eigenes Projekt besprechen",
       cta: "Erstgespräch vereinbaren",
     },
     groups: {
@@ -110,7 +110,7 @@ export const projectsCopy = {
       answer:
         "Tracht Digital Solutions, based in Schwarzenbek near Hamburg, shows client projects, own projects, example sites and design studies here. Every tile states its origin.",
       jump: "Jump to a group",
-      ctaLead: "What comes next for you?",
+      ctaLead: "Discuss a project of your own",
       cta: "Arrange an initial consultation",
     },
     groups: {

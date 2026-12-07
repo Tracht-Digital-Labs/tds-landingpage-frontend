@@ -44,9 +44,9 @@ export const webPresence = {
       label: "Alle Leistungen",
       title: "Webauftritt",
       summary:
-        "Websites und Shops nach Maß: ausgerichtet auf Ihre Kunden und passend zu Ihrem Firmenbild, ohne Baukasten-Vorlage und ohne KI-Einheitstext.",
+        "Websites und Onlineshops, entworfen für Ihre Kunden und Ihr Firmenbild, mit eigenen Texten statt Baukasten-Vorlage.",
       intro:
-        "Viele Websites sehen gleich aus: dieselbe Vorlage, dieselben Floskeln, oft von einer KI geschrieben. Eine Website von Tracht Digital Solutions sieht nach Ihrem Betrieb aus. Am Anfang steht die Frage, *wer Ihre Kunden sind* und was sie suchen: Gestaltung, Texte und Funktionen folgen daraus. Ihre bestehende Seite wird auch übernommen; ersetzt wird nur, was im Weg steht.",
+        "Am Anfang steht die Frage, *wer Ihre Kunden sind* und was sie auf Ihrer Seite suchen. Daraus folgen Aufbau, Texte und Gestaltung, passend zu Ihrem Firmenbild. Eine bestehende Seite kann übernommen werden; ersetzt wird nur, was nicht funktioniert.",
       situationsTitle: "Typische Ausgangslagen",
       situations: [
         "Ihre Website sieht aus wie viele andere: Texte und Bilder wirken austauschbar.",
@@ -64,8 +64,8 @@ export const webPresence = {
       outcomesTitle: "Ergebnis",
       outcomes: [
         "Eine Website, die auf den ersten Blick zu Ihrem Betrieb gehört",
-        "Besucher verstehen sofort Ihr Angebot",
-        "Sie werden gefunden, bei Google und in KI-Antworten",
+        "Besucher sehen auf der Startseite, was Sie anbieten und wie sie Sie erreichen",
+        "Ihre Seite ist für Google und KI-Antworten technisch und inhaltlich vorbereitet",
       ],
       boundariesTitle: "Nicht enthalten",
       boundaries: [
@@ -85,7 +85,7 @@ export const webPresence = {
       referencesLabel: "Veröffentlicht nur mit Freigabe der Kunden.",
       referencesHeadline: "Einblicke aus der Praxis",
       references: [],
-      ctaTitle: "Eine Website, die nach dem eigenen Betrieb aussieht?",
+      ctaTitle: "Website anfragen",
       ctaText: "Im Erstgespräch geht es um Ihren Betrieb, Ihre Kunden und den sinnvollen Umfang.",
       ctaButton: "Erstgespräch vereinbaren",
     },
@@ -93,9 +93,9 @@ export const webPresence = {
       label: "All services",
       title: "Web Presence",
       summary:
-        "Made-to-measure websites and shops: built around your customers and true to your brand, without site-builder templates or generic AI copy.",
+        "Websites and online shops designed for your customers and your brand, with copy of their own instead of a site-builder template.",
       intro:
-        "Many websites look the same: the same template, the same phrases, often written by an AI. A website by Tracht Digital Solutions looks like your business. It starts with *who your customers are* and what they look for, design, copy and features follow from that. Your existing site can be taken over too; only what stands in the way is replaced.",
+        "It starts with *who your customers are* and what they look for on your site. Structure, copy and design follow from that, in line with your brand. An existing site can be taken over; only what does not work is replaced.",
       situationsTitle: "Typical situations",
       situations: [
         "Your website looks like many others, copy and images feel interchangeable.",
@@ -113,8 +113,8 @@ export const webPresence = {
       outcomesTitle: "Results",
       outcomes: [
         "A website that recognisably belongs to your business",
-        "Visitors understand your offer straight away",
-        "You are found, on Google and in AI answers",
+        "Visitors see on the home page what you offer and how to reach you",
+        "Your site is prepared for Google and AI answers, technically and in its content",
       ],
       boundariesTitle: "Not included",
       boundaries: [
@@ -134,7 +134,7 @@ export const webPresence = {
       referencesLabel: "Published only with the client's approval.",
       referencesHeadline: "Examples from practice",
       references: [],
-      ctaTitle: "A website that looks like the business?",
+      ctaTitle: "Ask about a website",
       ctaText: "The initial consultation covers your business, your customers and a sensible scope.",
       ctaButton: "Arrange an initial consultation",
     },

@@ -67,20 +67,20 @@ export type CredentialGroupId = "web" | "projects" | "operations" | "data";
  */
 export const CREDENTIAL_GROUPS = {
   web: {
-    de: { title: "Web & Sichtbarkeit", lead: "Damit die Seite gefunden wird." },
-    en: { title: "Web & visibility", lead: "So the site gets found." },
+    de: { title: "Web & Sichtbarkeit", lead: "Suchmaschinen, Inhalte und Sichtbarkeit in KI-Antworten." },
+    en: { title: "Web & visibility", lead: "Search engines, content and visibility in AI answers." },
   },
   projects: {
-    de: { title: "Projekte & Prozesse", lead: "Damit ein Vorhaben ankommt." },
-    en: { title: "Projects & processes", lead: "So a project lands." },
+    de: { title: "Projekte & Prozesse", lead: "Anforderungen aufnehmen, Vorhaben planen und steuern." },
+    en: { title: "Projects & processes", lead: "Gathering requirements, planning and steering projects." },
   },
   operations: {
-    de: { title: "Technik & Betrieb", lead: "Damit es danach läuft und sicher bleibt." },
-    en: { title: "Engineering & operations", lead: "So it keeps running, and stays safe." },
+    de: { title: "Technik & Betrieb", lead: "Server, Sicherheit, Versionsverwaltung und Cloud." },
+    en: { title: "Engineering & operations", lead: "Servers, security, version control and the cloud." },
   },
   data: {
-    de: { title: "Daten & KI", lead: "Damit Entscheidungen auf Zahlen stehen." },
-    en: { title: "Data & AI", lead: "So decisions stand on numbers." },
+    de: { title: "Daten & KI", lead: "Daten auswerten und KI im Arbeitsalltag einsetzen." },
+    en: { title: "Data & AI", lead: "Analysing data and using AI in day-to-day work." },
   },
 } as const satisfies Record<CredentialGroupId, Record<Lang, { title: string; lead: string }>>;
 

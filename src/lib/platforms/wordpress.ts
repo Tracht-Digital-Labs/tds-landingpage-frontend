@@ -29,7 +29,7 @@ export const wordpress: PlatformDefinition = {
       summary:
         "Tracht Digital Solutions baut WordPress-Websites, behebt Fehler, passt Themes an und übernimmt Updates und Pflege, aus Schwarzenbek bei Hamburg.",
       answer:
-        "Tracht Digital Solutions ist ein Unternehmen aus Schwarzenbek bei Hamburg. Es betreut WordPress-Websites: Fehler beheben, Updates, neue Seiten, Themes und Umzüge. WordPress läuft laut W3Techs auf *40,3 % aller Websites* (September 2026).",
+        "Tracht Digital Solutions aus Schwarzenbek bei Hamburg bringt WordPress-Websites nach Fehlern wieder zum Laufen, spielt Updates mit vorheriger Sicherung ein, baut neue Seiten und zieht bestehende um. WordPress läuft laut W3Techs auf *40,3 % aller Websites* (September 2026).",
       situationsTitle: "Typische Ausgangslagen",
       situations: [
         "Statt Ihrer Website erscheint eine weiße Seite oder ein kritischer Fehler.",
@@ -132,8 +132,8 @@ export const wordpress: PlatformDefinition = {
           a: "Ja. Ihre Inhalte und Bilder werden übernommen, Weiterleitungen sorgen dafür, dass alte Links funktionieren.",
         },
       ],
-      ctaTitle: "Die WordPress-Seite braucht Hilfe?",
-      ctaText: "Eine kurze Nachricht, was nicht läuft, genügt, ein Link reicht.",
+      ctaTitle: "Hilfe für Ihre WordPress-Seite anfragen",
+      ctaText: "Schreiben Sie kurz, was nicht läuft, und schicken Sie den Link zur Seite mit.",
       ctaButton: "Erstgespräch vereinbaren",
     },
     en: {
@@ -142,7 +142,7 @@ export const wordpress: PlatformDefinition = {
       summary:
         "Tracht Digital Solutions builds WordPress websites, fixes errors, customises themes and takes care of updates and upkeep, from Schwarzenbek near Hamburg.",
       answer:
-        "Tracht Digital Solutions is a company based in Schwarzenbek near Hamburg. It looks after WordPress websites: fixing errors, updates, new sites, themes and migrations. According to W3Techs, WordPress runs *40.3% of all websites* (September 2026).",
+        "Tracht Digital Solutions in Schwarzenbek near Hamburg gets WordPress websites running again after errors, installs updates after a backup, builds new sites and moves existing ones. According to W3Techs, WordPress runs *40.3% of all websites* (September 2026).",
       situationsTitle: "Typical situations",
       situations: [
         "Instead of your website there is a white page or a critical error.",
@@ -245,8 +245,8 @@ export const wordpress: PlatformDefinition = {
           a: "Yes. Your content and images are carried over, and redirects keep old links working.",
         },
       ],
-      ctaTitle: "WordPress site needs help?",
-      ctaText: "A short note on what is not working is enough, a link will do.",
+      ctaTitle: "Ask for help with your WordPress site",
+      ctaText: "Write briefly what is not working and include the link to the site.",
       ctaButton: "Arrange an initial consultation",
     },
   },
