@@ -29,7 +29,7 @@ export const strato: PlatformDefinition = {
       summary:
         "Homepage-Baukasten oder WordPress bei STRATO? Tracht Digital Solutions hilft bei Aufbau, Fehlern und Design und beim Umzug zu WordPress.",
       answer:
-        "Tracht Digital Solutions aus Schwarzenbek bei Hamburg hilft bei STRATO-Websites im Homepage-Baukasten und mit WordPress: beim Aufbau, bei Fehlern, bei der Gestaltung und *beim Umzug zu WordPress*.",
+        "Tracht Digital Solutions mit Sitz in Schwarzenbek bei Hamburg hilft bei STRATO-Websites im Homepage-Baukasten und mit WordPress: beim Aufbau, bei Fehlern, bei der Gestaltung und *beim Umzug zu WordPress*.",
       situationsTitle: "Typische Ausgangslagen",
       situations: [
         "Ihre Seite im Homepage-Baukasten ist online, sieht aber nach Standardvorlage aus.",

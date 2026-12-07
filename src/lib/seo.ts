@@ -67,8 +67,8 @@ export const siteConfig = {
     // No amount since 2026-11-11: the home page states no price (2026-11-02,
     // prices live in the shop), and a snippet must not promise what the page
     // it leads to does not show.
-    de: "Kundenportale, Verwaltungspanels und Digitalisierung für Unternehmen, dazu Websites und Onlineshops. Aus Schwarzenbek bei Hamburg.",
-    en: "Customer portals, admin panels and digitalization for businesses, plus websites and online shops. From Schwarzenbek near Hamburg.",
+    de: "Kundenportale, Verwaltungspanels und Digitalisierung für Unternehmen, dazu Websites und Onlineshops. Mit Sitz in Schwarzenbek bei Hamburg.",
+    en: "Customer portals, admin panels and digitalization for businesses, plus websites and online shops. Based in Schwarzenbek near Hamburg.",
   },
   /** Verified contact channel. Safe to publish in schema. */
   email: "kontakt@tracht-digital.de",

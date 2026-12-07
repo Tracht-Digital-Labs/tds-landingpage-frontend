@@ -115,8 +115,8 @@ const FAQ: Record<ServiceId, Record<Lang, ServiceFaqItem[]>> = {
         a: "Auftragsprogrammierung heißt, dass Software für einen bestimmten Zweck eines Betriebs entwickelt wird. Bei Tracht Digital Solutions sind das vor allem Tools und Automatisierungsskripte, die stumpfe Datenverarbeitung und wiederkehrende Klickarbeit übernehmen.",
       },
       {
-        q: "Welche Aufgaben eignen sich für ein Skript?",
-        a: "Aufgaben, die regelmäßig gleich ablaufen: Daten von einem Programm ins andere übertragen, Listen abgleichen, Berichte erstellen oder immer gleiche Schritte im Browser. Je öfter eine Aufgabe bei Ihnen anfällt, desto eher lohnt sich ein Skript.",
+        q: "Modernisiert Tracht Digital Solutions bestehende Excel-Tools?",
+        a: "Ja, das kam schon mehrfach vor. Gewachsene Excel-Dateien werden aufgeräumt, Formeln nachvollziehbar gemacht und wiederkehrende Schritte automatisiert. Auf Wunsch entsteht ein neues Excel-Tool. Reicht Excel nicht mehr, etwa bei großen Datenmengen, übernimmt ein Skript oder eine Datenbank die Verarbeitung.",
       },
       {
         q: "Was kostet ein individuelles Tool?",
@@ -129,8 +129,8 @@ const FAQ: Record<ServiceId, Record<Lang, ServiceFaqItem[]>> = {
         a: "Contract programming means software developed for a specific purpose of a business. At Tracht Digital Solutions that is mostly tools and automation scripts that take over dull data handling and repetitive clicking.",
       },
       {
-        q: "Which tasks suit a script?",
-        a: "Tasks that run the same way again and again: moving data from one program to another, matching lists, building reports or the same steps in a browser. The more often a task comes up for you, the sooner a script pays off.",
+        q: "Does Tracht Digital Solutions modernise existing Excel tools?",
+        a: "Yes, several times so far. Excel files that have grown over the years are tidied up, formulas made easy to follow and recurring steps automated. A new Excel tool can be built on request. Where Excel reaches its limits, for example with large amounts of data, a script or a database takes over the processing.",
       },
       {
         q: "What does a custom tool cost?",

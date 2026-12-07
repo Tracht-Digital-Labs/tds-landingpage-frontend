@@ -266,7 +266,7 @@ const content: Record<Lang, HomeContent> = {
       // Seit 2026-12-02 spricht die Seite ihre Kunden mit "Sie" an. Die H1
       // nennt die Leistung des Projekts vorn im Karussell (lib/heroExamples.ts).
       eyebrow: "Digitale Lösungen für kleine und mittlere Betriebe",
-      lead: "Tracht Digital Solutions aus Schwarzenbek bei Hamburg baut Ihre Website neu oder übernimmt die bestehende, behebt Fehler und hält sie nach dem Start aktuell.",
+      lead: "Tracht Digital Solutions mit Sitz in Schwarzenbek bei Hamburg baut Ihre Website neu oder übernimmt die bestehende, behebt Fehler und hält sie nach dem Start aktuell.",
       // Der Umbruch ist gewollt: Zeile eins benennt das Ziel, der Akzentteil
       // beginnt Zeile zwei. `text-wrap: balance` zöge das Akzentwort sonst
       // nach oben.

@@ -29,7 +29,7 @@ export const shopware: PlatformDefinition = {
       summary:
         "Tracht Digital Solutions richtet Shopware-6-Shops ein, behebt Fehler nach Updates und baut Themes, auch beim Umstieg von Shopware 5.",
       answer:
-        "Tracht Digital Solutions aus Schwarzenbek bei Hamburg richtet Shopware-6-Shops ein, behebt Fehler nach Updates und baut Themes auf Storefront. Shops auf Shopware 5 ziehen auf Version 6 um, denn für Version 5 gibt es *seit dem 31. Juli 2024 keine Sicherheitsupdates mehr*.",
+        "Tracht Digital Solutions mit Sitz in Schwarzenbek bei Hamburg richtet Shopware-6-Shops ein, behebt Fehler nach Updates und baut Themes auf Storefront. Shops auf Shopware 5 ziehen auf Version 6 um, denn für Version 5 gibt es *seit dem 31. Juli 2024 keine Sicherheitsupdates mehr*.",
       situationsTitle: "Typische Ausgangslagen",
       situations: [
         "Nach einem Update lädt die Storefront oder die Administration nicht mehr richtig.",

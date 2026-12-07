@@ -27,9 +27,9 @@ export const typo3: PlatformDefinition = {
       label: "Webauftritt",
       title: "TYPO3-Website updaten, reparieren und pflegen",
       summary:
-        "Tracht Digital Solutions bringt TYPO3-Websites auf eine unterstützte Version, behebt Fehler und übernimmt die Pflege, aus Schwarzenbek bei Hamburg.",
+        "Tracht Digital Solutions bringt TYPO3-Websites auf eine unterstützte Version, behebt Fehler und übernimmt die Pflege, mit Sitz in Schwarzenbek bei Hamburg.",
       answer:
-        "Tracht Digital Solutions aus Schwarzenbek bei Hamburg hebt TYPO3-Websites auf eine unterstützte Version, behebt Fehler und übernimmt Seiten, die eine Agentur nicht mehr betreut. Für TYPO3 v12 gibt es *seit dem 1. Mai 2026 keine Community-Updates mehr*.",
+        "Tracht Digital Solutions mit Sitz in Schwarzenbek bei Hamburg hebt TYPO3-Websites auf eine unterstützte Version, behebt Fehler und übernimmt Seiten, die eine Agentur nicht mehr betreut. Für TYPO3 v12 gibt es *seit dem 1. Mai 2026 keine Community-Updates mehr*.",
       situationsTitle: "Typische Ausgangslagen",
       situations: [
         "Ihre Seite läuft noch auf TYPO3 v12 oder älter.",
@@ -140,7 +140,7 @@ export const typo3: PlatformDefinition = {
       label: "Web presence",
       title: "Upgrading, fixing and maintaining TYPO3 websites",
       summary:
-        "Tracht Digital Solutions brings TYPO3 websites onto a supported version, fixes errors and takes over the upkeep, from Schwarzenbek near Hamburg.",
+        "Tracht Digital Solutions brings TYPO3 websites onto a supported version, fixes errors and takes over the upkeep, based in Schwarzenbek near Hamburg.",
       answer:
         "Tracht Digital Solutions in Schwarzenbek near Hamburg brings TYPO3 websites to a supported version, fixes errors and takes over sites an agency no longer looks after. TYPO3 v12 has had *no community updates since 1 May 2026*.",
       situationsTitle: "Typical situations",

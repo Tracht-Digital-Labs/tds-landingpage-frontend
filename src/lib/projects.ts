@@ -82,7 +82,7 @@ export const projectsCopy = {
       headline: "Projekte und",
       headlineAccent: "Referenzen.",
       answer:
-        "Tracht Digital Solutions aus Schwarzenbek bei Hamburg zeigt hier Kundenprojekte, eigene Projekte, Beispielseiten und Designstudien. Jede Kachel nennt ihre Herkunft.",
+        "Tracht Digital Solutions mit Sitz in Schwarzenbek bei Hamburg zeigt hier Kundenprojekte, eigene Projekte, Beispielseiten und Designstudien. Jede Kachel nennt ihre Herkunft.",
       jump: "Zu den Gruppen springen",
       ctaLead: "Ein eigenes Projekt besprechen",
       cta: "Erstgespräch vereinbaren",

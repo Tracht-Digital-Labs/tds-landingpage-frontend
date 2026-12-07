@@ -121,7 +121,7 @@ export function getFaqPageCopy(lang: "de" | "en") {
         // It is the first thing an answer engine reads after the headline, and
         // the first thing a reader needs in order to trust the rest.
         answer:
-          "Die Fragen auf dieser Seite beantwortet Tracht Digital Solutions aus Schwarzenbek bei Hamburg, tätig für Unternehmen in ganz Deutschland. Es geht um Websites und eigene Software, um Festpreise und Dauer, um den Umgang mit KI und um die Betreuung nach dem Start.",
+          "Die Fragen auf dieser Seite beantwortet Tracht Digital Solutions mit Sitz in Schwarzenbek bei Hamburg, tätig für Unternehmen in ganz Deutschland. Es geht um Websites und eigene Software, um Festpreise und Dauer, um den Umgang mit KI und um die Betreuung nach dem Start.",
         seoTitle: "Häufige Fragen zu Website, Preis und Ablauf | Tracht Digital",
         description:
           "Antworten zu Websites, eigener Software, Festpreisen, Dauer, KI und Betreuung, kurz beantwortet und ohne Fachsprache.",
@@ -141,7 +141,7 @@ export function getFaqPageCopy(lang: "de" | "en") {
         intro:
           "Takeovers, pricing and working together: the questions Tracht Digital Solutions is asked most often.",
         answer:
-          "The questions on this page are answered by Tracht Digital Solutions from Schwarzenbek near Hamburg, working with companies across Germany. They cover websites and custom software, fixed prices and timelines, the use of AI and support after launch.",
+          "The questions on this page are answered by Tracht Digital Solutions based in Schwarzenbek near Hamburg, working with companies across Germany. They cover websites and custom software, fixed prices and timelines, the use of AI and support after launch.",
         seoTitle: "Common Questions on Websites and Pricing | Tracht Digital",
         description:
           "Answers on websites, custom software, fixed prices, timelines, AI and ongoing support, answered briefly and without jargon.",
@@ -235,7 +235,7 @@ export function getFaqContent(lang: "de" | "en"): FaqContent {
           {
             // Added 2026-10-12 with the "Individuelle Lösungen" lead.
             q: "Bietet Tracht Digital Solutions Auftragsprogrammierung an?",
-            a: "Ja. Es entstehen Tools und Skripte für Arbeit, die Sie heute von Hand erledigen: Daten übertragen, Listen abgleichen, Berichte erstellen. Bei festem Umfang gilt ein Festpreis pro Etappe, und der Code gehört danach Ihnen.",
+            a: "Ja. Es entstehen Tools und Skripte für Arbeit, die Sie heute von Hand erledigen: Daten übertragen, Listen abgleichen, Berichte erstellen. Bestehende Excel-Tools werden modernisiert oder neu gebaut, und Daten werden ausgewertet. Bei festem Umfang gilt ein Festpreis pro Etappe, und der Code gehört danach Ihnen.",
             group: "takeover",
           },
           {
@@ -379,7 +379,7 @@ export function getFaqContent(lang: "de" | "en"): FaqContent {
           },
           {
             q: "Does Tracht Digital Solutions offer contract programming?",
-            a: "Yes. It builds tools and scripts for work you do by hand today: moving data, matching lists, building reports. A fixed scope gets a fixed price per stage, and the code belongs to you afterwards.",
+            a: "Yes. It builds tools and scripts for work you do by hand today: moving data, matching lists, building reports. Existing Excel tools are modernised or rebuilt, and data is analysed. A fixed scope gets a fixed price per stage, and the code belongs to you afterwards.",
             group: "takeover",
           },
           {
