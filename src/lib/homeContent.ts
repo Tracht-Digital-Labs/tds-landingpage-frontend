@@ -261,7 +261,7 @@ const content: Record<Lang, HomeContent> = {
       // Seit 2026-12-02 spricht die Seite ihre Kunden mit "Sie" an. Die H1
       // nennt die Leistung des Projekts vorn im Karussell (lib/heroExamples.ts).
       eyebrow: "Digitale Lösungen für kleine und mittlere Betriebe",
-      lead: "Tracht Digital Solutions aus Schwarzenbek bei Hamburg baut Ihr System neu oder übernimmt das bestehende und bleibt auch nach dem Start Ihr Ansprechpartner.",
+      lead: "Tracht Digital Solutions aus Schwarzenbek bei Hamburg baut Ihre Website neu oder übernimmt die bestehende, behebt Fehler und hält sie nach dem Start aktuell.",
       // Der Umbruch ist gewollt: Zeile eins benennt das Ziel, der Akzentteil
       // beginnt Zeile zwei. `text-wrap: balance` zöge das Akzentwort sonst
       // nach oben.
@@ -280,7 +280,7 @@ const content: Record<Lang, HomeContent> = {
       headlineAccent: "",
       lead: "*Ein Ansprechpartner* statt fünf Anbieter.",
       p1: "Tracht Digital Solutions baut auf dem auf, was schon da ist, statt alles neu zu machen.",
-      p2: "Ich bin Julian Tracht aus Schwarzenbek bei Hamburg und stehe hinter Tracht Digital Solutions. Sie haben bei mir einen festen Ansprechpartner, vom ersten Gespräch bis zur Betreuung nach dem Start, wo in Deutschland Ihr Betrieb auch sitzt.",
+      p2: "Ich bin Julian Tracht und führe Tracht Digital Solutions in Schwarzenbek bei Hamburg. Vom ersten Gespräch bis zur Wartung nach dem Start sprechen Sie mit mir, egal wo in Deutschland Ihr Betrieb sitzt.",
       portfolioLink: "Als Freelancer buchen: C#/.NET, TypeScript, Projektmanagement",
       motivation: {
         title: "Warum ich das mache",
@@ -378,7 +378,7 @@ const content: Record<Lang, HomeContent> = {
       items: [
         {
           label: "Ziel",
-          text: "Klären, wo es hakt, und ob und wie Tracht Digital helfen kann.",
+          text: "Klären, worum es geht und ob Tracht Digital Solutions es übernehmen kann.",
         },
         {
           label: "Vorbereitung",
@@ -386,7 +386,7 @@ const content: Record<Lang, HomeContent> = {
         },
         {
           label: "Ergebnis",
-          text: "Klarheit, was zuerst dran ist und was es ungefähr kostet.",
+          text: "Sie wissen, was zuerst zu tun ist und was es ungefähr kostet.",
         },
         {
           label: "Kosten",
@@ -420,7 +420,7 @@ const content: Record<Lang, HomeContent> = {
   en: {
     hero: {
       eyebrow: "Digital solutions for small and mid-sized businesses",
-      lead: "Tracht Digital Solutions, based in Schwarzenbek near Hamburg, builds your system from scratch or takes over the one you have, and stays your point of contact after the launch.",
+      lead: "Tracht Digital Solutions in Schwarzenbek near Hamburg builds your website from scratch or takes over the one you have, fixes errors and keeps it up to date after the launch.",
       headline: "Everything in one place.",
       headlineAccent: "A panel of",
       headlineSuffix: "its own.",
@@ -436,7 +436,7 @@ const content: Record<Lang, HomeContent> = {
       portfolioLink: "Book me as a freelancer: C#/.NET, TypeScript, project management",
       lead: "*One point of contact* instead of five suppliers.",
       p1: "Tracht Digital Solutions builds on what already exists instead of starting from scratch.",
-      p2: "I am Julian Tracht from Schwarzenbek near Hamburg, the person behind Tracht Digital Solutions. You have one steady point of contact with me, from the first conversation to support after the launch, wherever in Germany your business is.",
+      p2: "I am Julian Tracht and I run Tracht Digital Solutions in Schwarzenbek near Hamburg. From the first conversation to maintenance after the launch you talk to me, wherever in Germany your business is.",
       motivation: {
         title: "Why I do this",
         body: [
@@ -533,7 +533,7 @@ const content: Record<Lang, HomeContent> = {
       items: [
         {
           label: "Goal",
-          text: "Find out where things get stuck, and whether and how Tracht Digital can help.",
+          text: "Find out what the job is and whether Tracht Digital Solutions can take it on.",
         },
         {
           label: "Preparation",
@@ -541,7 +541,7 @@ const content: Record<Lang, HomeContent> = {
         },
         {
           label: "Outcome",
-          text: "Clarity on what comes first and roughly what it costs.",
+          text: "You know what to do first and roughly what it costs.",
         },
         {
           label: "Costs",

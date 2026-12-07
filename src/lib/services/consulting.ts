@@ -31,9 +31,9 @@ export const consulting = {
       label: "Alle Leistungen",
       title: "Beratung & Konzeption",
       summary:
-        "Beratung und Konzeption mit dem ganzen Fachwissen aus IT, Software und Web: was Ihr Betrieb digital braucht, was es kostet, womit es losgeht.",
+        "Was Ihr Betrieb digital braucht, was es kostet und womit Sie anfangen: geklärt, bevor Sie etwas kaufen oder bauen lassen.",
       intro:
-        "Bevor etwas gekauft oder gebaut wird, steht eine Frage: *Was wird gebraucht?* Die Beratung bringt das ganze Fachwissen aus IT, Software und Web ein und geht von Ihrem Betrieb aus, nicht vom Produkt. Am Ende wissen Sie, was sich lohnt, was es kostet und was zuerst kommt. Auch dann, wenn die Antwort lautet: noch nicht.",
+        "Bevor etwas gekauft oder gebaut wird, steht eine Frage: *Was wird gebraucht?* Die Beratung geht von Ihren Abläufen und Ihrer vorhandenen Technik aus, nicht von einem Produkt. Am Ende wissen Sie, was sich lohnt, was es kostet und was zuerst kommt. Manchmal lautet die Antwort: noch nicht.",
       situationsTitle: "Typische Ausgangslagen",
       situations: [
         "Sie haben viele Ideen, aber keine Reihenfolge.",
@@ -51,7 +51,7 @@ export const consulting = {
       outcomes: [
         "Sie wissen, womit Sie anfangen",
         "Sie kennen die Kosten, bevor Sie entscheiden",
-        "Sie vermeiden teure Fehlentscheidungen",
+        "Sie kaufen keine Software, die Sie nicht brauchen",
       ],
       boundariesTitle: "Nicht enthalten",
       boundaries: [
@@ -69,7 +69,7 @@ export const consulting = {
       referencesLabel: "Veröffentlicht nur mit Freigabe der Kunden.",
       referencesHeadline: "Einblicke aus der Praxis",
       references: [],
-      ctaTitle: "Erst Klarheit, dann Entscheidung?",
+      ctaTitle: "Beratung anfragen",
       ctaText: "Eine kurze Schilderung Ihrer Lage genügt. Im Erstgespräch klären wir, welche Frage zuerst dran ist.",
       ctaButton: "Erstgespräch vereinbaren",
     },
@@ -77,9 +77,9 @@ export const consulting = {
       label: "All services",
       title: "Consulting & Planning",
       summary:
-        "Consulting and planning with full expertise in IT, software and the web: what your business needs digitally, what it costs, where to start.",
+        "What your business needs digitally, what it costs and where to start: settled before you buy anything or have it built.",
       intro:
-        "Before anything is bought or built, there is one question: *what is needed?* The consulting brings full expertise in IT, software and the web and starts from your business, not the product. At the end you know what pays off, what it costs and what comes first. Including when the answer is: not yet.",
+        "Before anything is bought or built, there is one question: *what is needed?* The consulting starts from your workflows and the technology you already have, not from a product. At the end you know what pays off, what it costs and what comes first. Sometimes the answer is: not yet.",
       situationsTitle: "Typical situations",
       situations: [
         "You have plenty of ideas, but no order to them.",
@@ -97,7 +97,7 @@ export const consulting = {
       outcomes: [
         "You know where to start",
         "You know the costs before you decide",
-        "You avoid expensive wrong turns",
+        "You do not buy software you do not need",
       ],
       boundariesTitle: "Not included",
       boundaries: [
@@ -115,7 +115,7 @@ export const consulting = {
       referencesLabel: "Published only with the client's approval.",
       referencesHeadline: "Examples from practice",
       references: [],
-      ctaTitle: "Clarity before a decision?",
+      ctaTitle: "Ask for a consultation",
       ctaText: "A short description of your situation is enough. In the initial consultation we settle which question comes first.",
       ctaButton: "Arrange an initial consultation",
     },

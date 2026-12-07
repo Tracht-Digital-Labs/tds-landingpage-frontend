@@ -374,7 +374,9 @@ const showCookieNotice = !bare;
         mountConsentBanner({
           host,
           lang: document.documentElement.lang.startsWith("en") ? "en" : "de",
-          categories: ["analytics"],
+          // "functional" (Komfort): the splash remembers for 30 days that it
+          // was shown (tds-shared splashScript, 2026-12-07).
+          categories: ["functional", "analytics"],
           privacyUrl: "/legal/datenschutz",
           imprintUrl: "/legal/impressum",
         });

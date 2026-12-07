@@ -79,8 +79,8 @@ Scroll reveal stays `lib/reveal.ts` (`[data-reveal]`).
 ## First-load splash (tds-shared, 2026-12-02)
 
 `splashScript` from `@tracht-digital-labs/tds-shared/astro`, inline in `<head>` after `A11Y_BOOT_SCRIPT` (it reads the
-motion switch); not on `bare` pages. The same splash on every TDS frontend, once per tab session (a reload
-included), 1.2 s to 2 s; a layer on top, so `h1#hero-heading` stays the LCP element. Behaviour and tests live in
+motion switch); not on `bare` pages. The same splash on every TDS frontend: once per tab session (a reload never repeats it), or once per
+30 days with "Komfort" consent, which this site's banner offers since 2026-12-07; 1.4 s to 2.4 s; a layer on top, so `h1#hero-heading` stays the LCP element. Behaviour and tests live in
 tds-shared (`docs/agents/theme-motion-app.md`).
 
 - **Switches slide by hand** (2026-10-19, `lib/slideSwitch.ts`): the net/gross switches (price list and

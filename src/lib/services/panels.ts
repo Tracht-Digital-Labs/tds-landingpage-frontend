@@ -36,7 +36,7 @@ export const panels = {
       label: "Alle Leistungen",
       title: "Kundenportale & Verwaltungspanels",
       summary:
-        "Ein eigenes Panel, das Ihren Betrieb strukturiert: von Projektmanagement über Kunden und Aufträge bis zu Automatisierungen.",
+        "Projekte, Kunden, Aufträge und Unterlagen in einer Weboberfläche, mit Zugängen für Ihr Team und Ihre Kunden und automatischen Erinnerungen.",
       intro:
         "Laufen in Ihrem Betrieb Tabellen, Mails und Notizen nebeneinander? Ein Panel bringt *Struktur* hinein: Projekte, Aufgaben, Kunden und Unterlagen an einem Ort, wiederkehrende Schritte laufen automatisch. Ihr Team sieht, was zu tun ist, Ihre Kunden finden ihre Unterlagen selbst. Grundlage ist ein erprobtes System, das Tracht Digital Solutions selbst einsetzt, kein Neubau von null.",
       situationsTitle: "Typische Ausgangslagen",
@@ -74,7 +74,7 @@ export const panels = {
       referencesLabel: "Veröffentlicht nur mit Freigabe der Kunden.",
       referencesHeadline: "Einblicke aus der Praxis",
       references: [],
-      ctaTitle: "Zu viele Informationen an zu vielen Orten?",
+      ctaTitle: "Verwaltungspanel anfragen",
       ctaText: "Im Erstgespräch sehen Sie, wie ein Panel für Ihren Betrieb aussehen kann.",
       ctaButton: "Erstgespräch vereinbaren",
     },
@@ -82,7 +82,7 @@ export const panels = {
       label: "All services",
       title: "Customer Portals & Admin Panels",
       summary:
-        "A panel of your own that structures your business: from project management through customers and orders to automation.",
+        "Projects, customers, orders and documents in one web interface, with logins for your team and your customers and automatic reminders.",
       intro:
         "Does your business run spreadsheets, emails and notes side by side? A panel brings *structure*: projects, tasks, customers and documents in one place, recurring steps run automatically. Your team sees what needs doing, your customers find their documents themselves. It is built on a proven system that Tracht Digital Solutions runs itself, not from scratch.",
       situationsTitle: "Typical situations",
@@ -120,7 +120,7 @@ export const panels = {
       referencesLabel: "Published only with the client's approval.",
       referencesHeadline: "Examples from practice",
       references: [],
-      ctaTitle: "Too much information in too many places?",
+      ctaTitle: "Ask about an admin panel",
       ctaText: "In an initial consultation you see what a panel for your business can look like.",
       ctaButton: "Arrange an initial consultation",
     },
