@@ -59,7 +59,7 @@ const copy: Record<Lang, RegionCopy> = {
     headline: "IT und Websites für Betriebe",
     headlineAccent: "rund um Schwarzenbek",
     answer:
-      "Tracht Digital Solutions aus Schwarzenbek baut Websites, Kundenportale und digitale Abläufe für Betriebe im Kreis Herzogtum Lauenburg, in Hamburg-Ost und im Raum Lüneburg. Termine finden auf Wunsch bei Ihnen vor Ort statt, alles Weitere per Telefon und Video.",
+      "Tracht Digital Solutions mit Sitz in Schwarzenbek baut Websites, Kundenportale und digitale Abläufe für Betriebe im Kreis Herzogtum Lauenburg, in Hamburg-Ost und im Raum Lüneburg. Termine finden auf Wunsch bei Ihnen vor Ort statt, alles Weitere per Telefon und Video.",
     placesTitle: "Wo Termine vor Ort stattfinden",
     placesText:
       "Rund um Schwarzenbek, im Kreis Herzogtum Lauenburg, in Hamburg-Ost und im Raum Lüneburg, unter anderem in:",
@@ -95,7 +95,7 @@ const copy: Record<Lang, RegionCopy> = {
     headline: "IT and websites for businesses",
     headlineAccent: "around Schwarzenbek",
     answer:
-      "Tracht Digital Solutions from Schwarzenbek builds websites, customer portals and digital workflows for businesses in Kreis Herzogtum Lauenburg, east Hamburg and the Lüneburg area. Meetings take place at your premises if you like, everything else by phone and video.",
+      "Tracht Digital Solutions based in Schwarzenbek builds websites, customer portals and digital workflows for businesses in Kreis Herzogtum Lauenburg, east Hamburg and the Lüneburg area. Meetings take place at your premises if you like, everything else by phone and video.",
     placesTitle: "Where meetings take place on site",
     placesText:
       "Around Schwarzenbek, in Kreis Herzogtum Lauenburg, east Hamburg and the Lüneburg area, among others in:",

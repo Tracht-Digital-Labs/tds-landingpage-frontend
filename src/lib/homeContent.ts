@@ -67,7 +67,12 @@ export interface WhyMeContent {
   lead: string;
   p1: string;
   p2: string;
+  /** One line above the two freelance buttons: what Julian takes on as a freelancer. */
+  portfolioNote: string;
+  /** Secondary button: the freelance profile (freelance.tracht-digital.de). */
   portfolioLink: string;
+  /** Primary button: the freelance contact page. */
+  portfolioContact: string;
   /**
    * Why this work, in the first person. The one thing on the page that can
    * only come from Julian — which is why it replaced the claim tiles rather
@@ -261,7 +266,7 @@ const content: Record<Lang, HomeContent> = {
       // Seit 2026-12-02 spricht die Seite ihre Kunden mit "Sie" an. Die H1
       // nennt die Leistung des Projekts vorn im Karussell (lib/heroExamples.ts).
       eyebrow: "Digitale Lösungen für kleine und mittlere Betriebe",
-      lead: "Tracht Digital Solutions aus Schwarzenbek bei Hamburg baut Ihre Website neu oder übernimmt die bestehende, behebt Fehler und hält sie nach dem Start aktuell.",
+      lead: "Tracht Digital Solutions mit Sitz in Schwarzenbek bei Hamburg baut Ihre Website neu oder übernimmt die bestehende, behebt Fehler und hält sie nach dem Start aktuell.",
       // Der Umbruch ist gewollt: Zeile eins benennt das Ziel, der Akzentteil
       // beginnt Zeile zwei. `text-wrap: balance` zöge das Akzentwort sonst
       // nach oben.
@@ -281,7 +286,9 @@ const content: Record<Lang, HomeContent> = {
       lead: "*Ein Ansprechpartner* statt fünf Anbieter.",
       p1: "Tracht Digital Solutions baut auf dem auf, was schon da ist, statt alles neu zu machen.",
       p2: "Ich bin Julian Tracht und führe Tracht Digital Solutions in Schwarzenbek bei Hamburg. Vom ersten Gespräch bis zur Wartung nach dem Start sprechen Sie mit mir, egal wo in Deutschland Ihr Betrieb sitzt.",
-      portfolioLink: "Als Freelancer buchen: C#/.NET, TypeScript, Projektmanagement",
+      portfolioNote: "Ich arbeite auch als Freelancer in Projekten: C#/.NET, TypeScript und Projektmanagement.",
+      portfolioLink: "Freelancer-Profil ansehen",
+      portfolioContact: "Als Freelancer anfragen",
       motivation: {
         title: "Warum ich das mache",
         body: [
@@ -433,7 +440,9 @@ const content: Record<Lang, HomeContent> = {
     whyMe: {
       headline: "About Julian Tracht",
       headlineAccent: "",
-      portfolioLink: "Book me as a freelancer: C#/.NET, TypeScript, project management",
+      portfolioNote: "I also work as a freelancer on projects: C#/.NET, TypeScript and project management.",
+      portfolioLink: "View freelance profile",
+      portfolioContact: "Hire me as a freelancer",
       lead: "*One point of contact* instead of five suppliers.",
       p1: "Tracht Digital Solutions builds on what already exists instead of starting from scratch.",
       p2: "I am Julian Tracht and I run Tracht Digital Solutions in Schwarzenbek near Hamburg. From the first conversation to maintenance after the launch you talk to me, wherever in Germany your business is.",

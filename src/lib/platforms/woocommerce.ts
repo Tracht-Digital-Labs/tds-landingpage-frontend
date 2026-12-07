@@ -27,9 +27,9 @@ export const woocommerce: PlatformDefinition = {
       label: "Webauftritt",
       title: "WooCommerce-Shop erstellen, reparieren und anpassen",
       summary:
-        "Tracht Digital Solutions baut WooCommerce-Shops, behebt Fehler und passt Themes update-sicher an, aus Schwarzenbek bei Hamburg.",
+        "Tracht Digital Solutions baut WooCommerce-Shops, behebt Fehler und passt Themes update-sicher an, mit Sitz in Schwarzenbek bei Hamburg.",
       answer:
-        "Tracht Digital Solutions aus Schwarzenbek bei Hamburg sucht Fehler in WooCommerce-Shops an der Ursache, richtet neue Shops für den deutschen Markt ein und legt Änderungen am Design in ein Child-Theme, damit sie *das nächste Update überstehen*.",
+        "Tracht Digital Solutions mit Sitz in Schwarzenbek bei Hamburg sucht Fehler in WooCommerce-Shops an der Ursache, richtet neue Shops für den deutschen Markt ein und legt Änderungen am Design in ein Child-Theme, damit sie *das nächste Update überstehen*.",
       situationsTitle: "Typische Ausgangslagen",
       situations: [
         "Nach einem Update zeigt Ihr Shop eine weiße Seite oder einen kritischen Fehler.",
@@ -119,7 +119,7 @@ export const woocommerce: PlatformDefinition = {
       label: "Web presence",
       title: "Building, fixing and customising WooCommerce shops",
       summary:
-        "Tracht Digital Solutions builds WooCommerce shops, fixes errors and customises themes in an update-safe way, from Schwarzenbek near Hamburg.",
+        "Tracht Digital Solutions builds WooCommerce shops, fixes errors and customises themes in an update-safe way, based in Schwarzenbek near Hamburg.",
       answer:
         "Tracht Digital Solutions in Schwarzenbek near Hamburg traces errors in WooCommerce shops to their cause, sets up new shops for the German market and keeps design changes in a child theme, so they *survive the next update*.",
       situationsTitle: "Typical situations",

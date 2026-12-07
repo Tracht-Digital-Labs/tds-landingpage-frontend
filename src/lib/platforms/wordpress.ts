@@ -27,9 +27,9 @@ export const wordpress: PlatformDefinition = {
       label: "Webauftritt",
       title: "WordPress-Website erstellen, reparieren und pflegen",
       summary:
-        "Tracht Digital Solutions baut WordPress-Websites, behebt Fehler, passt Themes an und übernimmt Updates und Pflege, aus Schwarzenbek bei Hamburg.",
+        "Tracht Digital Solutions baut WordPress-Websites, behebt Fehler, passt Themes an und übernimmt Updates und Pflege, mit Sitz in Schwarzenbek bei Hamburg.",
       answer:
-        "Tracht Digital Solutions aus Schwarzenbek bei Hamburg bringt WordPress-Websites nach Fehlern wieder zum Laufen, spielt Updates mit vorheriger Sicherung ein, baut neue Seiten und zieht bestehende um. WordPress läuft laut W3Techs auf *40,3 % aller Websites* (September 2026).",
+        "Tracht Digital Solutions mit Sitz in Schwarzenbek bei Hamburg bringt WordPress-Websites nach Fehlern wieder zum Laufen, spielt Updates mit vorheriger Sicherung ein, baut neue Seiten und zieht bestehende um. WordPress läuft laut W3Techs auf *40,3 % aller Websites* (September 2026).",
       situationsTitle: "Typische Ausgangslagen",
       situations: [
         "Statt Ihrer Website erscheint eine weiße Seite oder ein kritischer Fehler.",
@@ -140,7 +140,7 @@ export const wordpress: PlatformDefinition = {
       label: "Web presence",
       title: "Building, fixing and maintaining WordPress websites",
       summary:
-        "Tracht Digital Solutions builds WordPress websites, fixes errors, customises themes and takes care of updates and upkeep, from Schwarzenbek near Hamburg.",
+        "Tracht Digital Solutions builds WordPress websites, fixes errors, customises themes and takes care of updates and upkeep, based in Schwarzenbek near Hamburg.",
       answer:
         "Tracht Digital Solutions in Schwarzenbek near Hamburg gets WordPress websites running again after errors, installs updates after a backup, builds new sites and moves existing ones. According to W3Techs, WordPress runs *40.3% of all websites* (September 2026).",
       situationsTitle: "Typical situations",

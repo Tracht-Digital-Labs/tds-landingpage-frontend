@@ -111,7 +111,7 @@ export function renderLlmsTxt(input: LlmsInput): string {
   out("> Julian Tracht baut Betrieben ein eigenes Panel für Aufträge, Kunden und");
   out("> Termine, vereinfacht Abläufe und betreut Websites und Shops, auch mit");
   out("> WordPress, WooCommerce, Shopware 6, TYPO3 und STRATO. Ein fester");
-  out("> Ansprechpartner aus Schwarzenbek bei Hamburg, für Unternehmen in ganz");
+  out("> Ansprechpartner mit Sitz in Schwarzenbek bei Hamburg, für Unternehmen in ganz");
   out("> Deutschland.");
   out();
 

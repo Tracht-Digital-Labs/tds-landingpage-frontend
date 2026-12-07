@@ -135,15 +135,32 @@ const credentialsUi =
           </a>
         </div>
 
-        <a
-          class="about-portfolio lp-ink"
-          href={`${siteConfig.freelanceUrl}${lang === "en" ? "/en/focus/" : "/schwerpunkte/"}`}
-          data-cta
-          data-track="freelance-about"
-        >
-          {about.portfolioLink}
-          <span aria-hidden="true"><Arrow dir="up-right" /></span>
-        </a>
+        {/* Freelance (2026-12-07): asking and looking are two different
+            intents, so each gets its own button instead of one label that
+            promised booking and led to the profile. */}
+        <div class="about-freelance">
+          <p class="about-freelance__note">{about.portfolioNote}</p>
+          <div class="about-freelance__actions">
+            <a
+              class="about-portfolio lp-ink"
+              href={`${siteConfig.freelanceUrl}${lang === "en" ? "/en/contact/" : "/kontakt/"}`}
+              data-cta
+              data-track="freelance-about-contact"
+            >
+              {about.portfolioContact}
+              <span aria-hidden="true"><Arrow dir="up-right" /></span>
+            </a>
+            <a
+              class="about-portfolio about-portfolio--secondary lp-ink"
+              href={`${siteConfig.freelanceUrl}${lang === "en" ? "/en/" : "/"}`}
+              data-cta
+              data-track="freelance-about"
+            >
+              {about.portfolioLink}
+              <span aria-hidden="true"><Arrow dir="up-right" /></span>
+            </a>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -358,7 +375,6 @@ const credentialsUi =
     align-items: center;
     gap: 0.4rem;
     min-height: 2.75rem;
-    margin-top: 2rem;
     padding: 0.625rem 1.25rem;
     border-radius: 100px;
     background: var(--lp-fill);
@@ -376,6 +392,30 @@ const credentialsUi =
     outline: 2px solid var(--color-accent);
     outline-offset: 3px;
   }
+  /* The profile is the second choice: card fill, ink type, same shape. */
+  .about-portfolio--secondary {
+    --lp-fill: var(--color-card);
+    color: var(--color-black);
+  }
+  .about-portfolio--secondary:hover {
+    --lp-fill: color-mix(in srgb, var(--color-primary) 10%, var(--color-card));
+    color: var(--color-primary);
+  }
+
+  .about-freelance {
+    margin-top: 2rem;
+  }
+  .about-freelance__note {
+    max-width: 34rem;
+    margin: 0 0 0.875rem;
+    font-size: 0.9375rem;
+    color: var(--color-muted);
+  }
+  .about-freelance__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
 
   /* A phone centres the text; the lists keep their own left edge. */
   @media (max-width: 47.99rem) {
@@ -384,8 +424,12 @@ const credentialsUi =
     }
     .about-intro,
     .about-facts,
-    .credentials-teaser {
+    .credentials-teaser,
+    .about-freelance__note {
       margin-inline: auto;
+    }
+    .about-freelance__actions {
+      justify-content: center;
     }
     .about-fact,
     .credentials-teaser__list {

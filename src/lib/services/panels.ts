@@ -16,8 +16,8 @@ export const panels = {
     en: "Customer Portal & Admin Panel Development | Tracht Digital",
   },
   seoDescription: {
-    de: "Kundenportal und Verwaltungspanel erstellen lassen: Aufträge, Kunden und Termine in einem System. Tracht Digital Solutions aus Schwarzenbek bei Hamburg.",
-    en: "Customer portal and admin panel development: orders, customers and appointments in one system. Tracht Digital Solutions from Schwarzenbek near Hamburg.",
+    de: "Kundenportal und Verwaltungspanel erstellen lassen: Aufträge, Kunden und Termine in einem System. Tracht Digital Solutions mit Sitz in Schwarzenbek bei Hamburg.",
+    en: "Customer portal and admin panel development: orders, customers and appointments in one system. Tracht Digital Solutions based in Schwarzenbek near Hamburg.",
   },
   // 2026-10-12: the point is structure — from project management to
   // automation, in one system the business runs on.
