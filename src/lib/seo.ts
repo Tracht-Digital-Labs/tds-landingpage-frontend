@@ -61,14 +61,14 @@ export const siteConfig = {
    * those.
    */
   description: {
-    // Since 2026-10-06: the own panel and digitalization first, the web
-    // presence after them — the same order as the services.
+    // Since 2026-12-08: the website first, like the hero and the services
+    // row, and the reader named (KMU); one fixed contact is the promise.
     //
     // No amount since 2026-11-11: the home page states no price (2026-11-02,
     // prices live in the shop), and a snippet must not promise what the page
     // it leads to does not show.
-    de: "Kundenportale, Verwaltungspanels und Digitalisierung für Unternehmen, dazu Websites und Onlineshops. Mit Sitz in Schwarzenbek bei Hamburg.",
-    en: "Customer portals, admin panels and digitalization for businesses, plus websites and online shops. Based in Schwarzenbek near Hamburg.",
+    de: "Webdesign, Website-Betreuung und Digitalisierung für Unternehmen und KMU. Ein fester Ansprechpartner mit Sitz in Schwarzenbek bei Hamburg.",
+    en: "Web design, website care and digitalization for small and mid-sized businesses. One fixed contact, based in Schwarzenbek near Hamburg.",
   },
   /** Verified contact channel. Safe to publish in schema. */
   email: "kontakt@tracht-digital.de",
@@ -109,7 +109,7 @@ export const siteConfig = {
    * 21493 Schwarzenbek) — completes the LocalBusiness signal in schema. */
   geo: { latitude: 53.504, longitude: 10.48 },
   /** Service-area for ProfessionalService schema. */
-  areaServed: ["Hamburg", "Schwarzenbek", "Norddeutschland", "Deutschland"],
+  areaServed: ["Schwarzenbek", "Kreis Herzogtum Lauenburg", "Hamburg", "Lüneburg", "Norddeutschland", "Deutschland"],
   /**
    * Topics for schema `knowsAbout` — the keyword set the site targets, in the
    * words people search with. Every system named here has a page of its own

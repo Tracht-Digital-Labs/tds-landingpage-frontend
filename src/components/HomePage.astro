@@ -79,13 +79,14 @@ const shownFaq = homeFaqItems(faq);
 // The search term first, then the brand. At most 60 characters; the local
 // qualifier lives in the description, the schema's address and the footer.
 //
-// Since 2026-10-12 the title follows the hero and the service order: the own
-// portal first, digitalization second, websites third. "Digitalisierung" is
-// the Germany-wide keyword target named in the root CLAUDE.md, and
-// `seo.test.ts` holds the full phrase in the description.
+// Since 2026-12-08 the title follows the hero and the services row, which
+// lead with the website: "Webdesign" is what a small business searches for,
+// "KMU" names who the site is for, and "Digitalisierung" stays the
+// Germany-wide target (`seo.test.ts` holds the full phrase in the
+// description). The brand closes it, so a search for "Tracht" finds it.
 const titles = {
-  de: "Kundenportale, Digitalisierung, Websites | Tracht Digital",
-  en: "Customer portals, digitalization, websites | Tracht Digital",
+  de: "Webdesign & Digitalisierung für KMU | Tracht Digital",
+  en: "Web design & digitalization for SMEs | Tracht Digital",
 };
 
 // The home page carries the canonical entity graph — Organization, Person and
