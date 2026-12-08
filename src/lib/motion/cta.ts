@@ -3,7 +3,7 @@
  * the hero's "Erstgespräch vereinbaren", the floating button, the one under
  * the prices and the one closing a service page.
  *
- * - **Magnetic:** under a fine pointer the button leans up to 14 px toward the
+ * - **Magnetic:** under a fine pointer the button leans up to 6 px toward the
  *   cursor and bounces back when it leaves. Never on touch — a finger has no
  *   position to lean toward before it lands.
  * - **Press:** a short squeeze to 0.96 on pointer AND keyboard activation,
@@ -16,10 +16,10 @@
  */
 type Dom = typeof import("@tracht-digital-labs/tds-shared/motion/dom");
 
-/** How far the button follows the pointer, in px at its edge (2026-09-22: 6 → 14, "deutlicher"). */
-const PULL = 14;
-/** The way back: a spring that overshoots, so the button visibly bounces home. */
-const RETURN = { type: "spring", bounce: 0.55, visualDuration: 0.5 } as const;
+/** How far the button follows the pointer, in px at its edge (2026-12-08: 14 → 6, calmer). */
+const PULL = 6;
+/** The way back: a short spring with a slight overshoot, no wobble (2026-12-08). */
+const RETURN = { type: "spring", bounce: 0.2, visualDuration: 0.3 } as const;
 
 export function mountCta({ animate, hover, press, inView, pointerSpring, hasFinePointer }: Dom): void {
   const buttons = Array.from(document.querySelectorAll<HTMLElement>("[data-cta]"));

@@ -171,6 +171,31 @@ const catalogueHref = shopServicesHref(lang);
     width: 3.25rem;
     height: 3.25rem;
   }
+  /* The needle turns a little further with every step (2026-12-08), on the
+     `data-step` the finder writes onto its root (the server renders "1"). Back
+     turns it back; starting over returns it to rest. Wholly `:global`: Astro
+     compiles a `:global()` nested inside `:has()` into a rule the browser
+     drops. */
+  .assistant__head > :global(.assistant__icon .compass__needle) {
+    transition: rotate 600ms var(--lp-ease-bounce, var(--tds-ease-out));
+  }
+  :global(.assistant:has(.finder[data-step="2"]) .assistant__icon .compass__needle) {
+    rotate: 45deg;
+  }
+  :global(.assistant:has(.finder[data-step="3"]) .assistant__icon .compass__needle) {
+    rotate: 90deg;
+  }
+  :global(.assistant:has(.finder[data-step="result"]) .assistant__icon .compass__needle) {
+    rotate: 135deg;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .assistant__head > :global(.assistant__icon .compass__needle) {
+      transition: none;
+    }
+  }
+  :global(html[data-a11y-motion]) .assistant__head > :global(.assistant__icon .compass__needle) {
+    transition: none;
+  }
   .assistant__head > div {
     flex: 1;
     min-width: 0;
