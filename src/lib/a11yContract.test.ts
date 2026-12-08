@@ -93,6 +93,22 @@ describe("the page frame", () => {
     expect(template(layout)).not.toMatch(/>\s*Skip to content\s*</);
   });
 
+  it("gives the error pages the main landmark the skip link points at", () => {
+    expect(template(read("src/components/ErrorView.astro"))).toMatch(/<main\s+id="main"/);
+  });
+
+  it("says so wherever a link opens a new tab (WCAG 3.2.5)", () => {
+    // Every anchor with a literal or conditional `_blank` must carry the
+    // spoken hint: `newTab` / `openInNewTab` copy, or the carousel's `ui.open`.
+    const offenders: string[] = [];
+    for (const file of filesUnder("src", /\.astro$/)) {
+      for (const [anchor] of code(read(file)).matchAll(/<a\b[^>]*_blank[\s\S]*?<\/a>/g)) {
+        if (!/newTab|openInNewTab|ui\.open\b/.test(anchor)) offenders.push(file);
+      }
+    }
+    expect(offenders).toEqual([]);
+  });
+
   it("puts the floating call to action in a labelled landmark", () => {
     // axe `region`: it floated outside every landmark.
     const cta = template(read("src/components/FloatingCta.astro"));

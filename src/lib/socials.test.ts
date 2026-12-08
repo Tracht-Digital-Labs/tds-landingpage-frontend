@@ -48,9 +48,9 @@ describe("social links", () => {
     expect(whatsappHref("+49 178 8224022")).toBe("https://wa.me/491788224022");
   });
 
-  it("name every icon-only link and open it safely", () => {
+  it("name every icon-only link, say it opens a new tab and open it safely", () => {
     const markup = src("components/ui/SocialLinks.astro");
-    expect(markup).toContain("aria-label={link.label}");
+    expect(markup).toContain("aria-label={`${link.label} (${newTab})`}");
     expect(markup).toContain('rel="noopener noreferrer"');
     expect(markup).toContain('aria-hidden="true"');
   });

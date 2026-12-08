@@ -9,6 +9,7 @@
  * `data-copied` pulse (tds-shared 0.66).
  */
 import { resolveLang } from "~/lib/i18n";
+import { cardActionUi } from "~/lib/cardActions";
 import { siteConfig } from "~/lib/seo";
 import { canonicalUrl, shareTargets } from "~/lib/share";
 
@@ -19,6 +20,7 @@ interface Props {
 const lang = resolveLang(Astro.currentLocale);
 const url = canonicalUrl(Astro.url.pathname, Astro.site?.origin ?? siteConfig.url);
 const targets = shareTargets(url, lang);
+const { newTab } = cardActionUi[lang];
 const ui =
   lang === "de"
     ? { label: "Seite teilen", via: "Teilen über", native: "Teilen", copy: "Link kopieren", copied: "Link kopiert" }
@@ -39,6 +41,7 @@ const ui =
           >
             <span class="sr-only">{ui.via} </span>
             {target.label}
+            {target.id !== "email" && <span class="sr-only"> ({newTab})</span>}
           </a>
         </li>
       ))

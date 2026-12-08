@@ -100,6 +100,8 @@ Every rule was broken on the live site once, silently:
   `max-height: 30rem` (400 % zoom, landscape phones).
 - A link inside a card whose bar CTA stretches over it needs `position: relative; z-index: 1`.
 - The language switch is one link, only when the twin exists.
+- **A link that opens a new tab says so** (WCAG 3.2.5): `cardActionUi[lang].newTab` as `sr-only` text or inside the
+  `aria-label`. Links in legal texts open in the same tab. The 404/500 view is the page's `<main id="main">`.
 - Touch targets ≥ 44 px on `pointer: coarse` (footer links, card bars, breadcrumb, language link, trust links);
   process steps are not focus stops; the contact form ties each error to its field and never renders fields
   invisible before hydration.
