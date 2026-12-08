@@ -239,6 +239,12 @@ const ui =
   .hero-carousel__card[data-depth="1"][data-side="left"] {
     opacity: 0.3;
   }
+  /* The host label stays on the front card only: on a card faded to 0.3 it
+     was white text at 2:1 over the screenshot (WCAG 1.4.3), and a faded
+     neighbour needs no label to be recognised as the next slide. */
+  .hero-carousel__card:not([data-depth="0"]) .hero-carousel__origin {
+    visibility: hidden;
+  }
   .hero-carousel__card[data-depth="2"] {
     z-index: 2;
     opacity: 0.18;
