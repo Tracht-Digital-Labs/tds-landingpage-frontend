@@ -129,19 +129,6 @@ export const designStudies: readonly DesignStudy[] = [
     ],
   },
   {
-    id: "mkb-beratung",
-    kind: "website",
-    title: "MKB · Psychosoziale Beratung",
-    sector: { de: "Gesundheit · Beratung", en: "Health · counselling" },
-    description: {
-      de: "Eine ruhige Seite für eine Beratungspraxis. Der Ablauf in fünf Schritten, die Qualifikationen, die häufigen Fragen.",
-      en: "A quiet page for a counselling practice. The process in five steps, the qualifications, the common questions.",
-    },
-    views: [
-      { id: "home", label: VIEW_LABELS.home, src: studyImageSrc("mkb-beratung"), width: 724, height: 2172 },
-    ],
-  },
-  {
     id: "serverspace24",
     kind: "website",
     title: "ServerSpace24",

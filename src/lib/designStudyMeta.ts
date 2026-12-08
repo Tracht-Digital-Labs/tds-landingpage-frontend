@@ -34,7 +34,6 @@ export const STUDY_SOURCES: Record<string, string> = {
   "Kinderarztpraxis_Sonnengarten_mobil.png": "kinderarztpraxis-sonnengarten-mobil",
   "Mira_Markt.png": "mira-markt",
   "prisma_coat.png": "prisma-coat",
-  "MKB.png": "mkb-beratung",
   "serverspace24.png": "serverspace24",
   "serverspace24_produktberater.png": "serverspace24-produktberater",
   "jurisblick.png": "jurisblick",
