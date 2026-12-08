@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T15:20:34.329Z",
+  "generatedAt": "2026-12-08T15:30:47.278Z",
   "demos": {
     "demo1": {
       "status": "ok",
@@ -10,7 +10,7 @@
       "preview": "/demos/demo1.webp",
       "previewWidth": 1440,
       "previewHeight": 900,
-      "checkedAt": "2026-12-07T15:20:09.089Z"
+      "checkedAt": "2026-12-08T15:30:21.332Z"
     },
     "demo2": {
       "status": "ok",
@@ -28,7 +28,7 @@
       "preview": "/demos/demo2.webp",
       "previewWidth": 1440,
       "previewHeight": 900,
-      "checkedAt": "2026-12-07T15:20:10.032Z"
+      "checkedAt": "2026-12-08T15:30:22.305Z"
     },
     "demo3": {
       "status": "ok",
@@ -39,7 +39,7 @@
       "preview": "/demos/demo3.webp",
       "previewWidth": 1440,
       "previewHeight": 900,
-      "checkedAt": "2026-12-07T15:20:11.145Z"
+      "checkedAt": "2026-12-08T15:30:23.469Z"
     },
     "demo4": {
       "status": "ok",
@@ -50,7 +50,7 @@
       "preview": "/demos/demo4.webp",
       "previewWidth": 1440,
       "previewHeight": 900,
-      "checkedAt": "2026-12-07T15:20:12.065Z"
+      "checkedAt": "2026-12-08T15:30:24.683Z"
     },
     "demo5": {
       "status": "tls-invalid",
@@ -61,7 +61,7 @@
       "preview": null,
       "previewWidth": null,
       "previewHeight": null,
-      "checkedAt": "2026-12-07T15:20:12.535Z"
+      "checkedAt": "2026-12-08T15:30:25.483Z"
     },
     "shop": {
       "status": "ok",
@@ -79,7 +79,7 @@
       "preview": "/demos/shop.webp",
       "previewWidth": 1440,
       "previewHeight": 900,
-      "checkedAt": "2026-12-07T15:20:16.397Z"
+      "checkedAt": "2026-12-08T15:30:29.811Z"
     }
   }
 }
