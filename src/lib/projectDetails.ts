@@ -28,7 +28,6 @@ export const FREELANCE_PROJECT_IDS: Readonly<Record<string, string>> = {
   "study:kinderarztpraxis-sonnengarten": "kinderarztpraxis-sonnengarten",
   "study:mira-markt": "mira-markt",
   "study:prisma-coat": "prisma-coat",
-  "study:mkb-beratung": "mkb-beratung",
   "study:serverspace24": "serverspace24",
   "study:jurisblick": "jurisblick",
 };
