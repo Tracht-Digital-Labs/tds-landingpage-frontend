@@ -1,9 +1,10 @@
 ---
 /**
- * The way into the Leistungsassistent: the last tile in the row of services,
- * with the same measurements and the same arrow. Its styles are the row's
- * (`sections/Services.astro`); only the compass field is its own. The compass
- * itself is `ui/CompassDial.astro`, shared with the dialog head.
+ * The way into the Leistungsassistent: the last place in the row of services.
+ * Not a card like its neighbours (2026-12-08): the compass stands on its own on
+ * the page ground (`ui/CompassDial.astro`, shared with the dialog head), its
+ * name underneath. From `md` it takes a tile's height, so the words line up
+ * with the tiles' words; on a phone the compass sits beside them.
  *
  * It ships `hidden` and `ServiceAssistant.astro` reveals it once the dialog
  * can open — a button that cannot open anything is never shown (the rule in
@@ -22,21 +23,29 @@ const { lang } = Astro.props;
 const copy = FINDER_SECTION[lang];
 ---
 
-<button type="button" data-assistant-open hidden class="product-tile__link assistant-tile">
-  <span class="product-tile__media assistant-tile__media" aria-hidden="true">
-    <CompassDial class="assistant-tile__compass" />
-  </span>
-  <span class="product-tile__body">
-    <span class="product-tile__go" aria-hidden="true"><Arrow dir="right" /></span>
-    <span class="product-tile__kind">{copy.tileKind}</span>
-    <span class="product-tile__title">{copy.tileTitle}</span>
+<button type="button" data-assistant-open hidden class="assistant-tile lp-ink">
+  <CompassDial class="assistant-tile__compass" />
+  <span class="assistant-tile__words">
+    <span class="assistant-tile__kind">{copy.tileKind}</span>
+    <span class="assistant-tile__title">
+      {copy.tileTitle}
+      <span class="assistant-tile__go" aria-hidden="true"><Arrow dir="right" /></span>
+    </span>
   </span>
 </button>
 
 <style>
   .assistant-tile {
+    display: grid;
+    grid-template-columns: minmax(5.5rem, 34%) 1fr;
+    align-items: center;
+    gap: 1.25rem;
     width: 100%;
+    padding: 0.25rem 0;
     border: 0;
+    border-radius: 6px;
+    background: none;
+    color: var(--color-black);
     font: inherit;
     text-align: left;
     cursor: pointer;
@@ -44,31 +53,105 @@ const copy = FINDER_SECTION[lang];
   .assistant-tile[hidden] {
     display: none;
   }
-  .assistant-tile__media {
-    position: relative;
-    background: var(--color-accent-pink);
+  @media (min-width: 48rem) {
+    /* A tile's height (4:5, `sections/Services.astro`): the compass takes the
+       free space above, the words sit at the foot like the tiles' words. */
+    .assistant-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: clamp(0.75rem, 8cqi, 1.25rem);
+      aspect-ratio: 4 / 5;
+      padding: 0;
+    }
   }
+  .assistant-tile:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
   /* `:global` because the SVG is rendered by CompassDial and carries its scope,
-     not this one. The box takes the media's free space; the SVG keeps its
-     square inside it (`meet`) and centres, whatever the tile's proportions. */
-  .assistant-tile__media > :global(.assistant-tile__compass) {
-    position: absolute;
-    inset: 12%;
-    width: 76%;
-    height: 76%;
+     not this one. */
+  .assistant-tile > :global(.assistant-tile__compass) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
   }
-  /* Only the needle swings; the card stays put. */
-  .assistant-tile :global(.compass__needle) {
-    transition: rotate 500ms var(--lp-ease-bounce, var(--tds-ease-out));
+  @media (min-width: 48rem) {
+    /* The free space is taller than wide or the other way round, depending on
+       the row; the SVG keeps its square inside it (`meet`) and centres. */
+    .assistant-tile > :global(.assistant-tile__compass) {
+      flex: 1 1 0;
+      min-height: 0;
+      aspect-ratio: auto;
+      height: 100%;
+    }
+  }
+
+  .assistant-tile__words {
+    display: grid;
+    gap: 0.25rem;
+    min-width: 0;
+  }
+  .assistant-tile__kind {
+    font-family: var(--font-mono);
+    font-size: clamp(0.625rem, 5.4cqi, 0.75rem);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--tds-eyebrow-color, var(--color-accent));
+  }
+  .assistant-tile__title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1rem, 9.5cqi, 1.5rem);
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+  .assistant-tile__go {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    margin-left: 0.25rem;
+    vertical-align: middle;
+    border-radius: var(--tds-radius-pill, 100px);
+    background: var(--color-surface-navy);
+    color: #fff;
+    font-size: 0.875rem;
+    transition:
+      background-color 160ms var(--tds-ease-out),
+      color 160ms var(--tds-ease-out);
+  }
+  .assistant-tile:is(:hover, :focus-visible) .assistant-tile__go {
+    background: var(--color-accent-pink);
+    color: #050f68;
+  }
+
+  /* The compass lifts off its shadow like a tile does, and the needle swings. */
+  .assistant-tile :global(:is(.compass__body, .compass__needle)) {
+    transition:
+      translate 160ms var(--tds-ease-out),
+      rotate 500ms var(--lp-ease-bounce, var(--tds-ease-out));
+  }
+  .assistant-tile:is(:hover, :focus-visible) :global(.compass__body) {
+    translate: -2px -2px;
+  }
+  .assistant-tile:active :global(.compass__body) {
+    translate: 2px 2px;
   }
   .assistant-tile:is(:hover, :focus-visible) :global(.compass__needle) {
     rotate: 40deg;
   }
   @media (prefers-reduced-motion: reduce) {
-    .assistant-tile :global(.compass__needle) {
+    .assistant-tile :global(:is(.compass__body, .compass__needle)),
+    .assistant-tile__go {
       transition: none;
     }
-    .assistant-tile:is(:hover, :focus-visible) :global(.compass__needle) {
+    .assistant-tile:is(:hover, :focus-visible, :active) :global(:is(.compass__body, .compass__needle)) {
+      translate: none;
       rotate: none;
     }
   }
