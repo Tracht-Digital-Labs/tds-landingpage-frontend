@@ -2,13 +2,15 @@
 /**
  * The way into the Leistungsassistent: the last tile in the row of services,
  * with the same measurements and the same arrow. Its styles are the row's
- * (`sections/Services.astro`); only the compass field is its own.
+ * (`sections/Services.astro`); only the compass field is its own. The compass
+ * itself is `ui/CompassDial.astro`, shared with the dialog head.
  *
  * It ships `hidden` and `ServiceAssistant.astro` reveals it once the dialog
  * can open — a button that cannot open anything is never shown (the rule in
  * `a11yContract.test.ts`).
  */
 import Arrow from "~/components/ui/Arrow.astro";
+import CompassDial from "~/components/ui/CompassDial.astro";
 import type { Lang } from "~/lib/i18n";
 import { FINDER_SECTION } from "~/lib/serviceFinderCopy";
 
@@ -22,10 +24,7 @@ const copy = FINDER_SECTION[lang];
 
 <button type="button" data-assistant-open hidden class="product-tile__link assistant-tile">
   <span class="product-tile__media assistant-tile__media" aria-hidden="true">
-    <svg class="assistant-tile__needle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="12" cy="12" r="9.5"></circle>
-      <polygon points="15.5 8.5 13.4 13.4 8.5 15.5 10.6 10.6 15.5 8.5" fill="currentColor"></polygon>
-    </svg>
+    <CompassDial class="assistant-tile__compass" />
   </span>
   <span class="product-tile__body">
     <span class="product-tile__go" aria-hidden="true"><Arrow dir="right" /></span>
@@ -48,23 +47,28 @@ const copy = FINDER_SECTION[lang];
   .assistant-tile__media {
     position: relative;
     background: var(--color-accent-pink);
-    color: #050f68;
   }
-  .assistant-tile__needle {
+  /* `:global` because the SVG is rendered by CompassDial and carries its scope,
+     not this one. The box takes the media's free space; the SVG keeps its
+     square inside it (`meet`) and centres, whatever the tile's proportions. */
+  .assistant-tile__media > :global(.assistant-tile__compass) {
     position: absolute;
-    inset: 18%;
-    width: 64%;
-    height: 64%;
+    inset: 12%;
+    width: 76%;
+    height: 76%;
+  }
+  /* Only the needle swings; the card stays put. */
+  .assistant-tile :global(.compass__needle) {
     transition: rotate 500ms var(--lp-ease-bounce, var(--tds-ease-out));
   }
-  .assistant-tile:is(:hover, :focus-visible) .assistant-tile__needle {
-    rotate: 25deg;
+  .assistant-tile:is(:hover, :focus-visible) :global(.compass__needle) {
+    rotate: 40deg;
   }
   @media (prefers-reduced-motion: reduce) {
-    .assistant-tile__needle {
+    .assistant-tile :global(.compass__needle) {
       transition: none;
     }
-    .assistant-tile:is(:hover, :focus-visible) .assistant-tile__needle {
+    .assistant-tile:is(:hover, :focus-visible) :global(.compass__needle) {
       rotate: none;
     }
   }

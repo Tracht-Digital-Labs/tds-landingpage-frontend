@@ -126,7 +126,7 @@ Preise (`sections/Pricing.astro`, with the assistant's second button) â†’ FAQ â†
 `islands/ServiceFinder.tsx` (answer cards and the result in `islands/finder/`); catalogue, questions and weights
 live in `lib/serviceFinder.ts`, its words in `lib/serviceFinderCopy.ts`. `ServiceFinder.test.tsx` renders it.
 
-- Way in: the last tile of the services row (`ui/AssistantCard.astro`). Questions and results follow the Shop's categories and
+- Way in: the last tile of the services row (`ui/AssistantCard.astro`); its compass, and the one in the dialog head, is `ui/CompassDial.astro`. Questions and results follow the Shop's categories and
   products (`lib/serviceFinder.ts`); a new Shop product it should recommend is added there. Cards marked `[data-assistant-open]` ship `hidden` until `showModal` exists. `/#leistungsassistent`
   and the old `/#leistungsfinder` open it directly.
 - Focus returns to the opener, except after a same-page link or the hand-off to the contact form.

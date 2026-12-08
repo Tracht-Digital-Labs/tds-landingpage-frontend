@@ -1,0 +1,78 @@
+---
+/**
+ * The Leistungsassistent's compass: a round card with a scale and a two-tone
+ * needle, drawn in the site's hard 2D style (the offset shadow is a second
+ * circle, never a filter). One drawing for the services tile and the dialog
+ * head.
+ *
+ * The colours are fixed, not theme tokens: both places put it on the coral
+ * pink, which stays pink in the dark theme, so the card stays light too.
+ * No letters on the scale: a shared component never carries a locale, so
+ * north is a burgundy mark instead of "N".
+ *
+ * `.compass__needle` is the hook for motion; the needle rests turned 35°, and
+ * a consumer may add `rotate` to it (around the card's centre).
+ */
+interface Props {
+  /** `compact` drops the minor ticks and the inner ring for small sizes. */
+  detail?: "full" | "compact";
+  class?: string;
+}
+
+const { detail = "full", class: className } = Astro.props;
+
+const INK = "#050f68";
+const NORTH = "#820933";
+const FACE = "#fafaf7";
+const OUTER = 37;
+
+/** Every 22.5°: cardinal, intercardinal, minor. North (0°) is the burgundy mark instead. */
+const ticks = Array.from({ length: 16 }, (_, i) => {
+  const kind = i % 4 === 0 ? "cardinal" : i % 2 === 0 ? "inter" : "minor";
+  const inner = kind === "cardinal" ? 29 : kind === "inter" ? 32 : 34;
+  const rad = (i * 22.5 * Math.PI) / 180;
+  const at = (r: number) => [50 + r * Math.sin(rad), 50 - r * Math.cos(rad)].map((n) => n.toFixed(2));
+  const [x1, y1] = at(inner);
+  const [x2, y2] = at(OUTER);
+  return { kind, x1, y1, x2, y2 };
+}).filter((tick, i) => i > 0 && (detail === "full" || tick.kind !== "minor"));
+---
+
+<svg class:list={["compass", className]} viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+  <circle cx="54" cy="54" r="42" fill={INK}></circle>
+  <circle cx="50" cy="50" r="42" fill={FACE} stroke={INK} stroke-width="4"></circle>
+  {detail === "full" && <circle cx="50" cy="50" r="23" fill="none" stroke={INK} stroke-opacity="0.22" stroke-width="1.5"></circle>}
+  <g stroke={INK} stroke-linecap="round">
+    {
+      ticks.map((tick) => (
+        <line
+          x1={tick.x1}
+          y1={tick.y1}
+          x2={tick.x2}
+          y2={tick.y2}
+          stroke-width={tick.kind === "cardinal" ? 3.5 : tick.kind === "inter" ? 2.5 : 1.5}
+        />
+      ))
+    }
+  </g>
+  <polygon points="50,23 44.5,12.5 55.5,12.5" fill={NORTH}></polygon>
+  <g transform="rotate(35 50 50)">
+    <g class="compass__needle">
+      <polygon points="50,17 57,50 43,50" fill={NORTH}></polygon>
+      <polygon points="50,83 57,50 43,50" fill={INK}></polygon>
+      <circle cx="50" cy="50" r="5.5" fill={INK}></circle>
+      <circle cx="50" cy="50" r="2" fill={FACE}></circle>
+    </g>
+  </g>
+</svg>
+
+<style>
+  .compass {
+    display: block;
+    overflow: visible;
+  }
+  .compass__needle {
+    transform-box: view-box;
+    transform-origin: 50px 50px;
+  }
+</style>
