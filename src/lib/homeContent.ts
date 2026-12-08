@@ -285,15 +285,15 @@ const content: Record<Lang, HomeContent> = {
       headlineAccent: "",
       lead: "*Ein Ansprechpartner* statt fünf Anbieter.",
       p1: "Tracht Digital Solutions baut auf dem auf, was schon da ist, statt alles neu zu machen.",
-      p2: "Ich bin Julian Tracht und führe Tracht Digital Solutions in Schwarzenbek bei Hamburg. Vom ersten Gespräch bis zur Wartung nach dem Start sprechen Sie mit mir, egal wo in Deutschland Ihr Betrieb sitzt.",
-      portfolioNote: "Ich arbeite auch als Freelancer in Projekten: C#/.NET, TypeScript und Projektmanagement.",
+      p2: "Mein Name ist Julian Tracht, ich führe Tracht Digital Solutions mit Sitz in Schwarzenbek bei Hamburg. Vom ersten Gespräch bis zur Wartung nach dem Start sprechen Sie mit mir, egal wo in Deutschland Ihr Betrieb sitzt.",
+      portfolioNote: "Als Freelancer arbeite ich außerdem in Projekten: C#/.NET, TypeScript und Projektmanagement.",
       portfolioLink: "Freelancer-Profil ansehen",
       portfolioContact: "Als Freelancer anfragen",
       motivation: {
         title: "Warum ich das mache",
         body: [
           "Zu oft hängt digitale Arbeit an Behelfen: eine Tabelle hier, ein Zettel dort, ein Passwort für alle.",
-          "Das will ich ändern. Ich baue, was zum Ablauf eines Betriebs passt: sicher und ohne Pflegeaufwand im Alltag.",
+          "Das will ich ändern, mit Lösungen, die zum Ablauf eines Betriebs passen: sicher und ohne Pflegeaufwand im Alltag.",
         ],
       },
       reasons: [
