@@ -271,24 +271,11 @@ const showCookieNotice = !bare;
     >
       {tFor(lang).a11y.skipToContent}
     </a>
-    {/* Smooth scrolling, the drawn cursor and the reading progress are plain
-        modules since 2026-10-22, started at idle by the script below — they
-        were React islands that used React for nothing, and three of them put
-        the React runtime on every page. The cursor's two elements and the
-        progress track are rendered here; `data-theme-preview="skip"` keeps the
-        cursor out of the theme toggle's hover preview (a script positions it,
-        so a copy would freeze a second cursor). */}
-    {!bare && (
-      <>
-        <div popover="manual" class="tds-cursor-frame" aria-hidden="true" data-theme-preview="skip" data-cursor-frame></div>
-        <div popover="manual" class="tds-cursor-arrow" aria-hidden="true" data-theme-preview="skip" data-cursor-arrow>
-          <svg viewBox="0 0 24 24" width="24" height="24" focusable="false">
-            <path class="tds-cursor-arrow__tip" d="M3 2v17.5l4.6-4.3 3 6.4 3-1.4-2.9-6.2H17Z" />
-            <path class="tds-cursor-arrow__bar" d="M9 4h6M12 4v16M9 20h6" />
-          </svg>
-        </div>
-      </>
-    )}
+    {/* Smooth scrolling and the reading progress are plain modules since
+        2026-10-22, started at idle by the script below — they were React
+        islands that used React for nothing. The progress track is rendered
+        here. The pointer is the system's own (2026-12-08: the drawn cursor and
+        its frames were removed). */}
     {/* The reading progress sits on the top edge of the window again
         (2026-10-05, on Julian's word) — not on the header's lower edge. */}
     {!bare && (

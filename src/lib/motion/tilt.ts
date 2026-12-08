@@ -6,7 +6,7 @@
  * - **Tilt:** under a fine pointer the card leans toward it, up to `MAX`
  *   degrees on each axis, through a fixed perspective. Never on touch — a
  *   finger has no position to lean toward before it lands.
- * - **Return:** leaving the card springs it back flat with a light bounce,
+ * - **Return:** leaving the card springs it back flat, quickly and nearly without bounce,
  *   like the CTA's magnetic return.
  * - **Dragging the showcase** flattens the card and holds it flat; the shelf
  *   is moving, not the card.
@@ -19,11 +19,11 @@
 type Dom = typeof import("@tracht-digital-labs/tds-shared/motion/dom");
 
 /** Degrees at the card's edge: enough to read as depth, calm enough for text. */
-const MAX = 6;
+const MAX = 3;
 const PERSPECTIVE = 900;
 /** How far the shadow plate slides against the lean, in px. */
-const SHADE = 8;
-const RETURN = { type: "spring", bounce: 0.35, visualDuration: 0.5 } as const;
+const SHADE = 4;
+const RETURN = { type: "spring", bounce: 0.15, visualDuration: 0.35 } as const;
 
 export function mountTilt({ animate, pointerSpring, hasFinePointer }: Dom): void {
   if (!hasFinePointer()) return;

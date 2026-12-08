@@ -17,7 +17,7 @@ an internal navigation), and nothing under reduced motion. `src/__tests__/motion
   `offscreenAnimationScript` (inline in `Layout.astro`). JavaScript loops gate themselves: the hero's Motion loops
   and its pointer listener stop when `#hero` leaves the viewport, the Lenis loop in `lib/smoothScroll.ts` runs only
   while Lenis scrolls (parks after 30 still frames; `lenis.time = 0` before a wake), the
-  brand-bar keys use `inView`, the cursor parks when settled, the pill's chevrons loop only while the swipe track
+  brand-bar keys use `inView`, the pill's chevrons loop only while the swipe track
   shows. Check: count `requestAnimationFrame` calls over 2 s at the page bottom — it must be 0.
 - The shared React motion entry re-exports only `m` and `AnimatePresence`; a bare `motion` import is forbidden.
 - **Mouse drags coast on release** (2026-10-12, `lib/momentum.ts`): the speed of the last 100 ms carries on and
@@ -48,7 +48,7 @@ an internal navigation), and nothing under reduced motion. `src/__tests__/motion
 - **Never write an inherited custom property on `<html>` per frame.** `--lp-floating-lane` is registered
   `inherits: false` and written once the pill has settled (180 ms), not on every resize of its fold.
 - Layout reads (`elementsFromPoint`, `getComputedStyle`, `getBoundingClientRect`) don't run inside rAF or an
-  observer callback: the cursor samples in a task after the frame, only after movement; the pill's remeasure is
+  observer callback: the pill's remeasure is
   coalesced into one frame; showcase clones are built in idle slices.
 - Profile with LoAF + a trace with `disabled-by-default-devtools.timeline.invalidationTracking`; "Affected by
   :has()" on `HTML` is the signature of the first rule.
@@ -57,12 +57,11 @@ an internal navigation), and nothing under reduced motion. `src/__tests__/motion
 
 | Element | Module | Behaviour |
 |---|---|---|
-| CTAs (`[data-cta]`) | `cta.ts` | Magnetic pull (14 px) under a fine pointer with a bouncing return, press squeeze, one light sweep on arrival. The floating pill is **not** a `[data-cta]` |
+| CTAs (`[data-cta]`) | `cta.ts` | Magnetic pull (6 px since 2026-12-08, was 14) under a fine pointer with a short return (bounce 0.2, 0.3 s), press squeeze, one light sweep on arrival. The floating pill is **not** a `[data-cta]` |
 | Floating pill | `floatingCta.ts` | Springs its slots |
 | Bookmarks | `propertyTabs.ts` | Slide-in springs, neighbours lean |
 | Brand bars | `brandbar.ts` | Each `.tds-brandbar` is split into three `aria-hidden` key spans coloured from the bar's computed layers (`.lp-brandbar-keys` hides the layers) and played like keys: the key under the pointer jumps and stretches on a stiff spring, neighbours follow, all drop back with a crisp bounce. Only the spans' `transform`, `height` and `box-shadow` are written (height, not `scaleY`, so every key stays a pill). A rising key casts the hard flat shadow in a dark shade of its colour and leans up-left into it (2026-11-03), drawn per frame, never transitioned |
-| Cards in depth (`[data-motion-tilt]`) | `tilt.ts` | Price packages and project tiles lean up to 6° toward a fine pointer (`rotateX`/`rotateY`, perspective 900 px) and spring back flat with a light bounce. Delegated from `document`. No glare, no shadow animation. Never on a seam mosaic cell (service tiles): the tilted cell tears the 1 px seams |
-| Drawn cursor (arrow) | `lib/customCursor.ts`, `lib/cursorAbsorb.ts` | See below |
+| Cards in depth (`[data-motion-tilt]`) | `tilt.ts` | Price packages and project tiles lean up to 3° toward a fine pointer (`rotateX`/`rotateY`, perspective 900 px; 6° until 2026-12-08) and spring back flat quickly (bounce 0.15, 0.35 s). Delegated from `document`. No glare, no shadow animation. Never on a seam mosaic cell (service tiles): the tilted cell tears the 1 px seams |
 | Page scroll bar | `pageScrollbar.ts`, `components/PageScrollbar.astro` | See below |
 | Generated photos (`[data-motion-image]`) | `images.ts` | Settle from a larger scale on scroll-in, then drift ±20 px; transform only |
 | Page ground shapes | `groundScroll.ts`, `components/PageGround.astro` | A passive scroll listener writes `--lp-ground-y` (px, unitless) onto `.page-ground`, never `<html>`. CSS slides each depth plane by `mod(y × speed, tile)` (speeds 0.14/0.3/0.5: parallax, seamless) and turns each body 2.5–7° per 100 px. In the hero the pointer adds a lean (see [Hero](#hero)). The motion switch removes the listeners and the bodies return to their resting pose |
@@ -96,23 +95,13 @@ tds-shared (`docs/agents/theme-motion-app.md`).
 - **Hover colours on the floating pill's receiver live in `@media (hover: hover)`**: a touch screen keeps `:hover`
   after a swipe, and the navy hover disc vanished on the navy pill.
 
-### Drawn cursor
+### Native pointer (2026-12-08)
 
-An arrow since 2026-12-02 (the dot with a trailing ring did not read as a mouse pointer). While it runs
-(`data-cursor-absorb` on `<html>`) the native pointer is `cursor: none !important` on the whole page; the arrow's
-tip is the hotspot.
-
-- Over something clickable up to 560 × 240 px a frame glides onto the element and hugs it with its corner radius;
-  a larger link (a whole card) gets a halo at the tip. Over a text field the arrow becomes a text bar.
-- Controls up to 360 × 96 px lean up to 5 px towards the pointer through the CSS `translate` property, so their
-  own `transform` keeps working; a control whose CSS already sets `translate` is left alone. Sizes and reach
-  live in `lib/cursorAbsorb.ts` with their tests.
-- Navy with a white edge on light fills, white with a navy edge on dark ones, by sampling the fill under the pointer
-  (through a 1×1 canvas; computed fills come back as `oklab()` / `color()`).
-- Arrow and frame are `popover="manual"` and re-shown when a dialog or popover opens.
-- It listens to **pointer** events: a `preventDefault()` on `pointerdown` (the floating scroll bar) suppresses
-  mouse events for the whole press.
-- Touch, reduced motion and the site's motion switch keep the native pointer.
+The pointer is the system's own. The drawn cursor (arrow, frames hugging controls, halos over cards, controls
+leaning towards it) was removed: it lagged the mouse, its frames sat imprecisely and its overlays glitched with the
+elements' own motion. Don't bring a drawn cursor or pointer overlay back; elements answer the pointer themselves
+(colour, lift, a needle that turns). `styles/global/cursor.css` gives clickable controls the hand at zero
+specificity; `lib/pointer.test.ts` holds the rule.
 
 ### Floating page scroll bar
 
@@ -146,6 +135,9 @@ within 72 px of the right edge.
 - The assistant dialog: a segmented progress, questions sliding in from their side (`AnimatePresence` with
   `initial={false}`, focus via a stable callback ref), round answer cards that lift and pop a tick, staggered
   result cards (best fit navy, hand-off CTA pink).
+- **The compass in the dialog head turns with the steps** (2026-12-08, CSS in `ServiceAssistant.astro`): the needle
+  rests at 35°, then turns to 80°, 125° and 170° for step 2, step 3 and the result, keyed on the finder's
+  `data-step`; back turns it back. 600 ms on `--lp-ease-bounce`; reduced motion and the motion switch jump.
 
 
 - Hero carousel (2026-10-12): front card 24vw (`--hc-focus` 0.2), centred on the section's vertical middle
