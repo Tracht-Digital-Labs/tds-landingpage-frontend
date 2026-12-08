@@ -84,7 +84,6 @@ const ui =
   </div>
 </section>
 
-{/* Global: `ui/AssistantCard.astro` is a tile of this row. */}
 <style is:global>
   /* Never a wrapped row: the tiles scale with the page. A phone gets a composed
      layout: the lead tile across, pairs, the assistant across. */
@@ -133,15 +132,13 @@ const ui =
     box-shadow: var(--tds-shadow-hard);
     transition: translate 160ms var(--tds-ease-out);
   }
-  .product-tile:first-child .product-tile__link,
-  .product-tile--assistant .product-tile__link {
+  .product-tile:first-child .product-tile__link {
     aspect-ratio: 16 / 9;
   }
   /* 4:5 since 2026-11-03 (3:4 read too tall). */
   @media (min-width: 48rem) {
     .product-tile__link,
-    .product-tile:first-child .product-tile__link,
-    .product-tile--assistant .product-tile__link {
+    .product-tile:first-child .product-tile__link {
       aspect-ratio: 4 / 5;
     }
   }

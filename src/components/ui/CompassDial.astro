@@ -5,13 +5,14 @@
  * circle, never a filter). One drawing for the services tile and the dialog
  * head.
  *
- * The colours are fixed, not theme tokens: both places put it on the coral
- * pink, which stays pink in the dark theme, so the card stays light too.
- * No letters on the scale: a shared component never carries a locale, so
- * north is a burgundy mark instead of "N".
+ * The card's colours are fixed: it is a light instrument in both themes. Only
+ * the shadow follows the surrounding `--tds-shadow-ink` (navy on paper, the
+ * dark theme's own ink). No letters on the scale: a shared component never
+ * carries a locale, so north is a burgundy mark instead of "N".
  *
- * `.compass__needle` is the hook for motion; the needle rests turned 35°, and
- * a consumer may add `rotate` to it (around the card's centre).
+ * Hooks for motion: `.compass__body` (everything but the shadow, so it can
+ * lift off it) and `.compass__needle` (rests turned 35°; a consumer may add
+ * `rotate`, around the card's centre).
  */
 interface Props {
   /** `compact` drops the minor ticks and the inner ring for small sizes. */
@@ -39,29 +40,31 @@ const ticks = Array.from({ length: 16 }, (_, i) => {
 ---
 
 <svg class:list={["compass", className]} viewBox="0 0 100 100" aria-hidden="true" focusable="false">
-  <circle cx="54" cy="54" r="42" fill={INK}></circle>
-  <circle cx="50" cy="50" r="42" fill={FACE} stroke={INK} stroke-width="4"></circle>
-  {detail === "full" && <circle cx="50" cy="50" r="23" fill="none" stroke={INK} stroke-opacity="0.22" stroke-width="1.5"></circle>}
-  <g stroke={INK} stroke-linecap="round">
-    {
-      ticks.map((tick) => (
-        <line
-          x1={tick.x1}
-          y1={tick.y1}
-          x2={tick.x2}
-          y2={tick.y2}
-          stroke-width={tick.kind === "cardinal" ? 3.5 : tick.kind === "inter" ? 2.5 : 1.5}
-        />
-      ))
-    }
-  </g>
-  <polygon points="50,23 44.5,12.5 55.5,12.5" fill={NORTH}></polygon>
-  <g transform="rotate(35 50 50)">
-    <g class="compass__needle">
-      <polygon points="50,17 57,50 43,50" fill={NORTH}></polygon>
-      <polygon points="50,83 57,50 43,50" fill={INK}></polygon>
-      <circle cx="50" cy="50" r="5.5" fill={INK}></circle>
-      <circle cx="50" cy="50" r="2" fill={FACE}></circle>
+  <circle class="compass__shadow" cx="54" cy="54" r="42"></circle>
+  <g class="compass__body">
+    <circle cx="50" cy="50" r="42" fill={FACE} stroke={INK} stroke-width="4"></circle>
+    {detail === "full" && <circle cx="50" cy="50" r="23" fill="none" stroke={INK} stroke-opacity="0.22" stroke-width="1.5"></circle>}
+    <g stroke={INK} stroke-linecap="round">
+      {
+        ticks.map((tick) => (
+          <line
+            x1={tick.x1}
+            y1={tick.y1}
+            x2={tick.x2}
+            y2={tick.y2}
+            stroke-width={tick.kind === "cardinal" ? 3.5 : tick.kind === "inter" ? 2.5 : 1.5}
+          />
+        ))
+      }
+    </g>
+    <polygon points="50,23 44.5,12.5 55.5,12.5" fill={NORTH}></polygon>
+    <g transform="rotate(35 50 50)">
+      <g class="compass__needle">
+        <polygon points="50,17 57,50 43,50" fill={NORTH}></polygon>
+        <polygon points="50,83 57,50 43,50" fill={INK}></polygon>
+        <circle cx="50" cy="50" r="5.5" fill={INK}></circle>
+        <circle cx="50" cy="50" r="2" fill={FACE}></circle>
+      </g>
     </g>
   </g>
 </svg>
@@ -70,6 +73,9 @@ const ticks = Array.from({ length: 16 }, (_, i) => {
   .compass {
     display: block;
     overflow: visible;
+  }
+  .compass__shadow {
+    fill: var(--tds-shadow-ink, #050f68);
   }
   .compass__needle {
     transform-box: view-box;

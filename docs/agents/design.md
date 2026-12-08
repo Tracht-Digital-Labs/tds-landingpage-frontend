@@ -59,6 +59,8 @@ Every section, the header and footer sit in `.lp-container`: full width, gutter
 - Services: masthead "Leistungen" (code-owned in `Services.astro`), link "Mehr Leistungen" centred like "Mehr
   Projekte" (`ui/MoreLink.astro`), tiles 4:5 from `md`. The tile body is exactly eyebrow plus two title lines, the words at its bottom, so a one-line title leaves
   no padding under the text.
+- The assistant at the end of that row is **not a card** (2026-12-08): the compass (`ui/CompassDial.astro`) stands
+  on the page ground with its name underneath, a tile's height from `md` so the words line up.
 - Projects (`ui/ProjectCard.astro`): 16:9 shot, text clamped to two lines, `labels` as chips at the foot of the
   body. Labels are code-owned: `DemoDefinition.labels`, `OwnProject.labels`, a study's sector split at " · ", the
   business card's two. Demos no longer show their host as a caption.
