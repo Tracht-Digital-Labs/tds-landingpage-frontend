@@ -15,6 +15,9 @@ npm run images:variants     # regenerate committed pre-sized image copies
 npm run build               # SSR build + release assembly/verification
 npm run preview             # production-style local inspection
 npm run audit:ux -- <url>   # overflow, targets, fixed chrome, focus, axe, deep links
+npm run audit:a11y -- <url> <paths> [--widths 1280,390]
+                            # axe WCAG 2.2 AA, light + dark, reduced motion (tds-a11y-audit); CI runs it
+                            # against the dev server in demo mode, so a new violation fails the build
 npm run audit:geo -- <url>  # every sitemap page: title, description, H1, canonical, hreflang, OG image,
                             # JSON-LD (required AND refused types, @id resolution), Stand/author, sources,
                             # internal links, img alt, robots.txt, llms.txt

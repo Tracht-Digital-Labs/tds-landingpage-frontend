@@ -74,6 +74,28 @@ jobs:
       - name: Test
         run: npm run test:run
 
+      - name: Accessibility audit
+        # axe-core (tds-a11y-audit from tds-shared) at WCAG 2.2 AA, light and
+        # dark, desktop and phone width, with reduced motion. Runs against the
+        # DEV server in demo mode with a dead API: CI never reads production
+        # content, and the markup under test is the same. Automated checking
+        # reaches about a third of WCAG; a green run is not a conformance claim.
+        env:
+          PUBLIC_DEMO_MODE: 'true'
+          PUBLIC_CONTENT_API_URL: 'http://127.0.0.1:9/content'
+          PUBLIC_CONTACT_API_URL: 'http://127.0.0.1:9/contact'
+        run: |
+          npx astro dev --port 4321 &
+          for i in $(seq 1 60); do
+            if curl -sf -o /dev/null http://localhost:4321/; then break; fi
+            sleep 1
+          done
+          curl -sf -o /dev/null http://localhost:4321/ || {
+            echo "::error title=Dev server never came up::the accessibility audit had nothing to audit"
+            exit 1
+          }
+          npm run audit:a11y -- http://localhost:4321 / /en/ /projekte /qualifikationen /fragen /region /leistungen/prozessoptimierung /leistungen/strato /legal/impressum /legal/datenschutz --widths 1280,390
+
       - name: OG smoke
         if: ${{ inputs.og_smoke }}
         run: npm run og:smoke
