@@ -94,7 +94,7 @@ jobs:
             echo "::error title=Dev server never came up::the accessibility audit had nothing to audit"
             exit 1
           }
-          npm run audit:a11y -- http://localhost:4321 / /en/ /projekte /qualifikationen /fragen /region /leistungen/prozessoptimierung /leistungen/strato /legal/impressum /legal/datenschutz --widths 1280,390
+          npm run audit:a11y -- http://localhost:4321 / /en/ /projekte /qualifikationen /fragen /region /leistungen/prozessoptimierung /leistungen/strato /legal/impressum /legal/datenschutz /legal/barrierefreiheit --widths 1280,390
 
       - name: OG smoke
         if: ${{ inputs.og_smoke }}
