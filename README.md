@@ -69,7 +69,7 @@ omitted. A demo is never presented as client work.
 | `/visitenkarte`, `/en/business-card` | Digital business card |
 | `/preise`, `/en/preise`, `/en/pricing` | 301 to the home page's pricing section (`#preise`) |
 | `/kontakt`, `/en/contact` | 301 to the home page's contact section (`#contact`) |
-| `/legal/impressum`, `/legal/datenschutz` | German legal notice and privacy policy |
+| `/legal/impressum`, `/legal/datenschutz`, `/legal/barrierefreiheit` | German legal notice, privacy policy and accessibility statement |
 | `/legal/agb`, `/en/legal/agb` | Terms pages backed by uploaded PDFs |
 | `/legal/agb.pdf`, `/en/legal/agb.pdf` | The corresponding PDF endpoints |
 | `/og/[lang]/[slug].png` | Prerendered social card per service and platform page |

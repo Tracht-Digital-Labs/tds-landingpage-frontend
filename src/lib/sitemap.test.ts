@@ -84,7 +84,7 @@ describe("SITEMAP_ENTRIES", () => {
 
   it("keeps the legal pages, /install and the error pages out", () => {
     const all = SITEMAP_ENTRIES.flatMap((e) => [e.de, e.en]);
-    for (const path of ["/install", "/legal/impressum", "/legal/datenschutz", "/404", "/500"]) {
+    for (const path of ["/install", "/legal/impressum", "/legal/datenschutz", "/legal/barrierefreiheit", "/404", "/500"]) {
       expect(all).not.toContain(path);
     }
   });

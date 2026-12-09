@@ -107,6 +107,7 @@ const INDEXABLE_PAGES = [
   "src/pages/en/region.astro",
   "src/pages/legal/impressum.astro",
   "src/pages/legal/datenschutz.astro",
+  "src/pages/legal/barrierefreiheit.astro",
 ] as const;
 
 describe("the NAP matches the Impressum", () => {

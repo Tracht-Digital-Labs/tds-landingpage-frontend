@@ -22,6 +22,9 @@ import { SITEMAP_PATHS } from "./sitemapSections";
 
 export { contentCache } from "./contentCache";
 
+/** CMS blocks that are a whole German legal page, `/legal/<id minus "legal_">`. */
+const LEGAL_TEXT_BLOCKS = new Set(["legal_impressum", "legal_datenschutz", "legal_barrierefreiheit"]);
+
 /**
  * Every page that shows editable landing content, per language.
  *
@@ -78,10 +81,11 @@ function legalPages(key: string, lang: "de" | "en"): string[] {
 export const cacheEvents: EventMap = {
   /** A landing content block was saved or deleted. */
   block: (event) => {
-    // The two legal texts are content blocks too (`legal_impressum`,
-    // `legal_datenschutz`), but they live on their own pages rather than on
-    // the home page, so they must not drag a home-page render along.
-    if (event.id === "legal_impressum" || event.id === "legal_datenschutz") {
+    // The legal texts are content blocks too (`legal_impressum`,
+    // `legal_datenschutz`, `legal_barrierefreiheit`), but they live on their
+    // own pages rather than on the home page, so they must not drag a
+    // home-page render along.
+    if (LEGAL_TEXT_BLOCKS.has(event.id)) {
       const slug = event.id.replace("legal_", "");
       return forLanguages(event, (lang) => (lang === "de" ? [`/legal/${slug}`] : []));
     }
