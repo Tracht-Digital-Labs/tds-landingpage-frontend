@@ -39,7 +39,7 @@ export function personSchema() {
     "@type": "Person",
     "@id": PERSON_ID,
     name: siteConfig.founder.name,
-    jobTitle: siteConfig.founder.jobTitle,
+    jobTitle: [siteConfig.founder.jobTitle, siteConfig.founder.portfolioJobTitle],
     worksFor: { "@id": `${siteConfig.url}/#organization` },
     url: `${siteConfig.freelanceUrl}/`,
     email: `mailto:${siteConfig.email}`,

@@ -118,6 +118,13 @@ describe("identity schemas", () => {
     expect(personSchema().url).toBe("https://freelance.tracht-digital.de/");
   });
 
+  it("lists this site's title first and the portfolio's second, so the shared node never contradicts itself", () => {
+    expect(personSchema().jobTitle).toEqual([
+      "Webentwickler & Digitalisierungsberater",
+      "Fullstack-Entwickler & Projektmanagement",
+    ]);
+  });
+
   it("filters falsy social links out of sameAs", () => {
     const sameAs = personSchema().sameAs as string[];
     expect(sameAs.every(Boolean)).toBe(true);

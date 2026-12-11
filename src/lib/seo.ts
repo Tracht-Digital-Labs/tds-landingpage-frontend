@@ -95,6 +95,12 @@ export const siteConfig = {
       en: "Web developer & digitalisation consultant",
     },
     /**
+     * The title the freelance portfolio shows (its `profile.role`). Both
+     * sites publish one Person node, so its `jobTitle` lists both titles,
+     * this site's first, instead of two nodes that contradict each other.
+     */
+    portfolioJobTitle: "Fullstack-Entwickler & Projektmanagement",
+    /**
      * The profiles `socials` renders (see `PROFILES` above), plus Julian's
      * personal GitHub account: it belongs to the person only, and the
      * freelance portfolio's Person node lists it as well.
