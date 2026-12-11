@@ -121,6 +121,7 @@ export const legalCopy = {
   de: {
     agbTitle: "Allgemeine Geschäftsbedingungen",
     agbShort: "AGB",
+    accessibilityShort: "Barrierefreiheit",
     agbDescription:
       "Allgemeine Geschäftsbedingungen von Tracht Digital Solutions, als Seite lesen oder als PDF herunterladen.",
     back: "← Zurück",
@@ -134,6 +135,7 @@ export const legalCopy = {
   en: {
     agbTitle: "Terms and Conditions",
     agbShort: "Terms",
+    accessibilityShort: "Accessibility",
     agbDescription:
       "Terms and Conditions of Tracht Digital Solutions, read them as a page or download the PDF.",
     back: "← Back",

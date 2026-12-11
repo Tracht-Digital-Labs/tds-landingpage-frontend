@@ -62,6 +62,9 @@ describe("cacheEvents", () => {
     expect(await paths([{ type: "block", id: "legal_datenschutz", lang: "de" }])).toEqual([
       "/legal/datenschutz",
     ]);
+    expect(await paths([{ type: "block", id: "legal_barrierefreiheit", lang: "de" }])).toEqual([
+      "/legal/barrierefreiheit",
+    ]);
   });
 
   it("has no English twin for the legal texts", async () => {
