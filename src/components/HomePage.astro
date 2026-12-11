@@ -44,6 +44,7 @@ import {
   asGraph,
   faqPageSchema,
   organizationSchema,
+  PERSON_ID,
   personSchema,
   speakableSchema,
   websiteSchema,
@@ -108,7 +109,7 @@ const jsonLd = asGraph(
     inLanguage: lang === "de" ? "de-DE" : "en-GB",
     isPartOf: { "@id": `${siteConfig.url}/#website` },
     publisher: { "@id": `${siteConfig.url}/#organization` },
-    author: { "@id": `${siteConfig.url}/#person` },
+    author: { "@id": PERSON_ID },
     primaryImageOfPage: `${siteConfig.url}/og/default.png`,
     // The slogan and the FAQ — what a voice assistant should read if it
     // reads anything. (`#hero-sub` went with the hero's reduction to the

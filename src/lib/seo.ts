@@ -94,8 +94,12 @@ export const siteConfig = {
       de: "Webentwickler & Digitalisierungsberater",
       en: "Web developer & digitalisation consultant",
     },
-    /** The same profiles `socials` renders — see `PROFILES` above. */
-    sameAs: Object.values(PROFILES) as string[],
+    /**
+     * The profiles `socials` renders (see `PROFILES` above), plus Julian's
+     * personal GitHub account: it belongs to the person only, and the
+     * freelance portfolio's Person node lists it as well.
+     */
+    sameAs: [...Object.values(PROFILES), "https://github.com/jtracht"] as string[],
   },
   /** Verified business address (matches the Impressum). */
   address: {
