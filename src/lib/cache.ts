@@ -85,8 +85,9 @@ export const cacheEvents: EventMap = {
     // `legal_datenschutz`, `legal_barrierefreiheit`), but they live on their
     // own pages rather than on the home page, so they must not drag a
     // home-page render along.
-    if (LEGAL_TEXT_BLOCKS.has(event.id)) {
-      const slug = event.id.replace("legal_", "");
+    const id = event.id;
+    if (id !== undefined && LEGAL_TEXT_BLOCKS.has(id)) {
+      const slug = id.replace("legal_", "");
       return forLanguages(event, (lang) => (lang === "de" ? [`/legal/${slug}`] : []));
     }
     return forLanguages(event, contentPages);
