@@ -27,16 +27,16 @@ export const woocommerce: PlatformDefinition = {
       label: "Webauftritt",
       title: "WooCommerce-Shop erstellen, reparieren und anpassen",
       summary:
-        "Tracht Digital Solutions baut WooCommerce-Shops, behebt Fehler und passt Themes update-sicher an, mit Sitz in Schwarzenbek bei Hamburg.",
+        "WooCommerce-Shops baue ich neu, behebe Fehler und passe Themes update-sicher an, mit Sitz in Schwarzenbek bei Hamburg.",
       answer:
-        "Tracht Digital Solutions mit Sitz in Schwarzenbek bei Hamburg sucht Fehler in WooCommerce-Shops an der Ursache, richtet neue Shops für den deutschen Markt ein und legt Änderungen am Design in ein Child-Theme, damit sie *das nächste Update überstehen*.",
-      situationsTitle: "Typische Ausgangslagen",
+        "Bei Tracht Digital Solutions mit Sitz in Schwarzenbek bei Hamburg suche ich Fehler in WooCommerce-Shops an der Ursache, richte neue Shops für den deutschen Markt ein und lege Änderungen am Design in ein Child-Theme, damit sie *das nächste Update überstehen*.",
+      situationsTitle: "Wann brauchen Sie Hilfe bei WooCommerce?",
       situations: [
         "Nach einem Update zeigt Ihr Shop eine weiße Seite oder einen kritischen Fehler.",
         "Ihre Kunden brechen im Checkout ab, weil Zahlung oder Versand nicht funktionieren.",
         "Ihr Shop lädt langsam, und niemand weiß, warum.",
       ],
-      offersTitle: "Leistungsumfang",
+      offersTitle: "Was übernehme ich bei WooCommerce?",
       offers: [
         {
           id: "fehler-beheben",
@@ -70,19 +70,19 @@ export const woocommerce: PlatformDefinition = {
         },
       ],
       comparison: SHOP_COMPARISON.de,
-      outcomesTitle: "Ergebnis",
+      outcomesTitle: "Was haben Sie danach?",
       outcomes: [
         "Ihr Shop läuft wieder, mit klarer Ursache",
         "Ihre Kunden kommen ohne Hürden durch den Checkout",
         "Das Design übersteht das nächste Update",
       ],
-      boundariesTitle: "Nicht enthalten",
+      boundariesTitle: "Was ist nicht enthalten?",
       boundaries: [
         "Rechtstexte liefert eine Kanzlei oder ein Rechtstexte-Dienst, eingebaut werden sie hier.",
         "Gebühren und Premium-Plugins zahlen Sie direkt an den Anbieter.",
         "Tracht Digital Solutions arbeitet unabhängig und ist kein offizieller Partner von WooCommerce oder Automattic.",
       ],
-      processTitle: "Vorgehen",
+      processTitle: "Wie läuft die Arbeit ab?",
       process: [
         "Sie beschreiben kurz das Problem, gern mit Link",
         "Prüfung des Shops mit Ursache und Aufwand",
@@ -96,7 +96,7 @@ export const woocommerce: PlatformDefinition = {
       faq: [
         {
           q: "Wer behebt Fehler in einem WooCommerce-Shop?",
-          a: "Tracht Digital Solutions findet die Ursache (meist ein Plugin, ein Update oder das Theme) und behebt sie.",
+          a: "Die Ursache finde ich (meist ein Plugin, ein Update oder das Theme) und behebe sie.",
         },
         {
           q: "Was kostet ein WooCommerce-Shop?",
@@ -119,16 +119,16 @@ export const woocommerce: PlatformDefinition = {
       label: "Web presence",
       title: "Building, fixing and customising WooCommerce shops",
       summary:
-        "Tracht Digital Solutions builds WooCommerce shops, fixes errors and customises themes in an update-safe way, based in Schwarzenbek near Hamburg.",
+        "I build WooCommerce shops, fix errors and customise themes in an update-safe way, based in Schwarzenbek near Hamburg.",
       answer:
-        "Tracht Digital Solutions in Schwarzenbek near Hamburg traces errors in WooCommerce shops to their cause, sets up new shops for the German market and keeps design changes in a child theme, so they *survive the next update*.",
-      situationsTitle: "Typical situations",
+        "At Tracht Digital Solutions, based in Schwarzenbek near Hamburg, I trace errors in WooCommerce shops to their cause, set up new shops for the German market and keep design changes in a child theme, so they *survive the next update*.",
+      situationsTitle: "When do you need help with WooCommerce?",
       situations: [
         "After an update your shop shows a white page or a critical error.",
         "Your customers abandon checkout because payment or shipping does not work.",
         "Your shop loads slowly, and nobody knows why.",
       ],
-      offersTitle: "Scope of services",
+      offersTitle: "What do I take on for WooCommerce?",
       offers: [
         {
           id: "fix-errors",
@@ -162,19 +162,19 @@ export const woocommerce: PlatformDefinition = {
         },
       ],
       comparison: SHOP_COMPARISON.en,
-      outcomesTitle: "Results",
+      outcomesTitle: "What do you have afterwards?",
       outcomes: [
         "Your shop works again, with a clear cause",
         "Your customers get through checkout without obstacles",
         "The design survives the next update",
       ],
-      boundariesTitle: "Not included",
+      boundariesTitle: "What is not included?",
       boundaries: [
         "Legal texts come from a law firm or a legal text service, they are put in place here.",
         "You pay fees and premium plugins to the provider directly.",
         "Tracht Digital Solutions works independently and is not an official partner of WooCommerce or Automattic.",
       ],
-      processTitle: "Approach",
+      processTitle: "How does the work run?",
       process: [
         "You describe the problem briefly, a link helps",
         "A review of the shop with cause and effort",
@@ -188,7 +188,7 @@ export const woocommerce: PlatformDefinition = {
       faq: [
         {
           q: "Who fixes errors in a WooCommerce shop?",
-          a: "Tracht Digital Solutions finds the cause (usually a plugin, an update or the theme) and fixes it.",
+          a: "I find the cause (usually a plugin, an update or the theme) and fix it.",
         },
         {
           q: "What does a WooCommerce shop cost?",

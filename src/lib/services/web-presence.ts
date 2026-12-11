@@ -47,13 +47,13 @@ export const webPresence = {
         "Websites und Onlineshops, entworfen für Ihre Kunden und Ihr Firmenbild, mit eigenen Texten statt Baukasten-Vorlage.",
       intro:
         "Am Anfang steht die Frage, *wer Ihre Kunden sind* und was sie auf Ihrer Seite suchen. Daraus folgen Aufbau, Texte und Gestaltung, passend zu Ihrem Firmenbild. Eine bestehende Seite kann übernommen werden; ersetzt wird nur, was nicht funktioniert.",
-      situationsTitle: "Typische Ausgangslagen",
+      situationsTitle: "Wann lohnt sich eine neue Website?",
       situations: [
         "Ihre Website sieht aus wie viele andere: Texte und Bilder wirken austauschbar.",
         "Ihre Seite ist veraltet oder Ihr Shop macht Ärger.",
         "Ihre Seite sieht gut aus, aber kaum jemand fragt an.",
       ],
-      responsibilitiesTitle: "Leistungsumfang",
+      responsibilitiesTitle: "Was gehört zu Website und Onlineshop?",
       responsibilities: [
         "Gestaltung passend zum Firmenbild, für Handy und Bildschirm",
         "Aufbau und Texte aus Sicht der Kunden, nicht aus einer Vorlage",
@@ -61,19 +61,19 @@ export const webPresence = {
         "Übernahme bestehender Seiten auf WordPress, TYPO3 oder bei STRATO",
         "Marketing: Auffindbarkeit bei Google und in KI-Antworten (SEO und GEO), Google Ads und Unternehmensprofil",
       ],
-      outcomesTitle: "Ergebnis",
+      outcomesTitle: "Was bringt Ihnen die neue Website?",
       outcomes: [
         "Eine Website, die auf den ersten Blick zu Ihrem Betrieb gehört",
         "Besucher sehen auf der Startseite, was Sie anbieten und wie sie Sie erreichen",
         "Ihre Seite ist für Google und KI-Antworten technisch und inhaltlich vorbereitet",
       ],
-      boundariesTitle: "Nicht enthalten",
+      boundariesTitle: "Was ist nicht enthalten?",
       boundaries: [
         "Ihr Werbebudget für Anzeigen geht direkt an Google.",
         "Texte, Fotos und Rechtstexte brauchen Zuarbeit von Ihnen.",
         "Platzierungen bei Google lassen sich nicht kaufen, in KI-Antworten genauso wenig.",
       ],
-      processTitle: "Vorgehen",
+      processTitle: "Wie entsteht Ihre Website?",
       process: [
         "Kunden, Ziele und Firmenbild kennenlernen",
         "Gestaltung und Texte entwerfen und gemeinsam abstimmen",
@@ -96,13 +96,13 @@ export const webPresence = {
         "Websites and online shops designed for your customers and your brand, with copy of their own instead of a site-builder template.",
       intro:
         "It starts with *who your customers are* and what they look for on your site. Structure, copy and design follow from that, in line with your brand. An existing site can be taken over; only what does not work is replaced.",
-      situationsTitle: "Typical situations",
+      situationsTitle: "When is a new website worth it?",
       situations: [
         "Your website looks like many others, copy and images feel interchangeable.",
         "Your site is outdated or your shop is causing problems.",
         "Your site looks good, but hardly anyone gets in touch.",
       ],
-      responsibilitiesTitle: "Scope of services",
+      responsibilitiesTitle: "What does a website or shop project include?",
       responsibilities: [
         "Design true to the brand, for phones and screens",
         "Structure and copy from the customers' point of view, not a template",
@@ -110,19 +110,19 @@ export const webPresence = {
         "Take over existing sites on WordPress, TYPO3 or at STRATO",
         "Marketing: findability on Google and in AI answers (SEO and GEO), Google Ads and business profile",
       ],
-      outcomesTitle: "Results",
+      outcomesTitle: "What does the new website give you?",
       outcomes: [
         "A website that recognisably belongs to your business",
         "Visitors see on the home page what you offer and how to reach you",
         "Your site is prepared for Google and AI answers, technically and in its content",
       ],
-      boundariesTitle: "Not included",
+      boundariesTitle: "What is not included?",
       boundaries: [
         "Your ad budget goes to Google directly.",
         "Copy, photos and legal texts need input from you.",
         "Google rankings cannot be bought, nor can a mention in an AI answer.",
       ],
-      processTitle: "Approach",
+      processTitle: "How is your website built?",
       process: [
         "Get to know customers, goals and brand",
         "Draft design and copy and agree on them together",

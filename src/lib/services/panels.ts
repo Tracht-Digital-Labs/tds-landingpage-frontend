@@ -39,31 +39,31 @@ export const panels = {
         "Projekte, Kunden, Aufträge und Unterlagen in einer Weboberfläche, mit Zugängen für Ihr Team und Ihre Kunden und automatischen Erinnerungen.",
       intro:
         "Laufen in Ihrem Betrieb Tabellen, Mails und Notizen nebeneinander? Ein Panel bringt *Struktur* hinein: Projekte, Aufgaben, Kunden und Unterlagen an einem Ort, wiederkehrende Schritte laufen automatisch. Ihr Team sieht, was zu tun ist, Ihre Kunden finden ihre Unterlagen selbst. Grundlage ist ein erprobtes System, das Tracht Digital Solutions selbst einsetzt, kein Neubau von null.",
-      situationsTitle: "Typische Ausgangslagen",
+      situationsTitle: "Wann lohnt sich ein Kundenportal?",
       situations: [
         "Ihre Aufträge und Kundendaten liegen verteilt in Tabellen, Mails und Ordnern.",
         "Ihre Kunden fragen nach Informationen, die sie selbst abrufen könnten.",
         "Ihnen fehlt ein Überblick über den aktuellen Stand.",
       ],
-      responsibilitiesTitle: "Leistungsumfang",
+      responsibilitiesTitle: "Was kann ein Panel für Ihren Betrieb?",
       responsibilities: [
         "Projektmanagement, Kunden, Aufträge und Unterlagen in einem System",
         "Automatisierungen für wiederkehrende Schritte, z. B. Erinnerungen und Status-Mails",
         "Rollen und sichere Logins für Team und Kunden",
         "Datenübernahme, Einführung und laufende Betreuung",
       ],
-      outcomesTitle: "Ergebnis",
+      outcomesTitle: "Was ändert sich im Alltag?",
       outcomes: [
         "Sie sehen den aktuellen Stand auf einen Blick",
         "Sie finden alle wichtigen Informationen an einem Ort, auch mobil",
         "Ihre Kunden erledigen Anfragen selbst im Portal",
       ],
-      boundariesTitle: "Nicht enthalten",
+      boundariesTitle: "Was ist nicht enthalten?",
       boundaries: [
         "Buchhaltung und Lohn bleiben in Ihren bewährten Programmen.",
         "Was ein fertiges Programm gut kann, wird nicht nachgebaut.",
       ],
-      processTitle: "Vorgehen",
+      processTitle: "Wie entsteht Ihr Panel?",
       process: [
         "Abläufe und Rollen erfassen",
         "Mit dem Wichtigsten starten, dann erweitern",
@@ -85,31 +85,31 @@ export const panels = {
         "Projects, customers, orders and documents in one web interface, with logins for your team and your customers and automatic reminders.",
       intro:
         "Does your business run spreadsheets, emails and notes side by side? A panel brings *structure*: projects, tasks, customers and documents in one place, recurring steps run automatically. Your team sees what needs doing, your customers find their documents themselves. It is built on a proven system that Tracht Digital Solutions runs itself, not from scratch.",
-      situationsTitle: "Typical situations",
+      situationsTitle: "When is a customer portal worth it?",
       situations: [
         "Your orders and customer data are spread across spreadsheets, emails and folders.",
         "Your customers ask for information they could look up themselves.",
         "You lack an overview of where things stand.",
       ],
-      responsibilitiesTitle: "Scope of services",
+      responsibilitiesTitle: "What can a panel do for your business?",
       responsibilities: [
         "Project management, customers, orders and documents in one system",
         "Automation for recurring steps, e.g. reminders and status emails",
         "Roles and secure logins for team and customers",
         "Data migration, rollout and ongoing support",
       ],
-      outcomesTitle: "Results",
+      outcomesTitle: "What changes day to day?",
       outcomes: [
         "You see where things stand at a glance",
         "You find all important information in one place, on mobile too",
         "Your customers handle requests themselves in the portal",
       ],
-      boundariesTitle: "Not included",
+      boundariesTitle: "What is not included?",
       boundaries: [
         "Accounting and payroll stay in the programs you already trust.",
         "What a ready-made program does well is not rebuilt.",
       ],
-      processTitle: "Approach",
+      processTitle: "How is your panel built?",
       process: [
         "Capture workflows and roles",
         "Start with what matters most, then extend",

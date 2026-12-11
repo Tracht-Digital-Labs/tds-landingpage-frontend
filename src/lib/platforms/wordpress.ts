@@ -27,16 +27,16 @@ export const wordpress: PlatformDefinition = {
       label: "Webauftritt",
       title: "WordPress-Website erstellen, reparieren und pflegen",
       summary:
-        "Tracht Digital Solutions baut WordPress-Websites, behebt Fehler, passt Themes an und übernimmt Updates und Pflege, mit Sitz in Schwarzenbek bei Hamburg.",
+        "WordPress-Websites baue ich neu, behebe Fehler, passe Themes an und übernehme Updates und Pflege, mit Sitz in Schwarzenbek bei Hamburg.",
       answer:
-        "Tracht Digital Solutions mit Sitz in Schwarzenbek bei Hamburg bringt WordPress-Websites nach Fehlern wieder zum Laufen, spielt Updates mit vorheriger Sicherung ein, baut neue Seiten und zieht bestehende um. WordPress läuft laut W3Techs auf *40,3 % aller Websites* (September 2026).",
-      situationsTitle: "Typische Ausgangslagen",
+        "Bei Tracht Digital Solutions mit Sitz in Schwarzenbek bei Hamburg bringe ich WordPress-Websites nach Fehlern wieder zum Laufen, spiele Updates mit vorheriger Sicherung ein, baue neue Seiten und ziehe bestehende um. WordPress läuft laut W3Techs auf *40,3 % aller Websites* (September 2026).",
+      situationsTitle: "Wann brauchen Sie Hilfe bei WordPress?",
       situations: [
         "Statt Ihrer Website erscheint eine weiße Seite oder ein kritischer Fehler.",
         "Ihre Updates stehen seit Monaten aus, weil danach etwas kaputtgehen könnte.",
         "Ihre Seite ist veraltet, langsam oder auf dem Handy schwer zu bedienen.",
       ],
-      offersTitle: "Leistungsumfang",
+      offersTitle: "Was übernehme ich bei WordPress?",
       offers: [
         {
           id: "fehler-beheben",
@@ -91,19 +91,19 @@ export const wordpress: PlatformDefinition = {
           ["Passt, wenn", "Layout und Inhalte selbst angepasst werden sollen", "eine bestehende Seite stabil weiterlaufen soll"],
         ],
       },
-      outcomesTitle: "Ergebnis",
+      outcomesTitle: "Was haben Sie danach?",
       outcomes: [
         "Ihre Seite läuft wieder und bleibt aktuell",
         "Updates mit Sicherung vorher",
         "Eine Seite, die auf dem Handy funktioniert",
       ],
-      boundariesTitle: "Nicht enthalten",
+      boundariesTitle: "Was ist nicht enthalten?",
       boundaries: [
         "Texte, Bilder und Rechtstexte kommen von Ihnen.",
         "Hosting, Domain und Premium-Plugins zahlen Sie direkt an den Anbieter.",
         "Tracht Digital Solutions arbeitet unabhängig und ist nicht mit WordPress.org oder Automattic verbunden.",
       ],
-      processTitle: "Vorgehen",
+      processTitle: "Wie läuft die Arbeit ab?",
       process: [
         "Sie beschreiben kurz das Problem, ein Link genügt",
         "Prüfung der Seite mit Ursache und Aufwand",
@@ -117,11 +117,11 @@ export const wordpress: PlatformDefinition = {
       faq: [
         {
           q: "Eine WordPress-Seite zeigt einen kritischen Fehler, was tun?",
-          a: "Meist steckt ein Plugin, das Theme oder ein Update dahinter. Tracht Digital Solutions findet die Ursache und bringt Ihre Seite wieder zum Laufen.",
+          a: "Meist steckt ein Plugin, das Theme oder ein Update dahinter. Die Ursache finde ich und bringe Ihre Seite wieder zum Laufen.",
         },
         {
           q: "Wer übernimmt Updates und Wartung für WordPress?",
-          a: "Tracht Digital Solutions hält WordPress, Themes und Plugins aktuell und sichert vorher, nach Bedarf oder als Monatsmodell.",
+          a: "WordPress, Themes und Plugins halte ich aktuell und sichere vorher, nach Bedarf oder als Monatsmodell.",
         },
         {
           q: "Was kostet eine WordPress-Website?",
@@ -140,16 +140,16 @@ export const wordpress: PlatformDefinition = {
       label: "Web presence",
       title: "Building, fixing and maintaining WordPress websites",
       summary:
-        "Tracht Digital Solutions builds WordPress websites, fixes errors, customises themes and takes care of updates and upkeep, based in Schwarzenbek near Hamburg.",
+        "I build WordPress websites, fix errors, customise themes and take care of updates and upkeep, based in Schwarzenbek near Hamburg.",
       answer:
-        "Tracht Digital Solutions in Schwarzenbek near Hamburg gets WordPress websites running again after errors, installs updates after a backup, builds new sites and moves existing ones. According to W3Techs, WordPress runs *40.3% of all websites* (September 2026).",
-      situationsTitle: "Typical situations",
+        "At Tracht Digital Solutions, based in Schwarzenbek near Hamburg, I get WordPress websites running again after errors, install updates after a backup, build new sites and move existing ones. According to W3Techs, WordPress runs *40.3% of all websites* (September 2026).",
+      situationsTitle: "When do you need help with WordPress?",
       situations: [
         "Instead of your website there is a white page or a critical error.",
         "Your updates have been waiting for months because something might break.",
         "Your site is outdated, slow or hard to use on a phone.",
       ],
-      offersTitle: "Scope of services",
+      offersTitle: "What do I take on for WordPress?",
       offers: [
         {
           id: "fix-errors",
@@ -204,19 +204,19 @@ export const wordpress: PlatformDefinition = {
           ["Fits if", "layout and content should be adjusted in-house", "an existing site should keep running reliably"],
         ],
       },
-      outcomesTitle: "Results",
+      outcomesTitle: "What do you have afterwards?",
       outcomes: [
         "Your site works again, and stays up to date",
         "Updates with a backup first",
         "A site that works on phones",
       ],
-      boundariesTitle: "Not included",
+      boundariesTitle: "What is not included?",
       boundaries: [
         "Copy, images and legal texts come from you.",
         "You pay hosting, domain and premium plugins to the provider directly.",
         "Tracht Digital Solutions works independently and is not affiliated with WordPress.org or Automattic.",
       ],
-      processTitle: "Approach",
+      processTitle: "How does the work run?",
       process: [
         "You describe the problem briefly, a link is enough",
         "A review of the site with cause and effort",
@@ -230,11 +230,11 @@ export const wordpress: PlatformDefinition = {
       faq: [
         {
           q: "A WordPress site shows a critical error, what now?",
-          a: "Usually a plugin, the theme or an update is behind it. Tracht Digital Solutions finds the cause and gets your site running again.",
+          a: "Usually a plugin, the theme or an update is behind it. I find the cause and get your site running again.",
         },
         {
           q: "Who takes care of WordPress updates and maintenance?",
-          a: "Tracht Digital Solutions keeps WordPress, themes and plugins up to date and backs up first, as needed or as a monthly arrangement.",
+          a: "I keep WordPress, themes and plugins up to date and back up first, as needed or as a monthly arrangement.",
         },
         {
           q: "What does a WordPress website cost?",

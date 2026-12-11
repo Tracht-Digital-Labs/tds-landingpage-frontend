@@ -27,16 +27,16 @@ export const typo3: PlatformDefinition = {
       label: "Webauftritt",
       title: "TYPO3-Website updaten, reparieren und pflegen",
       summary:
-        "Tracht Digital Solutions bringt TYPO3-Websites auf eine unterstützte Version, behebt Fehler und übernimmt die Pflege, mit Sitz in Schwarzenbek bei Hamburg.",
+        "TYPO3-Websites bringe ich auf eine unterstützte Version, behebe Fehler und übernehme die Pflege, mit Sitz in Schwarzenbek bei Hamburg.",
       answer:
-        "Tracht Digital Solutions mit Sitz in Schwarzenbek bei Hamburg hebt TYPO3-Websites auf eine unterstützte Version, behebt Fehler und übernimmt Seiten, die eine Agentur nicht mehr betreut. Für TYPO3 v12 gibt es *seit dem 1. Mai 2026 keine Community-Updates mehr*.",
-      situationsTitle: "Typische Ausgangslagen",
+        "Bei Tracht Digital Solutions mit Sitz in Schwarzenbek bei Hamburg hebe ich TYPO3-Websites auf eine unterstützte Version, behebe Fehler und übernehme Seiten, die eine Agentur nicht mehr betreut. Für TYPO3 v12 gibt es *seit dem 1. Mai 2026 keine Community-Updates mehr*.",
+      situationsTitle: "Wann brauchen Sie Hilfe bei TYPO3?",
       situations: [
         "Ihre Seite läuft noch auf TYPO3 v12 oder älter.",
         "Nach einem Update funktioniert eine Extension nicht mehr.",
         "Die Agentur, die Ihre Seite gebaut hat, betreut sie nicht mehr.",
       ],
-      offersTitle: "Leistungsumfang",
+      offersTitle: "Was übernehme ich bei TYPO3?",
       offers: [
         {
           id: "fehler-beheben",
@@ -91,19 +91,19 @@ export const typo3: PlatformDefinition = {
           ["TYPO3 v14 LTS", "Sicherheitsupdates bis Juni 2029", "Aktuelle Version für neue Projekte"],
         ],
       },
-      outcomesTitle: "Ergebnis",
+      outcomesTitle: "Was haben Sie danach?",
       outcomes: [
         "Ihre Seite läuft auf einer unterstützten Version",
         "Sicherheitsupdates kommen wieder regelmäßig",
         "Sie haben einen Ansprechpartner, auch ohne die alte Agentur",
       ],
-      boundariesTitle: "Nicht enthalten",
+      boundariesTitle: "Was ist nicht enthalten?",
       boundaries: [
         "ELTS und Premium-Extensions zahlen Sie direkt an den Anbieter.",
         "Sehr alte Extensions werden nach Absprache ersetzt.",
         "Tracht Digital Solutions arbeitet unabhängig und ist kein offizieller TYPO3-Partner.",
       ],
-      processTitle: "Vorgehen",
+      processTitle: "Wie läuft die Arbeit ab?",
       process: [
         "Link und TYPO3-Version genügen für den Start",
         "Prüfung der Installation mit Weg und Aufwand",
@@ -140,16 +140,16 @@ export const typo3: PlatformDefinition = {
       label: "Web presence",
       title: "Upgrading, fixing and maintaining TYPO3 websites",
       summary:
-        "Tracht Digital Solutions brings TYPO3 websites onto a supported version, fixes errors and takes over the upkeep, based in Schwarzenbek near Hamburg.",
+        "I bring TYPO3 websites onto a supported version, fix errors and take over the upkeep, based in Schwarzenbek near Hamburg.",
       answer:
-        "Tracht Digital Solutions in Schwarzenbek near Hamburg brings TYPO3 websites to a supported version, fixes errors and takes over sites an agency no longer looks after. TYPO3 v12 has had *no community updates since 1 May 2026*.",
-      situationsTitle: "Typical situations",
+        "At Tracht Digital Solutions, based in Schwarzenbek near Hamburg, I bring TYPO3 websites to a supported version, fix errors and take over sites an agency no longer looks after. TYPO3 v12 has had *no community updates since 1 May 2026*.",
+      situationsTitle: "When do you need help with TYPO3?",
       situations: [
         "Your site still runs on TYPO3 v12 or older.",
         "An extension stopped working after an update.",
         "The agency that built your site no longer looks after it.",
       ],
-      offersTitle: "Scope of services",
+      offersTitle: "What do I take on for TYPO3?",
       offers: [
         {
           id: "fix-errors",
@@ -204,19 +204,19 @@ export const typo3: PlatformDefinition = {
           ["TYPO3 v14 LTS", "Security updates until June 2029", "The current version for new projects"],
         ],
       },
-      outcomesTitle: "Results",
+      outcomesTitle: "What do you have afterwards?",
       outcomes: [
         "Your site runs on a supported version",
         "Security updates arrive regularly again",
         "You have one point of contact, even without the old agency",
       ],
-      boundariesTitle: "Not included",
+      boundariesTitle: "What is not included?",
       boundaries: [
         "You pay ELTS and premium extensions to the provider directly.",
         "Very old extensions are replaced by agreement.",
         "Tracht Digital Solutions works independently and is not an official TYPO3 partner.",
       ],
-      processTitle: "Approach",
+      processTitle: "How does the work run?",
       process: [
         "The link and the TYPO3 version are enough to start",
         "A review of the installation with the way forward and the effort",
