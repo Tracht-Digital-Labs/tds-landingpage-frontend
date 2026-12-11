@@ -26,14 +26,22 @@ type WithContext<T extends Record<string, unknown> = Record<string, unknown>> =
  * a reader — or an answer engine — would check: a face (the portrait "Wieso
  * ich?" shows) and the topics the pages are written about.
  */
+/**
+ * Julian Tracht's node id, shared with the freelance portfolio, whose
+ * `Layout.astro` publishes the same id. One id on both sites makes them one
+ * person to a search engine instead of two people with the same name. The
+ * portfolio is the person's own page, so it is also the node's `url`.
+ */
+export const PERSON_ID = `${siteConfig.freelanceUrl}/#julian`;
+
 export function personSchema() {
   return {
     "@type": "Person",
-    "@id": `${siteConfig.url}/#person`,
+    "@id": PERSON_ID,
     name: siteConfig.founder.name,
-    jobTitle: siteConfig.founder.jobTitle,
+    jobTitle: [siteConfig.founder.jobTitle, siteConfig.founder.portfolioJobTitle],
     worksFor: { "@id": `${siteConfig.url}/#organization` },
-    url: siteConfig.url,
+    url: `${siteConfig.freelanceUrl}/`,
     email: `mailto:${siteConfig.email}`,
     image: {
       "@type": "ImageObject",
@@ -68,7 +76,7 @@ export function organizationSchema() {
     url: siteConfig.url,
     email: `mailto:${siteConfig.email}`,
     telephone: siteConfig.telephone,
-    founder: { "@id": `${siteConfig.url}/#person` },
+    founder: { "@id": PERSON_ID },
     // Shown in "Wieso ich?" as "selbstständig seit …"; JSON-LD follows the page.
     foundingDate: String(siteConfig.foundingYear),
     areaServed: areaServedNodes(),
@@ -278,7 +286,7 @@ export function webPageNode(input: WebPageInput): object {
     inLanguage: input.lang === "de" ? "de-DE" : "en-GB",
     isPartOf: { "@id": `${siteConfig.url}/#website` },
     publisher: { "@id": `${siteConfig.url}/#organization` },
-    author: { "@id": `${siteConfig.url}/#person` },
+    author: { "@id": PERSON_ID },
     ...(input.dateModified ? { dateModified: input.dateModified } : {}),
     ...(input.about
       ? {

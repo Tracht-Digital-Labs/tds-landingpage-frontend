@@ -40,31 +40,31 @@ export const processService = {
         "Digitale Werkzeuge in Ihrem Betrieb einbinden, zum Beispiel digitale Buchführung oder ein Projektmanagementsystem, samt passender Abläufe.",
       intro:
         "Meist reicht ein passendes Werkzeug, *richtig eingebunden*: Belege und Rechnungen laufen digital in die Buchführung, Projekte und Aufgaben stehen in einem System statt in Mails. Auswahl, Einrichtung und die Einführung in Ihrem Team gehören dazu.",
-      situationsTitle: "Typische Ausgangslagen",
+      situationsTitle: "Welche Abläufe lohnen sich zu digitalisieren?",
       situations: [
         "Ihre Belege und Rechnungen wandern auf Papier oder per Mail hin und her.",
         "Projekte und Aufgaben stehen in Mails, auf Zetteln und in Köpfen.",
         "Sie tippen dieselben Daten mehrfach ein.",
       ],
-      responsibilitiesTitle: "Leistungsumfang",
+      responsibilitiesTitle: "Was gehört zur Digitalisierung eines Ablaufs?",
       responsibilities: [
         "Digitale Buchführung einbinden: Belege, Rechnungen, Übergabe an die Kanzlei",
         "Projektmanagementsystem auswählen, einrichten und im Team einführen",
         "Bestehende Abläufe mit dem Team aufnehmen, Zeitfresser und Fehlerquellen finden",
         "Einen einfacheren Ablauf einrichten, mit passender Automatisierung",
       ],
-      outcomesTitle: "Ergebnis",
+      outcomesTitle: "Was ist danach anders?",
       outcomes: [
         "Sie geben Daten nur noch einmal ein",
         "Abtippfehler fallen weg",
         "Belege und Aufgaben finden Sie im System statt im Postfach",
       ],
-      boundariesTitle: "Nicht enthalten",
+      boundariesTitle: "Was ist nicht enthalten?",
       boundaries: [
         "Die Buchführung selbst und die Steuerberatung bleiben bei Ihrer Kanzlei.",
         "Nicht jeder Sonderfall lohnt eine Automatisierung.",
       ],
-      processTitle: "Vorgehen",
+      processTitle: "Wie läuft die Umstellung ab?",
       process: [
         "Ablauf mitverfolgen und dokumentieren",
         "Die größten Zeitfresser zuerst angehen",
@@ -86,31 +86,31 @@ export const processService = {
         "Bringing digital tools into your business, for example digital bookkeeping or a project management system, with the workflows to match.",
       intro:
         "Usually one fitting tool is enough, *properly integrated*: receipts and invoices flow digitally into the bookkeeping, projects and tasks live in one system instead of in emails. Selection, setup and onboarding your team are part of it.",
-      situationsTitle: "Typical situations",
+      situationsTitle: "Which workflows are worth digitalizing?",
       situations: [
         "Your receipts and invoices travel back and forth on paper or by email.",
         "Projects and tasks live in emails, on notes and in people's heads.",
         "You type the same data in more than once.",
       ],
-      responsibilitiesTitle: "Scope of services",
+      responsibilitiesTitle: "What does digitalizing a workflow include?",
       responsibilities: [
         "Integrate digital bookkeeping: receipts, invoices, hand-over to the accountant",
         "Choose a project management system, set it up and introduce it to the team",
         "Map existing workflows with the team, find time sinks and error sources",
         "Set up a simpler workflow, with the right automation",
       ],
-      outcomesTitle: "Results",
+      outcomesTitle: "What is different afterwards?",
       outcomes: [
         "You enter data only once",
         "Typing errors disappear",
         "You find receipts and tasks in the system, not in your inbox",
       ],
-      boundariesTitle: "Not included",
+      boundariesTitle: "What is not included?",
       boundaries: [
         "The bookkeeping itself and tax advice stay with your accountant.",
         "Not every exception is worth automating.",
       ],
-      processTitle: "Approach",
+      processTitle: "How does the switch work?",
       process: [
         "Follow the workflow and document it",
         "Tackle the biggest time sinks first",

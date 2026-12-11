@@ -34,7 +34,7 @@ export const solutions = {
         "Auftragsprogrammierung für Betriebe: Tools, Skripte und Excel-Lösungen übernehmen Datenverarbeitung, Auswertungen und Klickarbeit.",
       intro:
         "Daten abtippen, Listen abgleichen, jeden Tag dieselben Klicks: Solche Arbeit kann ein Tool oder Skript übernehmen. Es wird in Ihrem Auftrag entwickelt, passend zu Ihrem Ablauf. Soll Ihr Team weiter mit Excel arbeiten, werden bestehende Excel-Tools modernisiert oder neue Tabellen und Tools in Excel gebaut. Ihre vorhandene Technik bleibt, ergänzt wird *nur, was fehlt*.",
-      situationsTitle: "Typische Ausgangslagen",
+      situationsTitle: "Wann lohnt sich eine eigene Lösung?",
       situations: [
         "Sie tippen Daten ab oder klicken jeden Tag dieselben Schritte.",
         "Ihre Programme arbeiten nicht zusammen.",
@@ -42,7 +42,7 @@ export const solutions = {
         "Ihr Betrieb hängt an einer gewachsenen Excel-Datei, die kaum noch jemand durchschaut.",
         "Sie haben viele Daten, aber keine Auswertung, die Ihre Fragen beantwortet.",
       ],
-      responsibilitiesTitle: "Leistungsumfang",
+      responsibilitiesTitle: "Was kann ich für Sie programmieren?",
       responsibilities: [
         "Auftragsprogrammierung: Tools und Automatisierungsskripte für Datenverarbeitung und Klickarbeit",
         "Excel-Tools modernisieren oder neu erstellen: Tabellen, Formeln, Auswertungen",
@@ -52,7 +52,7 @@ export const solutions = {
         "Entwicklung und Test nach klarer Aufgabenstellung",
         "Übergabe, Dokumentation und weitere Betreuung",
       ],
-      outcomesTitle: "Ergebnis",
+      outcomesTitle: "Was haben Sie danach?",
       outcomes: [
         "Stumpfe Handarbeit erledigt ein Skript",
         "Ihre Programme arbeiten zusammen",
@@ -60,12 +60,12 @@ export const solutions = {
         "Auswertungen aus Ihren eigenen Daten beantworten Ihre Fragen",
         "Lesbarer, dokumentierter Quellcode",
       ],
-      boundariesTitle: "Nicht enthalten",
+      boundariesTitle: "Was ist nicht enthalten?",
       boundaries: [
         "Bewährte Standardsoftware wird nicht ohne Grund neu gebaut.",
         "Schnittstellen gehen nur so weit, wie die Anbieter sie zulassen.",
       ],
-      processTitle: "Vorgehen",
+      processTitle: "Wie entsteht die Lösung?",
       process: [
         "Ziele und vorhandene Technik erfassen",
         "In klaren Etappen bauen und testen",
@@ -87,7 +87,7 @@ export const solutions = {
         "Contract programming for businesses: tools, scripts and Excel solutions take over data handling, reports and repetitive clicking.",
       intro:
         "Typing data over, matching lists, the same clicks every day: a tool or script can take over that work. It is developed to your order, fitted to your workflow. If your team should keep working in Excel, existing Excel tools are modernised or new spreadsheets and tools are built in Excel. Your existing technology stays; only *what is missing* is added.",
-      situationsTitle: "Typical situations",
+      situationsTitle: "When is a custom solution worth it?",
       situations: [
         "You type data over or click the same steps every day.",
         "Your programs do not work together.",
@@ -95,7 +95,7 @@ export const solutions = {
         "Your business depends on an Excel file that has grown until hardly anyone understands it.",
         "You have plenty of data but no report that answers your questions.",
       ],
-      responsibilitiesTitle: "Scope of services",
+      responsibilitiesTitle: "What can I build for you?",
       responsibilities: [
         "Contract programming: tools and automation scripts for data handling and repetitive clicking",
         "Modernising or building Excel tools: spreadsheets, formulas, reports",
@@ -105,7 +105,7 @@ export const solutions = {
         "Development and testing against a clear brief",
         "Hand-over, documentation and ongoing support",
       ],
-      outcomesTitle: "Results",
+      outcomesTitle: "What do you have afterwards?",
       outcomes: [
         "A script does the dull manual work",
         "Your programs work together",
@@ -113,12 +113,12 @@ export const solutions = {
         "Reports built from your own data answer your questions",
         "Readable, documented source code",
       ],
-      boundariesTitle: "Not included",
+      boundariesTitle: "What is not included?",
       boundaries: [
         "Proven standard software is not rebuilt without reason.",
         "Integrations go only as far as the vendors allow.",
       ],
-      processTitle: "Approach",
+      processTitle: "How is the solution built?",
       process: [
         "Capture goals and existing technology",
         "Build and test in clear stages",

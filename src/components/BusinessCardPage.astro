@@ -57,7 +57,7 @@
 import Arrow from "~/components/ui/Arrow.astro";
 import Layout from "~/layouts/Layout.astro";
 import { themeToggleMarkup } from "@tracht-digital-labs/tds-shared/dom";
-import { asGraph, personSchema } from "~/lib/jsonld";
+import { asGraph, PERSON_ID, personSchema } from "~/lib/jsonld";
 import { tFor, type Lang } from "~/lib/i18n";
 import { legalCopy } from "~/lib/legal";
 import { siteConfig } from "~/lib/seo";
@@ -193,7 +193,7 @@ const ICONS: Record<string, string> = {
 /**
  * The schema.org type for exactly this: a page that IS a person's public
  * profile, rather than a page that happens to mention one. `mainEntity` points
- * at the same `#person` node the rest of the site publishes, so the card joins
+ * at the same Person node (`PERSON_ID`) the rest of the site publishes, so the card joins
  * the existing entity instead of declaring a second Julian Tracht.
  */
 const profileSchema = {
@@ -202,7 +202,7 @@ const profileSchema = {
   url: cardUrl,
   name: `${founder.name}: ${ui.eyebrow}`,
   inLanguage: lang === "de" ? "de-DE" : "en-GB",
-  mainEntity: { "@id": `${siteConfig.url}/#person` },
+  mainEntity: { "@id": PERSON_ID },
 };
 ---
 

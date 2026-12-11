@@ -27,16 +27,16 @@ export const shopware: PlatformDefinition = {
       label: "Webauftritt",
       title: "Shopware-6-Shop erstellen, reparieren und anpassen",
       summary:
-        "Tracht Digital Solutions richtet Shopware-6-Shops ein, behebt Fehler nach Updates und baut Themes, auch beim Umstieg von Shopware 5.",
+        "Shopware-6-Shops richte ich ein, behebe Fehler nach Updates und baue Themes, auch beim Umstieg von Shopware 5.",
       answer:
-        "Tracht Digital Solutions mit Sitz in Schwarzenbek bei Hamburg richtet Shopware-6-Shops ein, behebt Fehler nach Updates und baut Themes auf Storefront. Shops auf Shopware 5 ziehen auf Version 6 um, denn für Version 5 gibt es *seit dem 31. Juli 2024 keine Sicherheitsupdates mehr*.",
-      situationsTitle: "Typische Ausgangslagen",
+        "Bei Tracht Digital Solutions mit Sitz in Schwarzenbek bei Hamburg richte ich Shopware-6-Shops ein, behebe Fehler nach Updates und baue Themes auf Storefront. Shops auf Shopware 5 ziehen auf Version 6 um, denn für Version 5 gibt es *seit dem 31. Juli 2024 keine Sicherheitsupdates mehr*.",
+      situationsTitle: "Wann brauchen Sie Hilfe bei Shopware?",
       situations: [
         "Nach einem Update lädt die Storefront oder die Administration nicht mehr richtig.",
         "Eine Ihrer Erweiterungen verträgt sich nicht mit der neuen Version.",
         "Ihr Shop läuft noch auf Shopware 5, ohne Sicherheitsupdates.",
       ],
-      offersTitle: "Leistungsumfang",
+      offersTitle: "Was übernehme ich bei Shopware?",
       offers: [
         {
           id: "fehler-beheben",
@@ -70,19 +70,19 @@ export const shopware: PlatformDefinition = {
         },
       ],
       comparison: SHOP_COMPARISON.de,
-      outcomesTitle: "Ergebnis",
+      outcomesTitle: "Was haben Sie danach?",
       outcomes: [
         "Ihr Shop läuft auf einer unterstützten Version",
         "Sie können Updates wieder planen",
         "Das Design passt zu Ihrer Marke und übersteht Updates",
       ],
-      boundariesTitle: "Nicht enthalten",
+      boundariesTitle: "Was ist nicht enthalten?",
       boundaries: [
         "Lizenzen für Shopware-Pläne und Erweiterungen zahlen Sie direkt an den Anbieter.",
         "Beim Umstieg von Shopware 5 ziehen die Daten um, Theme und Erweiterungen entstehen neu.",
         "Tracht Digital Solutions arbeitet unabhängig und ist kein offizieller Shopware-Partner.",
       ],
-      processTitle: "Vorgehen",
+      processTitle: "Wie läuft die Arbeit ab?",
       process: [
         "Sie beschreiben kurz das Problem, mit Shop-Version, falls bekannt",
         "Prüfung des Shops mit Ursache und Aufwand",
@@ -100,7 +100,7 @@ export const shopware: PlatformDefinition = {
         },
         {
           q: "Wer behebt Fehler nach einem Shopware-Update?",
-          a: "Tracht Digital Solutions findet heraus, ob Update, Erweiterung oder Theme den Fehler auslöst, und behebt die Ursache.",
+          a: "Ob Update, Erweiterung oder Theme den Fehler auslöst, finde ich heraus und behebe die Ursache.",
         },
         {
           q: "Was kostet ein Shopware-6-Shop?",
@@ -119,16 +119,16 @@ export const shopware: PlatformDefinition = {
       label: "Web presence",
       title: "Building, fixing and customising Shopware 6 shops",
       summary:
-        "Tracht Digital Solutions sets up Shopware 6 shops, fixes errors after updates and builds themes, including the move from Shopware 5.",
+        "I set up Shopware 6 shops, fix errors after updates and build themes, including the move from Shopware 5.",
       answer:
-        "Tracht Digital Solutions in Schwarzenbek near Hamburg sets up Shopware 6 shops, fixes errors after updates and builds themes on Storefront. Shops on Shopware 5 move to version 6, because version 5 has had *no security updates since 31 July 2024*.",
-      situationsTitle: "Typical situations",
+        "At Tracht Digital Solutions, based in Schwarzenbek near Hamburg, I set up Shopware 6 shops, fix errors after updates and build themes on Storefront. Shops on Shopware 5 move to version 6, because version 5 has had *no security updates since 31 July 2024*.",
+      situationsTitle: "When do you need help with Shopware?",
       situations: [
         "After an update the storefront or the administration no longer loads properly.",
         "One of your extensions does not work with the new version.",
         "Your shop still runs on Shopware 5, without security updates.",
       ],
-      offersTitle: "Scope of services",
+      offersTitle: "What do I take on for Shopware?",
       offers: [
         {
           id: "fix-errors",
@@ -162,19 +162,19 @@ export const shopware: PlatformDefinition = {
         },
       ],
       comparison: SHOP_COMPARISON.en,
-      outcomesTitle: "Results",
+      outcomesTitle: "What do you have afterwards?",
       outcomes: [
         "Your shop runs on a supported version",
         "You can plan updates again",
         "The design fits your brand and survives updates",
       ],
-      boundariesTitle: "Not included",
+      boundariesTitle: "What is not included?",
       boundaries: [
         "You pay licences for Shopware plans and extensions to the provider directly.",
         "Moving from Shopware 5 carries the data across; theme and extensions are rebuilt.",
         "Tracht Digital Solutions works independently and is not an official Shopware partner.",
       ],
-      processTitle: "Approach",
+      processTitle: "How does the work run?",
       process: [
         "You describe the problem briefly, with the shop version if known",
         "A review of the shop with cause and effort",
@@ -192,7 +192,7 @@ export const shopware: PlatformDefinition = {
         },
         {
           q: "Who fixes errors after a Shopware update?",
-          a: "Tracht Digital Solutions finds out whether the update, an extension or the theme triggers the error and fixes the cause.",
+          a: "I find out whether the update, an extension or the theme triggers the error and fix the cause.",
         },
         {
           q: "What does a Shopware 6 shop cost?",

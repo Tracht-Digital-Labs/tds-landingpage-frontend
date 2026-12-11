@@ -266,14 +266,14 @@ const content: Record<Lang, HomeContent> = {
       // Seit 2026-12-02 spricht die Seite ihre Kunden mit "Sie" an. Die H1
       // nennt die Leistung des Projekts vorn im Karussell (lib/heroExamples.ts).
       eyebrow: "Digitale Lösungen für kleine und mittlere Betriebe",
-      lead: "Tracht Digital Solutions mit Sitz in Schwarzenbek bei Hamburg baut Ihre Website neu oder übernimmt die bestehende, behebt Fehler und hält sie nach dem Start aktuell.",
+      lead: "Hinter Tracht Digital Solutions stehe ich, Julian Tracht, selbstständiger Webentwickler mit Sitz in Schwarzenbek bei Hamburg. Für Ihren Betrieb entwickle ich die neue Website oder übernehme die bestehende und betreue sie nach dem Start weiter.",
       // Der Umbruch ist gewollt: Zeile eins benennt das Ziel, der Akzentteil
       // beginnt Zeile zwei. `text-wrap: balance` zöge das Akzentwort sonst
       // nach oben.
       headline: "Alles an einem Ort.",
       headlineAccent: "Ein eigenes",
       headlineSuffix: "Panel.",
-      sub: "Tracht Digital Solutions bündelt Aufträge, Kunden und Termine in einem System für Team und Kundschaft. Wiederkehrende Arbeit läuft *automatisch*, mit einem festen Ansprechpartner.",
+      sub: "Aufträge, Kunden und Termine bündele ich in einem System für Team und Kundschaft. Wiederkehrende Arbeit läuft *automatisch*, mit einem festen Ansprechpartner.",
       cta1: "Erstgespräch vereinbaren",
       cta2: "Leistungen ansehen",
       ctaNote:
@@ -284,9 +284,9 @@ const content: Record<Lang, HomeContent> = {
       headline: "Über Julian Tracht",
       headlineAccent: "",
       lead: "*Ein Ansprechpartner* statt fünf Anbieter.",
-      p1: "Tracht Digital Solutions baut auf dem auf, was schon da ist, statt alles neu zu machen.",
-      p2: "Mein Name ist Julian Tracht, ich führe Tracht Digital Solutions mit Sitz in Schwarzenbek bei Hamburg. Vom ersten Gespräch bis zur Wartung nach dem Start sprechen Sie mit mir, egal wo in Deutschland Ihr Betrieb sitzt.",
-      portfolioNote: "Als Freelancer arbeite ich außerdem in Projekten: C#/.NET, TypeScript und Projektmanagement.",
+      p1: "Statt alles neu zu machen, baue ich auf dem auf, was schon da ist.",
+      p2: "Hinter Tracht Digital Solutions mit Sitz in Schwarzenbek bei Hamburg stehe ich, Julian Tracht. Vom ersten Gespräch bis zur Betreuung nach dem Start sprechen Sie mit mir, unabhängig davon, wo in Deutschland Ihr Betrieb sitzt.",
+      portfolioNote: "Außerdem unterstütze ich als Freelancer Teams in Projekten mit C#/.NET, TypeScript und im Projektmanagement.",
       portfolioLink: "Freelancer-Profil ansehen",
       portfolioContact: "Als Freelancer anfragen",
       motivation: {
@@ -340,7 +340,7 @@ const content: Record<Lang, HomeContent> = {
       headline: "Ein Ansprechpartner für",
       headlineAccent: "alles Digitale.",
       body:
-        "Digitale Themen bleiben liegen, weil niemand zuständig ist. Tracht Digital Solutions übernimmt die Zuständigkeit.",
+        "Digitale Themen bleiben liegen, weil niemand zuständig ist. Diese Zuständigkeit übernehme ich.",
       points: [
         "Klar benennen, was zuerst dran ist",
         "Arbeit und Daten in einem Panel bündeln",
@@ -352,7 +352,7 @@ const content: Record<Lang, HomeContent> = {
     contactHeading: {
       headline: "Kontakt",
       headlineAccent: "",
-      sub: "Eine kurze Nachricht genügt. Sie erhalten in der Regel innerhalb von 24 Stunden eine Antwort.",
+      sub: "Beschreiben Sie Ihr Anliegen in wenigen Sätzen. Sie erhalten in der Regel innerhalb von 24 Stunden eine Antwort.",
     },
     journalHeading: {
       headline: "Ratgeber für Betriebe",
@@ -364,7 +364,7 @@ const content: Record<Lang, HomeContent> = {
       facts: [
         {
           title: "Ein fester Ansprechpartner",
-          text: "Jedes Gespräch führt {name} aus {town} bei Hamburg.",
+          text: "Jedes Gespräch führt {name} persönlich, mit Sitz in {town} bei Hamburg.",
           linkLabel: "Über Tracht Digital",
         },
         {
@@ -385,15 +385,15 @@ const content: Record<Lang, HomeContent> = {
       items: [
         {
           label: "Ziel",
-          text: "Klären, worum es geht und ob Tracht Digital Solutions es übernehmen kann.",
+          text: "Wir klären Ihr Anliegen und ob ich es übernehmen kann.",
         },
         {
           label: "Vorbereitung",
-          text: "Zwei, drei Sätze genügen. Ein Link hilft.",
+          text: "Zwei, drei Sätze zu Ihrem Anliegen genügen. Ein Link zu Ihrer Seite hilft.",
         },
         {
           label: "Ergebnis",
-          text: "Sie wissen, was zuerst zu tun ist und was es ungefähr kostet.",
+          text: "Sie wissen danach, was zuerst zu tun ist und womit Sie ungefähr rechnen können.",
         },
         {
           label: "Kosten",
@@ -427,11 +427,11 @@ const content: Record<Lang, HomeContent> = {
   en: {
     hero: {
       eyebrow: "Digital solutions for small and mid-sized businesses",
-      lead: "Tracht Digital Solutions in Schwarzenbek near Hamburg builds your website from scratch or takes over the one you have, fixes errors and keeps it up to date after the launch.",
+      lead: "Tracht Digital Solutions is me, Julian Tracht, a self-employed web developer based in Schwarzenbek near Hamburg. I build your business a new website or take over the one you have, and I keep looking after it once it is live.",
       headline: "Everything in one place.",
       headlineAccent: "A panel of",
       headlineSuffix: "its own.",
-      sub: "Tracht Digital Solutions brings orders, customers and appointments together in one system for the team and its customers. Recurring work runs *automatically*, with one steady point of contact.",
+      sub: "I bring orders, customers and appointments together in one system for the team and its customers. Recurring work runs *automatically*, with one steady point of contact.",
       cta1: "Arrange an initial consultation",
       cta2: "View services",
       ctaNote: "Costs only arise once we agree on an assignment. Replies usually within 24 hours.",
@@ -440,12 +440,12 @@ const content: Record<Lang, HomeContent> = {
     whyMe: {
       headline: "About Julian Tracht",
       headlineAccent: "",
-      portfolioNote: "I also work as a freelancer on projects: C#/.NET, TypeScript and project management.",
+      portfolioNote: "I also support teams as a freelancer on projects in C#/.NET, TypeScript and project management.",
       portfolioLink: "View freelance profile",
       portfolioContact: "Hire me as a freelancer",
       lead: "*One point of contact* instead of five suppliers.",
-      p1: "Tracht Digital Solutions builds on what already exists instead of starting from scratch.",
-      p2: "I am Julian Tracht and I run Tracht Digital Solutions in Schwarzenbek near Hamburg. From the first conversation to maintenance after the launch you talk to me, wherever in Germany your business is.",
+      p1: "I build on what already exists instead of starting from scratch.",
+      p2: "I am Julian Tracht, and I run Tracht Digital Solutions, based in Schwarzenbek near Hamburg. From the first conversation to support after the launch you deal with me directly, wherever in Germany your business is.",
       motivation: {
         title: "Why I do this",
         body: [
@@ -497,7 +497,7 @@ const content: Record<Lang, HomeContent> = {
       headline: "One point of contact for",
       headlineAccent: "everything digital.",
       body:
-        "Digital work stalls because nobody owns it. Tracht Digital Solutions takes that ownership on.",
+        "Digital work stalls because nobody owns it. I take that ownership on.",
       points: [
         "Name plainly what comes first",
         "Bring work and data together in one panel",
@@ -509,7 +509,7 @@ const content: Record<Lang, HomeContent> = {
     contactHeading: {
       headline: "Contact",
       headlineAccent: "",
-      sub: "A short message is enough. You usually receive a reply within 24 hours.",
+      sub: "Describe what you need in a few sentences. You usually receive a reply within 24 hours.",
     },
     journalHeading: {
       headline: "Guides for businesses",
@@ -521,7 +521,7 @@ const content: Record<Lang, HomeContent> = {
       facts: [
         {
           title: "One steady contact",
-          text: "Every conversation is with {name}, based in {town} near Hamburg.",
+          text: "Every conversation is with {name} in person, based in {town} near Hamburg.",
           linkLabel: "About Tracht Digital",
         },
         {
@@ -542,15 +542,15 @@ const content: Record<Lang, HomeContent> = {
       items: [
         {
           label: "Goal",
-          text: "Find out what the job is and whether Tracht Digital Solutions can take it on.",
+          text: "We clarify what you need and whether I can take it on.",
         },
         {
           label: "Preparation",
-          text: "Two or three sentences are enough. A link helps.",
+          text: "Two or three sentences about your request are enough. A link to your site helps.",
         },
         {
           label: "Outcome",
-          text: "You know what to do first and roughly what it costs.",
+          text: "Afterwards you know what to do first and roughly what to expect in cost.",
         },
         {
           label: "Costs",

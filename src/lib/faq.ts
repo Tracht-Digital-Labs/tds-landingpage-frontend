@@ -64,7 +64,7 @@ export const FAQ_PAGE_SLUG = { de: "/fragen", en: "/en/questions" } as const;
  * has. Raise it only when an answer changes; a panel override does not move it,
  * because the panel cannot say when the copy it replaced was written.
  */
-export const FAQ_PAGE_UPDATED_AT = "2026-12-02";
+export const FAQ_PAGE_UPDATED_AT = "2026-12-10";
 
 /** The questions page, in one language. */
 export function faqPageHref(lang: "de" | "en"): string {
@@ -116,12 +116,12 @@ export function getFaqPageCopy(lang: "de" | "en") {
         headline: "Häufige",
         headlineAccent: "Fragen.",
         intro:
-          "Übernahme, Preise und Zusammenarbeit: die Fragen, die Tracht Digital Solutions am häufigsten gestellt werden.",
+          "Übernahme, Preise und Zusammenarbeit: die Fragen, die mir am häufigsten gestellt werden.",
         // The answer-first paragraph: who answers, what about, for whom, where.
         // It is the first thing an answer engine reads after the headline, and
         // the first thing a reader needs in order to trust the rest.
         answer:
-          "Die Fragen auf dieser Seite beantwortet Tracht Digital Solutions mit Sitz in Schwarzenbek bei Hamburg, tätig für Unternehmen in ganz Deutschland. Es geht um Websites und eigene Software, um Festpreise und Dauer, um den Umgang mit KI und um die Betreuung nach dem Start.",
+          "Die Fragen auf dieser Seite beantworte ich, Julian Tracht, selbstständiger Webentwickler mit Sitz in Schwarzenbek bei Hamburg und tätig für Unternehmen in ganz Deutschland. Es geht um Websites und eigene Software, um Festpreise und Dauer, um den Umgang mit KI und um die Betreuung nach dem Start.",
         seoTitle: "Häufige Fragen zu Website, Preis und Ablauf | Tracht Digital",
         description:
           "Antworten zu Websites, eigener Software, Festpreisen, Dauer, KI und Betreuung, kurz beantwortet und ohne Fachsprache.",
@@ -139,9 +139,9 @@ export function getFaqPageCopy(lang: "de" | "en") {
         headline: "Common",
         headlineAccent: "questions.",
         intro:
-          "Takeovers, pricing and working together: the questions Tracht Digital Solutions is asked most often.",
+          "Takeovers, pricing and working together: the questions I am asked most often.",
         answer:
-          "The questions on this page are answered by Tracht Digital Solutions based in Schwarzenbek near Hamburg, working with companies across Germany. They cover websites and custom software, fixed prices and timelines, the use of AI and support after launch.",
+          "I answer the questions on this page: Julian Tracht, a self-employed web developer based in Schwarzenbek near Hamburg, working with companies across Germany. They cover websites and custom software, fixed prices and timelines, the use of AI and support after launch.",
         seoTitle: "Common Questions on Websites and Pricing | Tracht Digital",
         description:
           "Answers on websites, custom software, fixed prices, timelines, AI and ongoing support, answered briefly and without jargon.",
@@ -171,7 +171,7 @@ export function getFaqContent(lang: "de" | "en"): FaqContent {
           // hier ankommen, und sie steht damit über der Preisfrage.
           {
             q: "Übernimmt Tracht Digital Solutions bestehende Websites und Shops?",
-            a: "Ja, auch bei WordPress, WooCommerce, Shopware, TYPO3 oder STRATO. Tracht Digital Solutions verschafft sich zuerst einen Überblick über Ihre Technik und Zugänge, behebt dann die dringenden Fehler und übernimmt anschließend die laufende Pflege. Ihre Seite bleibt dabei die ganze Zeit nutzbar.",
+            a: "Ja, auch bei WordPress, WooCommerce, Shopware, TYPO3 oder STRATO. Zuerst verschaffe ich mir einen Überblick über Ihre Technik und Zugänge, dann behebe ich die dringenden Fehler und übernehme anschließend die laufende Pflege. Ihre Seite bleibt dabei die ganze Zeit nutzbar.",
             group: "takeover",
           },
           {
@@ -181,7 +181,7 @@ export function getFaqContent(lang: "de" | "en"): FaqContent {
           },
           {
             q: "Was kostet eine Website oder ein Onlineshop?",
-            a: "Die Leistungen finden Sie mit ihrem Ab-Preis im Shop. Für Ihr Projekt erhalten Sie ein eigenes Angebot mit Festpreis oder Budgetobergrenze, bevor die Arbeit beginnt.",
+            a: "Das hängt vom Umfang ab. Jede Leistung steht mit ihrem Ab-Preis im Shop. Für Ihr Vorhaben erhalten Sie vor Arbeitsbeginn ein eigenes Angebot mit Festpreis oder Budgetobergrenze.",
             group: "pricing",
           },
           {
@@ -193,7 +193,7 @@ export function getFaqContent(lang: "de" | "en"): FaqContent {
           },
           {
             q: "Wie lange dauert ein Projekt?",
-            a: "Das hängt vom Umfang ab, deshalb gibt es keine Pauschale. In Ihrem Angebot steht ein verbindlicher Termin, vor Ihrer Zusage und nicht danach. Größere Vorhaben laufen in Etappen, sodass Sie einen ersten Teil früher nutzen können.",
+            a: "Das hängt vom Umfang ab, eine pauschale Dauer gibt es deshalb nicht. Ihr Angebot nennt einen verbindlichen Termin, und zwar vor Ihrer Zusage. Größere Vorhaben laufen in Etappen, sodass Sie erste Teile früher nutzen können.",
             group: "pricing",
           },
           {
@@ -205,7 +205,7 @@ export function getFaqContent(lang: "de" | "en"): FaqContent {
           // --- Only on /fragen ------------------------------------------
           {
             q: "Was heißt „Abläufe digitalisieren“ für einen kleinen Betrieb?",
-            a: "Arbeit, die bei Ihnen heute auf Papier, in Mails oder Tabellen läuft, wandert in ein passendes digitales Werkzeug. Den Anfang macht ein Ablauf, der Sie jede Woche Zeit kostet, etwa Angebote, Termine oder Belege. Manchmal lautet die ehrliche Antwort auch: so lassen.",
+            a: "Arbeit, die bei Ihnen heute auf Papier, in Mails oder Tabellen läuft, wandert in ein passendes digitales Werkzeug. Den Anfang macht ein Ablauf, der Sie jede Woche Zeit kostet, etwa Angebote, Termine oder Belege. Manchmal lautet die Empfehlung auch, einen Ablauf so zu lassen, wie er ist.",
             group: "takeover",
           },
           {
@@ -215,7 +215,7 @@ export function getFaqContent(lang: "de" | "en"): FaqContent {
             // the boundary the Webauftritt page draws for Google and this one
             // draws for the same reason.
             q: "Findet ChatGPT meine Seite, und kann man das beeinflussen?",
-            a: "Ja, und ja. KI-Suchen lesen Ihre Seite wie Google, achten aber auf anderes: eine klare Antwort im ersten Absatz, Fragen als Überschriften, prüfbare Angaben mit Quelle, Datum und Autor. Außerdem dürfen die KI-Crawler nicht ausgesperrt sein. Das nennt sich GEO, eine Platzierung kann trotzdem niemand versprechen.",
+            a: "Ja, und Sie können es beeinflussen. KI-Suchen wie ChatGPT lesen Ihre Seite ähnlich wie Google, gewichten aber anders: eine klare Antwort im ersten Absatz, Fragen als Überschriften, prüfbare Angaben mit Quelle, Datum und Autor. Zudem dürfen die KI-Crawler nicht ausgesperrt sein. Diese Arbeit heißt GEO (Generative Engine Optimization); eine bestimmte Platzierung kann niemand versprechen.",
             group: "takeover",
           },
           {
@@ -241,7 +241,7 @@ export function getFaqContent(lang: "de" | "en"): FaqContent {
           {
             // Added 2026-10-12 with the "Abläufe digitalisieren" lead.
             q: "Hilft Tracht Digital Solutions bei der Umstellung auf digitale Buchführung?",
-            a: "Ja, bei der Technik. Tracht Digital Solutions bindet Ihr Buchhaltungsprogramm ein, richtet den Weg von Belegen und Rechnungen bis zu Ihrer Kanzlei ein und erklärt ihn Ihrem Team. Die Buchführung selbst und die Steuerberatung bleiben bei Ihrer Kanzlei.",
+            a: "Ja, bei der Technik. Ihr Buchhaltungsprogramm binde ich ein, richte den Weg von Belegen und Rechnungen bis zu Ihrer Kanzlei ein und erkläre ihn Ihrem Team. Die Buchführung selbst und die Steuerberatung bleiben bei Ihrer Kanzlei.",
             group: "takeover",
           },
           {
@@ -283,27 +283,27 @@ export function getFaqContent(lang: "de" | "en"): FaqContent {
           {
             // Added 2026-10-19, from the about copy and the first step.
             q: "Arbeitet Tracht Digital Solutions nur im Raum Hamburg?",
-            a: "Nein. Tracht Digital Solutions sitzt in Schwarzenbek bei Hamburg und arbeitet für Betriebe in ganz Deutschland. Gespräche laufen per Telefon oder Video, im Raum Hamburg auch vor Ort.",
+            a: "Nein. Mein Sitz ist in Schwarzenbek bei Hamburg, und ich arbeite für Betriebe in ganz Deutschland. Gespräche laufen per Telefon oder Video, im Raum Hamburg auch vor Ort.",
             group: "cooperation",
           },
           {
             q: "Lassen sich Texte und Bilder selbst ändern?",
-            a: "Ja. Zur Übergabe erhalten Sie einen eigenen Zugang, eine verständliche Dokumentation und eine Einweisung. Alternativ genügt eine kurze Nachricht mit Ihrer Änderung. Das ist Teil der Pflege, kein Aufpreis.",
+            a: "Ja. Zur Übergabe erhalten Sie einen eigenen Zugang, eine verständliche Dokumentation und eine Einweisung. Alternativ schicken Sie Ihre Änderung als kurze Nachricht; das ist Teil der Pflege und kostet nichts extra.",
             group: "cooperation",
           },
           {
             q: "Was ist, wenn die Seite ausfällt?",
-            a: "Fällt Ihre Seite aus, kümmert sich Tracht Digital Solutions sofort darum, auch am Wochenende. Alle anderen Anfragen beantworte ich werktags, in der Regel am selben Tag.",
+            a: "Fällt Ihre Seite aus, kümmere ich mich sofort darum, auch am Wochenende. Alle anderen Anfragen beantworte ich werktags, in der Regel am selben Tag.",
             group: "cooperation",
           },
           {
             q: "Was wird für den Projektstart gebraucht?",
-            a: "Erst einmal nur, was Sie schon haben: Texte, Bilder, Zugänge. Fehlt etwas, erhalten Sie eine klare Liste mit dem, was noch gebraucht wird. Texte schreibt Tracht Digital Solutions auf Wunsch auch selbst.",
+            a: "Erst einmal nur, was Sie schon haben: Texte, Bilder, Zugänge. Fehlt etwas, erhalten Sie eine klare Liste mit dem, was noch gebraucht wird. Auf Wunsch schreibe ich die Texte auch selbst.",
             group: "cooperation",
           },
           {
             q: "Funktioniert die Zusammenarbeit mit bisherigen Anbietern weiter?",
-            a: "Wenn es sinnvoll ist, ja. Was gut läuft, bleibt: Ihre Programme, Dienstleister und Verträge werden eingebunden statt ersetzt. Einen Wechsel empfehle ich nur, wenn er Ihrem Betrieb spürbar etwas bringt.",
+            a: "Wenn es sinnvoll ist, ja. Was gut läuft, bleibt: Ihre Programme, Dienstleister und Verträge werden eingebunden statt ersetzt. Einen Wechsel empfehle ich nur, wenn er Ihrem Betrieb einen spürbaren Vorteil bringt.",
             group: "cooperation",
           },
           {
@@ -328,7 +328,7 @@ export function getFaqContent(lang: "de" | "en"): FaqContent {
         items: [
           {
             q: "Does Tracht Digital Solutions take over existing websites and shops?",
-            a: "Yes, including WordPress, WooCommerce, Shopware, TYPO3 or STRATO. Tracht Digital Solutions first gets an overview of your technology and logins, then fixes the urgent errors and takes over ongoing maintenance. Your site stays usable throughout.",
+            a: "Yes, including WordPress, WooCommerce, Shopware, TYPO3 or STRATO. I first get an overview of your technology and logins, then fix the urgent errors and take over ongoing maintenance. Your site stays usable throughout.",
             group: "takeover",
           },
           {
@@ -338,7 +338,7 @@ export function getFaqContent(lang: "de" | "en"): FaqContent {
           },
           {
             q: "What does a website or an online shop cost?",
-            a: "You find the services with their starting price in the shop. For your project you receive a quote of its own, with a fixed price or a budget cap, before work begins.",
+            a: "That depends on the scope. Every service is listed in the shop with its starting price. For your project you receive a quote of its own before work begins, with a fixed price or a budget cap.",
             group: "pricing",
           },
           {
@@ -348,7 +348,7 @@ export function getFaqContent(lang: "de" | "en"): FaqContent {
           },
           {
             q: "How long does a project take?",
-            a: "That depends on the scope, so there is no blanket figure. Your quote carries a binding date, before you commit and not after. Larger projects run in stages, so you can use a first part sooner.",
+            a: "That depends on the scope, so there is no standard duration. Your quote names a binding date, before you commit. Larger projects run in stages, so you can use the first parts sooner.",
             group: "pricing",
           },
           {
@@ -359,12 +359,12 @@ export function getFaqContent(lang: "de" | "en"): FaqContent {
 
           {
             q: "What does “digitalizing workflows” mean for a small business?",
-            a: "Work that runs on paper, in emails or spreadsheets in your business today moves into a suitable digital tool. It starts with one routine that costs you time every week: quotes, appointments or receipts, for example. Sometimes the honest answer is: leave it as it is.",
+            a: "Work that runs on paper, in emails or spreadsheets in your business today moves into a suitable digital tool. It starts with one routine that costs you time every week: quotes, appointments or receipts, for example. Sometimes the recommendation is to leave a routine as it is.",
             group: "takeover",
           },
           {
             q: "Does ChatGPT find my site, and can that be influenced?",
-            a: "Yes, and yes. AI search reads your page the way Google does, but weighs different things: a clear answer in the first paragraph, questions as headings, checkable facts with sources, a date and an author. And the AI crawlers must not be shut out. It is called GEO, but nobody can promise a placement.",
+            a: "Yes, and you can influence it. AI search such as ChatGPT reads your page much like Google, but weighs different things: a clear answer in the first paragraph, questions as headings, checkable facts with sources, a date and an author. The AI crawlers must also not be shut out. This work is called GEO (generative engine optimization); nobody can promise a particular placement.",
             group: "takeover",
           },
           {
@@ -379,12 +379,12 @@ export function getFaqContent(lang: "de" | "en"): FaqContent {
           },
           {
             q: "Does Tracht Digital Solutions offer contract programming?",
-            a: "Yes. It builds tools and scripts for work you do by hand today: moving data, matching lists, building reports. Existing Excel tools are modernised or rebuilt, and data is analysed. A fixed scope gets a fixed price per stage, and the code belongs to you afterwards.",
+            a: "Yes. I build tools and scripts for work you do by hand today: moving data, matching lists, building reports. Existing Excel tools are modernised or rebuilt, and data is analysed. A fixed scope gets a fixed price per stage, and the code belongs to you afterwards.",
             group: "takeover",
           },
           {
             q: "Does Tracht Digital Solutions help with the switch to digital bookkeeping?",
-            a: "Yes, with the technology. Tracht Digital Solutions integrates your accounting software, sets up the path from receipts and invoices to your accountant and explains it to your team. The bookkeeping itself and tax advice stay with your accountant.",
+            a: "Yes, with the technology. I integrate your accounting software, set up the path from receipts and invoices to your accountant and explain it to your team. The bookkeeping itself and tax advice stay with your accountant.",
             group: "takeover",
           },
           {
@@ -414,22 +414,22 @@ export function getFaqContent(lang: "de" | "en"): FaqContent {
           },
           {
             q: "Does Tracht Digital Solutions only work in the Hamburg area?",
-            a: "No. Tracht Digital Solutions is based in Schwarzenbek near Hamburg and works with businesses across Germany. Conversations take place by phone or video, and in person in the Hamburg area.",
+            a: "No. I am based in Schwarzenbek near Hamburg and work with businesses across Germany. Conversations take place by phone or video, and in person in the Hamburg area.",
             group: "cooperation",
           },
           {
             q: "Can text and images be changed in-house?",
-            a: "Yes. At handover you receive a login, clear documentation and a walkthrough. Alternatively a short message with your change is enough. That is part of maintenance, not an extra.",
+            a: "Yes. At handover you receive a login, clear documentation and a walkthrough. Alternatively, send your change as a short message; that is part of maintenance at no extra cost.",
             group: "cooperation",
           },
           {
             q: "What happens if the site goes down?",
-            a: "If your site is down, Tracht Digital Solutions deals with it straight away, at the weekend too. I answer all other requests on weekdays, usually the same day.",
+            a: "If your site is down, I deal with it straight away, at the weekend too. I answer all other requests on weekdays, usually the same day.",
             group: "cooperation",
           },
           {
             q: "What is needed to start a project?",
-            a: "To begin with, only what you already have: text, images, logins. If something is missing, you receive a clear list of what is still needed. Tracht Digital Solutions can write the text as well.",
+            a: "To begin with, only what you already have: text, images, logins. If something is missing, you receive a clear list of what is still needed. I can write the text as well.",
             group: "cooperation",
           },
           {

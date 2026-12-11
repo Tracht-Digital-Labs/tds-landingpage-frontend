@@ -67,8 +67,8 @@ export const siteConfig = {
     // No amount since 2026-11-11: the home page states no price (2026-11-02,
     // prices live in the shop), and a snippet must not promise what the page
     // it leads to does not show.
-    de: "Webdesign, Website-Betreuung und Digitalisierung für Unternehmen und KMU. Ein fester Ansprechpartner mit Sitz in Schwarzenbek bei Hamburg.",
-    en: "Web design, website care and digitalization for small and mid-sized businesses. One fixed contact, based in Schwarzenbek near Hamburg.",
+    de: "Webdesign, Website-Betreuung und Digitalisierung für Unternehmen und KMU, direkt vom Entwickler: Julian Tracht, mit Sitz in Schwarzenbek bei Hamburg.",
+    en: "Web design, website care and digitalization for SMEs, straight from the developer: Julian Tracht, based in Schwarzenbek near Hamburg.",
   },
   /** Verified contact channel. Safe to publish in schema. */
   email: "kontakt@tracht-digital.de",
@@ -94,8 +94,18 @@ export const siteConfig = {
       de: "Webentwickler & Digitalisierungsberater",
       en: "Web developer & digitalisation consultant",
     },
-    /** The same profiles `socials` renders — see `PROFILES` above. */
-    sameAs: Object.values(PROFILES) as string[],
+    /**
+     * The title the freelance portfolio shows (its `profile.role`). Both
+     * sites publish one Person node, so its `jobTitle` lists both titles,
+     * this site's first, instead of two nodes that contradict each other.
+     */
+    portfolioJobTitle: "Fullstack-Entwickler & Projektmanagement",
+    /**
+     * The profiles `socials` renders (see `PROFILES` above), plus Julian's
+     * personal GitHub account: it belongs to the person only, and the
+     * freelance portfolio's Person node lists it as well.
+     */
+    sameAs: [...Object.values(PROFILES), "https://github.com/jtracht"] as string[],
   },
   /** Verified business address (matches the Impressum). */
   address: {

@@ -112,7 +112,7 @@ const FAQ: Record<ServiceId, Record<Lang, ServiceFaqItem[]>> = {
     de: [
       {
         q: "Was ist Auftragsprogrammierung?",
-        a: "Auftragsprogrammierung heißt, dass Software für einen bestimmten Zweck eines Betriebs entwickelt wird. Bei Tracht Digital Solutions sind das vor allem Tools und Automatisierungsskripte, die stumpfe Datenverarbeitung und wiederkehrende Klickarbeit übernehmen.",
+        a: "Auftragsprogrammierung heißt, dass Software für einen bestimmten Zweck eines Betriebs entwickelt wird. Bei mir sind das vor allem Tools und Automatisierungsskripte, die stumpfe Datenverarbeitung und wiederkehrende Klickarbeit übernehmen.",
       },
       {
         q: "Modernisiert Tracht Digital Solutions bestehende Excel-Tools?",
@@ -126,7 +126,7 @@ const FAQ: Record<ServiceId, Record<Lang, ServiceFaqItem[]>> = {
     en: [
       {
         q: "What is contract programming?",
-        a: "Contract programming means software developed for a specific purpose of a business. At Tracht Digital Solutions that is mostly tools and automation scripts that take over dull data handling and repetitive clicking.",
+        a: "Contract programming means software developed for a specific purpose of a business. In my work that is mostly tools and automation scripts that take over dull data handling and repetitive clicking.",
       },
       {
         q: "Does Tracht Digital Solutions modernise existing Excel tools?",

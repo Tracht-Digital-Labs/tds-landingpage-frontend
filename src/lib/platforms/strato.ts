@@ -27,16 +27,16 @@ export const strato: PlatformDefinition = {
       label: "Webauftritt",
       title: "Hilfe für STRATO-Websites, vom Baukasten bis WordPress",
       summary:
-        "Homepage-Baukasten oder WordPress bei STRATO? Tracht Digital Solutions hilft bei Aufbau, Fehlern und Design und beim Umzug zu WordPress.",
+        "Homepage-Baukasten oder WordPress bei STRATO? Bei Aufbau, Fehlern und Design helfe ich, ebenso beim Umzug zu WordPress.",
       answer:
-        "Tracht Digital Solutions mit Sitz in Schwarzenbek bei Hamburg hilft bei STRATO-Websites im Homepage-Baukasten und mit WordPress: beim Aufbau, bei Fehlern, bei der Gestaltung und *beim Umzug zu WordPress*.",
-      situationsTitle: "Typische Ausgangslagen",
+        "Bei Tracht Digital Solutions mit Sitz in Schwarzenbek bei Hamburg helfe ich bei STRATO-Websites im Homepage-Baukasten und mit WordPress: beim Aufbau, bei Fehlern, bei der Gestaltung und *beim Umzug zu WordPress*.",
+      situationsTitle: "Wann brauchen Sie Hilfe bei STRATO?",
       situations: [
         "Ihre Seite im Homepage-Baukasten ist online, sieht aber nach Standardvorlage aus.",
         "Ihre WordPress-Seite bei STRATO zeigt Fehler oder lädt langsam.",
         "Der Baukasten kann nicht, was Sie brauchen.",
       ],
-      offersTitle: "Leistungsumfang",
+      offersTitle: "Was übernehme ich bei STRATO?",
       offers: [
         {
           id: "fehler-beheben",
@@ -92,19 +92,19 @@ export const strato: PlatformDefinition = {
           ["Passt, wenn", "schnell eine übersichtliche Seite gebraucht wird", "mehr Gestaltung oder Funktionen gebraucht werden"],
         ],
       },
-      outcomesTitle: "Ergebnis",
+      outcomesTitle: "Was haben Sie danach?",
       outcomes: [
         "Ihre Seite sieht nach Ihrem Betrieb aus, nicht nach Vorlage",
         "Fehler sind behoben, mit klarer Ursache",
         "Ein Umzug zu WordPress, bei dem Domain und E-Mail mitkommen",
       ],
-      boundariesTitle: "Nicht enthalten",
+      boundariesTitle: "Was ist nicht enthalten?",
       boundaries: [
         "Ihre Verträge und Tarife bleiben bei STRATO.",
         "Nicht jede Baukasten-Funktion lässt sich eins zu eins nachbauen, das wird vorher geklärt.",
         "Tracht Digital Solutions arbeitet unabhängig und ist kein Partner von STRATO.",
       ],
-      processTitle: "Vorgehen",
+      processTitle: "Wie läuft die Arbeit ab?",
       process: [
         "Sie beschreiben kurz, was Sie nutzen und was nicht klappt, ein Link genügt",
         "Prüfung der Seite mit Weg und Aufwand",
@@ -141,16 +141,16 @@ export const strato: PlatformDefinition = {
       label: "Web presence",
       title: "Help with STRATO websites, from site builder to WordPress",
       summary:
-        "STRATO website builder or WordPress at STRATO? Tracht Digital Solutions helps with setup, errors and design, and with moving to WordPress.",
+        "STRATO website builder or WordPress at STRATO? I help with setup, errors and design, and with moving to WordPress.",
       answer:
-        "Tracht Digital Solutions in Schwarzenbek near Hamburg helps with STRATO websites on the Homepage-Baukasten website builder and on WordPress: with setup, errors, design and *moving to WordPress*.",
-      situationsTitle: "Typical situations",
+        "At Tracht Digital Solutions, based in Schwarzenbek near Hamburg, I help with STRATO websites on the Homepage-Baukasten website builder and on WordPress: with setup, errors, design and *moving to WordPress*.",
+      situationsTitle: "When do you need help with STRATO?",
       situations: [
         "Your website builder site is online but looks like a stock template.",
         "Your WordPress site at STRATO shows errors or loads slowly.",
         "The builder cannot do what you need.",
       ],
-      offersTitle: "Scope of services",
+      offersTitle: "What do I take on for STRATO?",
       offers: [
         {
           id: "fix-errors",
@@ -206,19 +206,19 @@ export const strato: PlatformDefinition = {
           ["Fits if", "a clear site is needed quickly", "more design or features are needed"],
         ],
       },
-      outcomesTitle: "Results",
+      outcomesTitle: "What do you have afterwards?",
       outcomes: [
         "Your site looks like your business, not like a template",
         "Errors are fixed, with a clear cause",
         "A move to WordPress in which domain and email come along",
       ],
-      boundariesTitle: "Not included",
+      boundariesTitle: "What is not included?",
       boundaries: [
         "Your contracts and plans stay with STRATO.",
         "Not every builder feature can be rebuilt one to one, that is clarified first.",
         "Tracht Digital Solutions works independently and is not a STRATO partner.",
       ],
-      processTitle: "Approach",
+      processTitle: "How does the work run?",
       process: [
         "You note briefly what you use and what is not working, a link is enough",
         "A review of the site with the way forward and the effort",
