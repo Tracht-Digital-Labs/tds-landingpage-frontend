@@ -25,7 +25,6 @@ const copy =
         text: "Larger text",
         contrast: "Higher contrast",
         motion: "Motion off",
-        note: "Saved on this device.",
         close: "Close",
       }
     : {
@@ -34,7 +33,6 @@ const copy =
         text: "Größere Schrift",
         contrast: "Hoher Kontrast",
         motion: "Bewegung aus",
-        note: "Wird auf diesem Gerät gespeichert.",
         close: "Schließen",
       };
 const toggles = [
@@ -86,7 +84,6 @@ const toggles = [
       ))
     }
   </ul>
-  <p class="a11y-panel__note">{copy.note}</p>
 </div>
 
 <style>
@@ -223,11 +220,6 @@ const toggles = [
   }
   .a11y-switch[aria-pressed="true"] .a11y-switch__thumb {
     transform: translateX(1.1rem);
-  }
-  .a11y-panel__note {
-    margin: 0.75rem 0 0;
-    font-size: 0.8125rem;
-    color: var(--color-muted);
   }
   @media (prefers-reduced-motion: reduce) {
     .a11y-switch__thumb,
