@@ -28,6 +28,9 @@
  */
 const PROFILES = {
   linkedin: "https://www.linkedin.com/in/julian-tracht/",
+  // Julian's Xing profile (2026-12-14): the network German Mittelstand
+  // recruiters and project brokers still search first.
+  xing: "https://www.xing.com/profile/Julian_Tracht073797",
   github: "https://github.com/Tracht-Digital-Labs",
   freelancermap: "https://www.freelancermap.de/profil/fullstack-entwickler-und-projektmanager",
   // The Google Business Profile (2026-12-04). Julian's share link
@@ -158,6 +161,7 @@ export const siteConfig = {
    * messenger links). */
   socials: { ...PROFILES } as {
     linkedin?: string;
+    xing?: string;
     github?: string;
     freelancermap?: string;
     google?: string;

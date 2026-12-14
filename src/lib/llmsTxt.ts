@@ -107,10 +107,12 @@ export function renderLlmsTxt(input: LlmsInput): string {
 
   out(`# ${siteConfig.name}`);
   out();
-  out("> Kundenportale, Verwaltungspanels und Digitalisierung für Unternehmen.");
-  out("> Julian Tracht baut Betrieben ein eigenes Panel für Aufträge, Kunden und");
-  out("> Termine, vereinfacht Abläufe und betreut Websites und Shops, auch mit");
-  out("> WordPress, WooCommerce, Shopware 6, TYPO3 und STRATO. Ein fester");
+  // The summary leads with what the home page leads with since 2026-12-08:
+  // the website first, then portals and processes.
+  out("> Webdesign, Website-Betreuung und Digitalisierung für Unternehmen und KMU,");
+  out("> direkt vom Entwickler. Julian Tracht erstellt und betreut Websites und");
+  out("> Shops, auch mit WordPress, WooCommerce, Shopware 6, TYPO3 und STRATO, baut");
+  out("> Kundenportale und Verwaltungspanels und vereinfacht Abläufe. Ein fester");
   out("> Ansprechpartner mit Sitz in Schwarzenbek bei Hamburg, für Unternehmen in ganz");
   out("> Deutschland.");
   out();
@@ -122,7 +124,12 @@ export function renderLlmsTxt(input: LlmsInput): string {
     `- Adresse: ${siteConfig.address.streetAddress}, ${siteConfig.address.postalCode} ` +
       `${siteConfig.address.addressLocality} (${siteConfig.address.addressRegion}), bei Hamburg`,
   );
+  out(`- Einsatzgebiet: ${siteConfig.areaServed.join(", ")}`);
   out(`- Kontakt: ${siteConfig.email}, Telefon ${siteConfig.telephone}, Mobil ${siteConfig.mobile}`);
+  out(`- Freelancer-Profil (Projekte, Werdegang): ${siteConfig.freelanceUrl}/`);
+  // The same list as the JSON-LD `sameAs`: an answer engine that meets the
+  // name on one of these profiles can tie it back to this site.
+  out(`- Profile: ${siteConfig.founder.sameAs.join(", ")}`);
   out("- Sprachen: Deutsch (Standard), Englisch");
   out();
 
