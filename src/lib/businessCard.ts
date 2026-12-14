@@ -253,6 +253,16 @@ export function businessCardLinks(lang: Lang): BusinessCardLink[] {
       external: true,
     });
   }
+  if (socials.xing) {
+    links.push({
+      id: "xing",
+      group: "more",
+      label: "Xing",
+      meta: "Julian Tracht",
+      href: socials.xing,
+      external: true,
+    });
+  }
   if (socials.github) {
     links.push({
       id: "github",

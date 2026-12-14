@@ -5,6 +5,7 @@ import { HOME_FAQ_COUNT, getFaqContent } from "./faq";
 import { renderLlmsTxt } from "./llmsTxt";
 import { getDefaultPackages } from "./pricing";
 import { platformDefinitions } from "./platforms";
+import { siteConfig } from "./seo";
 import { serviceDefinitions } from "./services";
 import { SITEMAP_ENTRIES, absolute } from "./sitemap";
 
@@ -42,6 +43,9 @@ describe("llms.txt", () => {
   it("names the sibling sites", () => {
     expect(llms).toContain("- Online-Tools: https://tools.tracht-digital.de/");
     expect(llms).toContain("- Shop: https://shop.tracht-digital.de/");
+    // The profiles line is the JSON-LD sameAs list (2026-12-14).
+    for (const href of siteConfig.founder.sameAs) expect(llms).toContain(href);
+    expect(llms).toContain("https://www.xing.com/profile/Julian_Tracht073797");
   });
 
   it("names every page of the sitemap, in both languages", () => {

@@ -17,7 +17,7 @@ describe("social links", () => {
     expect(contact).toContain("<SocialLinks links={socials} />");
     expect(contact).toContain("const socials = socialLinks(contact.phone);");
     expect(contact).toContain('channelsLabel: "Profile und Messenger",');
-    expect(socialLinks(siteConfig.telephone).map((l) => l.id)).toEqual(["linkedin", "github", "freelancermap", "google", "whatsapp"]);
+    expect(socialLinks(siteConfig.telephone).map((l) => l.id)).toEqual(["linkedin", "xing", "github", "freelancermap", "google", "whatsapp"]);
     // No hand-written copy of a profile URL in either component.
     expect(contact).not.toContain("linkedin.com");
     expect(footer).not.toContain("linkedin.com");
