@@ -39,16 +39,17 @@ describe("calling from the first screen (#8)", () => {
 
   it("dials the landline from the one contact source, never a typed number", () => {
     expect(telHref(siteConfig.telephone)).toBe("tel:+4941518788264");
-    for (const file of [hero, header]) {
-      expect(file).toContain("telHref(siteConfig.telephone)");
-      expect(file).not.toMatch(/tel:\+?\d/);
-    }
+    expect(hero).toContain("telHref(siteConfig.telephone)");
+    expect(hero).not.toMatch(/tel:\+?\d/);
   });
 
-  it("swaps the second hero button for the call on a phone, and shows the number in the header from desktop width", () => {
+  it("swaps the second hero button for the call on a phone", () => {
     expect(hero).toMatch(/hero-cta--wide[\s\S]*hero-cta--phone/);
     expect(hero).toMatch(/@media \(max-width: 639px\)[\s\S]*\.hero-cta--wide[\s\S]*display: none/);
-    expect(header).toMatch(/header-phone hidden lg:inline-flex/);
+  });
+
+  it("keeps the phone number out of the header navigation (2026-12-15, asked for)", () => {
+    expect(header).not.toMatch(/tel:|telHref|siteConfig\.telephone|header-phone/);
   });
 
   it("renders the proof line from data", () => {
