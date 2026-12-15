@@ -145,6 +145,9 @@ details: [motion.md](motion.md#hero).
 
 ## Header: two islands (2026-10-12)
 
+No phone number in the header (2026-12-15, asked for). The
+number lives in the contact card, the footer and the hero's mobile "Jetzt anrufen" button.
+
 `Header.astro` is a click-through frame (`pointer-events: none`) holding two `.site-island` pills: the logo on
 the left, links + theme + language (+ burger on a phone) on the right, aligned to the page gutter. Each island
 paints its own glass (`::before`) and hard-shadow plate (`::after`); docked at the top both are transparent,
