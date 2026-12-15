@@ -8,6 +8,7 @@
  * Street address, postal code, phone, VAT ID and social URLs are all
  * the real verified data (matches the Impressum).
  */
+import { REGION_PLACES } from "./region";
 /**
  * The public profile URLs, lifted out of `siteConfig` so that `socials` and
  * `founder.sameAs` cannot be two different answers to the same question.
@@ -121,8 +122,9 @@ export const siteConfig = {
   /** Approximate coordinates of the business address (Elbinger Straße 19,
    * 21493 Schwarzenbek) — completes the LocalBusiness signal in schema. */
   geo: { latitude: 53.504, longitude: 10.48 },
-  /** Service-area for ProfessionalService schema. */
-  areaServed: ["Schwarzenbek", "Kreis Herzogtum Lauenburg", "Hamburg", "Lüneburg", "Norddeutschland", "Deutschland"],
+  /** Service-area for ProfessionalService schema: the towns of the region
+   * page (`REGION_PLACES`, one list), then the wider areas served. */
+  areaServed: [...REGION_PLACES, "Kreis Herzogtum Lauenburg", "Hamburg", "Norddeutschland", "Deutschland"],
   /**
    * Topics for schema `knowsAbout` — the keyword set the site targets, in the
    * words people search with. Every system named here has a page of its own

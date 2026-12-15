@@ -20,6 +20,7 @@ import PhoneIcon from "~/components/ui/PhoneIcon.astro";
 import { socialLinks } from "~/lib/socials";
 import SocialLinks from "~/components/ui/SocialLinks.astro";
 import { siteConfig } from "~/lib/seo";
+import { areaSentence } from "~/lib/region";
 import type { ServiceId } from "~/lib/services";
 import type { QuoteSource } from "~/lib/quoteRequest";
 
@@ -321,6 +322,7 @@ const ui =
             {siteConfig.address.addressLocality}
           </p>
           <p class="contact-foot__region">{ui.region}</p>
+          <p class="contact-foot__area">{areaSentence(lang)}</p>
         </div>
         <div class="contact-foot__actions">
           <a class="contact-action" href={businessCardHref(lang)}>

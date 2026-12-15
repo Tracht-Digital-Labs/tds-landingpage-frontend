@@ -35,6 +35,20 @@ export const REGION_PLACES = [
   "Lüneburg",
 ] as const;
 
+/**
+ * The service area as one sentence a reader, a search engine and an assistant
+ * can read (2026-12-15): the map under the contact card is a picture. Built
+ * from `REGION_PLACES`, so the sentence, the region page and the JSON-LD
+ * `areaServed` name the same towns.
+ */
+export function areaSentence(lang: Lang): string {
+  const places: string[] = [...REGION_PLACES];
+  const last = places.pop();
+  return lang === "de"
+    ? `Vor Ort in ${places.join(", ")} und ${last}, remote in ganz Deutschland.`
+    : `On site in ${places.join(", ")} and ${last}, remote across Germany.`;
+}
+
 export interface RegionCopy {
   seoTitle: string;
   headline: string;
