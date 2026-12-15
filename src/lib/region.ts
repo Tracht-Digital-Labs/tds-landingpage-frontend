@@ -35,6 +35,12 @@ export const REGION_PLACES = [
   "Lüneburg",
 ] as const;
 
+/** The three areas the region page names, short enough for the hero's proof line. */
+export const REGION_AREAS: Record<Lang, readonly string[]> = {
+  de: ["Kreis Herzogtum Lauenburg", "Hamburg-Ost", "Lüneburg"],
+  en: ["Kreis Herzogtum Lauenburg", "east Hamburg", "Lüneburg"],
+};
+
 /**
  * The service area as one sentence a reader, a search engine and an assistant
  * can read (2026-12-15): the map under the contact card is a picture. Built
