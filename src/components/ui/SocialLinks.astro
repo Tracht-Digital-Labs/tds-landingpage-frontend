@@ -53,8 +53,11 @@ const { newTab } = cardActionUi[resolveLang(Astro.currentLocale)];
 </ul>
 
 <style>
+  /* Six profiles since Xing (2026-12-14) need 324px in one row: on a 320px
+     phone the row wraps instead of pushing the page sideways. */
   .social-links {
     display: flex;
+    flex-wrap: wrap;
     gap: 0.75rem;
     margin: 0;
     padding: 0;

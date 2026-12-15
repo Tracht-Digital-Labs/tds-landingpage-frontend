@@ -35,6 +35,9 @@ import { getDemos } from "~/lib/demos";
 import { designStudies } from "~/lib/designStudies";
 import { heroExamples, heroTitleSuffix, heroTopics } from "~/lib/heroExamples";
 import { ownProjects } from "~/lib/ownProjects";
+import { heroProof } from "~/lib/heroProof";
+import { telHref } from "~/lib/phone";
+import { siteConfig } from "~/lib/seo";
 
 interface Props {
   lang: Lang;
@@ -57,6 +60,13 @@ const examples = heroExamples(
   lang,
 );
 const topic = heroTopics[examples[0]?.service ?? "web-presence"][lang];
+
+// On a phone the second button calls instead of scrolling to the services
+// (2026-12-15, #8): the landline, from the one contact source. The floating
+// pill's receiver folds while the hero is on screen, so there is no second
+// call button beside it.
+const callLabel = lang === "en" ? "Call now" : "Jetzt anrufen";
+const proof = heroProof(lang);
 
 ---
 
@@ -96,8 +106,27 @@ const topic = heroTopics[examples[0]?.service ?? "web-presence"][lang];
           {cta1}
           <span aria-hidden="true" class="hero-cta__arrow"><Arrow dir="right" /></span>
         </a>
-        <a href="#services" class="hero-cta hero-cta--secondary" data-track="hero-secondary">{cta2}</a>
+        <a href="#services" class="hero-cta hero-cta--secondary hero-cta--wide" data-track="hero-secondary">{cta2}</a>
+        <a href={telHref(siteConfig.telephone)} class="hero-cta hero-cta--secondary hero-cta--phone" data-track="hero-call">{callLabel}</a>
       </div>
+      {/* The proof line (#8): only items whose data exists, see lib/heroProof.ts. */}
+      <ul class="hero-proof hero-rise">
+        {proof.map((item) => {
+          const Tag = item.href ? "a" : "span";
+          return (
+            <li data-proof={item.id}>
+              <Tag href={item.href}>
+                {item.label && `${item.label}: `}
+                {item.values.map((value, i) => (
+                  <>
+                    <span class="hero-proof__value">{value}{i < item.values.length - 1 && ","}</span>{i < item.values.length - 1 && " "}
+                  </>
+                ))}
+              </Tag>
+            </li>
+          );
+        })}
+      </ul>
     </div>
   </div>
 </section>
@@ -297,6 +326,61 @@ const topic = heroTopics[examples[0]?.service ?? "web-presence"][lang];
   .hero-cta--primary:hover .hero-cta__arrow {
     transform: translateX(3px);
   }
+  /* One second button per width: services from 640px, a call below. */
+  .hero-cta--phone {
+    display: none;
+  }
+  @media (max-width: 639px) {
+    .hero-cta--wide {
+      display: none;
+    }
+    .hero-cta--phone {
+      display: inline-flex;
+    }
+  }
+
+  .hero-proof {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem 0;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.875rem;
+    color: var(--color-muted);
+  }
+  @media (min-width: 768px) {
+    .hero-proof {
+      justify-content: flex-start;
+    }
+  }
+  .hero-proof li:not(:last-child)::after {
+    content: "·" / "";
+    margin: 0 0.625rem;
+  }
+  .hero-proof__value {
+    white-space: nowrap;
+  }
+  .hero-proof a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+  .hero-proof a:hover {
+    color: var(--color-primary);
+  }
+  /* A phone shows two items at most. */
+  @media (max-width: 639px) {
+    .hero-proof li:nth-child(n + 3) {
+      display: none;
+    }
+    .hero-proof li:nth-child(2)::after {
+      content: none;
+    }
+  }
+
   .hero-cta--secondary {
     --lp-fill: color-mix(in srgb, var(--color-card) 88%, transparent);
     --lp-shade: initial;

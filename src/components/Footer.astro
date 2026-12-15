@@ -8,6 +8,7 @@ import { legalCopy } from "~/lib/legal";
 import { sectionLinks } from "~/lib/navigation";
 import { platformDefinitions, platformHref } from "~/lib/platforms";
 import { siteConfig } from "~/lib/seo";
+import { telHref } from "~/lib/phone";
 import { socialLinks } from "~/lib/socials";
 import SocialLinks from "~/components/ui/SocialLinks.astro";
 import ShareLinks from "~/components/ui/ShareLinks.astro";
@@ -38,8 +39,8 @@ const agbHref = localizePath("/legal/agb", lang);
 // where these sections don't exist.
 const homeHref = localizePath("/", lang);
 // Strip spaces for the dialer href; keep the spaced version for display.
-const telHref = `tel:${contact.phone.replace(/\s+/g, "")}`;
-const landlineHref = `tel:${siteConfig.telephone.replace(/\s+/g, "")}`;
+const mobileHref = telHref(contact.phone);
+const landlineHref = telHref(siteConfig.telephone);
 
 // The same sections the header lists (`lib/navigation.ts`), plus Kontakt —
 // the footer is where a reader who scrolled past the form looks for it.
@@ -173,7 +174,7 @@ const systemsTitle = lang === "de" ? "Shopsysteme & CMS" : "Shop systems & CMS";
               <PhoneIcon kind="mobile" size={16} />
             </span>
             <span class="footer-contact__text">
-              <a href={telHref} class="footer-link text-white/85 hover:text-white">
+              <a href={mobileHref} class="footer-link text-white/85 hover:text-white">
                 {contact.phone}
               </a>
             </span>
@@ -301,6 +302,10 @@ const systemsTitle = lang === "de" ? "Shopsysteme & CMS" : "Shop systems & CMS";
     text-align: center;
   }
   .footer-bottom__legal {
+    justify-content: center;
+  }
+  /* The profiles wrap (`ui/SocialLinks.astro`); centred like the rest of the row. */
+  :global(.footer-bottom__social) {
     justify-content: center;
   }
   @media (min-width: 768px) {
