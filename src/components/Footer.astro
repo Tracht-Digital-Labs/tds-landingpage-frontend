@@ -303,6 +303,10 @@ const systemsTitle = lang === "de" ? "Shopsysteme & CMS" : "Shop systems & CMS";
   .footer-bottom__legal {
     justify-content: center;
   }
+  /* The profiles wrap (`ui/SocialLinks.astro`); centred like the rest of the row. */
+  :global(.footer-bottom__social) {
+    justify-content: center;
+  }
   @media (min-width: 768px) {
     .footer-bottom {
       grid-template-columns: 1fr auto 1fr;
