@@ -1,0 +1,412 @@
+---
+/**
+ * The freelancer network page (2026-12-16): freelance developers sign up for
+ * a possible collaboration on larger orders. Words and the reasons live in
+ * `lib/freelancerNetwork.ts`; the layout follows `RegionPage.astro`.
+ *
+ * Structured data: the page as a dated `WebPage`, its breadcrumb and the four
+ * questions it shows as `FAQPage`. The form is an island hydrated when it
+ * scrolls into view; everything above it is plain HTML.
+ */
+import Layout from "~/layouts/Layout.astro";
+import Header from "~/components/Header.astro";
+import Footer from "~/components/Footer.astro";
+import FaqAccordion from "~/components/ui/FaqAccordion.astro";
+import DetailMeta from "~/components/detail/DetailMeta.astro";
+import FreelancerPoolForm from "~/components/islands/FreelancerPoolForm";
+import { headingText } from "~/lib/heading";
+import { localizePath, type Lang } from "~/lib/i18n";
+import { asGraph, breadcrumbNode, faqPageSchema, webPageNode } from "~/lib/jsonld";
+import { absolute } from "~/lib/sitemap";
+import { NETWORK_UPDATED_AT, getNetworkCopy, networkHref } from "~/lib/freelancerNetwork";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const ui = getNetworkCopy(lang);
+
+// The NAME is load-bearing: `seo.test.ts` reads `pageDescriptions` literals off
+// disk to hold every indexable page inside one length budget.
+const pageDescriptions = {
+  de: "Freelancer-Netzwerk für Entwickler: eintragen, Profile verlinken und bei größeren Aufträgen von Tracht Digital Solutions angefragt werden.",
+  en: "Freelancer network for developers: sign up, link your profiles and be asked to join larger Tracht Digital Solutions projects.",
+};
+
+const homeHref = localizePath("/", lang);
+const pageUrl = absolute(networkHref(lang));
+const breadcrumbId = `${pageUrl}#breadcrumb`;
+const graph = asGraph(
+  webPageNode({
+    url: pageUrl,
+    name: ui.seoTitle,
+    description: pageDescriptions[lang],
+    lang,
+    dateModified: NETWORK_UPDATED_AT,
+    breadcrumbId,
+  }),
+  breadcrumbNode(breadcrumbId, [
+    { name: lang === "de" ? "Startseite" : "Home", url: absolute(homeHref) },
+    { name: ui.breadcrumb, url: pageUrl },
+  ]),
+  faqPageSchema(ui.faq),
+);
+---
+
+<Layout
+  title={ui.seoTitle}
+  description={pageDescriptions[lang]}
+  lang={lang}
+  alternates={{ de: networkHref("de"), en: networkHref("en") }}
+  jsonLd={graph}
+>
+  <Header />
+
+  <main id="main">
+    <section class="relative pt-36 pb-12 md:pt-44 md:pb-16" aria-labelledby="network-title">
+      <div class="relative lp-container">
+        <nav aria-label={lang === "de" ? "Seitenpfad" : "Breadcrumb"} class="mb-10">
+          <a
+            href={homeHref}
+            class="inline-flex items-center gap-2 text-sm text-[var(--color-muted)] hover:text-[var(--color-primary)] transition-colors [@media(pointer:coarse)]:min-h-11"
+          >
+            <span aria-hidden="true">←</span>
+            {ui.backLabel}
+          </a>
+        </nav>
+        <div class="max-w-3xl">
+          <h1
+            id="network-title"
+            class="display text-4xl sm:text-5xl md:text-6xl text-[var(--color-black)] leading-[1.04] mb-6"
+          >
+            {headingText(ui.headline, ui.headlineAccent)}
+          </h1>
+          <span aria-hidden="true" class="tds-brandbar mb-8"></span>
+          {/* Answer first: who, what, why. */}
+          <p class="lead text-[var(--color-ink)] mb-5">{ui.answer}</p>
+          <a class="btn btn-primary mb-8" href="#eintragen" data-track="network-jump">{ui.jumpLabel}</a>
+          <DetailMeta lang={lang} updatedAt={NETWORK_UPDATED_AT} />
+        </div>
+      </div>
+    </section>
+
+    <section class="pb-12 md:pb-16" aria-labelledby="network-steps">
+      <div class="lp-container network-split">
+        <h2 id="network-steps" class="display text-2xl md:text-3xl text-[var(--color-black)]">
+          {ui.stepsTitle}
+        </h2>
+        <ol class="network-steps">
+          {ui.steps.map((step) => <li>{step}</li>)}
+        </ol>
+      </div>
+    </section>
+
+    <section id="eintragen" class="pb-12 md:pb-16" aria-labelledby="network-form">
+      <div class="lp-container network-split network-form">
+        <div class="network-form__intro">
+          <h2 id="network-form" class="display text-2xl md:text-3xl text-[var(--color-black)] mb-3">
+            {ui.formTitle}
+          </h2>
+          <p class="text-[var(--color-muted)] leading-relaxed">{ui.formNote}</p>
+        </div>
+        <div class="tds-card network-form__card">
+          <FreelancerPoolForm client:visible lang={lang} copy={ui} />
+        </div>
+      </div>
+    </section>
+
+    <section class="pb-20 md:pb-28" aria-labelledby="network-faq">
+      <div class="lp-container network-split">
+        <h2 id="network-faq" class="display text-2xl md:text-3xl text-[var(--color-black)]">
+          {ui.faqTitle}
+        </h2>
+        <div>
+          <FaqAccordion items={ui.faq} name="faq-network" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  /* One grid for all three sections: the heading on the left, the content on
+     the right, so steps, form and questions start on the same line. */
+  .network-split {
+    display: grid;
+    gap: 1.5rem;
+  }
+  @media (min-width: 64rem) {
+    .network-split {
+      grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
+      column-gap: 4rem;
+      align-items: start;
+    }
+    .network-form__intro {
+      position: sticky;
+      top: 7rem;
+    }
+  }
+  #eintragen {
+    scroll-margin-top: 6rem;
+  }
+
+  .network-steps {
+    display: grid;
+    gap: 1rem;
+    max-width: 44rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+  }
+  .network-steps li {
+    counter-increment: step;
+    display: grid;
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+    gap: 1rem;
+    align-items: start;
+    color: var(--color-ink);
+    line-height: 1.6;
+  }
+  .network-steps li::before {
+    content: counter(step);
+    display: inline-grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 999px;
+    background: var(--color-soft);
+    color: var(--color-black);
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1;
+    /* Centred on the first line of text (1.6 × 1rem) rather than its top. */
+    margin-top: calc((1.6rem - 2.25rem) / 2);
+  }
+
+  /* Full column width: its right edge lines up with the questions below. */
+  .network-form__card {
+    padding: 1.25rem;
+  }
+  @media (min-width: 40rem) {
+    .network-form__card {
+      padding: 2rem;
+    }
+  }
+
+  .network-form :global(.pool-form) {
+    display: grid;
+    gap: 1.75rem;
+  }
+  .network-form :global(.pool-form__group) {
+    display: grid;
+    gap: 1.25rem;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .network-form :global(.pool-form__legend) {
+    margin-bottom: 1rem;
+    padding: 0;
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--color-black);
+  }
+  .network-form :global(.pool-form__pair) {
+    display: grid;
+    gap: 1.25rem;
+  }
+  @media (min-width: 40rem) {
+    .network-form :global(.pool-form__pair) {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+  }
+  .network-form :global(.pool-form__row) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    min-width: 0;
+  }
+  /* The shared row caption is muted and small; on a public form the label is
+     what people read first, so it gets the ink colour and body size. */
+  .network-form :global(.tds-field-row > label),
+  .network-form :global(.pool-form__label) {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+  .network-form :global(.pool-form__optional) {
+    font-weight: 400;
+    color: var(--color-muted);
+  }
+  .network-form :global(.pool-form__hint) {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--color-muted);
+  }
+  .network-form :global(.field-boxed) {
+    min-height: 2.875rem;
+    font-size: 1rem;
+  }
+  .network-form :global(textarea.field-boxed) {
+    resize: vertical;
+    line-height: 1.5;
+  }
+  .network-form :global([aria-invalid="true"].field-boxed) {
+    box-shadow:
+      var(--tds-shadow-inset),
+      0 0 0 2px var(--color-danger);
+  }
+
+  .network-form :global(.pool-choices) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .network-form :global(.pool-choice) {
+    position: relative;
+    cursor: pointer;
+  }
+  .network-form :global(.pool-choice input) {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+  .network-form :global(.pool-choice span) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 1.1rem;
+    border-radius: var(--tds-radius-chip);
+    background: var(--color-soft);
+    color: var(--color-ink);
+    font-size: 0.9375rem;
+    transition:
+      background-color var(--tds-dur-fast) var(--tds-ease-out),
+      color var(--tds-dur-fast) var(--tds-ease-out);
+  }
+  .network-form :global(.pool-choice input:checked + span) {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+  .network-form :global(.pool-choice input:focus-visible + span) {
+    outline: 2px solid var(--tds-focus-ink, var(--color-accent));
+    outline-offset: 2px;
+  }
+
+  .network-form :global(.pool-links) {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0.25rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .network-form :global(.pool-links__item) {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+  }
+  .network-form :global(.pool-links__item input) {
+    flex: 1;
+    min-width: 0;
+  }
+  .network-form :global(.pool-links__remove) {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--color-soft);
+    color: var(--color-ink);
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .network-form :global(.pool-links__add) {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.75rem;
+    padding: 0 0.25rem;
+    border: 0;
+    background: none;
+    color: var(--color-accent);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+  }
+
+  .network-form :global(.pool-form__consent) {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--color-ink);
+    cursor: pointer;
+  }
+  .network-form :global(.pool-form__consent input) {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: 0.15rem;
+    flex: none;
+    accent-color: var(--color-primary);
+  }
+  .network-form :global(.pool-form__consent a) {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .network-form :global(.pool-form__error) {
+    margin: 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-danger);
+  }
+  .network-form :global(.pool-form__actions) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+  }
+  .network-form :global(.pool-form__actions .btn) {
+    min-height: 3rem;
+    padding-inline: 2rem;
+  }
+  @media (max-width: 39.99rem) {
+    .network-form :global(.pool-form__actions .btn) {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+  .network-form :global(.pool-form__trap) {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .network-form :global(.pool-success__title) {
+    margin: 0 0 0.5rem;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-black);
+  }
+  .network-form :global(.pool-success p:last-child) {
+    margin: 0;
+    color: var(--color-ink);
+    line-height: 1.6;
+  }
+</style>
