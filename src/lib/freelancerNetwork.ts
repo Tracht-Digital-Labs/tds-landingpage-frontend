@@ -31,7 +31,11 @@ export interface NetworkCopy {
   stepsTitle: string;
   steps: string[];
   formTitle: string;
+  formNote: string;
+  jumpLabel: string;
   form: {
+    contactLegend: string;
+    profileLegend: string;
     name: string;
     email: string;
     phone: string;
@@ -74,7 +78,11 @@ const copy: Record<Lang, NetworkCopy> = {
       "Passt ein Auftrag zu Ihren Schwerpunkten, melde ich mich mit den Eckdaten. Ob Sie mitmachen, entscheiden Sie dann.",
     ],
     formTitle: "Eintragen",
+    formNote: "Pflicht sind nur Name, E-Mail und Schwerpunkte. Alles andere hilft bei der Auswahl, wenn ein Auftrag ansteht.",
+    jumpLabel: "Zum Formular",
     form: {
+      contactLegend: "Kontakt",
+      profileLegend: "Profil",
       name: "Name",
       email: "E-Mail",
       phone: "Telefon",
@@ -85,7 +93,7 @@ const copy: Record<Lang, NetworkCopy> = {
       skills: "Schwerpunkte und Technik",
       skillsHint: "Zum Beispiel: React, TypeScript, PHP, Shopware, DevOps",
       links: "Profil-Links",
-      linksHint: "LinkedIn, Xing, GitHub oder eigene Website, bis zu fünf Links",
+      linksHint: "LinkedIn, Xing, GitHub oder eigene Website, bis zu fünf Links. https:// wird ergänzt.",
       addLink: "Weiteren Link hinzufügen",
       removeLink: "Link entfernen",
       message: "Nachricht",
@@ -100,7 +108,7 @@ const copy: Record<Lang, NetworkCopy> = {
       name: "Bitte geben Sie Ihren Namen an.",
       email: "Bitte geben Sie eine gültige E-Mail-Adresse an.",
       skills: "Bitte nennen Sie Ihre Schwerpunkte.",
-      links: "Bitte geben Sie vollständige Links an, die mit https:// beginnen.",
+      links: "Bitte prüfen Sie die Links, zum Beispiel linkedin.com/in/ihr-name.",
       phone: "Die Telefonnummer enthält Zeichen, die keine Nummer ergeben.",
       consent: "Bitte bestätigen Sie die Einwilligung.",
       work_mode: "Bitte wählen Sie eine Arbeitsweise aus der Liste.",
@@ -146,7 +154,11 @@ const copy: Record<Lang, NetworkCopy> = {
       "When an order matches your focus, I get in touch with the key facts. You then decide whether to join.",
     ],
     formTitle: "Join",
+    formNote: "Only name, email and focus are required. Everything else helps with the choice when an order comes up.",
+    jumpLabel: "Go to the form",
     form: {
+      contactLegend: "Contact",
+      profileLegend: "Profile",
       name: "Name",
       email: "Email",
       phone: "Phone",
@@ -157,7 +169,7 @@ const copy: Record<Lang, NetworkCopy> = {
       skills: "Focus and technology",
       skillsHint: "For example: React, TypeScript, PHP, Shopware, DevOps",
       links: "Profile links",
-      linksHint: "LinkedIn, Xing, GitHub or your own website, up to five links",
+      linksHint: "LinkedIn, Xing, GitHub or your own website, up to five links. https:// is added for you.",
       addLink: "Add another link",
       removeLink: "Remove link",
       message: "Message",
@@ -172,7 +184,7 @@ const copy: Record<Lang, NetworkCopy> = {
       name: "Please enter your name.",
       email: "Please enter a valid email address.",
       skills: "Please describe your focus.",
-      links: "Please enter complete links starting with https://.",
+      links: "Please check the links, for example linkedin.com/in/your-name.",
       phone: "The phone number contains characters that are not part of a number.",
       consent: "Please confirm your consent.",
       work_mode: "Please choose a way of working from the list.",
@@ -206,6 +218,18 @@ const copy: Record<Lang, NetworkCopy> = {
 };
 
 export const getNetworkCopy = (lang: Lang): NetworkCopy => copy[lang];
+
+/**
+ * A profile link as typed, made absolute: `linkedin.com/in/x` becomes
+ * `https://linkedin.com/in/x`. Anything with another scheme stays as it is,
+ * so {@link isWebLink} can refuse it.
+ */
+export function normalizeLink(value: string): string {
+  const trimmed = value.trim();
+  // A scheme is letters and a colon NOT followed by a digit: `host:8080` is a port.
+  if (trimmed === "" || /^[a-z][a-z0-9+.-]*:(?!\d)/i.test(trimmed)) return trimmed;
+  return `https://${trimmed.replace(/^\/+/, "")}`;
+}
 
 /** Only absolute http(s) links, the same rule the API applies. */
 export function isWebLink(value: string): boolean {

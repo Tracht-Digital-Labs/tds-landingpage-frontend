@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { alwaysPaths } from "./cache";
-import { NETWORK_SLUG, getNetworkCopy, isWebLink } from "./freelancerNetwork";
+import { NETWORK_SLUG, getNetworkCopy, isWebLink, normalizeLink } from "./freelancerNetwork";
 import { SITEMAP_ENTRIES } from "./sitemap";
 
 describe("the freelancer network page (2026-12-16)", () => {
@@ -44,5 +44,13 @@ describe("profile links (the API's rule)", () => {
     expect(isWebLink("linkedin.com/in/erika")).toBe(false);
     expect(isWebLink("javascript:alert(1)")).toBe(false);
     expect(isWebLink("ftp://example.org")).toBe(false);
+  });
+
+  it("completes a bare host with https:// and leaves schemes and ports alone", () => {
+    expect(normalizeLink(" linkedin.com/in/erika ")).toBe("https://linkedin.com/in/erika");
+    expect(normalizeLink("example.org:8080/cv")).toBe("https://example.org:8080/cv");
+    expect(normalizeLink("http://example.org")).toBe("http://example.org");
+    expect(normalizeLink("javascript:alert(1)")).toBe("javascript:alert(1)");
+    expect(normalizeLink("")).toBe("");
   });
 });

@@ -23,8 +23,9 @@ function endpoint(status: number | null = 201, body: unknown = { ok: true }) {
   );
 }
 
-const type = (id: string, value: string) =>
-  fireEvent.change(document.getElementById(id)!, { target: { value } });
+const el = (id: string) => document.getElementById(id) as HTMLInputElement;
+const type = (id: string, value: string) => fireEvent.change(el(id), { target: { value } });
+const errorOf = (field: string) => document.getElementById(`pool-${field}-error`)?.textContent ?? null;
 
 function fillRequired() {
   type("pool-name", "Erika Muster");
@@ -32,7 +33,7 @@ function fillRequired() {
   type("pool-skills", "React, TypeScript");
 }
 
-const consent = () => fireEvent.click(screen.getByRole("checkbox"));
+const consent = () => fireEvent.click(el("pool-consent"));
 const submit = () => fireEvent.click(screen.getByRole("button", { name: copy.form.submit }));
 
 beforeEach(() => {
@@ -46,29 +47,46 @@ afterEach(() => {
 });
 
 describe("FreelancerPoolForm", () => {
-  it("sends nothing without consent and says why", async () => {
+  it("shows every problem at its field, focuses the first and sends nothing", () => {
     endpoint();
-    fillRequired();
     submit();
-    expect((await screen.findByRole("alert")).textContent).toBe(copy.errors.consent);
+    expect(errorOf("name")).toBe(copy.errors.name);
+    expect(errorOf("email")).toBe(copy.errors.email);
+    expect(errorOf("skills")).toBe(copy.errors.skills);
+    expect(errorOf("consent")).toBe(copy.errors.consent);
+    expect(document.activeElement).toBe(el("pool-name"));
+    expect(el("pool-name").getAttribute("aria-describedby")).toBe("pool-name-error");
     expect(posted).toHaveLength(0);
   });
 
-  it("refuses a profile link that is not a full web address", async () => {
+  it("clears an error as soon as the field is fixed", () => {
     endpoint();
+    submit();
+    type("pool-name", "Erika Muster");
+    expect(errorOf("name")).toBeNull();
+    expect(errorOf("email")).toBe(copy.errors.email);
+  });
+
+  it("completes a link typed without https:// and refuses another scheme", () => {
+    endpoint();
+    type("pool-links-0", "linkedin.com/in/erika");
+    fireEvent.blur(el("pool-links-0"));
+    expect(el("pool-links-0").value).toBe("https://linkedin.com/in/erika");
+
     fillRequired();
-    type("pool-links", "linkedin.com/in/erika");
+    type("pool-links-0", "javascript:alert(1)");
     consent();
     submit();
-    expect((await screen.findByRole("alert")).textContent).toBe(copy.errors.links);
+    expect(errorOf("links")).toBe(copy.errors.links);
     expect(posted).toHaveLength(0);
   });
 
-  it("posts the sign-up with consent, the language and only filled links", async () => {
+  it("posts the sign-up with consent, the language, the way of working and only filled links", async () => {
     endpoint();
     fillRequired();
-    type("pool-links", "https://www.linkedin.com/in/erika");
-    fireEvent.click(screen.getByRole("button", { name: copy.form.addLink }));
+    type("pool-links-0", "www.linkedin.com/in/erika");
+    fireEvent.click(screen.getByRole("button", { name: new RegExp(copy.form.addLink) }));
+    fireEvent.click(screen.getByRole("radio", { name: copy.form.workModes.remote }));
     consent();
     submit();
     expect(await screen.findByText(copy.success.title)).toBeTruthy();
@@ -76,6 +94,7 @@ describe("FreelancerPoolForm", () => {
       name: "Erika Muster",
       email: "erika@example.org",
       skills: "React, TypeScript",
+      work_mode: "remote",
       links: ["https://www.linkedin.com/in/erika"],
       lang: "de",
       consent: true,
@@ -83,12 +102,13 @@ describe("FreelancerPoolForm", () => {
     });
   });
 
-  it("shows the API's field error", async () => {
+  it("shows the API's field error at that field", async () => {
     endpoint(422, { error: "Invalid sign-up", field: "phone" });
     fillRequired();
     consent();
     submit();
-    await waitFor(() => expect(screen.getByRole("alert").textContent).toBe(copy.errors.phone));
+    await waitFor(() => expect(errorOf("phone")).toBe(copy.errors.phone));
+    expect(document.activeElement).toBe(el("pool-phone"));
   });
 
   it("explains the rate limit and a failed connection", async () => {
