@@ -57,6 +57,27 @@ const about = await cmsFor("why_me", lang, getHomeContent(lang).whyMe);
 const featured = featuredCredentials();
 /** Years of programming (computed) and self-employed since — code-owned, see `lib/aboutFacts.ts`. */
 const facts = aboutFacts(lang);
+/**
+ * Working with AI (2026-12-16, Julian's wording): what it is used for, how
+ * sensitive data is kept off online AI services, and how quality is checked.
+ * Code-owned like the certificates, not a CMS field; the details live on the
+ * freelance profile's AI page, which this links to.
+ */
+const aiUi =
+  lang === "de"
+    ? {
+        label: "Arbeiten mit KI",
+        text: "KI nutze ich als Werkzeug beim Programmieren und in der Organisation. Vorher wäge ich ab, welche Daten sensibel sind: Diese bearbeite ich mit einer lokalen KI oder von Hand, sie gehen an keinen KI-Dienst im Internet. Tests und Pull Requests prüfen jede Änderung. So setze ich Ihr Projekt schnell und in hoher Qualität um.",
+        link: "Mehr zu meinem Umgang mit KI",
+        href: `${siteConfig.freelanceUrl}/ki-softwarequalitaet/`,
+      }
+    : {
+        label: "Working with AI",
+        text: "I use AI as a tool for programming and organisation. Beforehand I weigh up which data is sensitive: that data I handle with a local AI or by hand, and it never goes to an AI service on the internet. Tests and pull requests check every change. That is how I deliver your project quickly and to a high standard.",
+        link: "More on how I use AI",
+        href: `${siteConfig.freelanceUrl}/en/ai-software-quality/`,
+      };
+
 const credentialsUi =
   lang === "de"
     ? { label: "Zertifikate", all: `Alle ${credentials.length} Zertifikate ansehen` }
@@ -116,6 +137,15 @@ const credentialsUi =
             ))
           }
         </dl>
+
+        <div class="about-ai">
+          <h3 class="credentials-teaser__label">{aiUi.label}</h3>
+          <p class="about-ai__text">{aiUi.text}</p>
+          <a class="credentials-teaser__link" href={aiUi.href} data-track="freelance-about-ai">
+            {aiUi.link}
+            <span aria-hidden="true"><Arrow dir="up-right" /></span>
+          </a>
+        </div>
 
         <div class="credentials-teaser">
           <h3 class="credentials-teaser__label">{credentialsUi.label}</h3>
@@ -315,9 +345,15 @@ const credentialsUi =
 
   /* The certificates: a list of rules, title and issuer on one line where
      there is room. */
-  .credentials-teaser {
+  .credentials-teaser,
+  .about-ai {
     max-width: 38rem;
     margin-top: 2.75rem;
+  }
+  .about-ai__text {
+    margin: 0 0 0.5rem;
+    line-height: 1.6;
+    color: var(--color-black);
   }
   .credentials-teaser__label {
     margin: 0 0 0.5rem;
