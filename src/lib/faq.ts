@@ -268,10 +268,10 @@ export function getFaqContent(lang: "de" | "en"): FaqContent {
           },
           {
             // Added 2026-10-12 at Julian's request: AI is a tool here, not the
-            // one doing the job. Stated plainly, without claiming it is never
-            // used — it is.
+            // one doing the job. Reworded 2026-12-16 with his workflow:
+            // sensitive data stays local or is handled by hand, tests and PRs.
             q: "Wie nutzt Tracht Digital Solutions KI?",
-            a: "Als Werkzeug, nicht als Ersatz für die Arbeit. KI hilft beim Recherchieren, Prüfen und bei Routineschritten. Entscheidungen, Gestaltung und Prüfung bleiben in Menschenhand. Ungeprüfte KI-Texte gehen nicht online.",
+            a: "Als Werkzeug beim Programmieren und in der Organisation, nicht als Ersatz für die Arbeit. Sensible Daten wie Kundendaten oder Zugangsdaten gehen an keinen KI-Dienst im Internet: Dafür nutze ich eine lokale KI oder arbeite von Hand. Tests und Pull Requests prüfen jede Änderung, ungeprüfte KI-Texte gehen nicht online.",
             group: "cooperation",
           },
           {
@@ -404,7 +404,7 @@ export function getFaqContent(lang: "de" | "en"): FaqContent {
           },
           {
             q: "How does Tracht Digital Solutions use AI?",
-            a: "As a tool, not as a substitute for the work. AI helps with research, checking and routine steps. Decisions, design and review stay with a person. Unchecked AI copy does not go online.",
+            a: "As a tool for programming and organisation, not as a substitute for the work. Sensitive data such as customer data or credentials never goes to an AI service on the internet: for that I use a local AI or work by hand. Tests and pull requests check every change, and unchecked AI copy does not go online.",
             group: "cooperation",
           },
           {
