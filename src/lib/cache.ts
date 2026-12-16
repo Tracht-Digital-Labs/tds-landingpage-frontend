@@ -14,6 +14,7 @@ import { forLanguages, type EventMap } from "@tracht-digital-labs/tds-shared/cac
 import { BUSINESS_CARD_SLUG } from "./businessCard";
 import { CREDENTIALS_SLUG } from "./credentials";
 import { FAQ_PAGE_SLUG, faqPageHref } from "./faq";
+import { NETWORK_SLUG } from "./freelancerNetwork";
 import { REGION_SLUG } from "./region";
 import { platformDefinitions, platformHref } from "./platforms";
 import { PROJECTS_SLUG, projectsHref } from "./projects";
@@ -164,5 +165,8 @@ export const alwaysPaths = [
   FAQ_PAGE_SLUG.en,
   REGION_SLUG.de,
   REGION_SLUG.en,
+  // The freelancer network (2026-12-16): code-owned, no CMS block dates it.
+  NETWORK_SLUG.de,
+  NETWORK_SLUG.en,
   ...SITEMAP_PATHS,
 ];

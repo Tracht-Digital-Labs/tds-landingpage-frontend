@@ -26,6 +26,7 @@
 
 import { PROPERTY_ORIGINS } from "@tracht-digital-labs/tds-shared/nav";
 import { HOME_FAQ_COUNT, type FaqItem } from "./faq";
+import { networkHref } from "./freelancerNetwork";
 import { platformDefinitions, platformHref } from "./platforms";
 import { siteConfig } from "./seo";
 import type { SitemapEntry } from "./sitemap";
@@ -127,6 +128,7 @@ export function renderLlmsTxt(input: LlmsInput): string {
   out(`- Einsatzgebiet: ${siteConfig.areaServed.join(", ")}`);
   out(`- Kontakt: ${siteConfig.email}, Telefon ${siteConfig.telephone}, Mobil ${siteConfig.mobile}`);
   out(`- Freelancer-Profil (Projekte, Werdegang): ${siteConfig.freelanceUrl}/`);
+  out(`- Freelancer-Netzwerk (Eintragung für Entwickler, die bei größeren Aufträgen mitarbeiten möchten): ${absolute(networkHref("de"))}`);
   // The same list as the JSON-LD `sameAs`: an answer engine that meets the
   // name on one of these profiles can tie it back to this site.
   out(`- Profile: ${siteConfig.founder.sameAs.join(", ")}`);

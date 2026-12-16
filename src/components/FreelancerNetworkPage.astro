@@ -1,0 +1,243 @@
+---
+/**
+ * The freelancer network page (2026-12-16): freelance developers sign up for
+ * a possible collaboration on larger orders. Words and the reasons live in
+ * `lib/freelancerNetwork.ts`; the layout follows `RegionPage.astro`.
+ *
+ * Structured data: the page as a dated `WebPage`, its breadcrumb and the four
+ * questions it shows as `FAQPage`. The form is an island hydrated when it
+ * scrolls into view; everything above it is plain HTML.
+ */
+import Layout from "~/layouts/Layout.astro";
+import Header from "~/components/Header.astro";
+import Footer from "~/components/Footer.astro";
+import FaqAccordion from "~/components/ui/FaqAccordion.astro";
+import DetailMeta from "~/components/detail/DetailMeta.astro";
+import FreelancerPoolForm from "~/components/islands/FreelancerPoolForm";
+import { headingText } from "~/lib/heading";
+import { localizePath, type Lang } from "~/lib/i18n";
+import { asGraph, breadcrumbNode, faqPageSchema, webPageNode } from "~/lib/jsonld";
+import { absolute } from "~/lib/sitemap";
+import { NETWORK_UPDATED_AT, getNetworkCopy, networkHref } from "~/lib/freelancerNetwork";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const ui = getNetworkCopy(lang);
+
+// The NAME is load-bearing: `seo.test.ts` reads `pageDescriptions` literals off
+// disk to hold every indexable page inside one length budget.
+const pageDescriptions = {
+  de: "Freelancer-Netzwerk für Entwickler: eintragen, Profile verlinken und bei größeren Aufträgen von Tracht Digital Solutions angefragt werden.",
+  en: "Freelancer network for developers: sign up, link your profiles and be asked to join larger Tracht Digital Solutions projects.",
+};
+
+const homeHref = localizePath("/", lang);
+const pageUrl = absolute(networkHref(lang));
+const breadcrumbId = `${pageUrl}#breadcrumb`;
+const graph = asGraph(
+  webPageNode({
+    url: pageUrl,
+    name: ui.seoTitle,
+    description: pageDescriptions[lang],
+    lang,
+    dateModified: NETWORK_UPDATED_AT,
+    breadcrumbId,
+  }),
+  breadcrumbNode(breadcrumbId, [
+    { name: lang === "de" ? "Startseite" : "Home", url: absolute(homeHref) },
+    { name: ui.breadcrumb, url: pageUrl },
+  ]),
+  faqPageSchema(ui.faq),
+);
+---
+
+<Layout
+  title={ui.seoTitle}
+  description={pageDescriptions[lang]}
+  lang={lang}
+  alternates={{ de: networkHref("de"), en: networkHref("en") }}
+  jsonLd={graph}
+>
+  <Header />
+
+  <main id="main">
+    <section class="relative pt-36 pb-12 md:pt-44 md:pb-16" aria-labelledby="network-title">
+      <div class="relative lp-container">
+        <nav aria-label={lang === "de" ? "Seitenpfad" : "Breadcrumb"} class="mb-10">
+          <a
+            href={homeHref}
+            class="inline-flex items-center gap-2 text-sm text-[var(--color-muted)] hover:text-[var(--color-primary)] transition-colors [@media(pointer:coarse)]:min-h-11"
+          >
+            <span aria-hidden="true">←</span>
+            {ui.backLabel}
+          </a>
+        </nav>
+        <div class="max-w-3xl">
+          <h1
+            id="network-title"
+            class="display text-4xl sm:text-5xl md:text-6xl text-[var(--color-black)] leading-[1.04] mb-6"
+          >
+            {headingText(ui.headline, ui.headlineAccent)}
+          </h1>
+          <span aria-hidden="true" class="tds-brandbar mb-8"></span>
+          {/* Answer first: who, what, why. */}
+          <p class="lead text-[var(--color-ink)] mb-5">{ui.answer}</p>
+          <DetailMeta lang={lang} updatedAt={NETWORK_UPDATED_AT} />
+        </div>
+      </div>
+    </section>
+
+    <section class="pb-12 md:pb-16" aria-labelledby="network-steps">
+      <div class="lp-container">
+        <h2 id="network-steps" class="display text-2xl md:text-3xl text-[var(--color-black)] mb-6">
+          {ui.stepsTitle}
+        </h2>
+        <ol class="network-steps">
+          {ui.steps.map((step) => <li>{step}</li>)}
+        </ol>
+      </div>
+    </section>
+
+    <section id="eintragen" class="pb-12 md:pb-16" aria-labelledby="network-form">
+      <div class="lp-container network-form">
+        <h2 id="network-form" class="display text-2xl md:text-3xl text-[var(--color-black)]">
+          {ui.formTitle}
+        </h2>
+        <FreelancerPoolForm client:visible lang={lang} copy={ui} />
+      </div>
+    </section>
+
+    <section class="pb-20 md:pb-28" aria-labelledby="network-faq">
+      <div class="lp-container network-faq">
+        <h2 id="network-faq" class="display text-2xl md:text-3xl text-[var(--color-black)]">
+          {ui.faqTitle}
+        </h2>
+        <div>
+          <FaqAccordion items={ui.faq} name="faq-network" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .network-form,
+  .network-faq {
+    display: grid;
+    gap: 2rem;
+  }
+  @media (min-width: 64rem) {
+    .network-form,
+    .network-faq {
+      grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
+      column-gap: 4rem;
+      align-items: start;
+    }
+  }
+  .network-steps {
+    display: grid;
+    gap: 1rem;
+    max-width: 48rem;
+    margin: 0;
+    padding-left: 1.25rem;
+    color: var(--color-ink);
+    line-height: 1.6;
+  }
+  .network-form :global(.pool-form) {
+    display: grid;
+    gap: 1.25rem;
+    max-width: 44rem;
+  }
+  .network-form :global(.pool-form__pair) {
+    display: grid;
+    gap: 1.25rem;
+  }
+  @media (min-width: 40rem) {
+    .network-form :global(.pool-form__pair) {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+  }
+  .network-form :global(.pool-form__links) {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .network-form :global(.pool-form__links legend) {
+    margin-bottom: 0.25rem;
+    font-weight: 600;
+    color: var(--color-black);
+  }
+  .network-form :global(.pool-form__link) {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+  }
+  .network-form :global(.pool-form__link input) {
+    flex: 1;
+  }
+  .network-form :global(.pool-form__add) {
+    justify-self: start;
+  }
+  .network-form :global(.pool-form__hint),
+  .network-form :global(.pool-form__optional) {
+    font-size: 0.875rem;
+    color: var(--color-muted);
+  }
+  .network-form :global(.pool-form__hint) {
+    margin: 0;
+  }
+  .network-form :global(.pool-form__consent) {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--color-ink);
+  }
+  .network-form :global(.pool-form__consent input) {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: 0.15rem;
+    flex: none;
+    accent-color: var(--color-accent);
+  }
+  .network-form :global(.pool-form__consent a) {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .network-form :global(.pool-form__error) {
+    margin: 0;
+    font-weight: 600;
+    color: var(--color-danger, #b42318);
+  }
+  .network-form :global(.pool-form__trap) {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .network-form :global(.pool-form button[type="submit"]) {
+    justify-self: start;
+  }
+  .network-form :global(.pool-success) {
+    max-width: 44rem;
+    padding-top: 0.5rem;
+    color: var(--color-ink);
+  }
+  .network-form :global(.pool-success__title) {
+    margin: 0 0 0.5rem;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-black);
+  }
+</style>
