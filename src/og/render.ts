@@ -49,24 +49,33 @@ const MUTED = "#6b6b66";
  * the brand motto, which says nothing about WooCommerce or TYPO3. Rendered at
  * build time like the default card (`pages/og/[lang]/[slug].png.ts`).
  */
-export async function renderPageOgPng({
+export async function renderPageOgPng(card: { eyebrow: string; title: string }): Promise<Buffer> {
+  return toPng(await renderPageOgSvg(card));
+}
+
+/** The page card as SVG, before rasterising: what `render.test.ts` measures. */
+export async function renderPageOgSvg({
   eyebrow,
   title,
 }: {
   eyebrow: string;
   title: string;
-}): Promise<Buffer> {
+}): Promise<string> {
   const { lato } = loadFonts();
   // Long headlines step down a size so they stay inside three lines.
   const fontSize = title.length > 44 ? 60 : 72;
 
-  const svg = await satori(
+  return satori(
     {
       type: "div",
       props: {
         style: {
           width: "1200px",
           height: "630px",
+          // Satori 0.66 sizes boxes as content-box: without this the 72px
+          // padding is added to the 630px height and the footer row is drawn
+          // below the card (2026-12-17).
+          boxSizing: "border-box",
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
@@ -144,20 +153,31 @@ export async function renderPageOgPng({
       fonts: [{ name: "Lato", data: lato, weight: 700, style: "normal" }],
     },
   );
+}
 
+function toPng(svg: string): Buffer {
   return new Resvg(svg, { fitTo: { mode: "width", value: 1200 } }).render().asPng();
 }
 
 export async function renderDefaultOgPng(): Promise<Buffer> {
+  return toPng(await renderDefaultOgSvg());
+}
+
+/** The default card as SVG, before rasterising: what `render.test.ts` measures. */
+export async function renderDefaultOgSvg(): Promise<string> {
   const { lato } = loadFonts();
 
-  const svg = await satori(
+  return satori(
     {
       type: "div",
       props: {
         style: {
           width: "1200px",
           height: "630px",
+          // Satori 0.66 sizes boxes as content-box: without this the 72px
+          // padding is added to the 630px height and the footer row is drawn
+          // below the card (2026-12-17).
+          boxSizing: "border-box",
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
@@ -275,8 +295,4 @@ export async function renderDefaultOgPng(): Promise<Buffer> {
       ],
     },
   );
-
-  return new Resvg(svg, { fitTo: { mode: "width", value: 1200 } })
-    .render()
-    .asPng();
 }
