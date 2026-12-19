@@ -1,0 +1,1 @@
+import{t as e}from"./chunk-CKIWAE4V.PJu_Y7Ya.js";function t(t){(function(t){return e(t)})({locale:t})}for(let e of document.querySelectorAll(`a[data-lang-switch]`))e.addEventListener(`click`,()=>{location.hash&&(e.hash=location.hash);let n=e.getAttribute(`hreflang`);(n===`de`||n===`en`)&&t(n)});
