@@ -1,59 +1,8 @@
 {
-  "generatedAt": "2026-12-19T10:02:26.796Z",
+  "generatedAt": "2026-12-20T10:08:56.263Z",
   "demos": {
     "demo1": {
-      "status": "ok",
-      "title": "Demo & Partner Rechtsanwälte",
-      "description": "Demonstrationsseite einer fiktiven Wirtschaftskanzlei für den Mittelstand in Musterstadt. Keine Rechtsberatung, keine gültigen Kontaktdaten.",
-      "siteLang": "de",
-      "favicon": "/demos/demo1-favicon.svg",
-      "preview": "/demos/demo1.webp",
-      "previewWidth": 1440,
-      "previewHeight": 900,
-      "checkedAt": "2026-12-19T10:02:06.044Z"
-    },
-    "demo2": {
-      "status": "ok",
-      "title": "Dein Rhythmus. Deine Regeln. — BLOCK/01",
-      "description": "Streetwear für deinen eigenen Rhythmus. Entdecke BLOCK/01, die interaktive Shop-Arbeitsprobe von Tracht Digital Solutions.",
-      "siteLang": "de",
-      "alternates": {
-        "en": {
-          "url": "https://demo2.tracht-digital.de/en/",
-          "title": "Your rhythm. Your rules. — BLOCK/01",
-          "description": "Streetwear for your own rhythm. Discover BLOCK/01, an interactive store demo by Tracht Digital Solutions."
-        }
-      },
-      "favicon": "/demos/demo2-favicon.svg",
-      "preview": "/demos/demo2.webp",
-      "previewWidth": 1440,
-      "previewHeight": 900,
-      "checkedAt": "2026-12-19T10:02:06.964Z"
-    },
-    "demo3": {
-      "status": "ok",
-      "title": "Backoffice — Nordstern Immobilienverwaltung (Demo)",
-      "description": "Backoffice einer Hausverwaltung: Liegenschaften, Mietparteien, Vorgänge und Buchhaltung als interaktive Demo mit Beispieldaten.",
-      "siteLang": "de",
-      "favicon": "/demos/demo3-favicon.svg",
-      "preview": "/demos/demo3.webp",
-      "previewWidth": 1440,
-      "previewHeight": 900,
-      "checkedAt": "2026-12-19T10:02:07.847Z"
-    },
-    "demo4": {
-      "status": "ok",
-      "title": "Schreinerei in Musterstadt | Schreinerei Lindgrund (Demo-Webseite)",
-      "description": "Demo-Webseite der fiktiven Schreinerei Lindgrund: So könnte die Unternehmensseite eines Handwerksbetriebs aussehen.",
-      "siteLang": "de",
-      "favicon": "/demos/demo4-favicon.svg",
-      "preview": "/demos/demo4.webp",
-      "previewWidth": 1440,
-      "previewHeight": 900,
-      "checkedAt": "2026-12-19T10:02:08.613Z"
-    },
-    "demo5": {
-      "status": "tls-invalid",
+      "status": "unreachable",
       "title": null,
       "description": null,
       "siteLang": null,
@@ -61,25 +10,62 @@
       "preview": null,
       "previewWidth": null,
       "previewHeight": null,
-      "checkedAt": "2026-12-19T10:02:08.994Z"
+      "checkedAt": "2026-12-20T10:08:54.015Z"
+    },
+    "demo2": {
+      "status": "unreachable",
+      "title": null,
+      "description": null,
+      "siteLang": null,
+      "favicon": null,
+      "preview": null,
+      "previewWidth": null,
+      "previewHeight": null,
+      "checkedAt": "2026-12-20T10:08:54.437Z"
+    },
+    "demo3": {
+      "status": "unreachable",
+      "title": null,
+      "description": null,
+      "siteLang": null,
+      "favicon": null,
+      "preview": null,
+      "previewWidth": null,
+      "previewHeight": null,
+      "checkedAt": "2026-12-20T10:08:54.920Z"
+    },
+    "demo4": {
+      "status": "unreachable",
+      "title": null,
+      "description": null,
+      "siteLang": null,
+      "favicon": null,
+      "preview": null,
+      "previewWidth": null,
+      "previewHeight": null,
+      "checkedAt": "2026-12-20T10:08:55.409Z"
+    },
+    "demo5": {
+      "status": "unreachable",
+      "title": null,
+      "description": null,
+      "siteLang": null,
+      "favicon": null,
+      "preview": null,
+      "previewWidth": null,
+      "previewHeight": null,
+      "checkedAt": "2026-12-20T10:08:55.847Z"
     },
     "shop": {
-      "status": "ok",
-      "title": "Shop von Tracht Digital Solutions",
-      "description": "Digitale Leistungen zum Festpreis für Selbstständige und kleine Betriebe: Website, SEO, E-Mail, Wartung und Schulung. Dazu Technik mit eigener Einschätzung.",
-      "siteLang": "de",
-      "alternates": {
-        "en": {
-          "url": "https://shop.tracht-digital.de/en/",
-          "title": "Shop von Tracht Digital Solutions",
-          "description": "Digital services at a fixed price for freelancers and small businesses: websites, SEO, email, maintenance and training, plus technology we assess ourselves."
-        }
-      },
-      "favicon": "/demos/shop-favicon.png",
-      "preview": "/demos/shop.webp",
-      "previewWidth": 1440,
-      "previewHeight": 900,
-      "checkedAt": "2026-12-19T10:02:10.058Z"
+      "status": "unreachable",
+      "title": null,
+      "description": null,
+      "siteLang": null,
+      "favicon": null,
+      "preview": null,
+      "previewWidth": null,
+      "previewHeight": null,
+      "checkedAt": "2026-12-20T10:08:56.263Z"
     }
   }
 }
