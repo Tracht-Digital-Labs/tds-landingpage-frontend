@@ -1,0 +1,72 @@
+/* The swap: the script sets `data-flow` and the state; the questions give
+   way to the estimate, which rises into place (transform only). */
+.savings-layout[data-flow][data-state="ready"] .savings-step--questions,
+.savings-layout[data-flow]:not([data-state="ready"]) .savings-step--result {
+  display: none;
+}
+.savings-layout[data-flow] .savings-step--questions {
+  animation: savings-rise 420ms var(--tds-ease-out) both;
+}
+.savings-step--result {
+  display: grid;
+  gap: 1.25rem;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  border-top: 1px solid var(--savings-rule);
+}
+.savings-layout[data-flow] .savings-step--result {
+  border-top: 0;
+}
+
+.savings-lead {
+  margin: 0;
+  padding: 0.5rem clamp(1rem, 2.5vw, 1.75rem) 0;
+  max-width: 46rem;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--color-muted);
+}
+.savings-form {
+  display: grid;
+  padding: 0 clamp(1rem, 2.5vw, 1.75rem);
+}
+.savings-question {
+  --savings-tone: #ff7a9c;
+  container-type: inline-size;
+  margin: 0;
+  padding: clamp(1rem, 2vw, 1.375rem) 0;
+  border: 0;
+  min-width: 0;
+}
+.savings-question + .savings-question {
+  border-top: 1px solid var(--savings-rule);
+}
+.savings-question[data-tone="gold"] {
+  --savings-tone: #f5c04a;
+}
+.savings-question[data-tone="periwinkle"] {
+  --savings-tone: #b9c3ff;
+}
+.savings-question legend {
+  float: left;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  margin-bottom: 0.75rem;
+  padding: 0;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--color-black);
+}
+.savings-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 9999px;
+  background: var(--savings-tone);
+  color: #050f68;
+  transition: rotate 420ms var(--lp-ease-bounce);
+}

@@ -77,7 +77,8 @@ describe("time-savings questionnaire", () => {
     expect(section.match(/<h3 class="savings-head">/g)).toHaveLength(1);
     expect(section).not.toContain("savings-band");
     expect(section).toMatch(/savings-step--questions[\s\S]*savings-step--result/);
-    expect(section).toMatch(/\[data-flow\]\[data-state="ready"\] \.savings-step--questions/);
+    const flow = readFileSync(join(__dirname, "../styles/savings/flow.css"), "utf8");
+    expect(flow).toMatch(/\[data-flow\]\[data-state="ready"\] \.savings-step--questions/);
     expect(readFileSync(join(__dirname, "timeSavings.ts"), "utf8")).toMatch(/form\.reset\(\)/);
     for (const lang of ["de", "en"] as const) {
       expect(getSavingsCopy(lang).formTitle).not.toBe("");

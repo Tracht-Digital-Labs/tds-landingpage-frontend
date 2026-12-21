@@ -1,0 +1,103 @@
+/* The site's pill CTA. Held under `.savings-action` so it keeps its own
+   colour-only transition against `html[data-motion="on"] :where([data-cta])`
+   (motion-ux.css), which it outranked while the styles were scoped. */
+.savings-action .savings-cta {
+  --lp-fill: var(--color-accent);
+  --lp-shade: initial;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.75rem 1.75rem;
+  border-radius: 100px;
+  background: var(--lp-fill);
+  color: var(--color-paper);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 200ms var(--tds-ease-out),
+    color 200ms var(--tds-ease-out);
+}
+.savings-cta:hover {
+  --lp-fill: var(--color-surface-navy);
+  --lp-shade: var(--color-accent-pink);
+  color: #fff;
+}
+.savings-cta:focus-visible,
+.savings-again:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+.savings-cta__arrow {
+  display: inline-flex;
+}
+.savings-layout[data-state="ready"] .savings-cta__arrow {
+  animation: savings-nudge 900ms var(--tds-ease-out) 450ms 2;
+}
+/* The way back: an outlined pill, quieter than the way on. */
+.savings-again {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.625rem 1.25rem;
+  border: 2px solid color-mix(in srgb, var(--color-black) 22%, transparent);
+  border-radius: 100px;
+  background: transparent;
+  color: var(--color-black);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 160ms var(--tds-ease-out);
+}
+.savings-again[hidden] {
+  display: none;
+}
+.savings-again:hover {
+  border-color: var(--color-black);
+}
+.savings-again svg {
+  transition: rotate 420ms var(--lp-ease-bounce);
+}
+.savings-again:hover svg {
+  rotate: -200deg;
+}
+@media (max-width: 40rem) {
+  .savings-cta,
+  .savings-again {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+}
+
+@keyframes savings-rise {
+  from {
+    transform: translateY(0.75rem);
+  }
+}
+@keyframes savings-nudge {
+  40% {
+    transform: translateX(0.3125rem);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .savings-form[data-glide] .savings-thumb,
+  .savings-icon,
+  .savings-progress i::before,
+  .savings-ring--saved,
+  .savings-bar__fill,
+  .savings-again svg {
+    transition: none;
+  }
+  .savings-question[data-answered] .savings-icon,
+  .savings-again:hover svg {
+    rotate: none;
+  }
+  .savings-layout[data-flow] .savings-step,
+  .savings-layout[data-flow] .savings-step > *,
+  .savings-layout[data-state="ready"] .savings-cta__arrow {
+    animation: none !important;
+  }
+}

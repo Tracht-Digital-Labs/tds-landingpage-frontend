@@ -1,0 +1,117 @@
+/* The icon gives a small nod when its question is answered. */
+.savings-question[data-answered] .savings-icon {
+  rotate: -10deg;
+}
+.savings-pending {
+  margin: 0;
+  padding: 0.875rem clamp(1rem, 2.5vw, 1.75rem) 1.125rem;
+  border-top: 1px solid var(--savings-rule);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-muted);
+}
+
+/* One pressed-in track per question (form controls press in, design.md):
+   the answers share it in equal columns. Four answers fold to two by two on
+   a narrow row, never three and one. */
+.savings-answers {
+  clear: both;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: 1.625rem;
+  background: var(--color-paper);
+  box-shadow: var(--tds-shadow-inset);
+}
+@container (max-width: 34rem) {
+  .savings-answers[data-count="4"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.savings-answer {
+  position: relative;
+  display: flex;
+  min-width: 0;
+}
+.savings-answer input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.savings-answer span {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.875rem;
+  border-radius: 100px;
+  color: var(--color-black);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  transition:
+    background-color 160ms var(--tds-ease-out),
+    color 160ms var(--tds-ease-out);
+}
+@media (hover: hover) {
+  .savings-answer:hover span {
+    background: color-mix(in srgb, var(--savings-tone) 22%, transparent);
+  }
+}
+/* Without the script the chosen answer fills itself. */
+.savings-answer input:checked + span {
+  background: var(--savings-tone);
+  color: #050f68;
+}
+.savings-answer input:focus-visible + span {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+/* With the script one pill carries the fill and glides between answers. */
+.savings-thumb {
+  display: none;
+}
+.savings-form[data-glide] .savings-thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: var(--thumb-w, 0);
+  height: var(--thumb-h, 0);
+  border-radius: 100px;
+  background: var(--savings-tone);
+  box-shadow: 2px 2px 0 color-mix(in srgb, var(--savings-tone) 55%, #050f68);
+  transform: translate(var(--thumb-x, 0), var(--thumb-y, 0)) scale(var(--thumb-s, 0));
+  transition:
+    transform 620ms var(--lp-ease-spring),
+    width 320ms var(--lp-ease-soft),
+    height 320ms var(--lp-ease-soft);
+}
+.savings-form[data-glide] .savings-answers[data-chosen] .savings-thumb {
+  --thumb-s: 1;
+}
+.savings-form[data-glide] .savings-answers[data-instant] .savings-thumb {
+  transition: none;
+}
+.savings-form[data-glide] .savings-answer input:checked + span,
+.savings-form[data-glide] .savings-answer:hover input:checked + span {
+  background: transparent;
+}
+@media (max-width: 40rem) {
+  .savings-question legend {
+    font-size: 1rem;
+  }
+  .savings-answer span {
+    padding: 0.5rem 0.625rem;
+    font-size: 0.875rem;
+  }
+}
+
