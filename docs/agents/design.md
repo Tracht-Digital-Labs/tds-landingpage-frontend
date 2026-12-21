@@ -31,7 +31,7 @@ or photo ground; the navy contact block (`.tds-tone-navy`) paints over it.
   Services: three columns from 64rem, two from 40rem, the pictures whole at 16:10; a short last row widens
   (a grid of six, spans from the markup); the Leistungsfinder is a centred band across the card on a periwinkle
   tint (a tool, not a service: compass, label, one line on what it does, "Finder starten").
-  Projects: the picture with its title as a round white pill on it, the origin read out only (`ui/ProjectThumb.astro`); on hover the pill turns bordeaux with an arrow and the picture takes a frame, nothing zooms; the texts live on `/projekte`. Savings: one
+  Projects: picture, origin and title only (`ui/ProjectThumb.astro`), on hover a bordeaux frame instead of a zoom; the texts live on `/projekte`. The hero carousel shows each title as a round white pill on its picture (no bar under it), kind and origin read out only. Savings: one
   surface under a colour strip in the questions' colours (filling as they are answered) and a large title; the estimate takes the questions' place after the third answer, centred: the hours large,
   the days as a chip, a bar of the task's year with the saved part (a ring below 40rem), "Nochmal ausfüllen" brings
   the questions back. "Mehr …" under a card is a pink bar as wide as the card with a plus in a navy disc, the card's
