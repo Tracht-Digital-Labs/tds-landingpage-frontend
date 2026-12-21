@@ -19,7 +19,7 @@ import { siteConfig } from "./seo";
  *     ranks on, and a legal problem besides.
  *  2. **The keyword targets are a written commitment** (root CLAUDE.md):
  *     "Digitalisierung für Unternehmen" Germany-wide plus local 21493
- *     Schwarzenbek bei Hamburg. Dropping either from the description or the
+ *     Schwarzenbek. Dropping either from the description or the
  *     schema silently abandons what the site is optimised for.
  */
 

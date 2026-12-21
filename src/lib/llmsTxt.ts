@@ -114,7 +114,7 @@ export function renderLlmsTxt(input: LlmsInput): string {
   out("> direkt vom Entwickler. Julian Tracht erstellt und betreut Websites und");
   out("> Shops, auch mit WordPress, WooCommerce, Shopware 6, TYPO3 und STRATO, baut");
   out("> Kundenportale und Verwaltungspanels und vereinfacht Abläufe. Ein fester");
-  out("> Ansprechpartner mit Sitz in Schwarzenbek bei Hamburg, für Unternehmen in ganz");
+  out("> Ansprechpartner mit Sitz nahe Hamburg, für Unternehmen in ganz");
   out("> Deutschland.");
   out();
 
@@ -123,7 +123,7 @@ export function renderLlmsTxt(input: LlmsInput): string {
   out(`- Inhaber: ${siteConfig.founder.name}, ${siteConfig.founder.jobTitle}`);
   out(
     `- Adresse: ${siteConfig.address.streetAddress}, ${siteConfig.address.postalCode} ` +
-      `${siteConfig.address.addressLocality} (${siteConfig.address.addressRegion}), bei Hamburg`,
+      `${siteConfig.address.addressLocality} (${siteConfig.address.addressRegion})`,
   );
   out(`- Einsatzgebiet: ${siteConfig.areaServed.join(", ")}`);
   out(`- Kontakt: ${siteConfig.email}, Telefon ${siteConfig.telephone}, Mobil ${siteConfig.mobile}`);

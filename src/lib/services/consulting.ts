@@ -12,7 +12,7 @@ export const consulting = {
   },
   seoDescription: {
     de: "IT- und Digitalisierungsberatung für Betriebe: was digital gebraucht wird, was es kostet, womit es losgeht. Tracht Digital Solutions mit Sitz in Schwarzenbek.",
-    en: "IT and digitalization consulting for businesses: what is needed, what it costs, where to start. Tracht Digital Solutions based in Schwarzenbek near Hamburg.",
+    en: "IT and digitalization consulting for businesses: what is needed, what it costs, where to start. Tracht Digital Solutions based near Hamburg.",
   },
   // 2026-10-12: consulting and concept work on what is needed, with the
   // whole of the know-how behind every other service.

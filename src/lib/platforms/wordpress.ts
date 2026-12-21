@@ -27,9 +27,9 @@ export const wordpress: PlatformDefinition = {
       label: "Webauftritt",
       title: "WordPress-Website erstellen, reparieren und pflegen",
       summary:
-        "WordPress-Websites baue ich neu, behebe Fehler, passe Themes an und übernehme Updates und Pflege, mit Sitz in Schwarzenbek bei Hamburg.",
+        "WordPress-Websites baue ich neu, behebe Fehler, passe Themes an und übernehme Updates und Pflege, mit Sitz nahe Hamburg.",
       answer:
-        "Bei Tracht Digital Solutions mit Sitz in Schwarzenbek bei Hamburg bringe ich WordPress-Websites nach Fehlern wieder zum Laufen, spiele Updates mit vorheriger Sicherung ein, baue neue Seiten und ziehe bestehende um. WordPress läuft laut W3Techs auf *40,3 % aller Websites* (September 2026).",
+        "Bei Tracht Digital Solutions mit Sitz in Schwarzenbek bringe ich WordPress-Websites nach Fehlern wieder zum Laufen, spiele Updates mit vorheriger Sicherung ein, baue neue Seiten und ziehe bestehende um. WordPress läuft laut W3Techs auf *40,3 % aller Websites* (September 2026).",
       situationsTitle: "Wann brauchen Sie Hilfe bei WordPress?",
       situations: [
         "Statt Ihrer Website erscheint eine weiße Seite oder ein kritischer Fehler.",
@@ -140,9 +140,9 @@ export const wordpress: PlatformDefinition = {
       label: "Web presence",
       title: "Building, fixing and maintaining WordPress websites",
       summary:
-        "I build WordPress websites, fix errors, customise themes and take care of updates and upkeep, based in Schwarzenbek near Hamburg.",
+        "I build WordPress websites, fix errors, customise themes and take care of updates and upkeep, based near Hamburg.",
       answer:
-        "At Tracht Digital Solutions, based in Schwarzenbek near Hamburg, I get WordPress websites running again after errors, install updates after a backup, build new sites and move existing ones. According to W3Techs, WordPress runs *40.3% of all websites* (September 2026).",
+        "At Tracht Digital Solutions, based in Schwarzenbek, I get WordPress websites running again after errors, install updates after a backup, build new sites and move existing ones. According to W3Techs, WordPress runs *40.3% of all websites* (September 2026).",
       situationsTitle: "When do you need help with WordPress?",
       situations: [
         "Instead of your website there is a white page or a critical error.",

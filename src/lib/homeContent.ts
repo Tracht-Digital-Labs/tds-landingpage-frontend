@@ -266,7 +266,7 @@ const content: Record<Lang, HomeContent> = {
       // Seit 2026-12-02 spricht die Seite ihre Kunden mit "Sie" an. Die H1
       // nennt die Leistung des Projekts vorn im Karussell (lib/heroExamples.ts).
       eyebrow: "Digitale Lösungen für kleine und mittlere Betriebe",
-      lead: "Hinter Tracht Digital Solutions stehe ich, Julian Tracht, selbstständiger Webentwickler mit Sitz in Schwarzenbek bei Hamburg. Für Ihren Betrieb entwickle ich die neue Website oder übernehme die bestehende und betreue sie nach dem Start weiter.",
+      lead: "Hinter Tracht Digital Solutions stehe ich, Julian Tracht, selbstständiger Webentwickler mit Sitz nahe Hamburg. Für Ihren Betrieb entwickle ich die neue Website oder übernehme die bestehende und betreue sie nach dem Start weiter.",
       // Der Umbruch ist gewollt: Zeile eins benennt das Ziel, der Akzentteil
       // beginnt Zeile zwei. `text-wrap: balance` zöge das Akzentwort sonst
       // nach oben.
@@ -285,7 +285,7 @@ const content: Record<Lang, HomeContent> = {
       headlineAccent: "",
       lead: "*Ein Ansprechpartner* statt fünf Anbieter.",
       p1: "Statt alles neu zu machen, baue ich auf dem auf, was schon da ist.",
-      p2: "Hinter Tracht Digital Solutions mit Sitz in Schwarzenbek bei Hamburg stehe ich, Julian Tracht. Vom ersten Gespräch bis zur Betreuung nach dem Start sprechen Sie mit mir, unabhängig davon, wo in Deutschland Ihr Betrieb sitzt.",
+      p2: "Hinter Tracht Digital Solutions mit Sitz nahe Hamburg stehe ich, Julian Tracht. Vom ersten Gespräch bis zur Betreuung nach dem Start sprechen Sie mit mir, unabhängig davon, wo in Deutschland Ihr Betrieb sitzt.",
       portfolioNote: "Außerdem unterstütze ich als Freelancer Teams in Projekten mit C#/.NET, TypeScript und im Projektmanagement.",
       portfolioLink: "Freelancer-Profil ansehen",
       portfolioContact: "Als Freelancer anfragen",
@@ -364,7 +364,7 @@ const content: Record<Lang, HomeContent> = {
       facts: [
         {
           title: "Ein fester Ansprechpartner",
-          text: "Jedes Gespräch führt {name} persönlich, mit Sitz in {town} bei Hamburg.",
+          text: "Jedes Gespräch führt {name} persönlich, mit Sitz in {town}.",
           linkLabel: "Über Tracht Digital",
         },
         {
@@ -427,7 +427,7 @@ const content: Record<Lang, HomeContent> = {
   en: {
     hero: {
       eyebrow: "Digital solutions for small and mid-sized businesses",
-      lead: "Tracht Digital Solutions is me, Julian Tracht, a self-employed web developer based in Schwarzenbek near Hamburg. I build your business a new website or take over the one you have, and I keep looking after it once it is live.",
+      lead: "Tracht Digital Solutions is me, Julian Tracht, a self-employed web developer based near Hamburg. I build your business a new website or take over the one you have, and I keep looking after it once it is live.",
       headline: "Everything in one place.",
       headlineAccent: "A panel of",
       headlineSuffix: "its own.",
@@ -445,7 +445,7 @@ const content: Record<Lang, HomeContent> = {
       portfolioContact: "Hire me as a freelancer",
       lead: "*One point of contact* instead of five suppliers.",
       p1: "I build on what already exists instead of starting from scratch.",
-      p2: "I am Julian Tracht, and I run Tracht Digital Solutions, based in Schwarzenbek near Hamburg. From the first conversation to support after the launch you deal with me directly, wherever in Germany your business is.",
+      p2: "I am Julian Tracht, and I run Tracht Digital Solutions, based near Hamburg. From the first conversation to support after the launch you deal with me directly, wherever in Germany your business is.",
       motivation: {
         title: "Why I do this",
         body: [
@@ -521,7 +521,7 @@ const content: Record<Lang, HomeContent> = {
       facts: [
         {
           title: "One steady contact",
-          text: "Every conversation is with {name} in person, based in {town} near Hamburg.",
+          text: "Every conversation is with {name} in person, based in {town}.",
           linkLabel: "About Tracht Digital",
         },
         {

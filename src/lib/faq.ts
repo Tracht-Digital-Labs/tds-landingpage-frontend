@@ -121,7 +121,7 @@ export function getFaqPageCopy(lang: "de" | "en") {
         // It is the first thing an answer engine reads after the headline, and
         // the first thing a reader needs in order to trust the rest.
         answer:
-          "Die Fragen auf dieser Seite beantworte ich, Julian Tracht, selbstständiger Webentwickler mit Sitz in Schwarzenbek bei Hamburg und tätig für Unternehmen in ganz Deutschland. Es geht um Websites und eigene Software, um Festpreise und Dauer, um den Umgang mit KI und um die Betreuung nach dem Start.",
+          "Die Fragen auf dieser Seite beantworte ich, Julian Tracht, selbstständiger Webentwickler mit Sitz nahe Hamburg und tätig für Unternehmen in ganz Deutschland. Es geht um Websites und eigene Software, um Festpreise und Dauer, um den Umgang mit KI und um die Betreuung nach dem Start.",
         seoTitle: "Häufige Fragen zu Website, Preis und Ablauf | Tracht Digital",
         description:
           "Antworten zu Websites, eigener Software, Festpreisen, Dauer, KI und Betreuung, kurz beantwortet und ohne Fachsprache.",
@@ -141,7 +141,7 @@ export function getFaqPageCopy(lang: "de" | "en") {
         intro:
           "Takeovers, pricing and working together: the questions I am asked most often.",
         answer:
-          "I answer the questions on this page: Julian Tracht, a self-employed web developer based in Schwarzenbek near Hamburg, working with companies across Germany. They cover websites and custom software, fixed prices and timelines, the use of AI and support after launch.",
+          "I answer the questions on this page: Julian Tracht, a self-employed web developer based near Hamburg, working with companies across Germany. They cover websites and custom software, fixed prices and timelines, the use of AI and support after launch.",
         seoTitle: "Common Questions on Websites and Pricing | Tracht Digital",
         description:
           "Answers on websites, custom software, fixed prices, timelines, AI and ongoing support, answered briefly and without jargon.",
@@ -283,7 +283,7 @@ export function getFaqContent(lang: "de" | "en"): FaqContent {
           {
             // Added 2026-10-19, from the about copy and the first step.
             q: "Arbeitet Tracht Digital Solutions nur im Raum Hamburg?",
-            a: "Nein. Mein Sitz ist in Schwarzenbek bei Hamburg, und ich arbeite für Betriebe in ganz Deutschland. Gespräche laufen per Telefon oder Video, im Raum Hamburg auch vor Ort.",
+            a: "Nein. Mein Sitz ist nahe Hamburg, und ich arbeite für Betriebe in ganz Deutschland. Gespräche laufen per Telefon oder Video, im Raum Hamburg auch vor Ort.",
             group: "cooperation",
           },
           {
@@ -414,7 +414,7 @@ export function getFaqContent(lang: "de" | "en"): FaqContent {
           },
           {
             q: "Does Tracht Digital Solutions only work in the Hamburg area?",
-            a: "No. I am based in Schwarzenbek near Hamburg and work with businesses across Germany. Conversations take place by phone or video, and in person in the Hamburg area.",
+            a: "No. I am based near Hamburg and work with businesses across Germany. Conversations take place by phone or video, and in person in the Hamburg area.",
             group: "cooperation",
           },
           {

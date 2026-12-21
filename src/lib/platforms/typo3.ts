@@ -27,9 +27,9 @@ export const typo3: PlatformDefinition = {
       label: "Webauftritt",
       title: "TYPO3-Website updaten, reparieren und pflegen",
       summary:
-        "TYPO3-Websites bringe ich auf eine unterstützte Version, behebe Fehler und übernehme die Pflege, mit Sitz in Schwarzenbek bei Hamburg.",
+        "TYPO3-Websites bringe ich auf eine unterstützte Version, behebe Fehler und übernehme die Pflege, mit Sitz nahe Hamburg.",
       answer:
-        "Bei Tracht Digital Solutions mit Sitz in Schwarzenbek bei Hamburg hebe ich TYPO3-Websites auf eine unterstützte Version, behebe Fehler und übernehme Seiten, die eine Agentur nicht mehr betreut. Für TYPO3 v12 gibt es *seit dem 1. Mai 2026 keine Community-Updates mehr*.",
+        "Bei Tracht Digital Solutions mit Sitz in Schwarzenbek hebe ich TYPO3-Websites auf eine unterstützte Version, behebe Fehler und übernehme Seiten, die eine Agentur nicht mehr betreut. Für TYPO3 v12 gibt es *seit dem 1. Mai 2026 keine Community-Updates mehr*.",
       situationsTitle: "Wann brauchen Sie Hilfe bei TYPO3?",
       situations: [
         "Ihre Seite läuft noch auf TYPO3 v12 oder älter.",
@@ -140,9 +140,9 @@ export const typo3: PlatformDefinition = {
       label: "Web presence",
       title: "Upgrading, fixing and maintaining TYPO3 websites",
       summary:
-        "I bring TYPO3 websites onto a supported version, fix errors and take over the upkeep, based in Schwarzenbek near Hamburg.",
+        "I bring TYPO3 websites onto a supported version, fix errors and take over the upkeep, based near Hamburg.",
       answer:
-        "At Tracht Digital Solutions, based in Schwarzenbek near Hamburg, I bring TYPO3 websites to a supported version, fix errors and take over sites an agency no longer looks after. TYPO3 v12 has had *no community updates since 1 May 2026*.",
+        "At Tracht Digital Solutions, based in Schwarzenbek, I bring TYPO3 websites to a supported version, fix errors and take over sites an agency no longer looks after. TYPO3 v12 has had *no community updates since 1 May 2026*.",
       situationsTitle: "When do you need help with TYPO3?",
       situations: [
         "Your site still runs on TYPO3 v12 or older.",

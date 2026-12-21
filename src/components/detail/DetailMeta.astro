@@ -28,8 +28,8 @@ const month = new Intl.DateTimeFormat(lang === "de" ? "de-DE" : "en-GB", {
 const aboutHref = `${localizePath("/", lang)}#about`;
 const ui =
   lang === "de"
-    ? { updated: "Stand", by: "Von", role: `Inhaber von ${siteConfig.name}, ${siteConfig.address.addressLocality} bei Hamburg` }
-    : { updated: "Updated", by: "By", role: `owner of ${siteConfig.name}, ${siteConfig.address.addressLocality} near Hamburg` };
+    ? { updated: "Stand", by: "Von", role: `Inhaber von ${siteConfig.name}, ${siteConfig.address.addressLocality}` }
+    : { updated: "Updated", by: "By", role: `owner of ${siteConfig.name}, ${siteConfig.address.addressLocality}` };
 ---
 
 <p class="mt-8 text-sm leading-relaxed text-[var(--color-muted)]">

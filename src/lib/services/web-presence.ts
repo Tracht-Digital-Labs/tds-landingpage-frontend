@@ -18,8 +18,8 @@ export const webPresence = {
     en: "Custom Websites Built Around Each Business | Tracht Digital",
   },
   seoDescription: {
-    de: "Website und Onlineshop erstellen lassen, entworfen für Ihre Kunden und Ihr Firmenbild. Tracht Digital Solutions mit Sitz in Schwarzenbek bei Hamburg.",
-    en: "Websites and online shops designed for your customers and your brand, with copy of their own. Tracht Digital Solutions based in Schwarzenbek near Hamburg.",
+    de: "Website und Onlineshop erstellen lassen, entworfen für Ihre Kunden und Ihr Firmenbild. Tracht Digital Solutions mit Sitz nahe Hamburg.",
+    en: "Websites and online shops designed for your customers and your brand, with copy of their own. Tracht Digital Solutions based near Hamburg.",
   },
   // 2026-10-12: the page now leads with what sets the work apart — a site
   // made for this business and its customers, not a template and not

@@ -27,9 +27,9 @@ export const woocommerce: PlatformDefinition = {
       label: "Webauftritt",
       title: "WooCommerce-Shop erstellen, reparieren und anpassen",
       summary:
-        "WooCommerce-Shops baue ich neu, behebe Fehler und passe Themes update-sicher an, mit Sitz in Schwarzenbek bei Hamburg.",
+        "WooCommerce-Shops baue ich neu, behebe Fehler und passe Themes update-sicher an, mit Sitz nahe Hamburg.",
       answer:
-        "Bei Tracht Digital Solutions mit Sitz in Schwarzenbek bei Hamburg suche ich Fehler in WooCommerce-Shops an der Ursache, richte neue Shops für den deutschen Markt ein und lege Änderungen am Design in ein Child-Theme, damit sie *das nächste Update überstehen*.",
+        "Bei Tracht Digital Solutions mit Sitz in Schwarzenbek suche ich Fehler in WooCommerce-Shops an der Ursache, richte neue Shops für den deutschen Markt ein und lege Änderungen am Design in ein Child-Theme, damit sie *das nächste Update überstehen*.",
       situationsTitle: "Wann brauchen Sie Hilfe bei WooCommerce?",
       situations: [
         "Nach einem Update zeigt Ihr Shop eine weiße Seite oder einen kritischen Fehler.",
@@ -119,9 +119,9 @@ export const woocommerce: PlatformDefinition = {
       label: "Web presence",
       title: "Building, fixing and customising WooCommerce shops",
       summary:
-        "I build WooCommerce shops, fix errors and customise themes in an update-safe way, based in Schwarzenbek near Hamburg.",
+        "I build WooCommerce shops, fix errors and customise themes in an update-safe way, based near Hamburg.",
       answer:
-        "At Tracht Digital Solutions, based in Schwarzenbek near Hamburg, I trace errors in WooCommerce shops to their cause, set up new shops for the German market and keep design changes in a child theme, so they *survive the next update*.",
+        "At Tracht Digital Solutions, based in Schwarzenbek, I trace errors in WooCommerce shops to their cause, set up new shops for the German market and keep design changes in a child theme, so they *survive the next update*.",
       situationsTitle: "When do you need help with WooCommerce?",
       situations: [
         "After an update your shop shows a white page or a critical error.",

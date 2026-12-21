@@ -11,7 +11,7 @@ export const solutions = {
     en: "Custom Programming & Automation | Tracht Digital",
   },
   seoDescription: {
-    de: "Auftragsprogrammierung, Excel-Tools und Datenanalyse für Betriebe: Skripte übernehmen Datenpflege und Klickarbeit. Tracht Digital Solutions bei Hamburg.",
+    de: "Auftragsprogrammierung, Excel-Tools und Datenanalyse für Betriebe: Skripte übernehmen Datenpflege und Klickarbeit. Tracht Digital Solutions nahe Hamburg.",
     en: "Custom programming, Excel tools and data analysis for businesses: scripts take over data handling and clicking. Tracht Digital Solutions near Hamburg.",
   },
   // 2026-10-12: leads with contract programming — small tools and scripts
