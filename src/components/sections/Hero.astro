@@ -22,15 +22,15 @@
  *
  * ### Background
  *
- * A stage in the colour of the work in front (2026-12-20, asked for): the
- * hero is an inset panel below the header whose flat ground is the average
- * colour of the carousel's front screenshot (`lib/heroGround.ts`, measured at
- * build time by `scripts/media-colours.mjs`). The server paints the first
- * card's colour; as the wheel turns, the script repaints it and CSS fades
- * between the two. The copy's ink is chosen against the ground, never themed,
- * so it reads on any picture. Around the stage the page ground
- * (`components/PageGround.astro`) still shows, and its shapes still lean
- * toward the pointer while the hero is on screen. No photo, no gradient.
+ * The screen in the colour of the work in front (2026-12-20, full screen
+ * since 2026-12-21, asked for): the hero fills the window edge to edge, from
+ * behind the docked header to the fold, in the average colour of the
+ * carousel's front screenshot (`lib/heroGround.ts`, measured at build time by
+ * `scripts/media-colours.mjs`). The server paints the first card's colour; as
+ * the wheel turns, the script repaints it and CSS fades between the two. The
+ * copy's ink is chosen against the ground, never themed, so it reads on any
+ * picture. At its foot the page rises over it like a sheet, and the page ground
+ * (`components/PageGround.astro`) takes over. No photo.
  */
 import Arrow from "~/components/ui/Arrow.astro";
 import type { Lang } from "~/lib/i18n";
@@ -90,7 +90,7 @@ const proof = heroProof(lang);
       slogan from 64rem. Plain Astro: it paints in its resting pose. */}
   <HeroCarousel lang={lang} examples={examples} />
 
-  <div class="hero-body relative">
+  <div class="hero-body lp-container relative">
     <div class="hero-copy">
       {/* One text block, and the LCP element. It rises as ONE block: a
           per-word split made every word an inline-block, which fragmented the
@@ -142,25 +142,31 @@ const proof = heroProof(lang);
 </section>
 
 <style>
-  /* The stage: an inset panel below the docked header, edges on the page
-     gutter (where the header's islands align), filled flat with the front
-     picture's average colour. The header keeps the paper behind it, so its
-     ink never has to follow the stage. Not a full screen: the next section's
-     heading stays close below the actions. */
+  /* The ground fills the screen (2026-12-21, asked for): edge to edge, from
+     the top of the window behind the docked header (its islands are clear
+     there) to the fold, flat in the front picture's average colour. At its
+     foot the page rises over it like a sheet with rounded upper corners
+     (`::after`, in the paper), so the colour runs on under the page instead
+     of ending on a straight cut. No gradient: the site uses none. */
   .hero {
-    min-height: min(calc(100svh - var(--lp-header-clearance) - 4rem), 44rem);
-    margin: var(--lp-header-clearance) var(--lp-panel-inset) 0;
-    padding-block: 3rem 3.5rem;
-    border-radius: 6px;
+    --hero-sheet: clamp(1.25rem, 3vw, 2.5rem);
+    min-height: 100svh;
+    padding-block: calc(var(--lp-header-clearance) + 2.5rem) calc(var(--hero-sheet) + 2.5rem);
     background-color: var(--hero-ground, var(--color-paper));
     color: var(--hero-text, var(--color-black));
-    /* A jump to #hero lands with the stage under the header, at the top of
-       the page (the page-wide rule pulls sections up to the screen edge). */
-    scroll-margin-top: 0;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: var(--hero-sheet);
+    border-radius: var(--hero-sheet) var(--hero-sheet) 0 0;
+    background: var(--color-paper);
+    pointer-events: none;
   }
   @media (min-width: 768px) {
     .hero {
-      padding-block: 4rem 4.5rem;
+      padding-top: calc(var(--lp-header-clearance) + 3.5rem);
     }
   }
   /* Dark theme: the same picture's colour at night (`darkGround` in
@@ -179,6 +185,15 @@ const proof = heroProof(lang);
     --lp-fill: #ffffff;
     --lp-shade: initial;
     color: var(--color-surface-navy);
+  }
+  /* The docked header lies on the ground with clear islands, so on a dark
+     picture (light ink) its words and logo turn white with the hero's. Once
+     scrolled its islands paint their own glass and take the theme's ink. */
+  :global(body:has(.hero[data-hero-ink="light"]) .site-header[data-scrolled="false"]) {
+    --lp-nav-ink: #ffffff;
+  }
+  :global(body:has(.hero[data-hero-ink="light"]) .site-header[data-scrolled="false"] .site-logo) {
+    filter: brightness(0) invert(1);
   }
   /* The ground and the ink change together as the wheel turns: a slow fade,
      never a cut. Text inherits the colour, so one transition carries all of
@@ -206,7 +221,6 @@ const proof = heroProof(lang);
      reaches far past its last letter. Only the two actions take the
      pointer, so the carousel's front card stays reachable beside them. */
   .hero-body {
-    padding-inline: var(--lp-panel-pad-inline);
     pointer-events: none;
   }
   .hero-body a {

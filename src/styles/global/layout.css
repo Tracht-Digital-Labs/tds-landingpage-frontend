@@ -39,19 +39,3 @@
   margin-inline: auto;
   padding-inline: clamp(1.5rem, 1rem + 3vw, 5rem);
 }
-
-/* === Panels (2026-12-20/21, asked for) =========================================
-
-   The hero stage and the home page's large section cards share these: inset
-   from the window by the page gutter (so their edges line up with the
-   header's islands; a phone keeps more width), and their own inner gutter in
-   place of the container's. */
-:root {
-  --lp-panel-inset: 0.75rem;
-  --lp-panel-pad-inline: clamp(1.25rem, 0.5rem + 3.5vw, 4.5rem);
-}
-@media (min-width: 40rem) {
-  :root {
-    --lp-panel-inset: clamp(1.5rem, 1rem + 3vw, 5rem);
-  }
-}
