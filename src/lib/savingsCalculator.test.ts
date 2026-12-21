@@ -69,16 +69,19 @@ describe("time-savings questionnaire", () => {
     expect(getSavingsCopy("en").handoff).toMatch(/contact form/);
   });
 
-  // Until 2026-12-01 the questions and the estimate shared one tinted plate,
-  // and the estimate's half read as empty space. Now each is a card with a
-  // navy band, like the process steps.
-  it("shows the questions and the estimate as two titled cards", () => {
+  // Since 2026-12-21 (asked for) one card with one band: the estimate takes
+  // the questions' place once all three are answered, and a button brings
+  // them back. Without the script both steps stand one under the other.
+  it("shows the questions and the estimate as two steps of one card", () => {
     const section = readFileSync(join(__dirname, "../components/sections/TimeSavings.astro"), "utf8");
-    expect(section.match(/<div class="savings-card[ "]/g)).toHaveLength(2);
-    expect(section.match(/<h3 class="savings-band">/g)).toHaveLength(2);
+    expect(section.match(/<h3 class="savings-band">/g)).toHaveLength(1);
+    expect(section).toMatch(/savings-step--questions[\s\S]*savings-step--result/);
+    expect(section).toMatch(/\[data-flow\]\[data-state="ready"\] \.savings-step--questions/);
+    expect(readFileSync(join(__dirname, "timeSavings.ts"), "utf8")).toMatch(/form\.reset\(\)/);
     for (const lang of ["de", "en"] as const) {
       expect(getSavingsCopy(lang).formTitle).not.toBe("");
       expect(getSavingsCopy(lang).resultTitle).not.toBe("");
+      expect(getSavingsCopy(lang).again).not.toBe("");
     }
   });
 });

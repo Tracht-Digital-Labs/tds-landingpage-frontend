@@ -185,7 +185,7 @@ describe("motion on the landing page", () => {
     ]) {
       expect(src(file), file).not.toContain("data-motion-image");
     }
-    expect(src("components/sections/Hero.astro")).toMatch(/hero-cta--primary" data-cta/);
+    expect(src("components/sections/Hero.astro")).toMatch(/hero-split" data-cta/);
     // Start states come from JS, off screen only — never from the markup.
     expect(src("lib/motion/images.ts")).toContain("onScreen(image)");
     expect(src("lib/motion/ux.ts")).toContain("onScreen(group)");

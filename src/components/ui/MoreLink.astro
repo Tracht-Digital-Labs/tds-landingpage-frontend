@@ -1,7 +1,10 @@
 ---
 /**
- * The "Mehr …" link under a home section's tiles (Leistungen, Projekte,
- * Ratgeber): one coral pill, centred at every width (2026-12-02, asked for).
+ * The "Mehr …" link under a home section's card (Leistungen, Projekte,
+ * Ratgeber). Since 2026-12-21 (asked for) a tab hung from the card's lower
+ * edge: flush under it, centred, rounded only below, with a plus in a pink
+ * disc before the words. It belongs to the card, so it does not lean toward
+ * the pointer like a free call to action (no `data-cta`).
  *
  * No `.btn`: unlayered tds-shared beats a custom fill.
  */
@@ -10,7 +13,7 @@ import Arrow from "~/components/ui/Arrow.astro";
 interface Props {
   href: string;
   label: string;
-  /** Leaves this site (the journal): the outward arrow instead of the inward one. */
+  /** Leaves this site (the journal): a small outward arrow after the words. */
   external?: boolean;
   track?: string;
 }
@@ -19,9 +22,14 @@ const { href, label, external = false, track } = Astro.props;
 ---
 
 <div class="more-link">
-  <a class="more-link__a lp-ink" href={href} data-cta data-track={track}>
+  <a class="more-link__a" href={href} data-track={track}>
+    <span class="more-link__plus" aria-hidden="true">
+      <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+        <path d="M8 3v10M3 8h10" />
+      </svg>
+    </span>
     {label}
-    <span aria-hidden="true"><Arrow dir={external ? "up-right" : "right"} /></span>
+    {external && <span class="more-link__out" aria-hidden="true"><Arrow dir="up-right" /></span>}
   </a>
 </div>
 
@@ -29,31 +37,50 @@ const { href, label, external = false, track } = Astro.props;
   .more-link {
     display: flex;
     justify-content: center;
-    margin-top: 2.5rem;
   }
   .more-link__a {
-    --lp-fill: var(--color-accent);
-    --lp-shade: initial;
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.625rem;
     min-height: 2.75rem;
-    padding: 0.75rem 1.75rem;
-    border-radius: 100px;
-    background: var(--lp-fill);
-    /* The paper colour: white fails contrast in dark mode, where the accent lightens. */
-    color: var(--color-paper);
+    padding: 0.5rem 1.25rem 0.625rem 0.625rem;
+    border-radius: 0 0 12px 12px;
+    background: var(--color-surface-navy);
+    color: #fff;
     font-size: 0.9375rem;
     font-weight: 600;
     text-decoration: none;
+    box-shadow: var(--tds-shadow-hard);
     transition: background-color 200ms var(--tds-ease-out);
   }
+  .more-link__plus {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: var(--tds-radius-pill, 100px);
+    background: var(--color-accent-pink);
+    color: #050f68;
+    transition: rotate 320ms var(--lp-ease-bounce, var(--tds-ease-out));
+  }
+  .more-link__out {
+    font-size: 0.8125rem;
+  }
   .more-link__a:hover {
-    --lp-fill: var(--color-surface-navy);
-    --lp-shade: var(--color-accent-pink);
+    background: var(--color-surface-accent);
+  }
+  .more-link__a:hover .more-link__plus {
+    rotate: 90deg;
   }
   .more-link__a:focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .more-link__plus {
+      transition: none;
+    }
   }
 </style>

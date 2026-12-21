@@ -98,12 +98,12 @@ const ui =
                   <img
                     src={example.src}
                     srcset={example.srcset}
-                    sizes={example.srcset ? "25rem" : undefined}
+                    sizes={example.srcset ? "(min-width: 64rem) min(60vw, 64rem), 25rem" : undefined}
                     draggable="false"
                     width={example.width}
                     height={example.height}
                     alt={`${lang === "en" ? "Screenshot" : "Bildschirmfoto"}: ${example.title} (${example.origin})`}
-                    loading="lazy"
+                    loading={slot === 0 ? "eager" : "lazy"}
                     decoding="async"
                   />
                   <span class="hero-carousel__origin">{example.origin}</span>

@@ -19,7 +19,7 @@ const cards = {
   BusinessCardTile: read("src/components/ui/BusinessCardTile.astro"),
 };
 const projectTile = read("src/components/ui/ProjectTile.astro");
-const projectSection = read("src/components/sections/ProjectReferences.astro");
+const projectsPage = read("src/components/ProjectsPage.astro");
 const websiteDemos = read("src/components/sections/WebsiteDemos.astro");
 // The reference cards of a detail page live in the shared detail band since
 // the service page was split into `components/detail/`.
@@ -70,9 +70,10 @@ describe("the service link", () => {
     expect(serviceDetail).not.toMatch(/<CardActions[^>]*service=/);
   });
 
-  it("is present on the home page's project grid", () => {
-    // Resolved once per render and handed down, not looked up per card.
-    expect(projectSection).toMatch(/getServiceById\("web-presence"\)/);
+  it("is present on the project overview's grid", () => {
+    // Resolved once per render and handed down, not looked up per card. The
+    // home page shows pictures and titles only (2026-12-21).
+    expect(projectsPage).toMatch(/getServiceById\("web-presence"\)/);
     expect(projectTile).toMatch(/<DemoCard[^>]*serviceLink=\{serviceLink\}/s);
     expect(projectTile).toMatch(/<BusinessCardTile serviceLink=\{serviceLink\}/);
   });

@@ -109,15 +109,19 @@ const proof = heroProof(lang);
       <span aria-hidden="true" class="tds-brandbar hero-brandbar"></span>
 
       {/* Real anchors: they work before JavaScript, and `lib/smoothScroll.ts` gives
-          them the site's jump when it is there. The primary one is Motion's
-          CTA (`data-cta`, lib/motion/cta.ts). */}
+          them the site's jump when it is there. One split button (2026-12-21,
+          asked for): the first call to action and the second way in share one
+          pill, which is Motion's CTA as a whole (`data-cta`,
+          lib/motion/cta.ts), so its halves never move apart. */}
       <div class="hero-actions hero-rise">
-        <a href="#contact" class="hero-cta hero-cta--primary" data-cta data-track="hero-primary">
-          {cta1}
-          <span aria-hidden="true" class="hero-cta__arrow"><Arrow dir="right" /></span>
-        </a>
-        <a href="#services" class="hero-cta hero-cta--secondary hero-cta--wide" data-track="hero-secondary">{cta2}</a>
-        <a href={telHref(siteConfig.telephone)} class="hero-cta hero-cta--secondary hero-cta--phone" data-track="hero-call">{callLabel}</a>
+        <div class="hero-split" data-cta>
+          <a href="#contact" class="hero-cta hero-cta--primary" data-track="hero-primary">
+            {cta1}
+            <span aria-hidden="true" class="hero-cta__arrow"><Arrow dir="right" /></span>
+          </a>
+          <a href="#services" class="hero-cta hero-cta--secondary hero-cta--wide" data-track="hero-secondary">{cta2}</a>
+          <a href={telHref(siteConfig.telephone)} class="hero-cta hero-cta--secondary hero-cta--phone" data-track="hero-call">{callLabel}</a>
+        </div>
       </div>
       {/* The proof line (#8): only items whose data exists, see lib/heroProof.ts. */}
       <ul class="hero-proof hero-rise">
@@ -179,15 +183,10 @@ const proof = heroProof(lang);
      properties: those are inline on the section and would win. */
   :global(:is(:root, .tds-theme-preview__page)[data-theme="dark"]) .hero:not(:where([data-theme="dark"] [data-theme="light"] *)) {
     background-color: var(--hero-ground-dark, var(--color-paper));
-    color: #ffffff;
+    color: var(--hero-text-dark, #ffffff);
   }
   :global(:is(:root, .tds-theme-preview__page)[data-theme="dark"]) .hero:not(:where([data-theme="dark"] [data-theme="light"] *)) .hero-topic {
-    color: #ffa6c0;
-  }
-  :global(:is(:root, .tds-theme-preview__page)[data-theme="dark"]) .hero:not(:where([data-theme="dark"] [data-theme="light"] *)) .hero-cta--primary:not(:hover) {
-    --lp-fill: #ffffff;
-    --lp-shade: initial;
-    color: var(--color-surface-navy);
+    color: var(--hero-accent-dark, #ffa6c0);
   }
   /* Docked over the flat ground the islands' frosted glass has nothing to
      blur, and its `saturate()` only stamps a brighter patch of the colour. */
@@ -315,7 +314,7 @@ const proof = heroProof(lang);
      swap never reflows the words after it. */
   .hero-topic {
     display: block;
-    /* Large text only: `heroTone` keeps it at 3:1 or falls back to the ink. */
+    /* A stronger shade of the ground's hue at 4.5:1, or the text colour (`heroTone`). */
     color: var(--hero-accent, var(--color-primary));
   }
   @media (prefers-reduced-motion: no-preference) {
@@ -362,47 +361,63 @@ const proof = heroProof(lang);
     }
   }
 
+  /* One split button: a pill drawn in the hero's text colour. The first half
+     is filled with it, its words in the ground's colour (the same pair as the
+     copy, so at least 7:1 wherever the ground allows); the second half is the
+     outline alone. A half answers in the accent. The colours are local
+     properties, so the dark theme swaps them without fighting the inline
+     tone on the section. */
+  .hero-split {
+    --split-ink: var(--hero-text, var(--color-black));
+    --split-ground: var(--hero-ground, var(--color-paper));
+    --split-accent: var(--hero-accent, var(--color-primary));
+    position: relative;
+    display: flex;
+    overflow: clip;
+    border: 2px solid var(--split-ink);
+    border-radius: var(--tds-radius-pill, 100px);
+  }
+  @media (min-width: 640px) {
+    .hero-split {
+      display: inline-flex;
+    }
+  }
+  :global(:is(:root, .tds-theme-preview__page)[data-theme="dark"]) .hero-split:not(:where([data-theme="dark"] [data-theme="light"] *)) {
+    --split-ink: var(--hero-text-dark, #ffffff);
+    --split-ground: var(--hero-ground-dark, var(--color-paper));
+    --split-accent: var(--hero-accent-dark, #ffa6c0);
+  }
   .hero-cta {
-    white-space: nowrap;
     display: inline-flex;
+    flex: 1 1 auto;
     align-items: center;
     justify-content: center;
-    min-height: 3.25rem;
-    padding: 0.875rem 1.75rem;
-    border-radius: var(--tds-radius-pill, 100px);
+    min-height: 3rem;
+    padding: 0.75rem clamp(1rem, 3vw, 1.75rem);
     font-size: 0.9375rem;
     font-weight: 600;
+    white-space: nowrap;
     text-decoration: none;
     transition:
       background-color 200ms var(--tds-ease-out),
-      color 200ms var(--tds-ease-out),
-      translate 160ms var(--tds-ease-out);
-    /* No `transform` transition: Motion writes the transform every frame,
-       and a CSS transition on top would smear each of those writes. */
+      color 200ms var(--tds-ease-out);
   }
-  /* The primary action is the one filled, dark shape in the hero — clear
-     without a glow, a pulse or a countdown. */
-  /* Theme-independent, like the stage it stands on: navy with white type on a
-     light ground, inverted to paper with navy type on a dark one. Solid fills,
-     so the contrast does not depend on the picture behind. */
+  .hero-cta:focus-visible {
+    outline: 2px solid var(--split-accent);
+    outline-offset: -5px;
+  }
   .hero-cta--primary {
-    --lp-fill: var(--color-surface-navy);
-    --lp-shade: var(--color-accent-pink);
-    background: var(--lp-fill);
-    color: #fff;
+    background: var(--split-ink);
+    color: var(--split-ground);
   }
-  .hero[data-hero-ink="light"] .hero-cta--primary {
-    --lp-fill: var(--hero-text);
-    --lp-shade: initial;
-    color: var(--color-surface-navy);
+  .hero-cta--primary:hover {
+    background: var(--split-accent);
   }
-  /* No hover transform here: the button's movement is Motion's (magnetic
-     pull and press, lib/motion/cta.ts), and a CSS transform would fight the
-     inline one it writes. */
-  .hero .hero-cta--primary:hover {
-    --lp-fill: var(--color-surface-accent);
-    --lp-shade: initial;
-    color: #fff;
+  .hero-cta--secondary {
+    color: var(--split-ink);
+  }
+  .hero-cta--secondary:hover {
+    background: color-mix(in srgb, var(--split-ink) 12%, transparent);
   }
   .hero-cta__arrow {
     margin-left: 0.5rem;
@@ -411,7 +426,7 @@ const proof = heroProof(lang);
   .hero-cta--primary:hover .hero-cta__arrow {
     transform: translateX(3px);
   }
-  /* One second button per width: services from 640px, a call below. */
+  /* One second half per width: services from 640px, a call below. */
   .hero-cta--phone {
     display: none;
   }
@@ -421,6 +436,17 @@ const proof = heroProof(lang);
     }
     .hero-cta--phone {
       display: inline-flex;
+    }
+    /* Both halves fit a 390px phone: tighter, the arrow left out, and a
+       long label may take two lines rather than run off the pill. */
+    .hero-cta {
+      padding-inline: 0.875rem;
+      font-size: 0.875rem;
+      white-space: normal;
+      text-align: center;
+    }
+    .hero-cta__arrow {
+      display: none;
     }
   }
 
@@ -465,32 +491,6 @@ const proof = heroProof(lang);
     .hero-proof li:nth-child(2)::after {
       content: none;
     }
-  }
-
-  .hero-cta--secondary {
-    --lp-fill: color-mix(in srgb, var(--color-card) 88%, transparent);
-    --lp-shade: initial;
-    background: var(--lp-fill);
-    color: var(--color-black);
-  }
-  .hero-cta--secondary:hover {
-    --lp-fill: color-mix(in srgb, var(--color-primary) 10%, var(--color-card));
-    --lp-shade: var(--color-accent-pink);
-    color: var(--color-primary);
-  }
-  /* Dark theme: the primary button follows the stage's ink, not the theme
-     (above). The second button is a card-coloured chip and flips with the
-     theme: a dark card tinted toward the primary, so it does not compete with
-     the first. */
-  :global(:is(:root, .tds-theme-preview__page)[data-theme="dark"]) .hero-cta--secondary:not(:where([data-theme="dark"] [data-theme="light"] *)) {
-    --lp-fill: color-mix(in srgb, var(--color-primary) 22%, var(--color-card));
-    --lp-shade: var(--color-accent-pink);
-    color: var(--color-black);
-  }
-  :global(:is(:root, .tds-theme-preview__page)[data-theme="dark"]) .hero-cta--secondary:hover:not(:where([data-theme="dark"] [data-theme="light"] *)) {
-    --lp-fill: color-mix(in srgb, var(--color-primary) 34%, var(--color-card));
-    --lp-shade: var(--color-accent-pink);
-    color: var(--color-black);
   }
 
   /* The entrance: a short rise, TRANSFORM ONLY. An opacity fade would hide the

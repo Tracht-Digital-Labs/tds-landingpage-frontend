@@ -99,7 +99,7 @@ export function formatSavings(value: number, lang: Lang): string {
 export interface SavingsCopy {
   headline: string;
   headlineAccent: string;
-  /** The band titles of the two cards: the questions about one task, and the estimate. */
+  /** The card's band (the task), and the heading the estimate takes in its place. */
   formTitle: string;
   /** Under the form's band: what counts as a recurring task, with examples. */
   formLead: string;
@@ -122,6 +122,8 @@ export interface SavingsCopy {
   /** The CTA once an estimate stands, and the line that says what it carries. */
   ctaReady: string;
   handoff: string;
+  /** Clears the answers and brings the questions back. */
+  again: string;
   /** The draft handed to the contact form; `{…}` are filled in by the script. */
   draft: string;
 }
@@ -134,7 +136,7 @@ const copy: Record<Lang, SavingsCopy> = {
     formLead:
       "Denken Sie an eine Aufgabe, die in Ihrem Betrieb immer wieder gleich abläuft: Rechnungen abtippen, Termine bestätigen, Bestellungen von Hand übertragen. Drei Antworten genügen für eine Schätzung.",
     resultTitle: "Geschätzte Ersparnis",
-    pending: "Nach drei Antworten sehen Sie hier die Schätzung.",
+    pending: "Nach drei Antworten erscheint die Schätzung.",
     pendingOne: "Noch eine Antwort bis zur Schätzung.",
     pendingTwo: "Noch zwei Antworten bis zur Schätzung.",
     resultPrefix: "Etwa",
@@ -148,6 +150,7 @@ const copy: Record<Lang, SavingsCopy> = {
     cta: "Erstgespräch vereinbaren",
     ctaReady: "Diesen Ablauf besprechen",
     handoff: "Ihre Antworten gehen als Entwurf ins Kontaktformular.",
+    again: "Nochmal ausfüllen",
     draft:
       "Aus dem Zeitersparnis-Fragebogen: Dauer {minutes}, Häufigkeit {perWeek}, Routine {share}. Geschätzt etwa {year} Stunden pro Jahr.\n\nUm diesen Ablauf geht es: ",
   },
@@ -158,7 +161,7 @@ const copy: Record<Lang, SavingsCopy> = {
     formLead:
       "Think of a task in your business that runs the same way again and again: typing up invoices, confirming appointments, copying orders by hand. Three answers are enough for an estimate.",
     resultTitle: "Estimated saving",
-    pending: "The estimate appears here after three answers.",
+    pending: "The estimate appears after three answers.",
     pendingOne: "One more answer to the estimate.",
     pendingTwo: "Two more answers to the estimate.",
     resultPrefix: "About",
@@ -172,6 +175,7 @@ const copy: Record<Lang, SavingsCopy> = {
     cta: "Book a first conversation",
     ctaReady: "Talk this task through",
     handoff: "Your answers go into the contact form as a draft.",
+    again: "Fill in again",
     draft:
       "From the time-savings questionnaire: duration {minutes}, frequency {perWeek}, routine {share}. Estimated at about {year} hours per year.\n\nThe task in question: ",
   },
