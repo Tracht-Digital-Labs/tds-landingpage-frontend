@@ -109,7 +109,7 @@ export default defineConfig({
   vite: {
     // Content hashes for the screenshots that keep their names across syncs
     // (scripts/media-versions.mjs) — a new capture reaches a reload at once —
-    // and their average colours, the hero's ground (scripts/media-colours.mjs).
+    // and their key colours, the hero's ground (scripts/media-colours.mjs).
     plugins: [
       mediaVersionsPlugin(fileURLToPath(new URL("./public", import.meta.url))),
       mediaColoursPlugin(fileURLToPath(new URL("./public", import.meta.url))),

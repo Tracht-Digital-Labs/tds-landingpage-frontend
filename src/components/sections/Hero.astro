@@ -186,6 +186,11 @@ const proof = heroProof(lang);
     --lp-shade: initial;
     color: var(--color-surface-navy);
   }
+  /* Docked over the flat ground the islands' frosted glass has nothing to
+     blur, and its `saturate()` only stamps a brighter patch of the colour. */
+  :global(body:has(.hero) .site-header[data-scrolled="false"] .site-island::before) {
+    backdrop-filter: none;
+  }
   /* The docked header lies on the ground with clear islands, so on a dark
      picture (light ink) its words and logo turn white with the hero's. Once
      scrolled its islands paint their own glass and take the theme's ink. */

@@ -1,20 +1,21 @@
 import type { Lang } from "./i18n";
 
 /**
- * The home page's process section ("So arbeiten wir zusammen"), as committed
+ * The home page's process section ("Ablauf eines Projekts"), as committed
  * copy.
  *
- * Every step says what happens, in plain sentences, without "und" or "and"
- * (`processContent.test.ts`): a sentence that needs the word is usually two
- * things, and each deserves its own line.
+ * Short on purpose (2026-12-21, asked for): a step shows its title; one
+ * sentence and its result appear on hover. Every step says what happens in
+ * plain sentences, without "und" or "and" (`processContent.test.ts`): a
+ * sentence that needs the word is usually two things.
  *
- * `number` keys the step's icon (`ui/ProcessIcon.astro`).
+ * `number` keys the step's icon and scene (`ui/ProcessIcon.astro`,
+ * `ui/ProcessScene.astro`).
  */
 export interface ProcessStepContent {
   number: string;
   title: string;
-  duration: string;
-  actions: string[];
+  summary: string;
   outcome: string;
 }
 
@@ -32,30 +33,26 @@ const content: Record<Lang, ProcessContent> = {
       {
         number: "01",
         title: "Erstgespräch",
-        duration: "Schritt 1",
-        actions: ["Wir besprechen Ihr Vorhaben per Telefon oder Video.", "Offene Fragen klären wir direkt, auch die Zugänge zu bestehenden Systemen."],
-        outcome: "Sie erhalten eine schriftliche Zusammenfassung Ihres Vorhabens.",
+        summary: "Wir besprechen Ihr Vorhaben per Telefon oder Video.",
+        outcome: "Eine schriftliche Zusammenfassung Ihres Vorhabens.",
       },
       {
         number: "02",
         title: "Angebot",
-        duration: "Schritt 2",
-        actions: ["Umfang, Preis, Termin: Alles steht schriftlich im Angebot.", "Was nicht im Angebot steht, stelle ich Ihnen nicht in Rechnung."],
-        outcome: "Sie erhalten ein Angebot mit Festpreis oder Budgetgrenze.",
+        summary: "Umfang, Preis, Termin stehen schriftlich fest.",
+        outcome: "Ein Angebot mit Festpreis oder Budgetgrenze.",
       },
       {
         number: "03",
         title: "Umsetzung",
-        duration: "Schritt 3",
-        actions: ["Die Umsetzung läuft in kurzen Etappen; Zwischenstände sehen Sie regelmäßig.", "Änderungen am Umfang stimmen wir vorher ab."],
-        outcome: "Sie erhalten eine Testversion zum Ausprobieren.",
+        summary: "In kurzen Etappen, mit regelmäßigen Zwischenständen.",
+        outcome: "Eine Testversion zum Ausprobieren.",
       },
       {
         number: "04",
         title: "Übergabe",
-        duration: "Schritt 4",
-        actions: ["Sie prüfen die Testversion.", "Erst nach Ihrer Freigabe geht sie live."],
-        outcome: "Alle Zugänge, der Code, die Dokumentation gehören Ihnen.",
+        summary: "Nach Ihrer Freigabe geht die Lösung live.",
+        outcome: "Zugänge, Code, Dokumentation gehören Ihnen.",
       },
     ],
   },
@@ -66,30 +63,26 @@ const content: Record<Lang, ProcessContent> = {
       {
         number: "01",
         title: "First conversation",
-        duration: "Step 1",
-        actions: ["We discuss your project by phone or video.", "Open questions are settled right away, including access to existing systems."],
-        outcome: "You receive a written summary of your project.",
+        summary: "We discuss your project by phone or video.",
+        outcome: "A written summary of your project.",
       },
       {
         number: "02",
         title: "Quote",
-        duration: "Step 2",
-        actions: ["Scope, price, date: everything is set out in the written quote.", "Nothing outside the quote appears on your invoice."],
-        outcome: "You receive a quote with a fixed price or a budget cap.",
+        summary: "Scope, price, date are set out in writing.",
+        outcome: "A quote with a fixed price or a budget cap.",
       },
       {
         number: "03",
         title: "Build",
-        duration: "Step 3",
-        actions: ["The work runs in short stages; you see interim versions regularly.", "Changes to the scope are agreed beforehand."],
-        outcome: "You receive a test version to try out.",
+        summary: "In short stages, with regular interim versions.",
+        outcome: "A test version to try out.",
       },
       {
         number: "04",
         title: "Handover",
-        duration: "Step 4",
-        actions: ["You review the test version.", "It goes live only after your sign-off."],
-        outcome: "All logins, the code, the documentation belong to you.",
+        summary: "It goes live once you sign it off.",
+        outcome: "Logins, code, documentation belong to you.",
       },
     ],
   },

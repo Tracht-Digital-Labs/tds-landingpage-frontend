@@ -200,11 +200,9 @@ const RESULT_ICON = '<path d="M21 12a9 9 0 1 1-9-9v9z"/><path d="M15 3.5A9 9 0 0
 
 <style>
   /* One card (2026-12-21, asked for): the task and the estimate are its two
-     halves, built like the process card below: a navy band with a pink icon
-     disc across the top, a soft body, one hard offset shadow, a hairline
-     between the halves. Until 2026-12-21 they were two cards side by side.
-     `overflow: clip`, not `hidden`: the estimate is sticky inside it, and a
-     hidden overflow would make the card a scroll container and stop that. */
+     halves: a navy band with a pink icon disc across the top, a soft body,
+     one hard offset shadow, a hairline between the halves. Until 2026-12-21
+     they were two cards side by side. */
   .savings-layout {
     --savings-rule: color-mix(in srgb, var(--color-black) 12%, transparent);
     display: grid;
@@ -229,11 +227,45 @@ const RESULT_ICON = '<path d="M21 12a9 9 0 1 1-9-9v9z"/><path d="M15 3.5A9 9 0 0
       border-top: 0;
       border-left: 1px solid var(--savings-rule);
     }
-    /* The estimate stays beside the questions while they scroll past; its
-       band stays in the card's band. */
+    /* The estimate fills its half from the band to the card's foot, it does
+       not travel with the page (2026-12-21, asked for): a large ring in the
+       middle, the words under it, the action at the foot. */
+    .savings-card--result {
+      display: flex;
+      flex-direction: column;
+    }
     .savings-card--result .savings-result {
-      position: sticky;
-      top: calc(var(--lp-header-clearance) + 1rem);
+      flex: 1;
+      gap: 1.25rem;
+    }
+    .savings-card--result .savings-chart-row {
+      flex: 1;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+    }
+    .savings-card--result .savings-chart {
+      width: clamp(11rem, 16vw, 15rem);
+    }
+    .savings-card--result .savings-action {
+      justify-content: center;
+      margin-top: auto;
+    }
+    .savings-card--result .savings-small {
+      text-align: center;
+    }
+    /* The questions share the left half's height, so their tints run on to
+       the card's foot instead of stopping short of it. */
+    .savings-card:not(.savings-card--result) {
+      display: flex;
+      flex-direction: column;
+    }
+    .savings-card:not(.savings-card--result) .savings-form {
+      flex: 1;
+      grid-auto-rows: 1fr;
+    }
+    .savings-card:not(.savings-card--result) .savings-question {
+      align-content: center;
     }
   }
   .savings-band {
@@ -294,10 +326,11 @@ const RESULT_ICON = '<path d="M21 12a9 9 0 1 1-9-9v9z"/><path d="M15 3.5A9 9 0 0
     line-height: 1.55;
     color: var(--color-muted);
   }
+  /* The questions run edge to edge and meet without a gap (2026-12-21, asked
+     for): one tint hands over to the next at the line. */
   .savings-form {
     display: grid;
-    gap: 0.875rem;
-    padding: clamp(1rem, 2vw, 1.25rem);
+    margin-top: clamp(1rem, 2vw, 1.25rem);
   }
 
   /* Each question is a tinted row in its brand colour: coral, gold,
@@ -306,9 +339,9 @@ const RESULT_ICON = '<path d="M21 12a9 9 0 1 1-9-9v9z"/><path d="M15 3.5A9 9 0 0
   .savings-question {
     --savings-tone: #ff7a9c;
     margin: 0;
-    padding: 1rem 1.125rem 1.125rem;
+    padding: 1.125rem clamp(1rem, 2vw, 1.25rem) 1.25rem;
     border: 0;
-    border-radius: 6px;
+    border-radius: 0;
     min-width: 0;
     background: color-mix(in srgb, var(--savings-tone) 14%, var(--savings-fill));
   }

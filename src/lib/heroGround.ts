@@ -1,9 +1,9 @@
 /**
- * The hero's ground (2026-12-20, asked for): the average colour of the
+ * The hero's ground (2026-12-20, asked for): the key colour of the
  * screenshot in front of the carousel (`scripts/media-colours.mjs`), and the
  * ink that stays readable on it.
  *
- * The ground is whatever the picture averages to, so the ink is chosen, not
+ * The ground comes from the picture, so the ink is chosen, not
  * themed: of black and white the one with more contrast wins. At the worst
  * ground (relative luminance ≈ 0.18) that still measures 4.58:1, so body text
  * passes WCAG 1.4.3 on every ground. The accent

@@ -48,14 +48,14 @@ const ui =
                     <source
                       type="image/avif"
                       srcset={avifSrcSet(product.image, lang)}
-                      sizes="(min-width: 48rem) 18vw, 50vw"
+                      sizes="(min-width: 64rem) 31vw, (min-width: 40rem) 46vw, 92vw"
                     />
                   )}
                   <img
                     class="product-tile__img"
                     src={product.image}
                     srcset={imageHints(product.image, lang)?.srcSet}
-                    sizes="(min-width: 48rem) 18vw, 50vw"
+                    sizes="(min-width: 64rem) 31vw, (min-width: 40rem) 46vw, 92vw"
                     alt={product.alt[lang]}
                     width="1440"
                     height="900"
@@ -87,13 +87,9 @@ const ui =
 <style is:global>
   /* One card (2026-12-21, asked for): the services are segments of a single
      piece, one frame, one hard shadow, a hairline between them (the grid's
-     own fill showing through a 1px gap), not a row of separate tiles.
-
-     Never a wrapped row: the segments scale with the page. A phone gets a
-     composed layout: the lead segment across, pairs, the assistant across. */
+     own fill showing through a 1px gap), not a row of separate tiles. */
   .product-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1px;
     margin: 0;
     padding: 0;
@@ -107,28 +103,25 @@ const ui =
     container-type: inline-size;
     min-width: 0;
   }
-  .product-tile:first-child,
-  .product-tile--assistant {
-    grid-column: 1 / -1;
-  }
   .product-tile--assistant:has(> [hidden]) {
     display: none;
   }
-  @media (min-width: 48rem) {
+  /* Room for every picture (2026-12-21, asked for: six in a row read
+     squeezed): one column on a phone, two from 40rem, three from 64rem, so
+     five services and the assistant fill whole rows. */
+  @media (min-width: 40rem) {
     .product-grid {
-      grid-auto-flow: column;
-      grid-auto-columns: minmax(0, 1fr);
-      grid-template-columns: none;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .product-tile:first-child,
-    .product-tile--assistant {
-      grid-column: auto;
+  }
+  @media (min-width: 64rem) {
+    .product-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
   .product-tile__link {
     display: flex;
     flex-direction: column;
-    aspect-ratio: 4 / 5;
     height: 100%;
     overflow: hidden;
     padding: 0;
@@ -136,16 +129,6 @@ const ui =
     color: #fff;
     text-decoration: none;
     transition: background-color 200ms var(--tds-ease-out);
-  }
-  .product-tile:first-child .product-tile__link {
-    aspect-ratio: 16 / 9;
-  }
-  /* 4:5 since 2026-11-03 (3:4 read too tall). */
-  @media (min-width: 48rem) {
-    .product-tile__link,
-    .product-tile:first-child .product-tile__link {
-      aspect-ratio: 4 / 5;
-    }
   }
   /* Inside one card a segment cannot lift off its own shadow: it answers in
      place, the words' ground turns bordeaux and the picture leans in. The
@@ -169,10 +152,11 @@ const ui =
   .product-grid .product-tile--assistant .assistant-tile:focus-visible {
     outline-offset: -2px;
   }
+  /* The whole picture: the box has the pictures' own 16:10 (1440 × 900), so
+     `cover` crops nothing. */
   .product-tile__media {
     display: block;
-    flex: 1 1 0;
-    min-height: 0;
+    aspect-ratio: 16 / 10;
     overflow: hidden;
   }
   /* Only a format switch (AVIF twin): the box stays the media span's, so the
@@ -193,22 +177,12 @@ const ui =
   /* The words stand on solid navy, in both themes. */
   .product-tile__body {
     position: relative;
+    flex: 1;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
     gap: 0.25rem;
     padding: clamp(0.875rem, 9cqi, 1.25rem) clamp(0.75rem, 8cqi, 1.125rem) clamp(0.625rem, 6cqi, 0.875rem);
-  }
-  /* Exactly the eyebrow and two title lines, so every tile in the row cuts its
-     picture at one height. The words sit at the bottom: a one-line title leaves
-     its spare line above the eyebrow, beside the button, not under the text
-     (2026-11-03: the space under the words read as padding). */
-  @media (min-width: 48rem) {
-    .product-tile__body {
-      min-height: calc(
-        clamp(0.875rem, 9cqi, 1.25rem) + clamp(0.625rem, 6cqi, 0.875rem) + 1.25rem + 2.24 * clamp(1rem, 9.5cqi, 1.5rem)
-      );
-    }
   }
   .product-tile__kind {
     font-family: var(--font-mono);

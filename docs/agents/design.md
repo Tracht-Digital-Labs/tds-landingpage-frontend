@@ -27,7 +27,10 @@ or photo ground; the navy contact block (`.tds-tone-navy`) paints over it.
 - **Joined cards** (2026-12-21, asked for): the services row, the savings task + estimate, the four process steps
   and the journal articles are each ONE card: one frame, 6 px corners, one `--tds-shadow-hard`, `overflow: clip`,
   hairlines between the segments (a 1px grid gap over the card's fill, or a 1px border), one `data-reveal` on the
-  card. Segments never lift or tilt on their own; they answer in place (fill turns bordeaux, picture leans in). A
+  card. Segments never lift or tilt on their own; they answer in place (fill turns bordeaux, picture leans in).
+  Services: three columns from 64rem, two from 40rem, the pictures whole at 16:10. Savings: the question tints
+  meet edge to edge; the estimate fills its half, not sticky. Process: scene + title band only, the two short
+  lines wipe over the scene on hover (stand under the title where nothing hovers). A
   tinted panel BEHIND a section was tried the same day and rejected: it only changed the background.
 
 - **The shapes are generated, not placed**: `lib/groundShapes.ts` seeds three depth planes (far/mid/near), each a
@@ -143,7 +146,7 @@ from tds-shared, the portal from `siteConfig.portalUrl`).
 
 ## Hero background
 
-Since 2026-12-20 (asked for; full screen since 2026-12-21) the hero fills the window edge to edge, from behind the docked header to the fold, flat with the average colour of the carousel's front screenshot (`scripts/media-colours.mjs` measures it at build time in linear light, top 16:10 only; `lib/heroGround.ts` picks black or white ink, 4.58:1 at worst, and the accent only at 3:1 for the large topic line). On a light-ink picture the docked header turns white with it (`--lp-nav-ink`, logo inverted). At its foot the paper rises over it as a sheet with rounded upper corners (`.hero::after`). In the dark theme the hero takes `darkGround()`: the same OKLab hue at lightness 0.27 (chroma ≤ 0.06) under white ink, so it does not glare. The one exception to [One ground](#one-ground); no gradient. Before (2026-11-03): no background of its own; the photo, the capsule, the quarter and the conduit are gone. The hero lay on the
+Since 2026-12-20 (asked for; full screen since 2026-12-21) the hero fills the window edge to edge, from behind the docked header to the fold, flat in the key colour of the carousel's front screenshot (`scripts/media-colours.mjs` measures it at build time, top 16:10 only: the strongest hue by chroma-weighted vote, held to OKLab L 0.6–0.92 and chroma ≤ 0.13; a nearly colourless picture keeps its linear average; `lib/heroGround.ts` picks black or white ink, 4.58:1 at worst, and the accent only at 3:1 for the large topic line). On a light-ink picture the docked header turns white with it (`--lp-nav-ink`, logo inverted). At its foot the paper rises over it as a sheet with rounded upper corners (`.hero::after`). In the dark theme the hero takes `darkGround()`: the same OKLab hue at lightness 0.27 (chroma ≤ 0.06) under white ink, so it does not glare. The one exception to [One ground](#one-ground); no gradient. Before (2026-11-03): no background of its own; the photo, the capsule, the quarter and the conduit are gone. The hero lay on the
 page ground ([One ground](#one-ground)), whose bodies are built the same way — a filled face plus outline rings
 (`translateZ` steps in `transform-style: preserve-3d`); outline rings, not filled layers, because stacked
 translucent fills darken the face. Under the slogan a `.tds-brandbar` draws itself by a round `clip-path` (never a scale: every brand-bar segment stays a pill, tds-shared ≥ 0.54) and the copy drifts up on scroll-out. Motion
