@@ -57,8 +57,9 @@ an internal navigation), and nothing under reduced motion. `src/__tests__/motion
 
 - **The process section is held to scroll** (2026-12-21, asked for, `sections/Process.astro`): from 72rem wide and
   46rem tall under a mouse the section is 250svh tall and its content sticky under the header; the scroll fills
-  the time strip and starts each step's scene in turn, and each step wipes in from the left on its turn, from an empty card (clip-path, `data-show`/`data-shown`,
-  set by the script only), the strip fills in step; the call-to-action bar unfolds from the card (clip-path
+  the time strip and starts each step's scene in turn, and the show starts from an empty card: held, each step wipes in with the scroll itself (`--wipe`, clip-path)
+  and the show stops on it with its two lines up before the next one; not held, each step wipes in as it scrolls
+  into view (`data-show`/`data-shown`); all set by the script only, the strip fills in step; the call-to-action bar unfolds from the card (clip-path
   wipe) once the last has played (hidden until then, set by the script only). Elsewhere the scenes play in order on scroll-in. Without the
   script, under reduced motion or the motion switch, it stands finished.
 - **The savings estimate replaces the questions** after the third answer (`lib/timeSavings.ts`): its parts rise
