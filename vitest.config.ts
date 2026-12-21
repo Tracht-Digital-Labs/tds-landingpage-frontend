@@ -1,5 +1,6 @@
 import { defineConfig } from "vitest/config";
 import { fileURLToPath } from "node:url";
+import { mediaColoursPlugin } from "./scripts/media-colours.mjs";
 import { mediaVersionsPlugin } from "./scripts/media-versions.mjs";
 
 /**
@@ -28,7 +29,10 @@ import { mediaVersionsPlugin } from "./scripts/media-versions.mjs";
 const nodeMajor = Number(process.versions.node.split(".")[0]);
 const execArgv = nodeMajor >= 25 ? ["--no-experimental-webstorage"] : [];
 export default defineConfig({
-  plugins: [mediaVersionsPlugin(fileURLToPath(new URL("./public", import.meta.url)))],
+  plugins: [
+    mediaVersionsPlugin(fileURLToPath(new URL("./public", import.meta.url))),
+    mediaColoursPlugin(fileURLToPath(new URL("./public", import.meta.url))),
+  ],
   test: {
     include: ["src/**/*.test.{ts,tsx}"],
     environment: "node",
