@@ -1,0 +1,96 @@
+/* A step: its scene stage, its title band, its two lines, and how the
+   lines come up under a mouse. */
+
+.process-step__stage {
+  display: grid;
+  place-items: center;
+  height: var(--process-stage);
+  padding: 1rem 1.25rem;
+}
+.process-step__stage .ps {
+  width: 100%;
+}
+
+.process-step__head {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  margin: 0;
+  padding: 0.875rem 1.25rem;
+  background: var(--color-surface-navy);
+  color: #fff;
+  transition: background-color 200ms var(--tds-ease-out);
+}
+.process-step__icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--tds-radius-pill, 100px);
+  background: var(--color-accent-pink);
+  color: #050f68;
+  transition: rotate 420ms var(--lp-ease-bounce, var(--tds-ease-out));
+}
+.process-step__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+/* The two lines: under the title where nothing hovers. */
+.process-step__more {
+  display: grid;
+  gap: 0.625rem;
+  padding: 1rem 1.25rem 1.125rem;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--color-black);
+}
+.process-step__summary,
+.process-step__result {
+  margin: 0;
+}
+.process-step__result {
+  font-weight: 700;
+}
+.process-step__result-label {
+  font-weight: 500;
+  color: color-mix(in srgb, var(--color-muted) 82%, var(--color-black));
+}
+
+/* Under a mouse, from two columns: the card shows scenes and titles only;
+   a step's lines wipe down over its scene while the pointer is on it.
+   Wiped, never faded: the lines are never at opacity 0. */
+@media (hover: hover) and (pointer: fine) and (min-width: 40rem) {
+  .process-step__more {
+    position: absolute;
+    inset: 0 0 auto;
+    height: var(--process-stage);
+    align-content: center;
+    background: var(--color-soft);
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 280ms var(--tds-ease-out);
+  }
+  .process-step:hover .process-step__more {
+    clip-path: inset(0);
+  }
+  .process-step:hover .process-step__head {
+    background: var(--color-surface-accent);
+  }
+  .process-step:hover .process-step__icon {
+    rotate: -8deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .process-step__more,
+  .process-step__head,
+  .process-step__icon,
+  .process-strip__node,
+  .process-strip__fill {
+    transition: none;
+  }
+}

@@ -1,0 +1,47 @@
+/* Held to scroll (set by the script only): the section is taller than the
+   screen and its content sticks under the header, so the scroll plays the
+   show (2026-12-21, asked for: a real show that stops at every step). Each
+   step has its stretch of the scroll: the first part wipes the card in
+   with the scroll itself (`--wipe`, 1 hidden to 0 shown), the rest holds
+   it with its two lines over the scene and its band in bordeaux. The call
+   to action waits off its place until the last step has been held. */
+[data-process][data-pin] .process-track {
+  height: calc(100svh + var(--process-steps, 4) * 75svh);
+}
+[data-process][data-pin] .process-pin {
+  position: sticky;
+  top: var(--lp-header-clearance);
+}
+[data-process][data-pin] .process-step[data-current] .process-step__head {
+  background: var(--color-surface-accent);
+}
+[data-process][data-pin] .process-step[data-current] .process-step__more {
+  clip-path: inset(0);
+}
+[data-process][data-pin] .process-step {
+  clip-path: inset(0 calc(var(--wipe, 0) * 100% + (var(--wipe, 0) - 1) * 1.5rem) 0 0);
+}
+/* Not held (a phone, a short screen, no mouse): each step waits clipped
+   to nothing at its left edge and wipes in when it scrolls into view.
+   Shown, the clip leaves room on the right for the arrow on the hairline.
+   Moved by a clip, never faded. */
+[data-process][data-show]:not([data-pin]) .process-step {
+  clip-path: inset(0 -1.5rem 0 0);
+  transition: clip-path 640ms var(--lp-ease-soft, var(--tds-ease-out)) var(--step-delay, 0ms);
+}
+[data-process][data-show]:not([data-pin]) .process-step:not([data-shown]) {
+  clip-path: inset(0 100% 0 0);
+  transition: none;
+}
+/* Held to scroll, the bar unfolds from the card once the last step has
+   played: wiped down, never faded, and out of the tab order before. */
+[data-process][data-pin] .process-cta {
+  transition:
+    clip-path 520ms var(--lp-ease-bounce, var(--tds-ease-out)),
+    visibility 0s;
+}
+[data-process][data-pin]:not([data-done]) .process-cta {
+  visibility: hidden;
+  clip-path: inset(0 0 100% 0);
+  transition: none;
+}
