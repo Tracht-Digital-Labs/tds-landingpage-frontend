@@ -1,0 +1,51 @@
+/* The call to action hangs from the card (2026-12-21, asked for: larger,
+   bound to the element): a bordeaux bar as wide as the card, the card's
+   lower corners squared above it. No magnetic pull: it is part of the
+   card, not a free button. */
+.process-card:has(+ .process-cta) {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.process-cta {
+  position: relative;
+}
+.process-cta__link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 4.5rem;
+  padding: 1rem 1.5rem;
+  border-radius: 0 0 6px 6px;
+  background: var(--color-surface-accent);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  box-shadow: var(--tds-shadow-hard);
+  transition: background-color 200ms var(--tds-ease-out);
+}
+.process-cta__link > span {
+  display: inline-flex;
+  transition: translate 280ms var(--lp-ease-bounce, var(--tds-ease-out));
+}
+.process-cta__link:hover {
+  background: var(--color-surface-navy);
+}
+.process-cta__link:hover > span {
+  translate: 4px 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .process-cta__link > span {
+    transition: none;
+  }
+  .process-cta__link:hover > span {
+    translate: none;
+  }
+}
+.process-cta__link:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}

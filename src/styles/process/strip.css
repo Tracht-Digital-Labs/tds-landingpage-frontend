@@ -1,0 +1,47 @@
+/* The time strip: a line from the first node to the last, filled to
+   `--process-progress` (0 to 1, written by the script; full without it),
+   one node per step in the steps' columns. Below 72rem the steps stack or
+   pair, and the strip keeps its four nodes in a row as a progress line. */
+.process-strip {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  justify-items: center;
+  align-items: center;
+  height: 2.75rem;
+  border-bottom: 1px solid var(--process-rule);
+}
+.process-strip__line {
+  position: absolute;
+  inset: 50% 12.5% auto;
+  height: 4px;
+  margin-top: -2px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--color-surface-navy) 16%, var(--color-soft));
+}
+.process-strip__fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-accent);
+  transform-origin: left center;
+  scale: var(--process-progress, 1) 1;
+  transition: scale var(--process-fill-ms, 200ms) linear;
+}
+.process-strip__node {
+  position: relative;
+  width: 1rem;
+  height: 1rem;
+  border: 3px solid color-mix(in srgb, var(--color-surface-navy) 30%, var(--color-soft));
+  border-radius: 100px;
+  background: var(--color-soft);
+  transition:
+    background-color 200ms var(--tds-ease-out),
+    border-color 200ms var(--tds-ease-out),
+    scale 420ms var(--lp-ease-bounce, var(--tds-ease-out));
+}
+.process-strip__node[data-on] {
+  border-color: var(--color-accent);
+  background: var(--color-accent-pink);
+  scale: 1.2;
+}

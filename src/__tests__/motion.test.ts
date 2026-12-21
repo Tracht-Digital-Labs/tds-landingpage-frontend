@@ -209,7 +209,7 @@ describe("motion on the landing page", () => {
     expect(scene).toContain("html:not([data-a11y-motion])");
     expect(scene).not.toMatch(/infinite/);
     expect(scene).not.toMatch(/gradient|box-shadow|blur\(/);
-    const process = src("components/sections/Process.astro");
+    const process = src("lib/processShow.ts");
     expect(process).toContain("lessMotion()");
     // The first frame is only written while the row is off screen.
     expect(process).toMatch(/box\.bottom <= 0 \|\| box\.top >= window\.innerHeight[\s\S]*?"armed"/);

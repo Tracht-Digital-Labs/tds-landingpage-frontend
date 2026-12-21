@@ -1,0 +1,56 @@
+/* One card: the time strip across its top, the steps as its columns
+   (stacked below 72rem), one frame, one hard offset shadow, a hairline
+   between them; the title bands meet into one band across the card.
+   `overflow: clip`, so the corners cut the bands without making the card a
+   scroll container. */
+.process-card {
+  --process-rule: color-mix(in srgb, var(--color-black) 12%, transparent);
+  --process-stage: 10.5rem;
+  overflow: clip;
+  border-radius: 6px;
+  background: var(--color-soft);
+  box-shadow: var(--tds-shadow-hard);
+}
+.process-steps {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 40rem) and (max-width: 71.99rem) {
+  .process-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 72rem) {
+  .process-steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.process-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+/* Hairlines: a step's top edge in one column, its left edge in a row. */
+.process-step + .process-step {
+  border-top: 1px solid var(--process-rule);
+}
+@media (min-width: 40rem) and (max-width: 71.99rem) {
+  .process-step + .process-step {
+    border-top: 0;
+  }
+  .process-step:nth-child(even) {
+    border-left: 1px solid var(--process-rule);
+  }
+  .process-step:nth-child(n + 3) {
+    border-top: 1px solid var(--process-rule);
+  }
+}
+@media (min-width: 72rem) {
+  .process-step + .process-step {
+    border-top: 0;
+    border-left: 1px solid var(--process-rule);
+  }
+}

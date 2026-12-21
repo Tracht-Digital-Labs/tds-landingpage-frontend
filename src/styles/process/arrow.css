@@ -1,0 +1,36 @@
+/* The arrow is a small disc on the hairline, level with the scenes: below a
+   stacked step pointing down, beside a step in the row pointing right.
+   Above the next step, which comes later in the order. */
+.process-step__arrow {
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--process-stage) / 2);
+  left: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--process-rule);
+  border-radius: var(--tds-radius-pill, 100px);
+  background: var(--color-soft);
+  translate: -50% -50%;
+  color: var(--color-accent);
+  pointer-events: none;
+}
+.process-step__arrow svg {
+  width: 1rem;
+  height: 1rem;
+}
+/* One column, and the end of a row of two: the next step is not beside
+   this one, so no arrow points at it. */
+@media (max-width: 39.99rem) {
+  .process-step__arrow {
+    display: none;
+  }
+}
+@media (min-width: 40rem) and (max-width: 71.99rem) {
+  .process-step:nth-child(even) .process-step__arrow {
+    display: none;
+  }
+}

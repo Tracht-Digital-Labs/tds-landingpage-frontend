@@ -1,0 +1,11 @@
+/* The process section (`sections/Process.astro`, script in
+   `lib/processShow.ts`). Global, like `contact.css`: the selectors start at
+   the section's own classes or its `[data-process]` hook. Partials in source
+   order; the order is the cascade, so a new rule goes into the partial it
+   belongs to rather than into a new file at the end. */
+@import "./process/card.css";
+@import "./process/strip.css";
+@import "./process/step.css";
+@import "./process/arrow.css";
+@import "./process/cta.css";
+@import "./process/show.css";
