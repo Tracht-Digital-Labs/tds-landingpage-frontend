@@ -361,21 +361,26 @@ const proof = heroProof(lang);
     }
   }
 
-  /* One split button: a pill drawn in the hero's text colour. The first half
-     is filled with it, its words in the ground's colour (the same pair as the
-     copy, so at least 7:1 wherever the ground allows); the second half is the
-     outline alone. A half answers in the accent. The colours are local
-     properties, so the dark theme swaps them without fighting the inline
-     tone on the section. */
+  /* One split button (2026-12-21, asked for): the primary is a whole round
+     pill that overlaps the secondary's rounded left end. Its fill is a
+     full-bodied shade of the picture's hue under a 4.5:1 label (`action` in
+     lib/heroGround.ts), set off from the secondary by a ring in the ground's
+     colour. The secondary is an outline in the same shade with the copy's
+     colour inside. The colours are local properties, so the dark theme swaps
+     them without fighting the inline tone on the section. */
   .hero-split {
     --split-ink: var(--hero-text, var(--color-black));
     --split-ground: var(--hero-ground, var(--color-paper));
-    --split-accent: var(--hero-accent, var(--color-primary));
+    --split-action: var(--hero-action, var(--color-surface-navy));
+    --split-on-action: var(--hero-on-action, #ffffff);
+    --split-overlap: 1.75rem;
     position: relative;
     display: flex;
-    overflow: clip;
-    border: 2px solid var(--split-ink);
-    border-radius: var(--tds-radius-pill, 100px);
+    align-items: stretch;
+    /* The site's pill shadow and clip (`[data-cta]`) would draw one shadow
+       under both halves and cut the primary's ring. */
+    overflow: visible;
+    box-shadow: none;
   }
   @media (min-width: 640px) {
     .hero-split {
@@ -385,39 +390,53 @@ const proof = heroProof(lang);
   :global(:is(:root, .tds-theme-preview__page)[data-theme="dark"]) .hero-split:not(:where([data-theme="dark"] [data-theme="light"] *)) {
     --split-ink: var(--hero-text-dark, #ffffff);
     --split-ground: var(--hero-ground-dark, var(--color-paper));
-    --split-accent: var(--hero-accent-dark, #ffa6c0);
+    --split-action: var(--hero-action-dark, #ffffff);
+    --split-on-action: var(--hero-on-action-dark, var(--color-surface-navy));
   }
   .hero-cta {
     display: inline-flex;
     flex: 1 1 auto;
     align-items: center;
     justify-content: center;
-    min-height: 3rem;
-    padding: 0.75rem clamp(1rem, 3vw, 1.75rem);
+    min-height: 3.25rem;
+    padding: 0.75rem clamp(1.25rem, 3vw, 1.875rem);
+    border-radius: var(--tds-radius-pill, 100px);
     font-size: 0.9375rem;
     font-weight: 600;
     white-space: nowrap;
     text-decoration: none;
     transition:
       background-color 200ms var(--tds-ease-out),
-      color 200ms var(--tds-ease-out);
+      color 200ms var(--tds-ease-out),
+      box-shadow 200ms var(--tds-ease-out);
   }
   .hero-cta:focus-visible {
-    outline: 2px solid var(--split-accent);
-    outline-offset: -5px;
+    outline: 2px solid var(--split-ink);
+    outline-offset: 3px;
   }
   .hero-cta--primary {
+    position: relative;
+    z-index: 1;
+    background: var(--split-action);
+    color: var(--split-on-action);
+    box-shadow: 0 0 0 4px var(--split-ground);
+  }
+  /* Hover: the deep (or pale) shade of the copy, under the ground's colour,
+     the same pair as the text at 7:1 where the ground allows. */
+  .hero-cta--primary:hover {
     background: var(--split-ink);
     color: var(--split-ground);
   }
-  .hero-cta--primary:hover {
-    background: var(--split-accent);
-  }
   .hero-cta--secondary {
+    margin-left: calc(-1 * var(--split-overlap));
+    padding-left: calc(var(--split-overlap) + clamp(1rem, 2.5vw, 1.5rem));
+    border: 2px solid var(--split-action);
+    border-radius: 0 var(--tds-radius-pill, 100px) var(--tds-radius-pill, 100px) 0;
     color: var(--split-ink);
+    box-shadow: none;
   }
   .hero-cta--secondary:hover {
-    background: color-mix(in srgb, var(--split-ink) 12%, transparent);
+    box-shadow: inset 0 0 0 1px var(--split-action);
   }
   .hero-cta__arrow {
     margin-left: 0.5rem;
@@ -444,6 +463,12 @@ const proof = heroProof(lang);
       font-size: 0.875rem;
       white-space: normal;
       text-align: center;
+    }
+    .hero-split {
+      --split-overlap: 1.25rem;
+    }
+    .hero-cta--secondary {
+      padding-left: calc(var(--split-overlap) + 0.75rem);
     }
     .hero-cta__arrow {
       display: none;

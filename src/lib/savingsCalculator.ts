@@ -13,8 +13,6 @@ import type { Lang } from "./i18n";
  */
 export const WORK_WEEKS = 46;
 export const WORKDAY_HOURS = 8;
-/** One working year: 46 weeks of 40 hours. The chart draws the saved hours as a slice of it. */
-export const WORK_YEAR_HOURS = WORK_WEEKS * 5 * WORKDAY_HOURS;
 
 export interface SavingsInput {
   minutes: number;
@@ -67,26 +65,18 @@ export const SAVINGS_QUESTIONS: readonly SavingsQuestion[] = [
 const clamp = (value: number, max: number) => (Number.isFinite(value) ? Math.min(Math.max(value, 0), max) : 0);
 
 /**
- * `year` is the routine share of the task's yearly time, the part software can
- * take over; `days` the same in working days. The chart in the section draws
- * `yearShare`, the saved hours as a slice of one working year
- * (`WORK_YEAR_HOURS`), and `rest` is the working time that remains.
+ * `year` is the routine share of the task's yearly time `total`, the part
+ * software can take over; `days` the same in working days, `kept` what the
+ * task still takes. The section's bar (ring on a phone) draws `share`, the
+ * saved part of the task's year (2026-12-21: a slice of a whole working year
+ * was a sliver for most answers).
  */
 export function savings({ minutes, perWeek, share }: SavingsInput) {
   const totalWeekly = (clamp(minutes, 600) * clamp(perWeek, 5000)) / 60;
   const ratio = clamp(share, 100) / 100;
   const total = totalWeekly * WORK_WEEKS;
   const year = total * ratio;
-  const saved = Math.min(year, WORK_YEAR_HOURS);
-  return {
-    month: year / 12,
-    year,
-    days: year / WORKDAY_HOURS,
-    total,
-    share: ratio,
-    rest: WORK_YEAR_HOURS - saved,
-    yearShare: saved / WORK_YEAR_HOURS,
-  };
+  return { year, days: year / WORKDAY_HOURS, total, share: ratio, kept: total - year };
 }
 
 /** Whole hours, one decimal below 10: "8,5", "134", "1.235". */
@@ -117,6 +107,8 @@ export interface SavingsCopy {
   /** Under the number of days in the middle of the ring. */
   centre: string;
   chartLabel: string;
+  /** Over the bar: what its whole length stands for. */
+  barCaption: string;
   note: string;
   cta: string;
   /** The CTA once an estimate stands, and the line that says what it carries. */
@@ -143,9 +135,10 @@ const copy: Record<Lang, SavingsCopy> = {
     year: "Stunden pro Jahr",
     days: "Arbeitstage",
     sliceSaved: "Gesparte Zeit",
-    sliceRest: "Übrige Arbeitszeit",
+    sliceRest: "Bleibt für den Arbeitsschritt",
     centre: "Tage",
-    chartLabel: "Etwa {year} Stunden oder {days} Arbeitstage gespart, von {work} Stunden Arbeitszeit im Jahr.",
+    chartLabel: "Etwa {year} Stunden oder {days} Arbeitstage gespart, von {total} Stunden, die dieser Arbeitsschritt im Jahr braucht.",
+    barCaption: "Ihr Arbeitsschritt über ein Jahr",
     note: "Eine grobe Schätzung aus Ihren Antworten, keine Zusage.",
     cta: "Erstgespräch vereinbaren",
     ctaReady: "Diesen Ablauf besprechen",
@@ -168,9 +161,10 @@ const copy: Record<Lang, SavingsCopy> = {
     year: "hours per year",
     days: "working days",
     sliceSaved: "Time saved",
-    sliceRest: "Remaining working time",
+    sliceRest: "Left for the task",
     centre: "days",
-    chartLabel: "About {year} hours or {days} working days saved, out of {work} working hours a year.",
+    chartLabel: "About {year} hours or {days} working days saved, out of the {total} hours this task takes a year.",
+    barCaption: "Your task over one year",
     note: "A rough estimate from your answers, not a promise.",
     cta: "Book a first conversation",
     ctaReady: "Talk this task through",

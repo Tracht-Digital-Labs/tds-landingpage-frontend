@@ -1,7 +1,9 @@
 ---
 /**
- * Leistungen, as products: the most important ones and, in the same row, the
- * assistant for whoever cannot say yet which one fits. The Shop carries all of
+ * Leistungen, as products: the most important ones and, across the card's foot,
+ * the Leistungsfinder for whoever cannot say yet which one fits (2026-12-21,
+ * asked for: centred and long). The last row of services widens to fill the
+ * card, so no cell stands empty above the finder. The Shop carries all of
  * them with their "ab" price; the link below leads to its filtered catalogue.
  */
 import Arrow from "~/components/ui/Arrow.astro";
@@ -15,6 +17,14 @@ import MoreLink from "~/components/ui/MoreLink.astro";
 const lang = resolveLang(Astro.currentLocale);
 
 const products = await getServiceProducts(lang);
+/** How many of a row's `grid` columns tile `index` of `count` spans at `perRow` a row: a short last row widens. */
+const spanOf = (index: number, count: number, perRow: number, grid: number) => {
+  const rest = count % perRow;
+  return rest && index >= count - rest ? grid / rest : grid / perRow;
+};
+/** The picture's width at each layout, from the columns its tile spans. */
+const sizesOf = (index: number) =>
+  `(min-width: 64rem) ${Math.round((spanOf(index, products.length, 3, 6) / 6) * 92)}vw, (min-width: 40rem) ${Math.round((spanOf(index, products.length, 2, 2) / 2) * 92)}vw, 92vw`;
 // Code-owned, whatever a stored block still says: the masthead names the
 // section ("Leistungen", 2026-11-13) and the link reads "Mehr Leistungen" (2026-11-03).
 const ui =
@@ -39,8 +49,11 @@ const ui =
     />
     <ul class="product-grid" data-reveal>
       {
-        products.map((product) => (
-          <li class="product-tile">
+        products.map((product, index) => (
+          <li
+            class="product-tile"
+            style={`--span-2: ${spanOf(index, products.length, 2, 2)}; --span-3: ${spanOf(index, products.length, 3, 6)}`}
+          >
             <a class="product-tile__link" href={product.href} data-track="service-product">
               <span class="product-tile__media">
                 <picture class="product-tile__picture">
@@ -48,14 +61,14 @@ const ui =
                     <source
                       type="image/avif"
                       srcset={avifSrcSet(product.image, lang)}
-                      sizes="(min-width: 64rem) 31vw, (min-width: 40rem) 46vw, 92vw"
+                      sizes={sizesOf(index)}
                     />
                   )}
                   <img
                     class="product-tile__img"
                     src={product.image}
                     srcset={imageHints(product.image, lang)?.srcSet}
-                    sizes="(min-width: 64rem) 31vw, (min-width: 40rem) 46vw, 92vw"
+                    sizes={sizesOf(index)}
                     alt={product.alt[lang]}
                     width="1440"
                     height="900"
@@ -74,7 +87,7 @@ const ui =
         ))
       }
       {/* The dialog is `components/ServiceAssistant.astro`, which also reveals
-          the tile once it can open anything. Without it the row closes up. */}
+          the tile once it can open anything. Without it the card ends with the services. */}
       <li class="product-tile product-tile--assistant">
         <AssistantCard lang={lang} />
       </li>
@@ -107,17 +120,27 @@ const ui =
     display: none;
   }
   /* Room for every picture (2026-12-21, asked for: six in a row read
-     squeezed): one column on a phone, two from 40rem, three from 64rem, so
-     five services and the assistant fill whole rows. */
+     squeezed): one column on a phone, two from 40rem, three from 64rem (on a
+     grid of six, so a short last row can widen: `--span-2`, `--span-3` from
+     the markup). The finder spans the whole card. */
   @media (min-width: 40rem) {
     .product-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+    .product-tile {
+      grid-column: span var(--span-2, 1);
+    }
   }
   @media (min-width: 64rem) {
     .product-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(6, minmax(0, 1fr));
     }
+    .product-tile {
+      grid-column: span var(--span-3, 2);
+    }
+  }
+  .product-grid .product-tile--assistant {
+    grid-column: 1 / -1;
   }
   .product-tile__link {
     display: flex;
@@ -141,14 +164,15 @@ const ui =
     outline-offset: -4px;
   }
   /* The Leistungsfinder is the card's last segment, and no service: it
-     stands on its own pink-tinted ground (`ui/AssistantCard.astro`). */
+     stands on its own periwinkle ground (`ui/AssistantCard.astro`), apart
+     from the navy services and the pink "Mehr Leistungen" bar under it. */
   .product-tile--assistant {
     padding: clamp(1rem, 1.6vw, 1.5rem);
-    background: color-mix(in srgb, var(--color-accent-pink) 28%, var(--lp-surface-card));
+    background: color-mix(in srgb, #b9c3ff 42%, var(--lp-surface-card));
   }
-  /* Dark: a lighter tint, so the coral label keeps 4.5:1 on it. */
+  /* Dark: a light tint, so the coral label keeps 4.5:1 on it. */
   :is(:root, .tds-theme-preview__page)[data-theme="dark"] .product-tile--assistant:not(:where([data-theme="dark"] [data-theme="light"] *)) {
-    background: color-mix(in srgb, var(--color-accent-pink) 12%, var(--lp-surface-card));
+    background: color-mix(in srgb, #b9c3ff 12%, var(--lp-surface-card));
   }
   .product-grid .product-tile--assistant .assistant-tile {
     height: 100%;

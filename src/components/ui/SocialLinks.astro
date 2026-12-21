@@ -10,6 +10,9 @@
  * target. Opens in a new tab with `noopener noreferrer`. On a dark ground
  * only (both callers are navy or ink), so white is the resting colour and the
  * brand colour the hover.
+ *
+ * `tiles` (the contact section, 2026-12-21, asked for): each link a tile with
+ * its icon and its name in view; the footer keeps the icon row.
  */
 import type { SocialLink } from "~/lib/socials";
 import { cardActionUi } from "~/lib/cardActions";
@@ -17,14 +20,16 @@ import { resolveLang } from "~/lib/i18n";
 
 interface Props {
   links: SocialLink[];
+  /** Tiles with the name in view instead of a row of icons. */
+  tiles?: boolean;
   class?: string;
 }
 
-const { links, class: className } = Astro.props;
+const { links, tiles = false, class: className } = Astro.props;
 const { newTab } = cardActionUi[resolveLang(Astro.currentLocale)];
 ---
 
-<ul class:list={["social-links", className]}>
+<ul class:list={["social-links", { "social-links--tiles": tiles }, className]}>
   {
     links.map((link) => (
       <li>
@@ -46,6 +51,7 @@ const { newTab } = cardActionUi[resolveLang(Astro.currentLocale)];
           >
             <path d={link.icon} />
           </svg>
+          {tiles && <span class="social-link__name">{link.short ?? link.label}</span>}
         </a>
       </li>
     ))
@@ -90,5 +96,40 @@ const { newTab } = cardActionUi[resolveLang(Astro.currentLocale)];
   .social-link:focus-visible {
     outline: 2px solid var(--color-accent-pink);
     outline-offset: 3px;
+  }
+
+  /* Tiles: as many as fit, at least 8.5rem wide; the icon and the name on
+     one line, the tile's own faint fill and hairline on the navy. */
+  .social-links--tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+    gap: 0.5rem;
+  }
+  .social-links--tiles .social-link {
+    justify-content: flex-start;
+    gap: 0.625rem;
+    width: auto;
+    height: 100%;
+    min-height: 3.25rem;
+    padding: 0.625rem 0.75rem;
+    border: 1px solid rgb(255 255 255 / 0.14);
+    border-radius: 10px;
+    background: rgb(255 255 255 / 0.06);
+    color: #fff;
+    text-decoration: none;
+  }
+  .social-links--tiles .social-link svg {
+    flex: none;
+  }
+  .social-link__name {
+    min-width: 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+  .social-links--tiles .social-link:hover .social-link__name,
+  .social-links--tiles .social-link:focus-visible .social-link__name {
+    color: var(--color-surface-navy);
   }
 </style>
