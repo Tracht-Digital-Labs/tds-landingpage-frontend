@@ -148,9 +148,8 @@ const proof = heroProof(lang);
      ink never has to follow the stage. Not a full screen: the next section's
      heading stays close below the actions. */
   .hero {
-    --hero-inset: 0.75rem;
     min-height: min(calc(100svh - var(--lp-header-clearance) - 4rem), 44rem);
-    margin: var(--lp-header-clearance) var(--hero-inset) 0;
+    margin: var(--lp-header-clearance) var(--lp-panel-inset) 0;
     padding-block: 3rem 3.5rem;
     border-radius: 6px;
     background-color: var(--hero-ground, var(--color-paper));
@@ -158,11 +157,6 @@ const proof = heroProof(lang);
     /* A jump to #hero lands with the stage under the header, at the top of
        the page (the page-wide rule pulls sections up to the screen edge). */
     scroll-margin-top: 0;
-  }
-  @media (min-width: 40rem) {
-    .hero {
-      --hero-inset: clamp(1.5rem, 1rem + 3vw, 5rem);
-    }
   }
   @media (min-width: 768px) {
     .hero {
@@ -212,7 +206,7 @@ const proof = heroProof(lang);
      reaches far past its last letter. Only the two actions take the
      pointer, so the carousel's front card stays reachable beside them. */
   .hero-body {
-    padding-inline: clamp(1.25rem, 0.5rem + 3.5vw, 4.5rem);
+    padding-inline: var(--lp-panel-pad-inline);
     pointer-events: none;
   }
   .hero-body a {

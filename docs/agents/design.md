@@ -24,6 +24,12 @@ This site uses tds-shared's `marketing` surface. Preserve its language rather th
 plus generated 3D brand shapes (2026-11-03). `body` is `--color-paper`. No section paints its own tone, `.tds-wash`
 or photo ground; the navy contact block (`.tds-tone-navy`) paints over it.
 
+- **Panels over the ground** (2026-12-20/21, asked for): the hero stage ([Hero background](#hero-background)) and
+  four home sections on one large card each — services, savings, process, journal (`HomePage.astro`). Shared
+  `--lp-panel-inset` / `--lp-panel-pad-inline` (`styles/global/layout.css`), 6 px corners, `--color-card` fill, no
+  shadow; the tiles inside keep `--lp-surface-card` / `--color-soft`, so paper → card → tile are three steps. Cards
+  land with their edge under the header (`scroll-margin-top: 0`). Cases, about and faq stay open on the ground.
+
 - **The shapes are generated, not placed**: `lib/groundShapes.ts` seeds three depth planes (far/mid/near), each a
   tile drawn three times so the loop has no seam. Same seed on every render (cache-safe). Few and large: five
   bodies per tile (6–22 rem), all in the outer bands, three outline rings each. Below 48rem they shrink to 62 % and
@@ -52,7 +58,8 @@ Every section, the header and footer sit in `.lp-container`: full width, gutter
   `lib/arrowPaths.ts`) replaces every "→", "←", "↗", "↓" glyph and every drawn arrow with a middle stroke. New
   arrows use it; don't type the glyphs again.
 - **Section seams are short and centred** (`ui/SectionSeam.astro`): a few rem of hairline either side of the
-  small brand bar, not a rule across the content width.
+  small brand bar, not a rule across the content width. Only between two open sections (since 2026-12-21 only
+  about → faq): a card's edge is its own seam.
 
 ## Home cards (0.101.0)
 

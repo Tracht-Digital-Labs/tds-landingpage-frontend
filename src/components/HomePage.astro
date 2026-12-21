@@ -135,15 +135,10 @@ const jsonLd = asGraph(
       cta2={hero.cta2}
     />
     <Services />
-    <SectionSeam />
     <ProjectReferences />
-    <SectionSeam />
     <TimeSavings />
-    <SectionSeam />
     <Process />
-    <SectionSeam />
     <Journal />
-    <SectionSeam />
     <About />
     <SectionSeam />
     <FAQ />
@@ -167,47 +162,51 @@ const jsonLd = asGraph(
     the unlayered class from tds-shared — and NOT `:is(:global(…))`, which
     scopes the wrong half of the selector. */}
 <style is:global>
-  /* Every section's upper padding is at least `--lp-section-top` (global.css,
-     2026-10-12): a section lands with its edge on the top of the screen, so
-     its heading has to clear the floating header by itself. */
+  /* ── The cards (2026-12-21, asked for) ──────────────────────────────────
 
-  /* hero → services: NORMAL. A jump lands a little above the section's edge, so
-     the smaller padding still clears the floating header. */
+     Services, savings, process and the journal each stand on one large card:
+     the hero stage's inset and inner gutter (`--lp-panel-*`, layout.css), the
+     elevated card colour, no shadow of its own. The cards inside them keep
+     their fills (`--lp-surface-card`, `--color-soft`), which differ from
+     `--color-card`, so paper → card → tile reads as three steps.
+
+     A card is its own boundary, so a jump lands with its edge under the
+     header (`scroll-margin-top: 0`, like the hero) and its upper padding no
+     longer has to clear the header by itself. */
+  :is(#services, #savings, #process, #blog) {
+    margin-inline: var(--lp-panel-inset);
+    padding-block: var(--lp-rhythm-normal);
+    border-radius: 6px;
+    background: var(--color-card);
+    scroll-margin-top: 0;
+  }
+  :is(#services, #savings, #process, #blog) > .lp-container {
+    padding-inline: var(--lp-panel-pad-inline);
+  }
+
+  /* The open sections between the cards (cases, about, faq) keep the rule
+     that their upper padding is at least `--lp-section-top` (global.css,
+     2026-10-12): they land with their edge on the top of the screen, so
+     their heading has to clear the floating header by itself. */
+
+  /* hero → services: TIGHT, two panels one gap apart. */
   #services {
-    padding-block-start: var(--lp-rhythm-normal);
-    scroll-margin-top: calc(-1 * var(--lp-header-clearance) + max(0px, var(--lp-section-top) - var(--lp-rhythm-normal)));
+    margin-block-start: var(--lp-rhythm-tight);
   }
 
-  /* services → cases: TIGHT. The five services and the client projects that
-     came out of them are one statement; the cases are the evidence for the
-     list above, not a new subject. */
-  #services {
-    padding-block-end: var(--lp-rhythm-tight);
-  }
+  /* services → cases → savings: NORMAL. The cases are the evidence for the
+     services above, so they follow at the normal step, not a wide one. */
   #cases {
-    padding-block-start: max(var(--lp-rhythm-tight), var(--lp-section-top));
-  }
-
-  /* cases → savings → process: NORMAL. */
-  #cases {
-    padding-block-end: var(--lp-rhythm-normal);
-  }
-  #savings {
     padding-block: max(var(--lp-rhythm-normal), var(--lp-section-top)) var(--lp-rhythm-normal);
   }
-  #process {
-    padding-block-start: max(var(--lp-rhythm-normal), var(--lp-section-top));
-  }
 
-  /* process → blog → about: NORMAL throughout. `#blog` is the one section
-     that never used `.section-spacing` (it had a hand-written `py-16 md:py-24`),
-     which is why both of its edges are set here rather than overridden. */
-  #process {
-    padding-block-end: var(--lp-rhythm-normal);
-  }
+  /* savings → process → blog: TIGHT, card under card. */
+  #process,
   #blog {
-    padding-block: max(var(--lp-rhythm-normal), var(--lp-section-top)) var(--lp-rhythm-normal);
+    margin-block-start: var(--lp-rhythm-tight);
   }
+
+  /* blog → about: NORMAL. */
   #about {
     padding-block-start: max(var(--lp-rhythm-normal), var(--lp-section-top));
   }
@@ -232,10 +231,9 @@ const jsonLd = asGraph(
 
   /* ── The seams ───────────────────────────────────────────────────────────
 
-     Drawn by `ui/SectionSeam.astro` between the sections above (2026-10-11),
-     no longer as a full-bleed border on each section: inside the content
-     width, fading at both ends, with the brand bar in the middle. The seam
-     sits at the boundary, i.e. the midpoint of the gap the pairs above split.
-     Hero → services and faq → contact stay unseamed: the hero ends with its
-     own device, and the navy block's colour change is its own seam. */
+     Drawn by `ui/SectionSeam.astro` between two OPEN sections only (2026-10-11;
+     since 2026-12-21 only about → faq): inside the content width, fading at
+     both ends, with the brand bar in the middle. A card's edge is its own
+     seam, the hero ends with its own device, and the navy block's colour
+     change is its own seam. */
 </style>
