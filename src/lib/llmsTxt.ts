@@ -89,6 +89,9 @@ const PAGE_LABELS: Record<string, string> = {
   "/bildrechte": "Bildrechte: Herkunft der Bilder, Nutzung, Erlaubnis anfragen",
   "/projekte": "Projekte und Referenzen: Kundenprojekte, eigene Projekte, Beispielseiten und Designstudien",
   "/qualifikationen": "Qualifikationen, abgeschlossene Weiterbildungen, jedes Zertifikat im Original",
+  "/region": "Vor Ort: Betriebe im Kreis Herzogtum Lauenburg, in Hamburg-Ost und um Lüneburg",
+  "/freelancer-netzwerk": "Freelancer-Netzwerk: Eintragen für eine Zusammenarbeit an größeren Aufträgen",
+  "/seitenuebersicht": "Seitenübersicht: alle Seiten der Website nach Bereichen",
 };
 
 export function renderLlmsTxt(input: LlmsInput): string {

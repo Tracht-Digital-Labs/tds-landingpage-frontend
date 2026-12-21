@@ -20,6 +20,10 @@
   as `image:image`. The index is server-rendered (the panel's exclusions decide which sections exist).
   `/sitemap-0.xml` renders on demand and is in `alwaysPaths` and on the `sitemap` cache event.
 - Redirects and legal routes stay out of the public sitemap.
+- **The sitemap as a page** (2026-12-21): `/seitenuebersicht` and `/en/sitemap` (`lib/siteMapPage.ts`) list `sitemapEntries()`
+  in groups plus the legal pages, linked from the footer's legal row (`siteMapPage.test.ts`).
+- JSON-LD subpages name the author by `@id`; `asGraph()` adds a name-and-url Person when a graph refers to
+  the author without declaring them, so the reference resolves on the page alone (geo audit).
 
 ## Region page (2026-12-03)
 

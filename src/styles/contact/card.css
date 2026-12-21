@@ -104,23 +104,33 @@
 #contact .contact-way .contact-way__label {
   color: rgb(5 15 104 / 0.72);
 }
-#contact .contact-way__value-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.25rem 0.5rem;
+/* The mobile number is also for emergencies (2026-12-21, asked for: shown
+   differently than a chip): its disc turns bordeaux and a bordeaux band
+   runs across the tile's foot with a warning sign, white on bordeaux. */
+#contact .contact-way--urgent {
+  padding-bottom: 2.75rem;
 }
-/* "Auch für Notfälle" beside the number. Pink on navy, measured ≥ 6:1 like
-   the form's other pink cues. */
-#contact .contact-way__badge {
-  white-space: nowrap;
-  padding: 0.125rem 0.5rem;
-  border-radius: 9999px;
+#contact .contact-way--urgent .contact-disc {
+  background: #820933;
+}
+#contact .contact-way__urgent {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.4375rem 0.875rem;
+  border-radius: 0 0 6px 6px;
   background: #820933;
   color: #fff;
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+#contact .contact-way__urgent svg {
+  flex: none;
 }
 /* The value can be a long address on a narrow column; it wraps rather than
    pushing the arrow out of the row. */

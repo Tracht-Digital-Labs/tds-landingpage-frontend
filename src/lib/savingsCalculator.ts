@@ -98,8 +98,11 @@ export interface SavingsCopy {
   /** While answers are missing: one left, two left. Nothing is numbered. */
   pendingOne: string;
   pendingTwo: string;
-  resultPrefix: string;
-  year: string;
+  /** The three figures' labels and the hours' unit. */
+  statYear: string;
+  statDays: string;
+  statShare: string;
+  hours: string;
   days: string;
   /** The chart's two slices and its accessible summary; `{…}` filled in by the script. */
   sliceSaved: string;
@@ -131,12 +134,14 @@ const copy: Record<Lang, SavingsCopy> = {
     pending: "Nach drei Antworten erscheint die Schätzung.",
     pendingOne: "Noch eine Antwort bis zur Schätzung.",
     pendingTwo: "Noch zwei Antworten bis zur Schätzung.",
-    resultPrefix: "Etwa",
-    year: "Stunden pro Jahr",
+    statYear: "Pro Jahr gespart",
+    statDays: "Entspricht",
+    statShare: "Anteil am Arbeitsschritt",
+    hours: "Stunden",
     days: "Arbeitstage",
     sliceSaved: "Gesparte Zeit",
     sliceRest: "Bleibt für den Arbeitsschritt",
-    centre: "Tage",
+    centre: "gespart",
     chartLabel: "Etwa {year} Stunden oder {days} Arbeitstage gespart, von {total} Stunden, die dieser Arbeitsschritt im Jahr braucht.",
     barCaption: "Ihr Arbeitsschritt über ein Jahr",
     note: "Eine grobe Schätzung aus Ihren Antworten, keine Zusage.",
@@ -157,12 +162,14 @@ const copy: Record<Lang, SavingsCopy> = {
     pending: "The estimate appears after three answers.",
     pendingOne: "One more answer to the estimate.",
     pendingTwo: "Two more answers to the estimate.",
-    resultPrefix: "About",
-    year: "hours per year",
+    statYear: "Saved per year",
+    statDays: "Equals",
+    statShare: "Share of the task",
+    hours: "hours",
     days: "working days",
     sliceSaved: "Time saved",
     sliceRest: "Left for the task",
-    centre: "days",
+    centre: "saved",
     chartLabel: "About {year} hours or {days} working days saved, out of the {total} hours this task takes a year.",
     barCaption: "Your task over one year",
     note: "A rough estimate from your answers, not a promise.",

@@ -11,10 +11,11 @@
  * only (both callers are navy or ink), so white is the resting colour and the
  * brand colour the hover.
  *
- * `tiles` (the contact section, 2026-12-21, asked for): each link a tile in
- * its brand's colour with its icon and name in view, the type black or white,
- * whichever reads better on that colour (`contrast`, lib/heroGround.ts); the
- * site's hard offset shadow, lifted on hover. The footer keeps the icon row.
+ * `tiles` (the contact section, 2026-12-21, asked for): each link a tile with
+ * its icon and name in view, white with navy type like the ways in beside it;
+ * on hover or focus it takes its brand's colour, the type black or white,
+ * whichever reads better on that colour (`contrast`, lib/heroGround.ts), and
+ * lifts off the site's hard offset shadow. The footer keeps the icon row.
  */
 import type { SocialLink } from "~/lib/socials";
 import { cardActionUi } from "~/lib/cardActions";
@@ -103,9 +104,9 @@ const inkOn = (brand: string) => (contrast(brand, "#000000") >= contrast(brand, 
     outline-offset: 3px;
   }
 
-  /* Tiles: as many as fit, at least 8.5rem wide; the brand's colour, the
-     icon and the name on one line. The colours never change on hover, so
-     nothing fades: the tile lifts off its shadow instead. */
+  /* Tiles: as many as fit, at least 8.5rem wide; the icon and the name on
+     one line. White at rest; the brand's colour with its own ink on hover,
+     so the type always keeps its contrast. */
   .social-links--tiles {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
@@ -120,17 +121,22 @@ const inkOn = (brand: string) => (contrast(brand, "#000000") >= contrast(brand, 
     min-height: 3.25rem;
     padding: 0.625rem 0.75rem;
     border-radius: 6px;
-    background: var(--social-brand);
-    color: var(--social-ink);
+    background: #fff;
+    color: #050f68;
     text-decoration: none;
     box-shadow: 3px 3px 0 rgb(0 0 0 / 0.45);
   }
   .social-links--tiles .social-link {
     transition:
+      background-color 160ms var(--tds-ease-out),
+      color 160ms var(--tds-ease-out),
       translate 160ms var(--tds-ease-out),
       box-shadow 160ms var(--tds-ease-out);
   }
-  .social-links--tiles .social-link:hover {
+  .social-links--tiles .social-link:hover,
+  .social-links--tiles .social-link:focus-visible {
+    background: var(--social-brand);
+    color: var(--social-ink);
     translate: -2px -2px;
     box-shadow: 5px 5px 0 rgb(0 0 0 / 0.45);
     transform: none;

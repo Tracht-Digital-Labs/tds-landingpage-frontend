@@ -20,6 +20,7 @@ import { CREDENTIALS_SLUG, CREDENTIALS_UPDATED_AT } from "./credentials";
 import { FAQ_PAGE_SLUG, FAQ_PAGE_UPDATED_AT } from "./faq";
 import { NETWORK_SLUG, NETWORK_UPDATED_AT } from "./freelancerNetwork";
 import { REGION_SLUG, REGION_UPDATED_AT } from "./region";
+import { SITEMAP_PAGE_SLUG, SITEMAP_PAGE_UPDATED_AT } from "./siteMapPage";
 import { platformDefinitions, platformHref } from "./platforms";
 import { PROJECTS_SLUG, PROJECTS_UPDATED_AT } from "./projects";
 import { siteConfig } from "./seo";
@@ -127,6 +128,15 @@ export const SITEMAP_ENTRIES: SitemapEntry[] = [
     changefreq: "monthly",
     priority: 0.5,
     lastmod: NETWORK_UPDATED_AT,
+  },
+  // The sitemap as a page for readers (2026-12-21): a way to every page, not
+  // a destination of its own, so it sits at the bottom with the image rights.
+  {
+    de: SITEMAP_PAGE_SLUG.de,
+    en: SITEMAP_PAGE_SLUG.en,
+    changefreq: "monthly",
+    priority: 0.3,
+    lastmod: SITEMAP_PAGE_UPDATED_AT,
   },
   ...serviceDefinitions.map((service) => ({
     de: serviceHref(service, "de"),

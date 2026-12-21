@@ -8,6 +8,7 @@ import { faqPageHref } from "./faq";
 import { platformDefinitions, platformHref } from "./platforms";
 import { serviceDefinitions, serviceHref } from "./services";
 import { SITEMAP_ENTRIES } from "./sitemap";
+import { SITEMAP_PAGE_SLUG } from "./siteMapPage";
 
 /**
  * This site's route table, as the cache sees it.
@@ -32,6 +33,8 @@ describe("cacheEvents", () => {
       // section does, so editing an answer has to rebuild it.
       faqPageHref(lang),
       projectsHref(lang),
+      // The sitemap page renders the footer block and the page list.
+      SITEMAP_PAGE_SLUG[lang],
       // The business card is NOT in here. It is a standalone page rendering
       // no CMS block, so a block save must not rebuild it — it is covered by
       // `alwaysPaths` instead, asserted further down.

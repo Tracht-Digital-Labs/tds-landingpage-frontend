@@ -270,26 +270,28 @@ const ui =
     width: 100%;
     height: auto;
   }
-  /* The title: a round white pill on the picture (2026-12-21, asked for:
-     not a bar under it). Fixed colours in both themes, the site's hard
-     offset shadow; on the front card's hover it turns bordeaux and an arrow
-     slides in. The project's kind and origin are read out, not shown. */
+  /* The title: a bookmark on the picture (2026-12-21, asked for: not a bar
+     under it, starting at the left edge like the site's bookmarks,
+     `PropertyTabs.astro`): flush left, square there and round at its end,
+     navy with white type and the pink hard shadow. On the front card's hover
+     it turns bordeaux and an arrow slides in. Fixed colours in both themes.
+     The project's kind and origin are read out, not shown. */
   .hero-carousel__pill {
     position: absolute;
-    left: 0.875rem;
-    bottom: 0.875rem;
+    left: 0;
+    bottom: 1rem;
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    max-width: calc(100% - 1.75rem);
-    padding: 0.5rem 1.125rem;
-    border-radius: var(--tds-radius-pill, 100px);
-    background: #fff;
-    color: #050f68;
-    box-shadow: 2px 2px 0 #050f68;
-    font-family: var(--font-display);
-    font-size: 1rem;
-    font-weight: 700;
+    max-width: calc(100% - 1.5rem);
+    min-height: 2.75rem;
+    padding: 0.5rem 1.125rem 0.5rem 1rem;
+    border-radius: 0 9999px 9999px 0;
+    background: #050f68;
+    color: #fff;
+    box-shadow: 3px 3px 0 #ff7a9c;
+    font-size: 0.9375rem;
+    font-weight: 600;
     line-height: 1.25;
     transition:
       background-color 200ms var(--tds-ease-out),

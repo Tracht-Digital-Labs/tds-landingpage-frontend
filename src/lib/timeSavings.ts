@@ -149,6 +149,9 @@ export function mountTimeSavings(): void {
           node.textContent = formatSavings(result[key], lang);
         }
       }
+      for (const node of section.querySelectorAll<HTMLElement>('[data-savings-value="share"]')) {
+        node.textContent = String(Math.round(result.share * 100));
+      }
       // At least a sliver, so a small saving still shows on the ring.
       // The saved part of the task's year; at least a sliver, so a small
       // saving still shows.
