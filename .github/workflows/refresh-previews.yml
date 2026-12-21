@@ -79,6 +79,15 @@ jobs:
             after=$(node -e "process.stdout.write($strip)" < "$f")
             if [ "$before" != "$after" ]; then changed=yes; fi
           done
+          # Not one demo reachable is the runner's network, not five dead
+          # sites (2026-12-20: every host timed out, the run deleted every
+          # screenshot and the release that followed failed). Keep the last
+          # good capture; a single dead demo still drops out as before.
+          ok=$(node -e 'const d=require("./src/lib/demoData.json").demos;process.stdout.write(String(Object.values(d).filter(x=>x.status==="ok").length))')
+          if [ "$ok" = "0" ]; then
+            echo "::warning::No demo was reachable; keeping the last capture instead of deleting it."
+            changed=no
+          fi
           echo "changed=$changed" >> "$GITHUB_OUTPUT"
           echo "Previews changed: $changed"
 
