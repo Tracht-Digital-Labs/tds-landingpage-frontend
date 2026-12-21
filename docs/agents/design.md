@@ -31,12 +31,12 @@ or photo ground; the navy contact block (`.tds-tone-navy`) paints over it.
   Services: three columns from 64rem, two from 40rem, the pictures whole at 16:10; a short last row widens
   (a grid of six, spans from the markup); the Leistungsfinder is a centred band across the card on a periwinkle
   tint (a tool, not a service: compass, label, one line on what it does, "Finder starten").
-  Projects: picture, origin and title only (`ui/ProjectThumb.astro`), the texts live on `/projekte`. Savings: one
-  surface under one band; the estimate takes the questions' place after the third answer, centred: the hours large,
+  Projects: the picture with its title as a round white pill on it, the origin read out only (`ui/ProjectThumb.astro`); on hover the pill turns bordeaux with an arrow and the picture takes a frame, nothing zooms; the texts live on `/projekte`. Savings: one
+  surface under a colour strip in the questions' colours (filling as they are answered) and a large title; the estimate takes the questions' place after the third answer, centred: the hours large,
   the days as a chip, a bar of the task's year with the saved part (a ring below 40rem), "Nochmal ausfüllen" brings
   the questions back. "Mehr …" under a card is a pink bar as wide as the card with a plus in a navy disc, the card's
   lower corners squared (`ui/MoreLink.astro`). The process card ends in a large bordeaux "Erstgespräch vereinbaren"
-  bar the same way. Contact: the ways to reach a person and the profiles are tiles (`SocialLinks` `tiles`). The FAQ's way out is one rosé card whose end is the accent action, flush to the edge. Process: scene + title band only, the two short
+  bar the same way. Contact: the ways to reach a person are white tiles, the profiles tiles in their brand colours with black or white type by contrast (`SocialLinks` `tiles`), both with the hard shadow and lifted on hover; business card and .vcf are one split button of two equal halves. The finder's compass needle points at the header logo. The FAQ's way out is one rosé card whose end is the accent action, flush to the edge. Process: scene + title band only, the two short
   lines wipe over the scene on hover (stand under the title where nothing hovers). A
   tinted panel BEHIND a section was tried the same day and rejected: it only changed the background.
 

@@ -106,7 +106,6 @@ const ui =
                     loading={slot === 0 ? "eager" : "lazy"}
                     decoding="async"
                   />
-                  <span class="hero-carousel__origin">{example.origin}</span>
                 </span>
                 <span class="hero-carousel__meta">
                   <span class="hero-carousel__title" lang={example.titleLang}>{example.title}</span>
@@ -217,12 +216,6 @@ const ui =
   .hero-carousel__card[data-depth="1"][data-side="previous"] {
     z-index: 3;
   }
-  /* The host label stays on the front card only: a faded neighbour needs no
-     label to be recognised as the next slide (and white text on it fell
-     under 4.5:1, WCAG 1.4.3). */
-  .hero-carousel__card:not([data-depth="0"]) .hero-carousel__origin {
-    visibility: hidden;
-  }
   .hero-carousel__wheel {
     touch-action: pan-y;
     user-select: none;
@@ -276,18 +269,6 @@ const ui =
     display: block;
     width: 100%;
     height: auto;
-  }
-  .hero-carousel__origin {
-    position: absolute;
-    left: 0.75rem;
-    top: 0.75rem;
-    padding: 0.25rem 0.625rem;
-    border-radius: var(--tds-radius-pill, 100px);
-    background: var(--color-surface-navy);
-    color: #fff;
-    font-size: 0.6875rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
   }
   .hero-carousel__meta {
     display: flex;

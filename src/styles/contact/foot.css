@@ -32,10 +32,18 @@
   line-height: 1.5;
   color: rgb(255 255 255 / 0.7);
 }
+/* Business card and contact file: one split button of two equal halves
+   (2026-12-21, asked for), a white pill with a navy seam, the site's hard
+   shadow. */
 #contact .contact-foot__actions {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
-  gap: 0.625rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-self: center;
+  overflow: clip;
+  border-radius: var(--tds-radius-pill);
+  background: #050f68;
+  gap: 2px;
+  box-shadow: 3px 3px 0 rgb(0 0 0 / 0.45);
 }
 @media (min-width: 40rem) {
   #contact .contact-foot {
@@ -52,6 +60,5 @@
   }
   #contact .contact-foot__actions {
     grid-column: auto;
-    grid-template-columns: repeat(2, auto);
   }
 }
