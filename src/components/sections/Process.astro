@@ -14,11 +14,13 @@
  * under a mouse the section holds still while the page scrolls (sticky), and
  * the scroll drives the strip and starts each step's scene in turn; the call
  * to action comes up once the last one has played. Elsewhere the scenes play
- * once, in order, as the card scrolls in. Either way it is a small show from
- * nothing (2026-12-21, asked for): the card starts empty and each step wipes
- * in from the left when its turn comes; its lines are there to read after. Without the script, under reduced
- * motion or the site's motion switch, everything stands finished: the strip
- * full, the scenes at rest, the call to action in place.
+ * as each step scrolls in. Either way it is a show from nothing (2026-12-21,
+ * asked for): the card starts empty and each step wipes in from the left with
+ * the scroll; held, the show stops at every step and shows its two lines
+ * before the next one comes, and the lines stay readable on hover after.
+ * Without the script, under reduced motion or the site's motion switch,
+ * everything stands finished: the strip full, the scenes at rest, the call
+ * to action in place.
  *
  * The copy is code-owned (`lib/processContent.ts`). The `<ol>` carries the
  * order for assistive technology and reveals as one piece.
@@ -43,7 +45,7 @@ const resultLabel = lang === "en" ? "Result" : "Ergebnis";
 ---
 
 <section id="process" class="section-spacing" aria-labelledby="process-heading" data-process>
-  <div class="process-track lp-container" data-process-track>
+  <div class="process-track lp-container" data-process-track style={`--process-steps: ${process.steps.length}`}>
     <div class="process-pin">
       <SectionHeader
         headline={process.headline}
@@ -353,11 +355,13 @@ const resultLabel = lang === "en" ? "Result" : "Ergebnis";
   }
   /* Held to scroll (set by the script only): the section is taller than the
      screen and its content sticks under the header, so the scroll plays the
-     steps. The call to action waits off its place until the last step has
-     played, then rises in: moved, never faded, and out of the tab order
-     while it waits. The step being played takes the hover band. */
+     show (2026-12-21, asked for: a real show that stops at every step). Each
+     step has its stretch of the scroll: the first part wipes the card in
+     with the scroll itself (`--wipe`, 1 hidden to 0 shown), the rest holds
+     it with its two lines over the scene and its band in bordeaux. The call
+     to action waits off its place until the last step has been held. */
   [data-pin] .process-track {
-    height: calc(100svh + 150svh);
+    height: calc(100svh + var(--process-steps, 4) * 75svh);
   }
   [data-pin] .process-pin {
     position: sticky;
@@ -366,15 +370,21 @@ const resultLabel = lang === "en" ? "Result" : "Ergebnis";
   [data-pin] .process-step[data-current] .process-step__head {
     background: var(--color-surface-accent);
   }
-  /* The show (set by the script only): a step waits clipped to nothing at
-     its left edge and wipes in, left to right, when its turn comes. Shown,
-     the clip leaves room on the right for the arrow on the hairline. Moved
-     by a clip, never faded. */
-  [data-show] .process-step {
+  [data-pin] .process-step[data-current] .process-step__more {
+    clip-path: inset(0);
+  }
+  [data-pin] .process-step {
+    clip-path: inset(0 calc(var(--wipe, 0) * 100% + (var(--wipe, 0) - 1) * 1.5rem) 0 0);
+  }
+  /* Not held (a phone, a short screen, no mouse): each step waits clipped
+     to nothing at its left edge and wipes in when it scrolls into view.
+     Shown, the clip leaves room on the right for the arrow on the hairline.
+     Moved by a clip, never faded. */
+  [data-show]:not([data-pin]) .process-step {
     clip-path: inset(0 -1.5rem 0 0);
     transition: clip-path 640ms var(--lp-ease-soft, var(--tds-ease-out)) var(--step-delay, 0ms);
   }
-  [data-show] .process-step:not([data-shown]) {
+  [data-show]:not([data-pin]) .process-step:not([data-shown]) {
     clip-path: inset(0 100% 0 0);
     transition: none;
   }
@@ -463,8 +473,10 @@ const resultLabel = lang === "en" ? "Result" : "Ergebnis";
   /** Wide, tall and under a mouse: the card fits the screen with its lines
       folded away, so the section can hold still while the scroll plays it. */
   const PIN_QUERY = "(min-width: 72rem) and (min-height: 46rem) and (hover: hover) and (pointer: fine)";
-  /** Where in the held scroll (0 to 1) the steps start and the strip is full. */
-  const PLAY_SPAN = 0.8;
+  /** Where in the held scroll (0 to 1) the last step has been held. */
+  const PLAY_SPAN = 0.92;
+  /** The share of a step's stretch of scroll spent wiping it in; it holds for the rest. */
+  const WIPE = 0.4;
 
   for (const section of document.querySelectorAll<HTMLElement>("[data-process]")) {
     if (lessMotion()) break;
@@ -483,32 +495,35 @@ const resultLabel = lang === "en" ? "Result" : "Ergebnis";
     for (const node of nodes) delete node.dataset.on;
     strip.style.setProperty("--process-progress", "0");
 
-    let reached = 0;
-    /** Plays the steps up to `count`, each `spacing` ms after the one before. */
-    const reach = (count: number, spacing: number) => {
-      const from = reached;
-      for (; reached < count; reached++) {
-        nodes[reached]?.style.setProperty("transition-delay", `${(reached - from) * spacing}ms`);
-        nodes[reached]?.setAttribute("data-on", "");
-        steps[reached]?.style.setProperty("--step-delay", `${(reached - from) * spacing}ms`);
-        steps[reached]?.setAttribute("data-shown", "");
-        const scene = scenes[reached];
-        if (scene) playScene(scene, (reached - from) * spacing);
-        steps.forEach((step, index) => step.toggleAttribute("data-current", index === reached));
-      }
+    const shown = new Set<number>();
+    /** Shows step `index`: its node, its scene. Once per step. */
+    const show = (index: number, delay = 0) => {
+      if (shown.has(index)) return;
+      shown.add(index);
+      nodes[index]?.style.setProperty("transition-delay", `${delay}ms`);
+      nodes[index]?.setAttribute("data-on", "");
+      steps[index]?.style.setProperty("--step-delay", `${delay}ms`);
+      steps[index]?.setAttribute("data-shown", "");
+      const scene = scenes[index];
+      if (scene) playScene(scene, delay);
     };
     const finish = () => {
-      reach(steps.length, 0);
+      steps.forEach((step, index) => {
+        show(index);
+        step.style.setProperty("--wipe", "0");
+        step.removeAttribute("data-current");
+      });
       strip.style.setProperty("--process-progress", "1");
-      steps.forEach((step) => step.removeAttribute("data-current"));
       section.setAttribute("data-done", "");
     };
 
     const pin = window.matchMedia(PIN_QUERY);
     if (pin.matches) {
+      // Every card waits wiped out before the section is held.
+      for (const step of steps) step.style.setProperty("--wipe", "1");
       section.setAttribute("data-pin", "");
       let frame = 0;
-      let done = false;
+      let doneTimer = 0;
       // Measured in the scroll event, written in the next frame (motion.md).
       const onScroll = () => {
         const room = track.offsetHeight - (track.firstElementChild as HTMLElement).offsetHeight;
@@ -517,13 +532,27 @@ const resultLabel = lang === "en" ? "Result" : "Ergebnis";
         const progress = Math.min(1, Math.max(0, (clearance - top) / Math.max(room, 1)));
         cancelAnimationFrame(frame);
         frame = requestAnimationFrame(() => {
-          strip.style.setProperty("--process-progress", String(Math.min(1, progress / PLAY_SPAN)));
-          const due = Math.min(steps.length, Math.floor((progress / PLAY_SPAN) * steps.length + 0.25));
-          if (due > reached) reach(due, 0);
-          if (!done && reached === steps.length) {
-            done = true;
-            // The call to action once the last scene has played.
-            window.setTimeout(finish, SCENE_LONGEST_MS * 0.6);
+          // 0 to the number of steps: step i owns [i, i + 1), wiping in
+          // over its first WIPE and held for the rest.
+          const play = Math.min(1, progress / PLAY_SPAN) * steps.length;
+          let current = -1;
+          steps.forEach((step, index) => {
+            const wiped = Math.min(1, Math.max(0, (play - index) / WIPE));
+            step.style.setProperty("--wipe", (1 - wiped).toFixed(3));
+            if (wiped >= 1) {
+              show(index);
+              if (play < index + 1) current = index;
+            }
+          });
+          steps.forEach((step, index) => step.toggleAttribute("data-current", index === current));
+          strip.style.setProperty(
+            "--process-progress",
+            String(Math.min(1, Math.max(0, (play - WIPE) / (steps.length - 1)))),
+          );
+          // The call to action once the last step has been held.
+          window.clearTimeout(doneTimer);
+          if (play >= steps.length && !section.hasAttribute("data-done")) {
+            doneTimer = window.setTimeout(finish, 240);
           }
         });
       };
@@ -538,18 +567,25 @@ const resultLabel = lang === "en" ? "Result" : "Ergebnis";
       continue;
     }
 
+    // Not held: each step wipes in as it scrolls into view; steps that come
+    // into view together follow one another.
     section.setAttribute("data-done", "");
     const observer = new IntersectionObserver(
       (entries) => {
-        if (!entries.some((entry) => entry.isIntersecting)) return;
-        observer.disconnect();
-        strip.style.setProperty("--process-fill-ms", `${(steps.length - 1) * SCENE_STEP_MS}ms`);
-        reach(steps.length, SCENE_STEP_MS);
-        strip.style.setProperty("--process-progress", "1");
-        steps.forEach((step) => step.removeAttribute("data-current"));
+        const arriving = entries
+          .filter((entry) => entry.isIntersecting)
+          .map((entry) => steps.indexOf(entry.target as HTMLElement))
+          .sort((a, b) => a - b);
+        arriving.forEach((index, order) => {
+          observer.unobserve(steps[index]!);
+          show(index, order * SCENE_STEP_MS);
+        });
+        strip.style.setProperty("--process-fill-ms", `${SCENE_STEP_MS * 2}ms`);
+        const last = Math.max(-1, ...shown);
+        strip.style.setProperty("--process-progress", String(Math.max(0, last) / (steps.length - 1)));
       },
-      { rootMargin: "0px 0px -25% 0px" },
+      { rootMargin: "0px 0px -20% 0px" },
     );
-    observer.observe(list);
+    for (const step of steps) observer.observe(step);
   }
 </script>
