@@ -118,6 +118,15 @@ describe("reference catalog", () => {
     }
   });
 
+  it("names a customer only on a named case, and every named case has a name", () => {
+    // The client band on the home page shows this name: an anonymous case
+    // carrying one would put the customer on the page by the back door.
+    for (const entry of referenceCases) {
+      if (entry.disclosure === "anonymous") expect(entry.name, entry.id).toBeUndefined();
+      else expect(entry.name?.trim(), entry.id).toBeTruthy();
+    }
+  });
+
   it("does not promise anonymity while a named case is published", () => {
     // The promise and the catalog are edited in different files, months apart.
     // This is the only thing that keeps them from contradicting each other on

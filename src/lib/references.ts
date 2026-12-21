@@ -59,6 +59,12 @@ export interface ReferenceCase {
    */
   disclosure: "anonymous" | "named";
   /**
+   * The customer's name as they use it, shown in the client band on the home
+   * page. Only ever set on a `named` case: an anonymous case has no name to
+   * show, and `references.test.ts` holds both directions.
+   */
+  name?: string;
+  /**
    * The customer's own site, or `null`. Code-owned and never CMS-reachable,
    * exactly like {@link ServiceReference.articleUrl}.
    *
@@ -147,6 +153,7 @@ export const referenceCases: readonly ReferenceCase[] = [
     services: ["web-presence"],
     articleSlug: null,
     disclosure: "named",
+    name: "Hof Meerheck",
     // The canonical origin. `www.` answers with a 301 to exactly this, and
     // linking at a redirect spends a round trip on every visitor who clicks.
     siteUrl: "https://hof-meerheck.de/",
@@ -194,6 +201,7 @@ export const referenceCases: readonly ReferenceCase[] = [
     services: ["web-presence"],
     articleSlug: null,
     disclosure: "named",
+    name: "Astera GbR",
     siteUrl: "https://astera.one/",
     // Approved together with the naming (2026-11-13).
     previewAllowed: true,
