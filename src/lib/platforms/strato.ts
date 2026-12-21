@@ -29,7 +29,7 @@ export const strato: PlatformDefinition = {
       summary:
         "Homepage-Baukasten oder WordPress bei STRATO? Bei Aufbau, Fehlern und Design helfe ich, ebenso beim Umzug zu WordPress.",
       answer:
-        "Bei Tracht Digital Solutions mit Sitz in Schwarzenbek bei Hamburg helfe ich bei STRATO-Websites im Homepage-Baukasten und mit WordPress: beim Aufbau, bei Fehlern, bei der Gestaltung und *beim Umzug zu WordPress*.",
+        "Bei Tracht Digital Solutions mit Sitz in Schwarzenbek helfe ich bei STRATO-Websites im Homepage-Baukasten und mit WordPress: beim Aufbau, bei Fehlern, bei der Gestaltung und *beim Umzug zu WordPress*.",
       situationsTitle: "Wann brauchen Sie Hilfe bei STRATO?",
       situations: [
         "Ihre Seite im Homepage-Baukasten ist online, sieht aber nach Standardvorlage aus.",
@@ -143,7 +143,7 @@ export const strato: PlatformDefinition = {
       summary:
         "STRATO website builder or WordPress at STRATO? I help with setup, errors and design, and with moving to WordPress.",
       answer:
-        "At Tracht Digital Solutions, based in Schwarzenbek near Hamburg, I help with STRATO websites on the Homepage-Baukasten website builder and on WordPress: with setup, errors, design and *moving to WordPress*.",
+        "At Tracht Digital Solutions, based in Schwarzenbek, I help with STRATO websites on the Homepage-Baukasten website builder and on WordPress: with setup, errors, design and *moving to WordPress*.",
       situationsTitle: "When do you need help with STRATO?",
       situations: [
         "Your website builder site is online but looks like a stock template.",

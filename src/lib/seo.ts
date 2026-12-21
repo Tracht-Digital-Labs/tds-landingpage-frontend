@@ -71,8 +71,8 @@ export const siteConfig = {
     // No amount since 2026-11-11: the home page states no price (2026-11-02,
     // prices live in the shop), and a snippet must not promise what the page
     // it leads to does not show.
-    de: "Webdesign, Website-Betreuung und Digitalisierung für Unternehmen und KMU, direkt vom Entwickler: Julian Tracht, mit Sitz in Schwarzenbek bei Hamburg.",
-    en: "Web design, website care and digitalization for SMEs, straight from the developer: Julian Tracht, based in Schwarzenbek near Hamburg.",
+    de: "Webdesign, Website-Betreuung und Digitalisierung für Unternehmen und KMU, direkt vom Entwickler nahe Hamburg: Julian Tracht in Schwarzenbek.",
+    en: "Web design, website care and digitalization for SMEs, straight from a developer near Hamburg: Julian Tracht in Schwarzenbek.",
   },
   /** Verified contact channel. Safe to publish in schema. */
   email: "kontakt@tracht-digital.de",

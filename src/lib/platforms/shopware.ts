@@ -29,7 +29,7 @@ export const shopware: PlatformDefinition = {
       summary:
         "Shopware-6-Shops richte ich ein, behebe Fehler nach Updates und baue Themes, auch beim Umstieg von Shopware 5.",
       answer:
-        "Bei Tracht Digital Solutions mit Sitz in Schwarzenbek bei Hamburg richte ich Shopware-6-Shops ein, behebe Fehler nach Updates und baue Themes auf Storefront. Shops auf Shopware 5 ziehen auf Version 6 um, denn für Version 5 gibt es *seit dem 31. Juli 2024 keine Sicherheitsupdates mehr*.",
+        "Bei Tracht Digital Solutions mit Sitz in Schwarzenbek richte ich Shopware-6-Shops ein, behebe Fehler nach Updates und baue Themes auf Storefront. Shops auf Shopware 5 ziehen auf Version 6 um, denn für Version 5 gibt es *seit dem 31. Juli 2024 keine Sicherheitsupdates mehr*.",
       situationsTitle: "Wann brauchen Sie Hilfe bei Shopware?",
       situations: [
         "Nach einem Update lädt die Storefront oder die Administration nicht mehr richtig.",
@@ -121,7 +121,7 @@ export const shopware: PlatformDefinition = {
       summary:
         "I set up Shopware 6 shops, fix errors after updates and build themes, including the move from Shopware 5.",
       answer:
-        "At Tracht Digital Solutions, based in Schwarzenbek near Hamburg, I set up Shopware 6 shops, fix errors after updates and build themes on Storefront. Shops on Shopware 5 move to version 6, because version 5 has had *no security updates since 31 July 2024*.",
+        "At Tracht Digital Solutions, based in Schwarzenbek, I set up Shopware 6 shops, fix errors after updates and build themes on Storefront. Shops on Shopware 5 move to version 6, because version 5 has had *no security updates since 31 July 2024*.",
       situationsTitle: "When do you need help with Shopware?",
       situations: [
         "After an update the storefront or the administration no longer loads properly.",

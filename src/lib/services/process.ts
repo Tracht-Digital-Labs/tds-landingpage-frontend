@@ -17,7 +17,7 @@ export const processService = {
     en: "Digital Bookkeeping & Project Management | Tracht Digital",
   },
   seoDescription: {
-    de: "Abläufe digitalisieren: digitale Buchführung, Projektmanagement und passende Werkzeuge im Betrieb einführen. Tracht Digital Solutions bei Hamburg.",
+    de: "Abläufe digitalisieren: digitale Buchführung, Projektmanagement und passende Werkzeuge im Betrieb einführen. Tracht Digital Solutions nahe Hamburg.",
     en: "Digitalizing workflows: digital bookkeeping, project management and the right tools brought into the business. Tracht Digital Solutions near Hamburg.",
   },
   // 2026-10-12: named by what gets brought in — digital bookkeeping and a
