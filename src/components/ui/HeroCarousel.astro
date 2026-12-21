@@ -41,6 +41,7 @@
  * tab order, but stay clickable. Every card leads to its project's detail page
  * on the freelance profile (`lib/projectDetails.ts`).
  */
+import Arrow from "~/components/ui/Arrow.astro";
 import { heroTopics, type HeroExample } from "~/lib/heroExamples";
 import type { Lang } from "~/lib/i18n";
 
@@ -107,12 +108,10 @@ const ui =
                     decoding="async"
                   />
                 </span>
-                <span class="hero-carousel__meta">
-                  <span class="hero-carousel__title" lang={example.titleLang}>{example.title}</span>
-                  <span class="hero-carousel__kind">
-                    {example.kind}
-                    <span class="sr-only">: {example.origin}. {ui.open}</span>
-                  </span>
+                <span class="hero-carousel__pill">
+                  <span lang={example.titleLang}>{example.title}</span>
+                  <span class="sr-only">: {example.kind}, {example.origin}. {ui.open}</span>
+                  <span class="hero-carousel__go" aria-hidden="true"><Arrow dir="up-right" /></span>
                 </span>
               </a>
             </li>
@@ -226,6 +225,7 @@ const ui =
   }
 
   .hero-carousel__link {
+    position: relative;
     display: flex;
     flex-direction: column;
     border-radius: 6px;
@@ -270,30 +270,57 @@ const ui =
     width: 100%;
     height: auto;
   }
-  .hero-carousel__meta {
-    display: flex;
-    flex-direction: column;
-    gap: 0.125rem;
-    padding: 0.875rem 1.125rem 1rem;
-  }
-  .hero-carousel__title {
+  /* The title: a round white pill on the picture (2026-12-21, asked for:
+     not a bar under it). Fixed colours in both themes, the site's hard
+     offset shadow; on the front card's hover it turns bordeaux and an arrow
+     slides in. The project's kind and origin are read out, not shown. */
+  .hero-carousel__pill {
+    position: absolute;
+    left: 0.875rem;
+    bottom: 0.875rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    max-width: calc(100% - 1.75rem);
+    padding: 0.5rem 1.125rem;
+    border-radius: var(--tds-radius-pill, 100px);
+    background: #fff;
+    color: #050f68;
+    box-shadow: 2px 2px 0 #050f68;
     font-family: var(--font-display);
-    font-size: 1.0625rem;
-    font-weight: 600;
+    font-size: 1rem;
+    font-weight: 700;
     line-height: 1.25;
+    transition:
+      background-color 200ms var(--tds-ease-out),
+      color 200ms var(--tds-ease-out);
+  }
+  .hero-carousel__pill > span[lang] {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
-  .hero-carousel__kind {
-    font-size: 0.8125rem;
-    color: var(--color-muted);
+  .hero-carousel__go {
+    display: inline-flex;
+    flex: none;
+    width: 0;
+    overflow: clip;
+    transition: width 240ms var(--lp-ease-bounce, var(--tds-ease-out));
+  }
+  .hero-carousel__card[data-depth="0"] .hero-carousel__link:is(:hover, :focus-visible) .hero-carousel__pill {
+    background: var(--color-surface-accent);
+    color: #fff;
+  }
+  .hero-carousel__card[data-depth="0"] .hero-carousel__link:is(:hover, :focus-visible) .hero-carousel__go {
+    width: 1.125rem;
   }
 
   @media (prefers-reduced-motion: reduce) {
     .hero-carousel__card,
     .hero-carousel__card[data-depth],
-    .hero-carousel__link {
+    .hero-carousel__link,
+    .hero-carousel__pill,
+    .hero-carousel__go {
       transition: none;
     }
   }

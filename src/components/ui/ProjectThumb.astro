@@ -1,10 +1,8 @@
 ---
 /**
- * One project on the home page, reduced to the picture with its title as a
- * round pill on it (2026-12-21, asked for: no short description, no bar;
- * whoever wants more goes to "Mehr Projekte"). The origin is read out, not
- * shown. On hover the pill turns bordeaux and an arrow slides in, and the
- * picture takes a frame: nothing zooms. The whole tile is one link, to the
+ * One project on the home page, reduced to the picture, its origin and its
+ * title (2026-12-21, asked for: no short description, minimalist; whoever
+ * wants more goes to "Mehr Projekte"). On hover a frame, nothing zooms. The whole tile is one link, to the
  * project's detail page or the overview. The full cards with their texts and
  * actions stay on `/projekte` (`ui/ProjectTile.astro`).
  *
@@ -12,7 +10,6 @@
  * its sizes and the link are worked out once (`lib/heroExamples.ts`).
  */
 import type { HeroExample } from "~/lib/heroExamples";
-import Arrow from "~/components/ui/Arrow.astro";
 import { cardActionUi } from "~/lib/cardActions";
 import type { Lang } from "~/lib/i18n";
 
@@ -45,10 +42,9 @@ const newTab = cardActionUi[lang].newTab;
       decoding="async"
     />
   </span>
-  <span class="project-thumb__pill">
-    <span class="sr-only">{example.origin}: </span>
-    <span lang={example.titleLang}>{example.title}</span>
-    <span class="project-thumb__go" aria-hidden="true"><Arrow dir={external ? "up-right" : "right"} /></span>
+  <span class="project-thumb__words">
+    <span class="project-thumb__origin">{example.origin}</span>
+    <span class="project-thumb__title" lang={example.titleLang}>{example.title}</span>
     {external && <span class="sr-only"> ({newTab})</span>}
   </span>
 </a>
@@ -56,17 +52,18 @@ const newTab = cardActionUi[lang].newTab;
 <style>
   .project-thumb {
     position: relative;
-    display: block;
+    display: flex;
+    flex-direction: column;
     height: 100%;
-    background: var(--color-paper);
-    color: #050f68;
+    background: var(--lp-surface-card);
+    color: var(--color-black);
     text-decoration: none;
   }
   .project-thumb__media {
     display: block;
-    height: 100%;
     aspect-ratio: 16 / 10;
     overflow: clip;
+    background: var(--color-paper);
   }
   .project-thumb__media img {
     display: block;
@@ -75,7 +72,30 @@ const newTab = cardActionUi[lang].newTab;
     object-fit: cover;
     object-position: top center;
   }
-  /* The frame: drawn inside the tile, over the picture. */
+  .project-thumb__words {
+    display: grid;
+    gap: 0.25rem;
+    padding: 0.875rem 1.125rem 1rem;
+  }
+  .project-thumb__origin {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+  .project-thumb__title {
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .project-thumb:hover .project-thumb__title {
+    color: var(--color-accent);
+  }
+  /* Hover (2026-12-21, asked for: no zoom): the title turns bordeaux and a
+     bordeaux frame is drawn inside the tile. */
   .project-thumb::after {
     content: "";
     position: absolute;
@@ -87,49 +107,11 @@ const newTab = cardActionUi[lang].newTab;
   .project-thumb:hover::after {
     box-shadow: inset 0 0 0 5px var(--color-surface-accent);
   }
-  /* The title: a light pill on the picture, fixed colours in both themes. */
-  .project-thumb__pill {
-    position: absolute;
-    left: 0.875rem;
-    bottom: 0.875rem;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    max-width: calc(100% - 1.75rem);
-    padding: 0.5rem 1rem;
-    border-radius: 1.5rem;
-    background: #fff;
-    color: #050f68;
-    box-shadow: 2px 2px 0 #050f68;
-    font-family: var(--font-display);
-    font-size: 0.9375rem;
-    font-weight: 700;
-    line-height: 1.25;
-    transition:
-      background-color 200ms var(--tds-ease-out),
-      color 200ms var(--tds-ease-out);
-  }
-  .project-thumb__go {
-    display: inline-flex;
-    flex: none;
-    width: 0;
-    overflow: clip;
-    transition: width 240ms var(--lp-ease-bounce, var(--tds-ease-out));
-  }
-  .project-thumb:hover .project-thumb__pill {
-    background: var(--color-surface-accent);
-    color: #fff;
-  }
-  .project-thumb:hover .project-thumb__go {
-    width: 1rem;
-  }
   .project-thumb:focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: -4px;
   }
   @media (prefers-reduced-motion: reduce) {
-    .project-thumb__pill,
-    .project-thumb__go,
     .project-thumb::after {
       transition: none;
     }
