@@ -55,6 +55,13 @@ an internal navigation), and nothing under reduced motion. `src/__tests__/motion
 
 ## What moves
 
+- **The process section is held to scroll** (2026-12-21, asked for, `sections/Process.astro`): from 72rem wide and
+  46rem tall under a mouse the section is 250svh tall and its content sticky under the header; the scroll fills
+  the time strip and starts each step's scene in turn, and the call to action rises in once the last has played
+  (hidden until then, set by the script only). Elsewhere the scenes play in order on scroll-in. Without the
+  script, under reduced motion or the motion switch, it stands finished.
+- **The savings estimate replaces the questions** after the third answer (`lib/timeSavings.ts`): it rises in,
+  focus moves to its heading; "Nochmal ausfüllen" resets the form and focuses the first answer.
 | Element | Module | Behaviour |
 |---|---|---|
 | CTAs (`[data-cta]`) | `cta.ts` | Magnetic pull (6 px since 2026-12-08, was 14) under a fine pointer with a short return (bounce 0.2, 0.3 s), press squeeze, one light sweep on arrival. The floating pill is **not** a `[data-cta]` |
@@ -69,7 +76,7 @@ an internal navigation), and nothing under reduced motion. `src/__tests__/motion
 | Business card | `businessCard.ts` | Docked card spring |
 | UX cues | `ux.ts` | A pill glides behind the header link of the section on screen (`aria-current="location"`); price cards arrive staggered and never rise on hover (2026-10-12; they only lean, `tilt.ts`); contact form rows arrive as one staggered group (`[data-motion-stagger]`, honeypot skipped) |
 | Process scenes | `ui/ProcessScene.astro`, script in `sections/Process.astro` | Each of the four step cards opens with a small drawn scene of its result (two cards slide into one with its plate; a sheet is written, signed, sealed; a page grows in three stages while the brand bar's three keys fill; a switch turns on, a status dot goes live). Built from cards, plates, pills and rings, tokens only. The markup is the finished picture; `data-scene="armed"` (first frame, paused) is written only while the row is off screen, `play` runs once with the cards 420 ms apart, then the attribute goes. On a phone a step's scene plays when it opens. No loops; reduced motion, the motion switch and no-JS show the finished picture |
-| Zeitersparnis | `sections/TimeSavings.astro` (CSS + a small script) | One pill per question glides to the chosen answer (`--lp-ease-spring` on transform, size on `--lp-ease-soft`; measured from rects in the change handler, after a resize in a task). Answer dots pop, the ring sweeps (900 ms), days and hours count up in one rAF loop that stops at its end (`lessMotion()`: final values at once); only `aria-hidden` twins count, one hidden sentence is announced. Figures rise by `transform`, never from opacity 0; the CTA arrow nudges twice when the estimate arrives. On a phone `keepInView` shows the plate once after the third answer |
+| Zeitersparnis | `sections/TimeSavings.astro` (CSS + a small script) | One pill per question glides to the chosen answer (`--lp-ease-spring` on transform, size on `--lp-ease-soft`; measured from rects in the change handler, after a resize in a task). Answer dots pop, the ring sweeps (900 ms), days and hours count up in one rAF loop that stops at its end (`lessMotion()`: final values at once); only `aria-hidden` twins count, one hidden sentence is announced. Figures rise by `transform`, never from opacity 0; the CTA arrow nudges twice when the estimate arrives. The estimate takes the questions' place, the card's top scrolled into view if it left it |
 | Hero carousel | `ui/HeroCarousel.astro` (CSS + a small script) | See [Hero](#hero) |
 | Modals | `dialog.ts` | Bounce in and out (Escape included; `cancel` is intercepted), always ending in `dialog.close()` behind a timeout. One flat navy backdrop, one flat dialog colour, a bare close cross. While open, `html[data-modal-open]` locks the page and Lenis lets the wheel through to the dialog ([design.md](design.md#dialogs-and-semantics)) |
 

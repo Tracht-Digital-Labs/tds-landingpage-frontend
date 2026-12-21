@@ -1,11 +1,15 @@
 /**
  * The time-savings calculator's behaviour (`sections/TimeSavings.astro`).
- * Mounted from the component's script; moved here unchanged so it is
- * type-checked and testable like the rest of `lib/`.
+ * Mounted from the component's script, so it is type-checked and testable
+ * like the rest of `lib/`.
+ *
+ * Since 2026-12-21 (asked for) the estimate appears only once all three
+ * questions are answered, in the questions' place on the same card
+ * (`data-flow`, `data-state` on the card, set here only), and "Nochmal
+ * ausfüllen" clears the answers and brings the questions back.
  */
 import { lessMotion } from "~/lib/a11yPrefs";
 import { handOffContactDraft } from "~/lib/contactDraft";
-import { PHONE_QUERY, keepInView } from "~/lib/keepInView";
 import { formatSavings, savings, savingsDraft, type SavingsInput } from "~/lib/savingsCalculator";
 
 export function mountTimeSavings(): void {
@@ -14,14 +18,17 @@ export function mountTimeSavings(): void {
 
   for (const form of document.querySelectorAll<HTMLFormElement>("[data-savings]")) {
     const section = form.closest("section");
-    const plate = section?.querySelector<HTMLElement>("[data-savings-result-plate]");
-    if (!section || !plate) continue;
+    const card = section?.querySelector<HTMLElement>("[data-savings-card]");
+    if (!section || !card) continue;
     const lang = form.dataset.lang === "en" ? "en" : "de";
     const ring = Number(section.querySelector<SVGCircleElement>("[data-savings-arc]")?.dataset.ring ?? 0);
     const pendingCopy = section.querySelector<HTMLElement>("[data-savings-pending]")?.textContent ?? "";
     const ctaLabel = section.querySelector<HTMLElement>("[data-savings-cta-label]");
     const ctaCopy = ctaLabel?.textContent ?? "";
     const tracks = [...form.querySelectorAll<HTMLElement>("[data-savings-track]")];
+    const again = section.querySelector<HTMLButtonElement>("[data-savings-again]");
+    const title = section.querySelector<HTMLElement>("[data-savings-result-title]");
+    card.setAttribute("data-flow", "");
 
     const read = (): SavingsInput | null => {
       const data = new FormData(form);
@@ -106,19 +113,15 @@ export function mountTimeSavings(): void {
         dot.toggleAttribute("data-on", !!form.querySelector(`input[name="${dot.dataset.savingsDot}"]:checked`));
       }
       const input = read();
-      const figures = section.querySelector<HTMLElement>("[data-savings-figures]");
       const pending = section.querySelector<HTMLElement>("[data-savings-pending]");
-      const legend = section.querySelector<HTMLElement>("[data-savings-legend]");
       const handoff = section.querySelector<HTMLElement>("[data-savings-handoff]");
       const arc = section.querySelector<SVGCircleElement>("[data-savings-arc]");
       const label = section.querySelector<SVGTitleElement>("[data-savings-chart-label]");
       const announce = section.querySelector<HTMLElement>("[data-savings-announce]");
-      plate.dataset.state = input ? "ready" : "pending";
-      if (figures) figures.hidden = !input;
-      if (legend) legend.hidden = !input;
+      card.dataset.state = input ? "ready" : "pending";
       if (handoff) handoff.hidden = !input;
+      if (again) again.hidden = !input;
       if (pending) {
-        pending.hidden = !!input;
         const left = 3 - answered;
         pending.textContent = left === 1 ? (form.dataset.pendingOne ?? "") : left === 2 ? (form.dataset.pendingTwo ?? "") : pendingCopy;
       }
@@ -149,16 +152,27 @@ export function mountTimeSavings(): void {
       if (label) label.textContent = sentence;
       if (announce) announce.textContent = sentence;
 
-      // The third answer on a phone: show the plate down to the button, once.
-      if (!wasReady && event && window.matchMedia(PHONE_QUERY).matches) {
-        const row = plate.querySelector<HTMLElement>(".savings-chart-row");
-        const action = plate.querySelector<HTMLElement>(".savings-action");
-        if (row && action) keepInView(row, action, 120);
+      // The third answer: the questions gave way, so focus moves to the
+      // estimate's heading, and the card's top comes into view if it left it.
+      if (!wasReady && event) {
+        title?.focus({ preventScroll: true });
+        if (card.getBoundingClientRect().top < 0) card.scrollIntoView({ block: "start", behavior: lessMotion() ? "auto" : "smooth" });
       }
       wasReady = true;
     };
 
     form.addEventListener("change", update);
+    // "Nochmal ausfüllen": the form resets after its `reset` event, so the
+    // view follows a task later; focus goes back to the first answer.
+    again?.addEventListener("click", () => {
+      form.reset();
+      window.setTimeout(() => {
+        update();
+        tracks.forEach((track) => place(track, true));
+        if (card.getBoundingClientRect().top < 0) card.scrollIntoView({ block: "start", behavior: lessMotion() ? "auto" : "smooth" });
+        form.querySelector<HTMLInputElement>("input")?.focus({ preventScroll: true });
+      });
+    });
     form.addEventListener("submit", (event) => event.preventDefault());
     section.querySelector("[data-savings-cta]")?.addEventListener("click", () => {
       const input = read();

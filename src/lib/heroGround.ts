@@ -1,14 +1,17 @@
 /**
  * The hero's ground (2026-12-20, asked for): the key colour of the
  * screenshot in front of the carousel (`scripts/media-colours.mjs`), and the
- * ink that stays readable on it.
+ * type that stays readable on it.
  *
- * The ground comes from the picture, so the ink is chosen, not
- * themed: of black and white the one with more contrast wins. At the worst
- * ground (relative luminance ≈ 0.18) that still measures 4.58:1, so body text
- * passes WCAG 1.4.3 on every ground. The accent
- * colours only the large topic line of the H1 and falls back to the ink where
- * it would drop below the 3:1 for large text.
+ * The type follows the ground (2026-12-21, asked for): the text is a deep
+ * shade of the ground's own hue (a pale one on a dark ground) at 7:1, WCAG AAA,
+ * where the ground allows it, else at 92 % of the contrast black or white
+ * would give (never under 4.5:1), pure black or white only as the last
+ * resort; the accent of the
+ * H1's topic line is a stronger shade of the same hue at 4.5:1, else the text
+ * colour. Which side the type takes is chosen, not themed: of black and white
+ * the one with more contrast wins, at worst 4.58:1 (relative luminance ≈ 0.18).
+ * The dark theme gets its own ground (`darkGround`) and its own pale type.
  *
  * No imports: the carousel's browser script uses it as the wheel turns, the
  * server for the first frame.
@@ -17,28 +20,29 @@
 /** The ground when a picture has no measured colour: light paper. */
 export const HERO_GROUND_FALLBACK = "#fafaf7";
 
-/**
- * Theme-independent on purpose: the ground does not follow the theme either.
- * Pure black and white, not the brand's #0b0a07 / #fafaf7: with those the
- * better of the two measures only 4.36:1 on the worst mid-tone ground, with
- * these 4.58:1. The accents are the light navy and the dark theme's pink.
- */
-const INKS = {
-  dark: { ink: "#000000", accent: "#050f68" },
-  light: { ink: "#ffffff", accent: "#ffa6c0" },
-} as const;
-
-export type HeroInk = keyof typeof INKS;
+export type HeroInk = "dark" | "light";
 
 export interface HeroTone {
-  /** Which ink the copy takes: `dark` on a light ground, `light` on a dark one. */
+  /** Which side the type takes: `dark` on a light ground, `light` on a dark one. */
   ink: HeroInk;
   ground: string;
-  /** The ground for the dark theme, always under light ink: see {@link darkGround}. */
-  groundDark: string;
   text: string;
   accent: string;
+  /** The ground for the dark theme, always under light type: see {@link darkGround}. */
+  groundDark: string;
+  textDark: string;
+  accentDark: string;
 }
+
+/** The copy's contrast goal (WCAG AAA body text) and the accent's (AA). */
+const TEXT_RATIO = 7;
+const ACCENT_RATIO = 4.5;
+/** Where 7:1 is out of reach, the share of black's or white's contrast the text keeps. */
+const NEAR_BEST = 0.92;
+
+/** OKLab lightness of the dark-theme stage, and the most chroma it keeps. */
+const DARK_L = 0.27;
+const DARK_C = 0.06;
 
 const HEX = /^#[0-9a-f]{6}$/i;
 
@@ -46,44 +50,6 @@ const channel = (hex: string, offset: number) => {
   const c = parseInt(hex.slice(offset, offset + 2), 16) / 255;
   return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
 };
-
-/** OKLab lightness of the dark-theme stage, and the most chroma it keeps. */
-const DARK_L = 0.27;
-const DARK_C = 0.06;
-
-/**
- * The same colour at night: its OKLab hue and (capped) chroma at a fixed dark
- * lightness. Screenshots average to light tints, and a light stage on the dark
- * page glared. Light ink reads on it at 12:1 and more, the pink accent at 6:1
- * (`heroGround.test.ts`). Computed here, not with CSS relative colours: those
- * give a near-grey a powerless hue, and `none` turned blue-greys pink.
- */
-export function darkGround(hex: string): string {
-  const [r, g, b] = [1, 3, 5].map((offset) => channel(hex, offset)) as [number, number, number];
-  const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
-  const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
-  const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
-  const A = 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s;
-  const B = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s;
-  const chroma = Math.hypot(A, B);
-  const scale = chroma > DARK_C ? DARK_C / chroma : 1;
-  const [a2, b2] = [A * scale, B * scale];
-  const l2 = (DARK_L + 0.3963377774 * a2 + 0.2158037573 * b2) ** 3;
-  const m2 = (DARK_L - 0.1055613458 * a2 - 0.0638541728 * b2) ** 3;
-  const s2 = (DARK_L - 0.0894841775 * a2 - 1.291485548 * b2) ** 3;
-  const linear = [
-    4.0767416621 * l2 - 3.3077115913 * m2 + 0.2309699292 * s2,
-    -1.2684380046 * l2 + 2.6097574011 * m2 - 0.3413193965 * s2,
-    -0.0041960863 * l2 - 0.7034186147 * m2 + 1.707614701 * s2,
-  ];
-  return `#${linear
-    .map((c) => {
-      const v = Math.min(1, Math.max(0, c));
-      const e = v <= 0.0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - 0.055;
-      return Math.round(e * 255).toString(16).padStart(2, "0");
-    })
-    .join("")}`;
-}
 
 /** WCAG relative luminance of `#rrggbb`. */
 export function luminance(hex: string): number {
@@ -96,32 +62,112 @@ export function contrast(a: string, b: string): number {
   return (hi + 0.05) / (lo + 0.05);
 }
 
-/** The ground and its readable ink; an unusable colour falls back to paper. */
+/** OKLab a/b of `#rrggbb`. */
+const hueOf = (hex: string): [number, number] => {
+  const [r, g, b] = [1, 3, 5].map((offset) => channel(hex, offset)) as [number, number, number];
+  const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+  const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+  const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+  return [1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s, 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s];
+};
+
+/**
+ * `hex`'s hue at OKLab lightness `lightness`, its chroma capped at
+ * `maxChroma`, as `#rrggbb` (clipped into sRGB). Computed here, not with CSS
+ * relative colours: those give a near-grey a powerless hue, and `none` turned
+ * blue-greys pink.
+ */
+export function shade(hex: string, lightness: number, maxChroma: number): string {
+  const [A, B] = hueOf(hex);
+  const chroma = Math.hypot(A, B);
+  const scale = chroma > maxChroma ? maxChroma / chroma : 1;
+  const [a, b] = [A * scale, B * scale];
+  const l = (lightness + 0.3963377774 * a + 0.2158037573 * b) ** 3;
+  const m = (lightness - 0.1055613458 * a - 0.0638541728 * b) ** 3;
+  const s = (lightness - 0.0894841775 * a - 1.291485548 * b) ** 3;
+  const linear = [
+    4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+    -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+    -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s,
+  ];
+  return `#${linear
+    .map((c) => {
+      const v = Math.min(1, Math.max(0, c));
+      const e = v <= 0.0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - 0.055;
+      return Math.round(e * 255).toString(16).padStart(2, "0");
+    })
+    .join("")}`;
+}
+
+/**
+ * The same colour at night: its hue and (capped) chroma at a fixed dark
+ * lightness. Screenshots are mostly light, and a light stage on the dark page
+ * glared.
+ */
+export function darkGround(hex: string): string {
+  return shade(hex, DARK_L, DARK_C);
+}
+
+/**
+ * The first shade of `ground`'s hue, walking OKLab lightness from `from`
+ * toward `to`, that reaches `ratio` against `ground`; `fallback` when none does.
+ */
+function shadeAgainst(ground: string, from: number, to: number, maxChroma: number, ratio: number, fallback: string): string {
+  const steps = Math.round(Math.abs(to - from) / 0.02);
+  for (let i = 0; i <= steps; i++) {
+    const colour = shade(ground, from + ((to - from) * i) / steps, maxChroma);
+    if (contrast(colour, ground) >= ratio) return colour;
+  }
+  return fallback;
+}
+
+/** Text and accent for `ink` on `ground`, in the ground's hue. */
+function typeOn(ground: string, ink: HeroInk): { text: string; accent: string } {
+  const pure = ink === "dark" ? "#000000" : "#ffffff";
+  // On a mid-tone ground no shade reaches 7:1; there the text keeps the hue
+  // at nearly the most contrast black or white could give.
+  const goal = Math.max(ACCENT_RATIO, Math.min(TEXT_RATIO, contrast(pure, ground) * NEAR_BEST));
+  const text =
+    ink === "dark"
+      ? shadeAgainst(ground, 0.32, 0, 0.06, goal, pure)
+      : shadeAgainst(ground, 0.94, 1, 0.03, goal, pure);
+  const accent =
+    ink === "dark"
+      ? shadeAgainst(ground, 0.46, 0.15, 0.16, ACCENT_RATIO, text)
+      : shadeAgainst(ground, 0.8, 1, 0.12, ACCENT_RATIO, text);
+  return { text, accent };
+}
+
+/** The ground and its readable type; an unusable colour falls back to paper. */
 export function heroTone(colour: string | undefined): HeroTone {
   const ground = colour && HEX.test(colour) ? colour.toLowerCase() : HERO_GROUND_FALLBACK;
-  const ink: HeroInk = contrast(ground, INKS.dark.ink) >= contrast(ground, INKS.light.ink) ? "dark" : "light";
-  const { ink: text, accent } = INKS[ink];
-  return {
-    ink,
-    ground,
-    groundDark: darkGround(ground),
-    text,
-    accent: contrast(ground, accent) >= 3 ? accent : text,
-  };
+  const ink: HeroInk = contrast(ground, "#000000") >= contrast(ground, "#ffffff") ? "dark" : "light";
+  const { text, accent } = typeOn(ground, ink);
+  const groundDark = darkGround(ground);
+  const night = typeOn(groundDark, "light");
+  return { ink, ground, text, accent, groundDark, textDark: night.text, accentDark: night.accent };
 }
+
+const PROPERTIES = {
+  "--hero-ground": "ground",
+  "--hero-text": "text",
+  "--hero-accent": "accent",
+  "--hero-ground-dark": "groundDark",
+  "--hero-text-dark": "textDark",
+  "--hero-accent-dark": "accentDark",
+} as const satisfies Record<string, keyof HeroTone>;
 
 /** The custom properties `Hero.astro` paints with, as an inline style. */
 export function heroToneStyle(tone: HeroTone): string {
-  return `--hero-ground: ${tone.ground}; --hero-ground-dark: ${tone.groundDark}; --hero-text: ${tone.text}; --hero-accent: ${tone.accent}`;
+  return Object.entries(PROPERTIES)
+    .map(([property, key]) => `${property}: ${tone[key]}`)
+    .join("; ");
 }
 
 /** Repaints the hero for a new front card; CSS transitions the change. */
 export function applyHeroTone(hero: HTMLElement, colour: string | undefined): void {
   const tone = heroTone(colour);
-  if (hero.dataset.heroInk === tone.ink && hero.style.getPropertyValue("--hero-ground") === tone.ground) return;
-  hero.style.setProperty("--hero-ground", tone.ground);
-  hero.style.setProperty("--hero-ground-dark", tone.groundDark);
-  hero.style.setProperty("--hero-text", tone.text);
-  hero.style.setProperty("--hero-accent", tone.accent);
+  if (hero.style.getPropertyValue("--hero-ground") === tone.ground) return;
+  for (const [property, key] of Object.entries(PROPERTIES)) hero.style.setProperty(property, tone[key]);
   hero.dataset.heroInk = tone.ink;
 }

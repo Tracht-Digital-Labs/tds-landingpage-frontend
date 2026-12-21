@@ -131,7 +131,7 @@ export function getFaqPageCopy(lang: "de" | "en") {
           cooperation: "Zusammenarbeit",
         } satisfies Record<FaqGroup, string>,
         backLabel: "Zurück zur Startseite",
-        ctaTitle: "Eine Frage ist offen geblieben?",
+        ctaTitle: "Stellen Sie mir Ihre Frage persönlich",
         ctaButton: "Nachricht schreiben",
       }
     : {
@@ -151,7 +151,7 @@ export function getFaqPageCopy(lang: "de" | "en") {
           cooperation: "Working together",
         } satisfies Record<FaqGroup, string>,
         backLabel: "Back to the home page",
-        ctaTitle: "A question still open?",
+        ctaTitle: "Ask me your question personally",
         ctaButton: "Send a message",
       };
 }

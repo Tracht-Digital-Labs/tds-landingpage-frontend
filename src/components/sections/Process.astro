@@ -9,7 +9,14 @@
  * the title. They are always in the document, so assistive technology reads
  * every step in full.
  *
- * The scenes play once, in order, as the card scrolls in, and then rest.
+ * A time strip runs across the card's top (2026-12-21, asked for): a line
+ * with one node per step that fills as the steps play. On a wide, tall screen
+ * under a mouse the section holds still while the page scrolls (sticky), and
+ * the scroll drives the strip and starts each step's scene in turn; the call
+ * to action comes up once the last one has played. Elsewhere the scenes play
+ * once, in order, as the card scrolls in. Without the script, under reduced
+ * motion or the site's motion switch, everything stands finished: the strip
+ * full, the scenes at rest, the call to action in place.
  *
  * The copy is code-owned (`lib/processContent.ts`). The `<ol>` carries the
  * order for assistive technology and reveals as one piece.
@@ -33,75 +40,133 @@ const contactHref = "#contact";
 const resultLabel = lang === "en" ? "Result" : "Ergebnis";
 ---
 
-<section id="process" class="section-spacing" aria-labelledby="process-heading">
-  <div class="lp-container">
-    <SectionHeader
-      headline={process.headline}
-      headlineAccent={process.headlineAccent}
-      id="process-heading"
-      headingClass="mb-10 md:mb-14"
-      bar
-    />
+<section id="process" class="section-spacing" aria-labelledby="process-heading" data-process>
+  <div class="process-track lp-container" data-process-track>
+    <div class="process-pin">
+      <SectionHeader
+        headline={process.headline}
+        headlineAccent={process.headlineAccent}
+        id="process-heading"
+        headingClass="mb-10 md:mb-14"
+        bar
+      />
 
-    <ol class="process-steps" data-reveal>
-      {
-        process.steps.map((step, index) => (
-          <li class="process-step">
-            <div class="process-step__stage">
-              <ProcessScene number={step.number} />
-            </div>
-            <h3 class="process-step__head">
-              <span aria-hidden="true" class="process-step__icon">
-                <ProcessIcon number={step.number} />
-              </span>
-              <span class="process-step__title">{step.title}</span>
-            </h3>
-            <div class="process-step__more">
-              <p class="process-step__summary">{step.summary}</p>
-              <p class="process-step__result">
-                <span class="process-step__result-label">{resultLabel}:</span>{" "}
-                {step.outcome}
-              </p>
-            </div>
-            {/* From one step to the next, on the hairline between them:
-                pointing right in a row, down when they stack. */}
-            {index < process.steps.length - 1 && (
-              <span class="process-step__arrow" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="m9 6 6 6-6 6" />
-                </svg>
-              </span>
-            )}
-          </li>
-        ))
-      }
-    </ol>
+      <div class="process-card" data-reveal>
+        <div class="process-strip" aria-hidden="true" data-process-strip>
+          <span class="process-strip__line"><span class="process-strip__fill"></span></span>
+          {process.steps.map(() => <span class="process-strip__node" data-on></span>)}
+        </div>
+        <ol class="process-steps">
+          {
+            process.steps.map((step, index) => (
+              <li class="process-step">
+                <div class="process-step__stage">
+                  <ProcessScene number={step.number} />
+                </div>
+                <h3 class="process-step__head">
+                  <span aria-hidden="true" class="process-step__icon">
+                    <ProcessIcon number={step.number} />
+                  </span>
+                  <span class="process-step__title">{step.title}</span>
+                </h3>
+                <div class="process-step__more">
+                  <p class="process-step__summary">{step.summary}</p>
+                  <p class="process-step__result">
+                    <span class="process-step__result-label">{resultLabel}:</span>{" "}
+                    {step.outcome}
+                  </p>
+                </div>
+                {/* From one step to the next, on the hairline between them:
+                    pointing right in a row, down when they stack. */}
+                {index < process.steps.length - 1 && (
+                  <span class="process-step__arrow" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="m9 6 6 6-6 6" />
+                    </svg>
+                  </span>
+                )}
+              </li>
+            ))
+          }
+        </ol>
+      </div>
 
-    <div class="process-cta">
-      <a href={contactHref} class="process-cta__link lp-ink" data-cta data-track="process-first-call">
-        {firstCall.cta}
-        <span aria-hidden="true"><Arrow dir="right" /></span>
-      </a>
+      <div class="process-cta">
+        <a href={contactHref} class="process-cta__link lp-ink" data-cta data-track="process-first-call">
+          {firstCall.cta}
+          <span aria-hidden="true"><Arrow dir="right" /></span>
+        </a>
+      </div>
     </div>
   </div>
 </section>
 
 <style>
-  /* One card: the steps are its columns (stacked below 72rem), one frame, one
-     hard offset shadow, a hairline between them; the title bands meet into
-     one band across the card. `overflow: clip`, so the corners cut the bands
-     without making the card a scroll container. */
-  .process-steps {
+  /* One card: the time strip across its top, the steps as its columns
+     (stacked below 72rem), one frame, one hard offset shadow, a hairline
+     between them; the title bands meet into one band across the card.
+     `overflow: clip`, so the corners cut the bands without making the card a
+     scroll container. */
+  .process-card {
     --process-rule: color-mix(in srgb, var(--color-black) 12%, transparent);
     --process-stage: 10.5rem;
-    display: grid;
-    margin: 0;
-    padding: 0;
     overflow: clip;
-    list-style: none;
     border-radius: 6px;
     background: var(--color-soft);
     box-shadow: var(--tds-shadow-hard);
+  }
+  .process-steps {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* The time strip: a line from the first node to the last, filled to
+     `--process-progress` (0 to 1, written by the script; full without it),
+     one node per step in the steps' columns. Below 72rem the steps stack or
+     pair, and the strip keeps its four nodes in a row as a progress line. */
+  .process-strip {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    justify-items: center;
+    align-items: center;
+    height: 2.75rem;
+    border-bottom: 1px solid var(--process-rule);
+  }
+  .process-strip__line {
+    position: absolute;
+    inset: 50% 12.5% auto;
+    height: 4px;
+    margin-top: -2px;
+    border-radius: 2px;
+    background: color-mix(in srgb, var(--color-surface-navy) 16%, var(--color-soft));
+  }
+  .process-strip__fill {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--color-accent);
+    transform-origin: left center;
+    scale: var(--process-progress, 1) 1;
+  }
+  .process-strip__node {
+    position: relative;
+    width: 1rem;
+    height: 1rem;
+    border: 3px solid color-mix(in srgb, var(--color-surface-navy) 30%, var(--color-soft));
+    border-radius: 100px;
+    background: var(--color-soft);
+    transition:
+      background-color 200ms var(--tds-ease-out),
+      border-color 200ms var(--tds-ease-out),
+      scale 420ms var(--lp-ease-bounce, var(--tds-ease-out));
+  }
+  .process-strip__node[data-on] {
+    border-color: var(--color-accent);
+    background: var(--color-accent-pink);
+    scale: 1.2;
   }
   @media (min-width: 40rem) and (max-width: 71.99rem) {
     .process-steps {
@@ -228,7 +293,8 @@ const resultLabel = lang === "en" ? "Result" : "Ergebnis";
   @media (prefers-reduced-motion: reduce) {
     .process-step__more,
     .process-step__head,
-    .process-step__icon {
+    .process-step__icon,
+    .process-strip__node {
       transition: none;
     }
   }
@@ -275,6 +341,31 @@ const resultLabel = lang === "en" ? "Result" : "Ergebnis";
     justify-content: center;
     margin-top: 2.5rem;
   }
+  /* Held to scroll (set by the script only): the section is taller than the
+     screen and its content sticks under the header, so the scroll plays the
+     steps. The call to action waits off its place until the last step has
+     played, then rises in: moved, never faded, and out of the tab order
+     while it waits. The step being played takes the hover band. */
+  [data-pin] .process-track {
+    height: calc(100svh + 150svh);
+  }
+  [data-pin] .process-pin {
+    position: sticky;
+    top: var(--lp-header-clearance);
+  }
+  [data-pin] .process-step[data-current] .process-step__head {
+    background: var(--color-surface-accent);
+  }
+  [data-pin] .process-cta {
+    transition:
+      translate 520ms var(--lp-ease-bounce, var(--tds-ease-out)),
+      visibility 0s;
+  }
+  [data-pin]:not([data-done]) .process-cta {
+    visibility: hidden;
+    translate: 0 1.5rem;
+    transition: none;
+  }
   .process-cta__link {
     --lp-fill: var(--color-accent);
     --lp-shade: initial;
@@ -311,7 +402,6 @@ const resultLabel = lang === "en" ? "Result" : "Ergebnis";
      the picture stays as it is. */
   const SCENE_STEP_MS = 420;
   const SCENE_LONGEST_MS = 2700;
-  const shown = (el: HTMLElement) => el.getClientRects().length > 0;
   const playScene = (scene: HTMLElement, delay = 0) => {
     if (lessMotion()) return;
     window.clearTimeout(Number(scene.dataset.sceneTimer ?? 0));
@@ -330,24 +420,91 @@ const resultLabel = lang === "en" ? "Result" : "Ergebnis";
     );
   };
 
-  for (const list of document.querySelectorAll<HTMLElement>(".process-steps")) {
+  /** Wide, tall and under a mouse: the card fits the screen with its lines
+      folded away, so the section can hold still while the scroll plays it. */
+  const PIN_QUERY = "(min-width: 72rem) and (min-height: 46rem) and (hover: hover) and (pointer: fine)";
+  /** Where in the held scroll (0 to 1) the steps start and the strip is full. */
+  const PLAY_SPAN = 0.8;
+
+  for (const section of document.querySelectorAll<HTMLElement>("[data-process]")) {
     if (lessMotion()) break;
+    const list = section.querySelector<HTMLElement>(".process-steps");
+    const track = section.querySelector<HTMLElement>("[data-process-track]");
+    const strip = section.querySelector<HTMLElement>("[data-process-strip]");
+    if (!list || !track || !strip) continue;
+    const steps = [...list.querySelectorAll<HTMLElement>(".process-step")];
     const scenes = [...list.querySelectorAll<HTMLElement>("[data-process-scene]")];
+    const nodes = [...strip.querySelectorAll<HTMLElement>(".process-strip__node")];
     const box = list.getBoundingClientRect();
-    if (box.bottom <= 0 || box.top >= window.innerHeight) {
-      for (const scene of scenes) scene.dataset.scene = "armed";
-      const observer = new IntersectionObserver(
-        (entries) => {
-          if (!entries.some((entry) => entry.isIntersecting)) return;
-          observer.disconnect();
-          let order = 0;
-          for (const scene of scenes) {
-            if (shown(scene)) playScene(scene, order++ * SCENE_STEP_MS);
-            else delete scene.dataset.scene;
+    // Only ever reset what is off screen: nothing visible jumps back.
+    if (!(box.bottom <= 0 || box.top >= window.innerHeight)) continue;
+    for (const scene of scenes) scene.dataset.scene = "armed";
+    for (const node of nodes) delete node.dataset.on;
+    strip.style.setProperty("--process-progress", "0");
+
+    let reached = 0;
+    /** Plays the steps up to `count`, each `spacing` ms after the one before. */
+    const reach = (count: number, spacing: number) => {
+      const from = reached;
+      for (; reached < count; reached++) {
+        nodes[reached]?.setAttribute("data-on", "");
+        const scene = scenes[reached];
+        if (scene) playScene(scene, (reached - from) * spacing);
+        steps.forEach((step, index) => step.toggleAttribute("data-current", index === reached));
+      }
+    };
+    const finish = () => {
+      reach(steps.length, 0);
+      strip.style.setProperty("--process-progress", "1");
+      steps.forEach((step) => step.removeAttribute("data-current"));
+      section.setAttribute("data-done", "");
+    };
+
+    const pin = window.matchMedia(PIN_QUERY);
+    if (pin.matches) {
+      section.setAttribute("data-pin", "");
+      let frame = 0;
+      let done = false;
+      // Measured in the scroll event, written in the next frame (motion.md).
+      const onScroll = () => {
+        const room = track.offsetHeight - (track.firstElementChild as HTMLElement).offsetHeight;
+        const top = track.getBoundingClientRect().top;
+        const clearance = parseFloat(getComputedStyle(track.firstElementChild as HTMLElement).top) || 0;
+        const progress = Math.min(1, Math.max(0, (clearance - top) / Math.max(room, 1)));
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => {
+          strip.style.setProperty("--process-progress", String(Math.min(1, progress / PLAY_SPAN)));
+          const due = Math.min(steps.length, Math.floor((progress / PLAY_SPAN) * steps.length + 0.25));
+          if (due > reached) reach(due, 0);
+          if (!done && reached === steps.length) {
+            done = true;
+            // The call to action once the last scene has played.
+            window.setTimeout(finish, SCENE_LONGEST_MS * 0.6);
           }
-        },
-        { rootMargin: "0px 0px -25% 0px" },
-      );
-      observer.observe(list);
+        });
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      // A screen that stops fitting lets go: the end state, at once.
+      pin.addEventListener("change", () => {
+        window.removeEventListener("scroll", onScroll);
+        section.removeAttribute("data-pin");
+        finish();
+      }, { once: true });
+      onScroll();
+      continue;
     }
-  }</script>
+
+    section.setAttribute("data-done", "");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        observer.disconnect();
+        reach(steps.length, SCENE_STEP_MS);
+        strip.style.setProperty("--process-progress", "1");
+        steps.forEach((step) => step.removeAttribute("data-current"));
+      },
+      { rootMargin: "0px 0px -25% 0px" },
+    );
+    observer.observe(list);
+  }
+</script>

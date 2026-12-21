@@ -140,10 +140,15 @@ const ui =
     outline: 2px solid var(--color-accent-pink);
     outline-offset: -4px;
   }
-  /* The assistant is the card's last segment, on the light card fill. */
+  /* The Leistungsfinder is the card's last segment, and no service: it
+     stands on its own pink-tinted ground (`ui/AssistantCard.astro`). */
   .product-tile--assistant {
-    padding: clamp(0.75rem, 1.2vw, 1.125rem);
-    background: var(--lp-surface-card);
+    padding: clamp(1rem, 1.6vw, 1.5rem);
+    background: color-mix(in srgb, var(--color-accent-pink) 28%, var(--lp-surface-card));
+  }
+  /* Dark: a lighter tint, so the coral label keeps 4.5:1 on it. */
+  :is(:root, .tds-theme-preview__page)[data-theme="dark"] .product-tile--assistant:not(:where([data-theme="dark"] [data-theme="light"] *)) {
+    background: color-mix(in srgb, var(--color-accent-pink) 12%, var(--lp-surface-card));
   }
   .product-grid .product-tile--assistant .assistant-tile {
     height: 100%;

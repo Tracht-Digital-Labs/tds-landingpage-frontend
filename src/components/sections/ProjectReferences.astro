@@ -3,14 +3,16 @@
  * Projekte und Referenzen: client work and samples under one heading, with
  * "Mehr Projekte" leading to every tile on `/projekte`.
  *
- * Client cases lead and carry the badge "Kundenprojekt"; every other tile
- * carries its origin (`DEMO_ORIGINS`). The copy is code-owned because the stored
- * `references_home` headline says "für Kunden", which would be false over a
- * grid that also holds samples.
+ * Minimalist since 2026-12-21 (asked for): one joined card of tiles that show
+ * the picture, the origin and the title, nothing more (`ui/ProjectThumb.astro`);
+ * the descriptions and actions live on the overview. Client cases lead and
+ * carry the badge "Kundenprojekt"; every other tile carries its origin. The
+ * copy is code-owned because the stored `references_home` headline says "für
+ * Kunden", which would be false over a grid that also holds samples.
  *
  * A grid, not a scroller, so nothing on the home page hides behind a gesture.
- * Phones show the first three tiles: six stacked cards would bury the sections
- * below them, and the link leads to the rest.
+ * Phones show the first three tiles, and the tab under the card leads to the
+ * rest.
  *
  * The id stays `cases`: the navigation and the trust facts link to it.
  */
@@ -19,25 +21,22 @@ import { resolveLang } from "~/lib/i18n";
 import { getCaseCards } from "~/lib/caseCards";
 import { getDemos } from "~/lib/demos";
 import { designStudies } from "~/lib/designStudies";
+import { heroExamples } from "~/lib/heroExamples";
 import { ownProjects } from "~/lib/ownProjects";
-import { projectsCopy, projectsHref, selectHomeProjects } from "~/lib/projects";
-import { getServiceById, serviceHref } from "~/lib/services";
-import PreviewLightbox from "~/components/ui/PreviewLightbox.astro";
-import ProjectTile from "~/components/ui/ProjectTile.astro";
+import { HOME_PROJECT_LIMIT, projectsCopy, projectsHref, selectHomeProjects } from "~/lib/projects";
+import ProjectThumb from "~/components/ui/ProjectThumb.astro";
 import SectionHeader from "~/components/ui/SectionHeader.astro";
 
 const lang = resolveLang(Astro.currentLocale);
 const copy = projectsCopy[lang].home;
 
-const entries = selectHomeProjects({
-  cases: await getCaseCards(lang),
-  projects: ownProjects,
-  demos: await getDemos(),
-  studies: designStudies,
-});
-
-const webPresence = getServiceById("web-presence");
-const serviceLink = { label: webPresence.fallback[lang].title, href: serviceHref(webPresence, lang) };
+const pool = { cases: await getCaseCards(lang), projects: ownProjects, demos: await getDemos(), studies: designStudies };
+const examples = new Map(heroExamples(pool, lang).map((example) => [example.key, example]));
+// The home selection, in its order. A case without a picture has no tile, so
+// the selection runs long and is cut back to the grid's six after.
+const tiles = selectHomeProjects(pool, HOME_PROJECT_LIMIT + pool.cases.length)
+  .flatMap((entry) => examples.get(entry.key) ?? [])
+  .slice(0, HOME_PROJECT_LIMIT);
 ---
 
 <section id="cases" class="section-spacing" aria-labelledby="cases-heading">
@@ -51,20 +50,18 @@ const serviceLink = { label: webPresence.fallback[lang].title, href: serviceHref
       />
     </div>
 
-    <div class="projects-grid">
+    <ul class="projects-grid" data-reveal>
       {
-        entries.map((entry) => (
-          <div class="projects-grid__cell">
-            <ProjectTile entry={entry} lang={lang} serviceLink={serviceLink} />
-          </div>
+        tiles.map((example) => (
+          <li class="projects-grid__cell">
+            <ProjectThumb example={example} lang={lang} />
+          </li>
         ))
       }
-    </div>
+    </ul>
 
     <MoreLink href={projectsHref(lang)} label={copy.more} track="projects-more" />
   </div>
-
-  <PreviewLightbox lang={lang} />
 </section>
 
 <style>
@@ -77,44 +74,36 @@ const serviceLink = { label: webPresence.fallback[lang].title, href: serviceHref
       text-align: left;
     }
   }
+  /* One joined card, like the services and the guide (docs/agents/design.md). */
   .projects-grid {
     display: grid;
-    gap: 1rem;
-    align-items: stretch;
+    gap: 1px;
     grid-template-columns: minmax(0, 1fr);
-    margin-top: 2.5rem;
+    margin: 2.5rem 0 0;
+    padding: 0;
+    overflow: clip;
+    list-style: none;
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--color-black) 12%, var(--lp-surface-card));
+    box-shadow: var(--tds-shadow-hard);
   }
   .projects-grid__cell {
-    display: grid;
-    grid-template-rows: 1fr;
     min-width: 0;
   }
   .projects-grid__cell:nth-child(n + 4) {
     display: none;
   }
-
   @media (min-width: 40rem) {
     .projects-grid {
-      grid-auto-rows: 1fr;
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .projects-grid__cell:nth-child(n + 4) {
-      display: grid;
-    }
-  }
-  @media (min-width: 48rem) {
-    .projects-grid {
-      gap: 1.5rem;
+      display: block;
     }
   }
   @media (min-width: 64rem) {
     .projects-grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      /* Below the 30rem where cards widen their screenshot band: only some card
-         families do that, and a row would lose its common picture height. */
-      max-width: calc(3 * 29.5rem + 2 * 1.5rem);
-      margin-inline: auto;
     }
   }
-
 </style>
