@@ -4,6 +4,7 @@
  * type-checked and testable like the rest of `lib/`.
  */
 import { lessMotion } from "~/lib/a11yPrefs";
+import { applyHeroTone } from "~/lib/heroGround";
 import { projectedDistance, velocityTracker } from "~/lib/momentum";
 import { releaseTarget, slotAt, stepSpring, HAND_SPRING, IDLE_SPRING } from "~/lib/heroWheel";
 
@@ -90,6 +91,7 @@ export function mountHeroCarousel(): void {
         if (front) {
           card.removeAttribute("aria-hidden");
           showTopic(card);
+          applyHeroTone(hero, card.dataset.heroGround);
         }
         else card.setAttribute("aria-hidden", "true");
       });

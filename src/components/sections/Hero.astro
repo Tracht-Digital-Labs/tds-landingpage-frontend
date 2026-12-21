@@ -22,10 +22,15 @@
  *
  * ### Background
  *
- * None of its own since 2026-11-03: no photo, no capsule, no quarter, no
- * conduit. The hero lies on the page ground (`components/PageGround.astro`),
- * whose generated 3D shapes turn toward the pointer while the hero is on
- * screen and move with the scroll (`lib/motion/groundScroll.ts`).
+ * A stage in the colour of the work in front (2026-12-20, asked for): the
+ * hero is an inset panel below the header whose flat ground is the average
+ * colour of the carousel's front screenshot (`lib/heroGround.ts`, measured at
+ * build time by `scripts/media-colours.mjs`). The server paints the first
+ * card's colour; as the wheel turns, the script repaints it and CSS fades
+ * between the two. The copy's ink is chosen against the ground, never themed,
+ * so it reads on any picture. Around the stage the page ground
+ * (`components/PageGround.astro`) still shows, and its shapes still lean
+ * toward the pointer while the hero is on screen. No photo, no gradient.
  */
 import Arrow from "~/components/ui/Arrow.astro";
 import type { Lang } from "~/lib/i18n";
@@ -34,6 +39,7 @@ import { getCaseCards } from "~/lib/caseCards";
 import { getDemos } from "~/lib/demos";
 import { designStudies } from "~/lib/designStudies";
 import { heroExamples, heroTitleSuffix, heroTopics } from "~/lib/heroExamples";
+import { heroTone, heroToneStyle } from "~/lib/heroGround";
 import { ownProjects } from "~/lib/ownProjects";
 import { heroProof } from "~/lib/heroProof";
 import { telHref } from "~/lib/phone";
@@ -60,6 +66,8 @@ const examples = heroExamples(
   lang,
 );
 const topic = heroTopics[examples[0]?.service ?? "web-presence"][lang];
+// The same front card gives the stage its first colour.
+const tone = heroTone(examples[0]?.ground);
 
 // On a phone the second button calls instead of scrolling to the services
 // (2026-12-15, #8): the landline, from the one contact source. The floating
@@ -75,12 +83,14 @@ const proof = heroProof(lang);
   class="hero relative flex flex-col justify-center overflow-clip"
   aria-labelledby="hero-heading"
   lang={lang === "en" ? "en" : undefined}
+  style={heroToneStyle(tone)}
+  data-hero-ink={tone.ink}
 >
   {/* A random handful of our own examples on a turning wheel, right of the
       slogan from 64rem. Plain Astro: it paints in its resting pose. */}
   <HeroCarousel lang={lang} examples={examples} />
 
-  <div class="hero-body relative lp-container">
+  <div class="hero-body relative">
     <div class="hero-copy">
       {/* One text block, and the LCP element. It rises as ONE block: a
           per-word split made every word an inline-block, which fragmented the
@@ -132,16 +142,55 @@ const proof = heroProof(lang);
 </section>
 
 <style>
-  /* Not a full screen: the next section's heading stays close below the actions. */
+  /* The stage: an inset panel below the docked header, edges on the page
+     gutter (where the header's islands align), filled flat with the front
+     picture's average colour. The header keeps the paper behind it, so its
+     ink never has to follow the stage. Not a full screen: the next section's
+     heading stays close below the actions. */
   .hero {
-    min-height: min(82svh, 46rem);
-    padding-top: 6.25rem;
-    padding-bottom: 3.5rem;
+    min-height: min(calc(100svh - var(--lp-header-clearance) - 4rem), 44rem);
+    margin: var(--lp-header-clearance) var(--lp-panel-inset) 0;
+    padding-block: 3rem 3.5rem;
+    border-radius: 6px;
+    background-color: var(--hero-ground, var(--color-paper));
+    color: var(--hero-text, var(--color-black));
+    /* A jump to #hero lands with the stage under the header, at the top of
+       the page (the page-wide rule pulls sections up to the screen edge). */
+    scroll-margin-top: 0;
   }
   @media (min-width: 768px) {
     .hero {
-      padding-top: 7rem;
-      padding-bottom: 5rem;
+      padding-block: 4rem 4.5rem;
+    }
+  }
+  /* Dark theme: the same picture's colour at night (`darkGround` in
+     lib/heroGround.ts): its hue at a dark lightness, always under light ink.
+     The theme is set in the browser and the page is cached, so the server
+     writes both grounds and CSS picks one. Colours, not the `--hero-*`
+     properties: those are inline on the section and would win. */
+  :global(:is(:root, .tds-theme-preview__page)[data-theme="dark"]) .hero:not(:where([data-theme="dark"] [data-theme="light"] *)) {
+    background-color: var(--hero-ground-dark, var(--color-paper));
+    color: #ffffff;
+  }
+  :global(:is(:root, .tds-theme-preview__page)[data-theme="dark"]) .hero:not(:where([data-theme="dark"] [data-theme="light"] *)) .hero-topic {
+    color: #ffa6c0;
+  }
+  :global(:is(:root, .tds-theme-preview__page)[data-theme="dark"]) .hero:not(:where([data-theme="dark"] [data-theme="light"] *)) .hero-cta--primary:not(:hover) {
+    --lp-fill: #ffffff;
+    --lp-shade: initial;
+    color: var(--color-surface-navy);
+  }
+  /* The ground and the ink change together as the wheel turns: a slow fade,
+     never a cut. Text inherits the colour, so one transition carries all of
+     it; the accent line has its own. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html:not([data-a11y-motion])) .hero {
+      transition:
+        background-color 900ms var(--lp-ease-soft, var(--tds-ease-out)),
+        color 900ms var(--lp-ease-soft, var(--tds-ease-out));
+    }
+    :global(html:not([data-a11y-motion])) .hero-topic {
+      transition: color 900ms var(--lp-ease-soft, var(--tds-ease-out));
     }
   }
   /* Landscape phones: the viewport is too short to hold the hero, so it
@@ -157,6 +206,7 @@ const proof = heroProof(lang);
      reaches far past its last letter. Only the two actions take the
      pointer, so the carousel's front card stays reachable beside them. */
   .hero-body {
+    padding-inline: var(--lp-panel-pad-inline);
     pointer-events: none;
   }
   .hero-body a {
@@ -181,14 +231,12 @@ const proof = heroProof(lang);
     font-family: var(--font-display);
     font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
     font-weight: 600;
-    color: var(--color-primary);
   }
   .hero-lead {
     max-width: 40rem;
     margin: 0 auto 2rem;
     font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
     line-height: 1.55;
-    color: var(--color-black);
   }
   @media (min-width: 768px) {
     .hero-slogan,
@@ -214,7 +262,6 @@ const proof = heroProof(lang);
     font-size: clamp(2.375rem, 1rem + 3.6vw, 4.5rem);
     line-height: 1.04;
     letter-spacing: -0.03em;
-    color: var(--color-black);
     font-variation-settings: "opsz" 144;
     text-wrap: balance;
     /* A long word from the panel must break at a syllable, not overflow a
@@ -236,7 +283,8 @@ const proof = heroProof(lang);
      swap never reflows the words after it. */
   .hero-topic {
     display: block;
-    color: var(--color-primary);
+    /* Large text only: `heroTone` keeps it at 3:1 or falls back to the ink. */
+    color: var(--hero-accent, var(--color-primary));
   }
   @media (prefers-reduced-motion: no-preference) {
     .hero-topic.is-swapping {
@@ -301,23 +349,27 @@ const proof = heroProof(lang);
   }
   /* The primary action is the one filled, dark shape in the hero — clear
      without a glow, a pulse or a countdown. */
+  /* Theme-independent, like the stage it stands on: navy with white type on a
+     light ground, inverted to paper with navy type on a dark one. Solid fills,
+     so the contrast does not depend on the picture behind. */
   .hero-cta--primary {
-    /* Glass (2026-09-29): 88%, with the blur coming from the shared CTA rule in
-       global.css. It carries white type over the hero PHOTO, which is the
-       worst backdrop on the site — `npm run audit:contrast` measures this one
-       from rendered pixels, because axe cannot resolve a translucent fill and
-       files it as "incomplete" rather than as a violation. */
-    --lp-fill: color-mix(in oklab, var(--color-surface-navy) 88%, transparent);
+    --lp-fill: var(--color-surface-navy);
     --lp-shade: var(--color-accent-pink);
     background: var(--lp-fill);
     color: #fff;
   }
+  .hero[data-hero-ink="light"] .hero-cta--primary {
+    --lp-fill: var(--hero-text);
+    --lp-shade: initial;
+    color: var(--color-surface-navy);
+  }
   /* No hover transform here: the button's movement is Motion's (magnetic
      pull and press, lib/motion/cta.ts), and a CSS transform would fight the
      inline one it writes. */
-  .hero-cta--primary:hover {
-    --lp-fill: color-mix(in oklab, var(--color-surface-accent) 88%, transparent);
+  .hero .hero-cta--primary:hover {
+    --lp-fill: var(--color-surface-accent);
     --lp-shade: initial;
+    color: #fff;
   }
   .hero-cta__arrow {
     margin-left: 0.5rem;
@@ -348,7 +400,8 @@ const proof = heroProof(lang);
     padding: 0;
     list-style: none;
     font-size: 0.875rem;
-    color: var(--color-muted);
+    /* Full ink: on a mid-tone ground only the ink itself keeps 4.5:1, so the
+       line steps back by size, not by a paler colour. */
   }
   @media (min-width: 768px) {
     .hero-proof {
@@ -369,7 +422,7 @@ const proof = heroProof(lang);
     text-underline-offset: 0.2em;
   }
   .hero-proof a:hover {
-    color: var(--color-primary);
+    text-decoration-thickness: 2px;
   }
   /* A phone shows two items at most. */
   @media (max-width: 639px) {
@@ -392,23 +445,10 @@ const proof = heroProof(lang);
     --lp-shade: var(--color-accent-pink);
     color: var(--color-primary);
   }
-  /* Dark mode (2026-10-05): navy on the near-black ground measured 1.3–1.6:1
-     against it — the button was barely there. The CTA takes the dark
-     theme's pastel pair instead: periwinkle `--color-primary` with dark
-     `--color-on-primary`, coral `--color-accent` on hover. In the light theme
-     nothing here applies. */
-  :global(:is(:root, .tds-theme-preview__page)[data-theme="dark"]) .hero-cta--primary:not(:where([data-theme="dark"] [data-theme="light"] *)) {
-    --lp-fill: color-mix(in oklab, var(--color-primary) 92%, transparent);
-    --lp-shade: var(--color-accent-pink);
-    color: var(--color-on-primary);
-  }
-  :global(:is(:root, .tds-theme-preview__page)[data-theme="dark"]) .hero-cta--primary:hover:not(:where([data-theme="dark"] [data-theme="light"] *)) {
-    --lp-fill: color-mix(in oklab, var(--color-accent) 92%, transparent);
-    --lp-shade: initial;
-    color: var(--color-on-accent);
-  }
-  /* The second button: a surface tinted toward the primary, so it separates
-     from the ground (it measured 1.17:1) without competing with the first. */
+  /* Dark theme: the primary button follows the stage's ink, not the theme
+     (above). The second button is a card-coloured chip and flips with the
+     theme: a dark card tinted toward the primary, so it does not compete with
+     the first. */
   :global(:is(:root, .tds-theme-preview__page)[data-theme="dark"]) .hero-cta--secondary:not(:where([data-theme="dark"] [data-theme="light"] *)) {
     --lp-fill: color-mix(in srgb, var(--color-primary) 22%, var(--color-card));
     --lp-shade: var(--color-accent-pink);

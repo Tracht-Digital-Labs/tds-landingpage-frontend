@@ -14,6 +14,7 @@ import { demoTextFor, type ResolvedDemo } from "./demos";
 import { coverView, type DesignStudy } from "./designStudies";
 import type { Lang } from "./i18n";
 import { PREVIEW_VARIANT_WIDTHS, srcsetFor } from "./imageVariants";
+import { mediaColour } from "./mediaColour";
 import { mediaSrc } from "./mediaSrc";
 import type { OwnProject } from "./ownProjects";
 import { projectDetailHref } from "./projectDetails";
@@ -32,6 +33,8 @@ export interface HeroExample {
   href: string;
   src: string;
   srcset?: string;
+  /** The picture's average colour, the hero's ground while it is in front. */
+  ground?: string;
   width: number;
   height: number;
 }
@@ -80,6 +83,7 @@ export function heroExamples(pool: HeroPool, lang: Lang): HeroExample[] {
             service: caseService(entry.id),
             href: href(`case:${entry.id}`),
             src: mediaSrc(entry.preview.src),
+            ground: mediaColour(entry.preview.src),
             width: entry.preview.width,
             height: entry.preview.height,
           },
@@ -96,6 +100,7 @@ export function heroExamples(pool: HeroPool, lang: Lang): HeroExample[] {
       service: project.service,
       href: href(`project:${project.id}`),
       src: mediaSrc(project.image[lang]),
+      ground: mediaColour(project.image[lang]),
       ...DEMO_PREVIEW,
     }),
   );
@@ -108,6 +113,7 @@ export function heroExamples(pool: HeroPool, lang: Lang): HeroExample[] {
     service: "web-presence",
     href: href("business-card"),
     src: mediaSrc(BUSINESS_CARD_PREVIEW),
+    ground: mediaColour(BUSINESS_CARD_PREVIEW),
     srcset: srcsetFor(BUSINESS_CARD_PREVIEW, PREVIEW_VARIANT_WIDTHS, DEMO_PREVIEW.width, mediaSrc),
     ...DEMO_PREVIEW,
   };
@@ -124,6 +130,7 @@ export function heroExamples(pool: HeroPool, lang: Lang): HeroExample[] {
       service: "web-presence",
       href: href(key),
       src: mediaSrc(demo.preview),
+      ground: mediaColour(demo.preview),
       srcset: srcsetFor(demo.preview, PREVIEW_VARIANT_WIDTHS, demo.previewWidth, mediaSrc),
       width: demo.previewWidth,
       height: demo.previewHeight,
@@ -141,6 +148,7 @@ export function heroExamples(pool: HeroPool, lang: Lang): HeroExample[] {
       service: "web-presence",
       href: href(key),
       src: mediaSrc(cover.src),
+      ground: mediaColour(cover.src),
       srcset: srcsetFor(cover.src, PREVIEW_VARIANT_WIDTHS, cover.width, mediaSrc),
       width: cover.width,
       height: cover.height,

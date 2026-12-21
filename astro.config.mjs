@@ -5,6 +5,7 @@ import react from "@astrojs/react";
 // from dropping the header backdrop-filter prefix). See tds-shared#10.
 import { motionSsrNoExternal, tdsClientDirectives, tdsViteBuild } from "@tracht-digital-labs/tds-shared/astro";
 import { fileURLToPath } from "node:url";
+import { mediaColoursPlugin } from "./scripts/media-colours.mjs";
 import { mediaVersionsPlugin } from "./scripts/media-versions.mjs";
 
 export default defineConfig({
@@ -107,8 +108,12 @@ export default defineConfig({
   },
   vite: {
     // Content hashes for the screenshots that keep their names across syncs
-    // (scripts/media-versions.mjs) — a new capture reaches a reload at once.
-    plugins: [mediaVersionsPlugin(fileURLToPath(new URL("./public", import.meta.url)))],
+    // (scripts/media-versions.mjs) — a new capture reaches a reload at once —
+    // and their average colours, the hero's ground (scripts/media-colours.mjs).
+    plugins: [
+      mediaVersionsPlugin(fileURLToPath(new URL("./public", import.meta.url))),
+      mediaColoursPlugin(fileURLToPath(new URL("./public", import.meta.url))),
+    ],
     build: { ...tdsViteBuild },
     ssr: {
       // Bundle the first-party and pure-JS packages INTO dist/server.
