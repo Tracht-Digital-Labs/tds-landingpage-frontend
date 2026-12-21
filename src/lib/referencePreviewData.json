@@ -1,15 +1,19 @@
 {
-  "generatedAt": "2026-12-20T10:10:57.155Z",
+  "generatedAt": "2026-12-19T10:02:36.927Z",
   "previews": {
     "hof-meerheck": {
-      "status": "unreachable",
-      "preview": null,
-      "note": "page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"https://hof-meerheck.de/\", waiting until \"load\"\n"
+      "status": "ok",
+      "preview": "/references/hof-meerheck.webp",
+      "width": 1440,
+      "height": 900,
+      "capturedAt": "2026-12-19T10:02:32.827Z"
     },
     "astera": {
-      "status": "unreachable",
-      "preview": null,
-      "note": "page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"https://astera.one/\", waiting until \"load\"\n"
+      "status": "ok",
+      "preview": "/references/astera.webp",
+      "width": 1440,
+      "height": 900,
+      "capturedAt": "2026-12-19T10:02:36.907Z"
     }
   }
 }
