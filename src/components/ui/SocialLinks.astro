@@ -11,12 +11,15 @@
  * only (both callers are navy or ink), so white is the resting colour and the
  * brand colour the hover.
  *
- * `tiles` (the contact section, 2026-12-21, asked for): each link a tile with
- * its icon and its name in view; the footer keeps the icon row.
+ * `tiles` (the contact section, 2026-12-21, asked for): each link a tile in
+ * its brand's colour with its icon and name in view, the type black or white,
+ * whichever reads better on that colour (`contrast`, lib/heroGround.ts); the
+ * site's hard offset shadow, lifted on hover. The footer keeps the icon row.
  */
 import type { SocialLink } from "~/lib/socials";
 import { cardActionUi } from "~/lib/cardActions";
 import { resolveLang } from "~/lib/i18n";
+import { contrast } from "~/lib/heroGround";
 
 interface Props {
   links: SocialLink[];
@@ -27,6 +30,8 @@ interface Props {
 
 const { links, tiles = false, class: className } = Astro.props;
 const { newTab } = cardActionUi[resolveLang(Astro.currentLocale)];
+/** Black or white, whichever reads better on a tile in `brand`. */
+const inkOn = (brand: string) => (contrast(brand, "#000000") >= contrast(brand, "#ffffff") ? "#000000" : "#ffffff");
 ---
 
 <ul class:list={["social-links", { "social-links--tiles": tiles }, className]}>
@@ -39,7 +44,7 @@ const { newTab } = cardActionUi[resolveLang(Astro.currentLocale)];
           rel="noopener noreferrer"
           target="_blank"
           class="social-link"
-          style={`--social-brand: ${link.brand}`}
+          style={tiles ? `--social-brand: ${link.brand}; --social-ink: ${inkOn(link.brand)}` : `--social-brand: ${link.brand}`}
           data-social={link.id}
         >
           <svg
@@ -98,25 +103,37 @@ const { newTab } = cardActionUi[resolveLang(Astro.currentLocale)];
     outline-offset: 3px;
   }
 
-  /* Tiles: as many as fit, at least 8.5rem wide; the icon and the name on
-     one line, the tile's own faint fill and hairline on the navy. */
+  /* Tiles: as many as fit, at least 8.5rem wide; the brand's colour, the
+     icon and the name on one line. The colours never change on hover, so
+     nothing fades: the tile lifts off its shadow instead. */
   .social-links--tiles {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
-    gap: 0.5rem;
+    gap: 0.625rem;
   }
-  .social-links--tiles .social-link {
+  .social-links--tiles .social-link,
+  .social-links--tiles .social-link:is(:hover, :focus-visible) {
     justify-content: flex-start;
     gap: 0.625rem;
     width: auto;
     height: 100%;
     min-height: 3.25rem;
     padding: 0.625rem 0.75rem;
-    border: 1px solid rgb(255 255 255 / 0.14);
-    border-radius: 10px;
-    background: rgb(255 255 255 / 0.06);
-    color: #fff;
+    border-radius: 6px;
+    background: var(--social-brand);
+    color: var(--social-ink);
     text-decoration: none;
+    box-shadow: 3px 3px 0 rgb(0 0 0 / 0.45);
+  }
+  .social-links--tiles .social-link {
+    transition:
+      translate 160ms var(--tds-ease-out),
+      box-shadow 160ms var(--tds-ease-out);
+  }
+  .social-links--tiles .social-link:hover {
+    translate: -2px -2px;
+    box-shadow: 5px 5px 0 rgb(0 0 0 / 0.45);
+    transform: none;
   }
   .social-links--tiles .social-link svg {
     flex: none;
@@ -124,12 +141,15 @@ const { newTab } = cardActionUi[resolveLang(Astro.currentLocale)];
   .social-link__name {
     min-width: 0;
     font-size: 0.875rem;
-    font-weight: 600;
+    font-weight: 700;
     line-height: 1.2;
     overflow-wrap: anywhere;
   }
-  .social-links--tiles .social-link:hover .social-link__name,
-  .social-links--tiles .social-link:focus-visible .social-link__name {
-    color: var(--color-surface-navy);
+  @media (prefers-reduced-motion: reduce) {
+    .social-links--tiles .social-link,
+    .social-links--tiles .social-link:hover {
+      translate: none;
+      transition: none;
+    }
   }
 </style>

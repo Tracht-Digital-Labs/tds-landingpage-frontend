@@ -7,7 +7,8 @@
  * (three questions, then the fitting services from the shop) and a visible
  * "start" action. Since 2026-12-21 (asked for: centred, longer) a band across
  * the card's foot: compass, words and action in one centred row from `md`,
- * stacked and centred on a phone.
+ * stacked and centred on a phone. The needle points at the logo in the
+ * header (2026-12-21, asked for).
  *
  * It ships `hidden` and `ServiceAssistant.astro` reveals it once the dialog
  * can open — a button that cannot open anything is never shown (the rule in
@@ -123,11 +124,14 @@ const copy = FINDER_SECTION[lang];
     background: var(--color-surface-accent);
   }
 
-  /* The compass lifts off its shadow, and the needle swings. */
-  .assistant-tile :global(:is(.compass__body, .compass__needle)) {
-    transition:
-      translate 160ms var(--tds-ease-out),
-      rotate 400ms var(--lp-ease-bounce, var(--tds-ease-out));
+  /* The compass lifts off its shadow on hover. Its needle points at the
+     logo in the header wherever the page stands (2026-12-21, asked for; the
+     script below), turning on a short ease as the page scrolls. */
+  .assistant-tile :global(.compass__body) {
+    transition: translate 160ms var(--tds-ease-out);
+  }
+  .assistant-tile :global(.compass__needle) {
+    transition: rotate 240ms var(--tds-ease-out);
   }
   .assistant-tile:is(:hover, :focus-visible) :global(.compass__body) {
     translate: -2px -2px;
@@ -135,17 +139,45 @@ const copy = FINDER_SECTION[lang];
   .assistant-tile:active :global(.compass__body) {
     translate: 2px 2px;
   }
-  .assistant-tile:is(:hover, :focus-visible) :global(.compass__needle) {
-    rotate: 40deg;
-  }
   @media (prefers-reduced-motion: reduce) {
     .assistant-tile :global(:is(.compass__body, .compass__needle)),
     .assistant-tile__action {
       transition: none;
     }
-    .assistant-tile:is(:hover, :focus-visible, :active) :global(:is(.compass__body, .compass__needle)) {
+    .assistant-tile:is(:hover, :focus-visible, :active) :global(.compass__body) {
       translate: none;
-      rotate: none;
     }
   }
 </style>
+
+<script>
+  /** The drawing's own turn of the needle (`ui/CompassDial.astro`). */
+  const DRAWN_TURN = 35;
+  const logo = document.getElementById("logo-link");
+
+  for (const dial of document.querySelectorAll<SVGSVGElement>(".assistant-tile__compass")) {
+    const needle = dial.querySelector<SVGGElement>(".compass__needle");
+    if (!logo || !needle) continue;
+    let onScreen = false;
+    let frame = 0;
+    // Measured in the event, written in the next frame (motion.md).
+    const aim = () => {
+      if (!onScreen) return;
+      const from = dial.getBoundingClientRect();
+      const to = logo.getBoundingClientRect();
+      const dx = to.left + to.width / 2 - (from.left + from.width / 2);
+      const dy = to.top + to.height / 2 - (from.top + from.height / 2);
+      const bearing = (Math.atan2(dx, -dy) * 180) / Math.PI;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        needle.style.rotate = `${bearing - DRAWN_TURN}deg`;
+      });
+    };
+    new IntersectionObserver(([entry]) => {
+      onScreen = !!entry?.isIntersecting;
+      aim();
+    }).observe(dial);
+    window.addEventListener("scroll", aim, { passive: true });
+    window.addEventListener("resize", aim);
+  }
+</script>

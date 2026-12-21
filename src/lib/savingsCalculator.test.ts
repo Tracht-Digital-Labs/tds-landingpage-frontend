@@ -69,12 +69,13 @@ describe("time-savings questionnaire", () => {
     expect(getSavingsCopy("en").handoff).toMatch(/contact form/);
   });
 
-  // Since 2026-12-21 (asked for) one card with one band: the estimate takes
+  // Since 2026-12-21 (asked for) one card with one head: the estimate takes
   // the questions' place once all three are answered, and a button brings
   // them back. Without the script both steps stand one under the other.
   it("shows the questions and the estimate as two steps of one card", () => {
     const section = readFileSync(join(__dirname, "../components/sections/TimeSavings.astro"), "utf8");
-    expect(section.match(/<h3 class="savings-band">/g)).toHaveLength(1);
+    expect(section.match(/<h3 class="savings-head">/g)).toHaveLength(1);
+    expect(section).not.toContain("savings-band");
     expect(section).toMatch(/savings-step--questions[\s\S]*savings-step--result/);
     expect(section).toMatch(/\[data-flow\]\[data-state="ready"\] \.savings-step--questions/);
     expect(readFileSync(join(__dirname, "timeSavings.ts"), "utf8")).toMatch(/form\.reset\(\)/);

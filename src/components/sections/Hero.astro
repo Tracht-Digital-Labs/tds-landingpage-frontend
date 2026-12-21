@@ -382,6 +382,11 @@ const proof = heroProof(lang);
     overflow: visible;
     box-shadow: none;
   }
+  /* Unclipped, the arrival sweep (`.cta-shine`, lib/motion/cta.ts) would come
+     to rest beside the button as a light box. */
+  .hero-split > :global(.cta-shine) {
+    display: none;
+  }
   @media (min-width: 640px) {
     .hero-split {
       display: inline-flex;

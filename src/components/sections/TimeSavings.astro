@@ -22,7 +22,7 @@
  * numbers also stand in the legend, so nothing depends on telling two colours
  * apart.
  *
- * One card, one surface since 2026-12-21 (asked for): a navy band, then the
+ * One card, one surface since 2026-12-21 (asked for): a colour strip and the title, then the
  * questions; once all three are answered the estimate takes their place and
  * "Nochmal ausfüllen" brings them back (`lib/timeSavings.ts`).
  *
@@ -31,7 +31,7 @@
  *   question's colour glides to the chosen answer (`--lp-ease-spring` on
  *   `transform` only, size on `--lp-ease-soft`), like the process stepper.
  *   Without JS the chosen answer fills itself.
- * - Every answer gets a reply: a dot in its colour pops in the band and the
+ * - Every answer gets a reply: its part of the strip fills in its colour and the
  *   line under the questions counts down the missing answers.
  * - The estimate arrives together: the ring sweeps, days and hours count up
  *   (one rAF loop, 900 ms, stops at the end; only `aria-hidden` twins count,
@@ -63,8 +63,7 @@ const ICONS: Record<string, string> = {
   // Stacked layers: how much is routine.
   share: '<path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/>',
 };
-// The two card bands: a checklist for the task, a pie for the estimate.
-const TASK_ICON = '<path d="M9 6h11"/><path d="M9 12h11"/><path d="M9 18h11"/><path d="m3.5 6 1 1 2-2"/><path d="m3.5 12 1 1 2-2"/><path d="m3.5 18 1 1 2-2"/>';
+// The estimate's heading: a pie.
 const RESULT_ICON = '<path d="M21 12a9 9 0 1 1-9-9v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/>';
 ---
 
@@ -78,17 +77,12 @@ const RESULT_ICON = '<path d="M21 12a9 9 0 1 1-9-9v9z"/><path d="M15 3.5A9 9 0 0
     />
 
     <div class="savings-layout" data-reveal data-savings-card>
-      <h3 class="savings-band">
-        <span class="savings-band__icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={TASK_ICON} />
-        </span>
-        {copy.formTitle}
-        <span class="savings-dots" aria-hidden="true">
-          {SAVINGS_QUESTIONS.map((question) => (
+      <span class="savings-progress" aria-hidden="true">
+        {SAVINGS_QUESTIONS.map((question) => (
             <i data-tone={TONES[question.id]} data-savings-dot={question.id}></i>
           ))}
-        </span>
-      </h3>
+      </span>
+      <h3 class="savings-head">{copy.formTitle}</h3>
 
       <div class="savings-step savings-step--questions">
         <p class="savings-lead">{copy.formLead}</p>
@@ -129,7 +123,7 @@ const RESULT_ICON = '<path d="M21 12a9 9 0 1 1-9-9v9z"/><path d="M15 3.5A9 9 0 0
       <div class="savings-step savings-step--result" data-savings-result-plate>
         <p class="sr-only" aria-live="polite" data-savings-announce></p>
         <h4 class="savings-result-title" tabindex="-1" data-savings-result-title>
-          <span class="savings-band__icon" aria-hidden="true">
+          <span class="savings-disc" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={RESULT_ICON} />
           </span>
           {copy.resultTitle}
@@ -206,7 +200,7 @@ const RESULT_ICON = '<path d="M21 12a9 9 0 1 1-9-9v9z"/><path d="M15 3.5A9 9 0 0
 
 <style>
   /* One card, one surface (2026-12-21, asked for: the form blends into one
-     piece): a navy band with the task's title and three progress dots, then
+     piece): a colour strip with the task's title under it, then
      ONE body that holds the questions and, once all three are answered, the
      estimate in their place. The questions are rows of the same surface,
      parted by a hairline; their colours live in the icon and the chosen pill.
@@ -220,21 +214,50 @@ const RESULT_ICON = '<path d="M21 12a9 9 0 1 1-9-9v9z"/><path d="M15 3.5A9 9 0 0
     box-shadow: var(--tds-shadow-hard);
     scroll-margin-top: calc(var(--lp-header-clearance, 5rem) + 1rem);
   }
-  .savings-band {
-    display: flex;
-    align-items: center;
-    gap: 0.875rem;
-    margin: 0;
-    padding: 0.875rem 1.25rem;
-    background: var(--color-surface-navy);
-    color: #fff;
-    font-family: var(--font-display);
-    font-size: 1.25rem;
-    font-weight: 700;
-    line-height: 1.15;
-    letter-spacing: -0.015em;
+  /* The card's head (2026-12-21, asked for: the navy band read generic): a
+     strip across the top edge in the three questions' colours, each part
+     filling on the site's spring when its question is answered, then the
+     task's title on the card's own surface. */
+  .savings-progress {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3px;
+    height: 0.5rem;
   }
-  .savings-band__icon {
+  .savings-progress i {
+    --dot: #ff7a9c;
+    position: relative;
+    background: color-mix(in srgb, var(--dot) 28%, var(--color-soft));
+  }
+  .savings-progress i[data-tone="gold"] {
+    --dot: #f5c04a;
+  }
+  .savings-progress i[data-tone="periwinkle"] {
+    --dot: #b9c3ff;
+  }
+  .savings-progress i::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--dot);
+    transform-origin: left center;
+    scale: 0 1;
+    transition: scale 620ms var(--lp-ease-spring, var(--tds-ease-out));
+  }
+  .savings-progress i[data-on]::before {
+    scale: 1 1;
+  }
+  .savings-head {
+    margin: 0;
+    padding: clamp(1.25rem, 3vw, 2rem) clamp(1rem, 2.5vw, 1.75rem) 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.375rem, 1.1rem + 1vw, 1.875rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--color-black);
+  }
+  .savings-disc {
     display: inline-flex;
     flex: none;
     align-items: center;
@@ -246,36 +269,6 @@ const RESULT_ICON = '<path d="M21 12a9 9 0 1 1-9-9v9z"/><path d="M15 3.5A9 9 0 0
     color: #050f68;
   }
 
-  /* One dot per question in its colour: an outline while open, filled with a
-     pop once answered. Only with the script, which fills them. */
-  .savings-dots {
-    display: none;
-    gap: 0.5rem;
-    margin-left: auto;
-  }
-  [data-flow] .savings-dots {
-    display: flex;
-  }
-  .savings-dots i {
-    --dot: #ff7a9c;
-    width: 0.75rem;
-    height: 0.75rem;
-    border-radius: 9999px;
-    box-shadow: inset 0 0 0 2px var(--dot);
-    transition:
-      transform 420ms var(--lp-ease-bounce),
-      background-color 160ms var(--tds-ease-out);
-  }
-  .savings-dots i[data-tone="gold"] {
-    --dot: #f5c04a;
-  }
-  .savings-dots i[data-tone="periwinkle"] {
-    --dot: #b9c3ff;
-  }
-  .savings-dots i[data-on] {
-    background: var(--dot);
-    transform: scale(1.3);
-  }
 
   /* The swap: the script sets `data-flow` and the state; the questions give
      way to the estimate, which rises into place (transform only). */
@@ -298,7 +291,7 @@ const RESULT_ICON = '<path d="M21 12a9 9 0 1 1-9-9v9z"/><path d="M15 3.5A9 9 0 0
 
   .savings-lead {
     margin: 0;
-    padding: clamp(1rem, 2.5vw, 1.5rem) clamp(1rem, 2.5vw, 1.75rem) 0;
+    padding: 0.5rem clamp(1rem, 2.5vw, 1.75rem) 0;
     max-width: 46rem;
     font-size: 0.9375rem;
     line-height: 1.55;
@@ -765,7 +758,7 @@ const RESULT_ICON = '<path d="M21 12a9 9 0 1 1-9-9v9z"/><path d="M15 3.5A9 9 0 0
   @media (prefers-reduced-motion: reduce) {
     [data-glide] .savings-thumb,
     .savings-icon,
-    .savings-dots i,
+    .savings-progress i::before,
     .savings-ring--saved,
     .savings-bar__fill,
     .savings-again svg {
