@@ -39,7 +39,7 @@ const imageLang = resolveLang(Astro.currentLocale);
     layout rule below match nothing. The slot must also stay a grid child —
     a flex item under size containment takes its base size from max-content,
     which containment reports as zero, and the card collapses to a sliver. */}
-<article class="post-card-slot" data-reveal>
+<article class="post-card-slot">
   <a class="post-card" href={`${blogBase}/${slug}`}>
     <div class="post-card__cover">
       <div class="post-card__art">

@@ -7,18 +7,17 @@
  * one closes the others. Without JavaScript every step stays open: `hidden`
  * is only ever set by the script below.
  *
- * Each step is a card in the site's language: a navy band, the hard offset
- * shadow, a pink marker. Under a mouse the card leans toward the pointer and its
- * shadow plate slides against the lean (`lib/motion/tilt.ts`, as on the project
- * cards); the card lifts and its band turns bordeaux. Nothing has to be opened.
+ * The four steps are one card in the site's language (2026-12-21, asked for):
+ * a navy band across the top, a pink marker per step, one hard offset shadow,
+ * hairlines between the steps with an arrow on each. Under a mouse a step's
+ * band turns bordeaux. Nothing has to be opened.
  *
- * Each card opens with a small drawn scene (`ui/ProcessScene.astro`). The
+ * Each step opens with a small drawn scene (`ui/ProcessScene.astro`). The
  * four play once, in order, as the row scrolls in, and then rest; on a phone a
  * step's scene plays when the step is opened.
  *
  * The copy is code-owned (`lib/processContent.ts`). The `<ol>` carries the order
- * for assistive technology. `data-reveal` and the tilt sit on two elements, so
- * their transforms never meet.
+ * for assistive technology and reveals as one piece.
  */
 import Arrow from "~/components/ui/Arrow.astro";
 import { resolveLang } from "~/lib/i18n";
@@ -49,42 +48,39 @@ const resultLabel = lang === "en" ? "Result" : "Ergebnis";
       bar
     />
 
-    <ol class="process-steps">
+    <ol class="process-steps" data-reveal>
       {
         process.steps.map((step, index) => (
-          <li class="process-step" data-reveal>
-            <div class="process-step__tilt" data-motion-tilt>
-              <span class="process-step__shade" aria-hidden="true"></span>
-              <div class="process-step__card">
-                <h3 class="process-step__head">
-                  <button
-                    type="button"
-                    class="process-step__band"
-                    data-process-toggle
-                    aria-controls={`process-step-${step.number}`}
-                  >
-                    <span aria-hidden="true" class="process-step__icon">
-                      <ProcessIcon number={step.number} />
-                    </span>
-                    <span class="process-step__title">{step.title}</span>
-                    <span class="process-step__chevron" aria-hidden="true"></span>
-                  </button>
-                </h3>
-                <div class="process-step__body" id={`process-step-${step.number}`}>
-                  <ProcessScene number={step.number} />
-                  <ul class="process-step__actions">
-                    {step.actions.map((action) => <li>{action}</li>)}
-                  </ul>
-                  {/* The card's footer, behind a 1px rule. */}
-                  <p class="process-step__result">
-                    <span class="process-step__result-label">{resultLabel}:</span>{" "}
-                    {step.outcome}
-                  </p>
-                </div>
+          <li class="process-step">
+            <div class="process-step__card">
+              <h3 class="process-step__head">
+                <button
+                  type="button"
+                  class="process-step__band"
+                  data-process-toggle
+                  aria-controls={`process-step-${step.number}`}
+                >
+                  <span aria-hidden="true" class="process-step__icon">
+                    <ProcessIcon number={step.number} />
+                  </span>
+                  <span class="process-step__title">{step.title}</span>
+                  <span class="process-step__chevron" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div class="process-step__body" id={`process-step-${step.number}`}>
+                <ProcessScene number={step.number} />
+                <ul class="process-step__actions">
+                  {step.actions.map((action) => <li>{action}</li>)}
+                </ul>
+                {/* The card's footer, behind a 1px rule. */}
+                <p class="process-step__result">
+                  <span class="process-step__result-label">{resultLabel}:</span>{" "}
+                  {step.outcome}
+                </p>
               </div>
             </div>
-            {/* From one step to the next: right beside the cards in a row,
-                down between them when they stack. */}
+            {/* From one step to the next, on the hairline between them:
+                pointing right in a row, down when they stack. */}
             {index < process.steps.length - 1 && (
               <span class="process-step__arrow" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
@@ -107,13 +103,20 @@ const resultLabel = lang === "en" ? "Result" : "Ergebnis";
 </section>
 
 <style>
+  /* One card (2026-12-21, asked for): the four steps are its columns (stacked
+     below 72rem), one frame, one hard offset shadow, a hairline between them;
+     the navy bands meet into one band across the top. `overflow: clip`, so
+     the corners cut the bands without making the card a scroll container. */
   .process-steps {
-    --process-gap: 2.75rem;
+    --process-rule: color-mix(in srgb, var(--color-black) 12%, transparent);
     display: grid;
-    gap: var(--process-gap);
     margin: 0;
     padding: 0;
+    overflow: clip;
     list-style: none;
+    border-radius: 6px;
+    background: var(--color-soft);
+    box-shadow: var(--tds-shadow-hard);
   }
   @media (min-width: 40rem) and (max-width: 71.99rem) {
     .process-steps {
@@ -123,7 +126,6 @@ const resultLabel = lang === "en" ? "Result" : "Ergebnis";
   }
   @media (min-width: 72rem) {
     .process-steps {
-      --process-gap: 3rem;
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
@@ -131,59 +133,59 @@ const resultLabel = lang === "en" ? "Result" : "Ergebnis";
     position: relative;
     min-width: 0;
   }
-  /* The arrow sits in the gap: centred below a stacked card, pointing down;
-     centred beside a card in the row, pointing right. */
+  .process-step + .process-step {
+    border-top: 1px solid var(--process-rule);
+  }
+  @media (min-width: 72rem) {
+    .process-step + .process-step {
+      border-top: 0;
+      border-left: 1px solid var(--process-rule);
+    }
+  }
+  /* The arrow is a small disc on the hairline: centred on the line below a
+     stacked step, pointing down; on the line beside a step in the row,
+     pointing right. Above the next step, which comes later in the order. */
   .process-step__arrow {
     position: absolute;
+    z-index: 1;
     top: 100%;
     left: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    width: var(--process-gap);
-    height: var(--process-gap);
-    translate: -50% 0;
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid var(--process-rule);
+    border-radius: var(--tds-radius-pill, 100px);
+    background: var(--color-soft);
+    translate: -50% -50%;
     rotate: 90deg;
     color: var(--color-accent);
     pointer-events: none;
+  }
+  .process-step__arrow svg {
+    width: 1rem;
+    height: 1rem;
+  }
+  /* The phone accordion reads as a list of heads; discs on its lines only
+     crowd it. */
+  @media (max-width: 39.99rem) {
+    .process-step__arrow {
+      display: none;
+    }
   }
   @media (min-width: 72rem) {
     .process-step__arrow {
       top: 50%;
       left: 100%;
-      translate: 0 -50%;
       rotate: none;
     }
   }
 
-  .process-step__tilt {
-    --tilt-shade-x: 0px;
-    --tilt-shade-y: 0px;
-    position: relative;
-    height: 100%;
-    transform: perspective(900px);
-    transform-style: preserve-3d;
-  }
-  /* The hard shadow, as a plate behind the card (see `ui/ProjectCard.astro`). */
-  .process-step__shade {
-    position: absolute;
-    inset: 0;
-    border-radius: 6px;
-    background: var(--tds-shadow-ink, rgb(0 0 0 / 0.22));
-    transform: translate3d(calc(8px + var(--tilt-shade-x)), calc(8px + var(--tilt-shade-y)), -28px) scale(1.031);
-    transition: transform 220ms var(--tds-ease-out);
-    pointer-events: none;
-  }
   .process-step__card {
-    position: relative;
     display: flex;
     flex-direction: column;
     height: 100%;
-    overflow: hidden;
-    border-radius: 6px;
-    background: var(--color-soft);
-    transform: translateZ(0);
-    transition: transform 220ms var(--tds-ease-out);
   }
 
   .process-step__head {
@@ -291,13 +293,10 @@ const resultLabel = lang === "en" ? "Result" : "Ergebnis";
 
   /* Only under a mouse: a finger has no hover. */
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    .process-step__tilt:hover .process-step__card {
-      transform: translateZ(10px);
-    }
-    .process-step__tilt:hover .process-step__band {
+    .process-step:hover .process-step__band {
       background: var(--color-surface-accent);
     }
-    .process-step__tilt:hover .process-step__icon {
+    .process-step:hover .process-step__icon {
       rotate: -8deg;
     }
   }

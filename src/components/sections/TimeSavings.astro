@@ -79,8 +79,8 @@ const RESULT_ICON = '<path d="M21 12a9 9 0 1 1-9-9v9z"/><path d="M15 3.5A9 9 0 0
       headingClass="mb-10 md:mb-12"
     />
 
-    <div class="savings-layout">
-      <div class="savings-card" data-reveal>
+    <div class="savings-layout" data-reveal>
+      <div class="savings-card">
         <h3 class="savings-band">
           <span class="savings-band__icon" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={TASK_ICON} />
@@ -122,7 +122,7 @@ const RESULT_ICON = '<path d="M21 12a9 9 0 1 1-9-9v9z"/><path d="M15 3.5A9 9 0 0
         </form>
       </div>
 
-      <div class="savings-card savings-card--result" data-reveal>
+      <div class="savings-card savings-card--result">
         <h3 class="savings-band">
           <span class="savings-band__icon" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={RESULT_ICON} />
@@ -199,33 +199,42 @@ const RESULT_ICON = '<path d="M21 12a9 9 0 1 1-9-9v9z"/><path d="M15 3.5A9 9 0 0
 </section>
 
 <style>
-  /* Two cards on the page ground, built like the process steps below: a navy
-     band with a pink icon disc, a soft body and the hard offset shadow. Until
-     2026-12-01 both sat on one wide tinted plate whose result half had almost
-     the plate's own colour, so the estimate read as empty space. */
+  /* One card (2026-12-21, asked for): the task and the estimate are its two
+     halves, built like the process card below: a navy band with a pink icon
+     disc across the top, a soft body, one hard offset shadow, a hairline
+     between the halves. Until 2026-12-21 they were two cards side by side.
+     `overflow: clip`, not `hidden`: the estimate is sticky inside it, and a
+     hidden overflow would make the card a scroll container and stop that. */
   .savings-layout {
+    --savings-rule: color-mix(in srgb, var(--color-black) 12%, transparent);
     display: grid;
-    gap: 2rem;
+    overflow: clip;
+    border-radius: 6px;
+    background: var(--color-soft);
+    color: var(--color-black);
+    box-shadow: var(--tds-shadow-hard);
+  }
+  .savings-card {
+    --savings-fill: var(--color-soft);
+    min-width: 0;
+  }
+  .savings-card--result {
+    border-top: 1px solid var(--savings-rule);
   }
   @media (min-width: 64rem) {
     .savings-layout {
       grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-      gap: clamp(2rem, 3vw, 3rem);
-      align-items: start;
     }
-    /* The estimate stays beside the questions while they scroll past. */
     .savings-card--result {
+      border-top: 0;
+      border-left: 1px solid var(--savings-rule);
+    }
+    /* The estimate stays beside the questions while they scroll past; its
+       band stays in the card's band. */
+    .savings-card--result .savings-result {
       position: sticky;
       top: calc(var(--lp-header-clearance) + 1rem);
     }
-  }
-  .savings-card {
-    --savings-fill: var(--color-soft);
-    overflow: hidden;
-    border-radius: 6px;
-    background: var(--savings-fill);
-    color: var(--color-black);
-    box-shadow: var(--tds-shadow-hard);
   }
   .savings-band {
     display: flex;

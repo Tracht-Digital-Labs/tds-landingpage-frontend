@@ -37,10 +37,10 @@ const ui =
       headingClass="mb-10"
       bar
     />
-    <ul class="product-grid">
+    <ul class="product-grid" data-reveal>
       {
         products.map((product) => (
-          <li class="product-tile" data-reveal>
+          <li class="product-tile">
             <a class="product-tile__link" href={product.href} data-track="service-product">
               <span class="product-tile__media">
                 <picture class="product-tile__picture">
@@ -75,7 +75,7 @@ const ui =
       }
       {/* The dialog is `components/ServiceAssistant.astro`, which also reveals
           the tile once it can open anything. Without it the row closes up. */}
-      <li class="product-tile product-tile--assistant" data-reveal>
+      <li class="product-tile product-tile--assistant">
         <AssistantCard lang={lang} />
       </li>
     </ul>
@@ -85,15 +85,23 @@ const ui =
 </section>
 
 <style is:global>
-  /* Never a wrapped row: the tiles scale with the page. A phone gets a composed
-     layout: the lead tile across, pairs, the assistant across. */
+  /* One card (2026-12-21, asked for): the services are segments of a single
+     piece, one frame, one hard shadow, a hairline between them (the grid's
+     own fill showing through a 1px gap), not a row of separate tiles.
+
+     Never a wrapped row: the segments scale with the page. A phone gets a
+     composed layout: the lead segment across, pairs, the assistant across. */
   .product-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.75rem;
+    gap: 1px;
     margin: 0;
     padding: 0;
+    overflow: clip;
     list-style: none;
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--color-surface-navy) 70%, var(--color-paper));
+    box-shadow: var(--tds-shadow-hard);
   }
   .product-tile {
     container-type: inline-size;
@@ -111,7 +119,6 @@ const ui =
       grid-auto-flow: column;
       grid-auto-columns: minmax(0, 1fr);
       grid-template-columns: none;
-      gap: clamp(0.5rem, 1.2vw, 1.25rem);
     }
     .product-tile:first-child,
     .product-tile--assistant {
@@ -122,15 +129,13 @@ const ui =
     display: flex;
     flex-direction: column;
     aspect-ratio: 4 / 5;
-    height: auto;
+    height: 100%;
     overflow: hidden;
     padding: 0;
-    border-radius: 6px;
     background: var(--color-surface-navy);
     color: #fff;
     text-decoration: none;
-    box-shadow: var(--tds-shadow-hard);
-    transition: translate 160ms var(--tds-ease-out);
+    transition: background-color 200ms var(--tds-ease-out);
   }
   .product-tile:first-child .product-tile__link {
     aspect-ratio: 16 / 9;
@@ -142,17 +147,27 @@ const ui =
       aspect-ratio: 4 / 5;
     }
   }
+  /* Inside one card a segment cannot lift off its own shadow: it answers in
+     place, the words' ground turns bordeaux and the picture leans in. The
+     focus ring sits inside, where the card's clip cannot cut it. */
   .product-tile__link:is(:hover, :focus-visible) {
-    translate: -2px -2px;
-    box-shadow: var(--tds-shadow-hard-hover);
-  }
-  .product-tile__link:active {
-    translate: 2px 2px;
-    box-shadow: var(--tds-shadow-hard-press);
+    background: var(--color-surface-accent);
   }
   .product-tile__link:focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 3px;
+    outline: 2px solid var(--color-accent-pink);
+    outline-offset: -4px;
+  }
+  /* The assistant is the card's last segment, on the light card fill. */
+  .product-tile--assistant {
+    padding: clamp(0.75rem, 1.2vw, 1.125rem);
+    background: var(--lp-surface-card);
+  }
+  .product-grid .product-tile--assistant .assistant-tile {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+  .product-grid .product-tile--assistant .assistant-tile:focus-visible {
+    outline-offset: -2px;
   }
   .product-tile__media {
     display: block;
@@ -170,6 +185,10 @@ const ui =
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: scale 600ms var(--lp-ease-soft, var(--tds-ease-out));
+  }
+  .product-tile__link:is(:hover, :focus-visible) .product-tile__img {
+    scale: 1.04;
   }
   /* The words stand on solid navy, in both themes. */
   .product-tile__body {
@@ -236,11 +255,12 @@ const ui =
   }
   @media (prefers-reduced-motion: reduce) {
     .product-tile__link,
+    .product-tile__img,
     .product-tile__go {
       transition: none;
     }
-    .product-tile__link:is(:hover, :focus-visible) {
-      translate: none;
+    .product-tile__link:is(:hover, :focus-visible) .product-tile__img {
+      scale: none;
     }
     .product-tile__link:is(:hover, :focus-visible) .product-tile__go {
       translate: 0 -50%;

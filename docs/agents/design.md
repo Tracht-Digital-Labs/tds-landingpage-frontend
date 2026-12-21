@@ -24,11 +24,11 @@ This site uses tds-shared's `marketing` surface. Preserve its language rather th
 plus generated 3D brand shapes (2026-11-03). `body` is `--color-paper`. No section paints its own tone, `.tds-wash`
 or photo ground; the navy contact block (`.tds-tone-navy`) paints over it.
 
-- **Panels over the ground** (2026-12-20/21, asked for): the hero stage ([Hero background](#hero-background)) and
-  four home sections on one large card each — services, savings, process, journal (`HomePage.astro`). Shared
-  `--lp-panel-inset` / `--lp-panel-pad-inline` (`styles/global/layout.css`), 6 px corners, `--color-card` fill, no
-  shadow; the tiles inside keep `--lp-surface-card` / `--color-soft`, so paper → card → tile are three steps. Cards
-  land with their edge under the header (`scroll-margin-top: 0`). Cases, about and faq stay open on the ground.
+- **Joined cards** (2026-12-21, asked for): the services row, the savings task + estimate, the four process steps
+  and the journal articles are each ONE card: one frame, 6 px corners, one `--tds-shadow-hard`, `overflow: clip`,
+  hairlines between the segments (a 1px grid gap over the card's fill, or a 1px border), one `data-reveal` on the
+  card. Segments never lift or tilt on their own; they answer in place (fill turns bordeaux, picture leans in). A
+  tinted panel BEHIND a section was tried the same day and rejected: it only changed the background.
 
 - **The shapes are generated, not placed**: `lib/groundShapes.ts` seeds three depth planes (far/mid/near), each a
   tile drawn three times so the loop has no seam. Same seed on every render (cache-safe). Few and large: five
@@ -58,8 +58,7 @@ Every section, the header and footer sit in `.lp-container`: full width, gutter
   `lib/arrowPaths.ts`) replaces every "→", "←", "↗", "↓" glyph and every drawn arrow with a middle stroke. New
   arrows use it; don't type the glyphs again.
 - **Section seams are short and centred** (`ui/SectionSeam.astro`): a few rem of hairline either side of the
-  small brand bar, not a rule across the content width. Only between two open sections (since 2026-12-21 only
-  about → faq): a card's edge is its own seam.
+  small brand bar, not a rule across the content width.
 
 ## Home cards (0.101.0)
 
@@ -144,7 +143,7 @@ from tds-shared, the portal from `siteConfig.portalUrl`).
 
 ## Hero background
 
-Since 2026-12-20 (asked for) the hero is an inset stage below the header, filled flat with the average colour of the carousel's front screenshot (`scripts/media-colours.mjs` measures it at build time in linear light, top 16:10 only; `lib/heroGround.ts` picks black or white ink, 4.58:1 at worst, and the accent only at 3:1 for the large topic line). In the dark theme the stage takes `darkGround()`: the same OKLab hue at lightness 0.27 (chroma ≤ 0.06) under white ink, so it does not glare. The one exception to [One ground](#one-ground); no gradient. Before (2026-11-03): no background of its own; the photo, the capsule, the quarter and the conduit are gone. The hero lay on the
+Since 2026-12-20 (asked for; full screen since 2026-12-21) the hero fills the window edge to edge, from behind the docked header to the fold, flat with the average colour of the carousel's front screenshot (`scripts/media-colours.mjs` measures it at build time in linear light, top 16:10 only; `lib/heroGround.ts` picks black or white ink, 4.58:1 at worst, and the accent only at 3:1 for the large topic line). On a light-ink picture the docked header turns white with it (`--lp-nav-ink`, logo inverted). At its foot the paper rises over it as a sheet with rounded upper corners (`.hero::after`). In the dark theme the hero takes `darkGround()`: the same OKLab hue at lightness 0.27 (chroma ≤ 0.06) under white ink, so it does not glare. The one exception to [One ground](#one-ground); no gradient. Before (2026-11-03): no background of its own; the photo, the capsule, the quarter and the conduit are gone. The hero lay on the
 page ground ([One ground](#one-ground)), whose bodies are built the same way — a filled face plus outline rings
 (`translateZ` steps in `transform-style: preserve-3d`); outline rings, not filled layers, because stacked
 translucent fills darken the face. Under the slogan a `.tds-brandbar` draws itself by a round `clip-path` (never a scale: every brand-bar segment stays a pill, tds-shared ≥ 0.54) and the copy drifts up on scroll-out. Motion

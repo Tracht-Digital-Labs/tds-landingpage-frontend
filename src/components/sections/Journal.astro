@@ -92,10 +92,11 @@ const gridCols = colClass[Math.min(posts.length, 3)] ?? "sm:grid-cols-3";
       </h2>
     </div>
 
-    {/* Grid, not flex — every card is a `container-type: inline-size` slot,
-        and a contained flex item reports a max-content size of zero and
-        collapses. See the note in BlogPostCard.astro. */}
-    <div class:list={["grid gap-6", gridCols]}>
+    {/* One card (2026-12-21, asked for): the articles are its segments, a
+        hairline between them. Grid, not flex — every segment is a
+        `container-type: inline-size` slot, and a contained flex item reports
+        a max-content size of zero and collapses. See BlogPostCard.astro. */}
+    <div class:list={["post-grid grid", gridCols]} data-reveal>
       {posts.map((post) => (
         <BlogPostCard
           slug={post.slug}
@@ -116,6 +117,17 @@ const gridCols = colClass[Math.min(posts.length, 3)] ?? "sm:grid-cols-3";
 {/* The staggered scroll-reveal that used to live here as an inline script —
     hand-written durations, its own easing, its own stagger, applied to
     `[data-journal-card]` — is now `src/lib/reveal.ts`, mounted once in the
-    layout and driven by the `data-reveal` attribute on the card itself. It
+    layout and driven by the `data-reveal` attribute on the card grid. It
     was the only reveal on the site, which is precisely why every other
     section arrived with no motion at all. */}
+
+<style>
+  /* The hairline is the card's own fill showing through a 1px gap. */
+  .post-grid {
+    gap: 1px;
+    overflow: clip;
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--color-black) 12%, var(--lp-surface-card));
+    box-shadow: var(--tds-shadow-hard);
+  }
+</style>
