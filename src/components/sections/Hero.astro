@@ -169,6 +169,23 @@ const proof = heroProof(lang);
       padding-block: 4rem 4.5rem;
     }
   }
+  /* Dark theme: the same picture's colour at night (`darkGround` in
+     lib/heroGround.ts): its hue at a dark lightness, always under light ink.
+     The theme is set in the browser and the page is cached, so the server
+     writes both grounds and CSS picks one. Colours, not the `--hero-*`
+     properties: those are inline on the section and would win. */
+  :global(:is(:root, .tds-theme-preview__page)[data-theme="dark"]) .hero:not(:where([data-theme="dark"] [data-theme="light"] *)) {
+    background-color: var(--hero-ground-dark, var(--color-paper));
+    color: #ffffff;
+  }
+  :global(:is(:root, .tds-theme-preview__page)[data-theme="dark"]) .hero:not(:where([data-theme="dark"] [data-theme="light"] *)) .hero-topic {
+    color: #ffa6c0;
+  }
+  :global(:is(:root, .tds-theme-preview__page)[data-theme="dark"]) .hero:not(:where([data-theme="dark"] [data-theme="light"] *)) .hero-cta--primary:not(:hover) {
+    --lp-fill: #ffffff;
+    --lp-shade: initial;
+    color: var(--color-surface-navy);
+  }
   /* The ground and the ink change together as the wheel turns: a slow fade,
      never a cut. Text inherits the colour, so one transition carries all of
      it; the accent line has its own. */

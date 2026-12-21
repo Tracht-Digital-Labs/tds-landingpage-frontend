@@ -26,6 +26,24 @@ describe("the hero's ink on a picture's average colour", () => {
     }
   });
 
+  it("darkens every ground for the dark theme so white reads at 12:1 and the pink at 6:1", () => {
+    for (const ground of grounds) {
+      const dark = heroTone(ground).groundDark;
+      expect(dark, ground).toMatch(/^#[0-9a-f]{6}$/);
+      expect(contrast("#ffffff", dark), ground).toBeGreaterThanOrEqual(12);
+      expect(contrast("#ffa6c0", dark), ground).toBeGreaterThanOrEqual(6);
+    }
+  });
+
+  it("keeps a ground's hue at night: a blue-grey stays blue, a warm tint warm", () => {
+    const blue = heroTone("#d3d6dc").groundDark;
+    const warm = heroTone("#e6d8c8").groundDark;
+    const [br, , bb] = [1, 3, 5].map((i) => parseInt(blue.slice(i, i + 2), 16)) as [number, number, number];
+    const [wr, , wb] = [1, 3, 5].map((i) => parseInt(warm.slice(i, i + 2), 16)) as [number, number, number];
+    expect(bb).toBeGreaterThan(br);
+    expect(wr).toBeGreaterThan(wb);
+  });
+
   it("takes dark ink on a light ground and light ink on a dark one", () => {
     expect(heroTone("#e9e7e6").ink).toBe("dark");
     expect(heroTone("#1d2e72").ink).toBe("light");
@@ -36,9 +54,9 @@ describe("the hero's ink on a picture's average colour", () => {
     expect(heroTone("red").ground).toBe(HERO_GROUND_FALLBACK);
   });
 
-  it("writes the three properties Hero.astro paints with", () => {
+  it("writes the four properties Hero.astro paints with", () => {
     expect(heroToneStyle(heroTone("#e9e7e6"))).toBe(
-      "--hero-ground: #e9e7e6; --hero-text: #000000; --hero-accent: #050f68",
+      `--hero-ground: #e9e7e6; --hero-ground-dark: ${heroTone("#e9e7e6").groundDark}; --hero-text: #000000; --hero-accent: #050f68`,
     );
   });
 });
