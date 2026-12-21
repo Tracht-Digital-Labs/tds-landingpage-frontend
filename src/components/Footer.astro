@@ -2,6 +2,7 @@
 import { consentLinkMarkup } from "@tracht-digital-labs/tds-shared/dom";
 import { networkHref } from "~/lib/freelancerNetwork";
 import { regionHref } from "~/lib/region";
+import { SITEMAP_PAGE_SLUG } from "~/lib/siteMapPage";
 
 import { tFor, resolveLang, localizePath } from "~/lib/i18n";
 import { cmsFor } from "~/lib/cms";
@@ -233,6 +234,7 @@ const systemsTitle = lang === "de" ? "Shopsysteme & CMS" : "Shop systems & CMS";
         <a href="/legal/datenschutz" class="footer-link hover:text-white">{footer.datenschutz}</a>
         <a href="/legal/barrierefreiheit" class="footer-link hover:text-white">{legalCopy[lang].accessibilityShort}</a>
         <a href={agbHref} class="footer-link hover:text-white">{legalCopy[lang].agbShort}</a>
+        <a href={SITEMAP_PAGE_SLUG[lang]} class="footer-link hover:text-white">{lang === "en" ? "Sitemap" : "Seitenübersicht"}</a>
         {/* Not a page — it reopens the privacy settings on this one. Art. 7
             Abs. 3 DSGVO wants withdrawing a consent to be as easy as giving
             it, and a notice that appears once leaves no route back without

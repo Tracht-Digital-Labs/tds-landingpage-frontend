@@ -20,7 +20,7 @@ import PhoneIcon from "~/components/ui/PhoneIcon.astro";
 import { socialLinks } from "~/lib/socials";
 import SocialLinks from "~/components/ui/SocialLinks.astro";
 import { siteConfig } from "~/lib/seo";
-import { areaSentence } from "~/lib/region";
+import { AREA_UI, REGION_PLACES } from "~/lib/region";
 import type { ServiceId } from "~/lib/services";
 import type { QuoteSource } from "~/lib/quoteRequest";
 
@@ -278,17 +278,19 @@ const ui =
           </li>
 
           <li>
-            <a class="contact-way" href={`tel:${phoneHref}`}>
+            <a class="contact-way contact-way--urgent" href={`tel:${phoneHref}`}>
               <span class="contact-disc" aria-hidden="true">
                 <PhoneIcon kind="mobile" />
               </span>
               <span class="contact-way__text">
                 <span class="contact-way__label">{t.contact.info.phoneLabel}</span>
-                {/* "Auch für Notfälle" beside the number itself (2026-10-12):
-                    the one place a visitor in a hurry looks. */}
-                <span class="contact-way__value-row">
-                  <span class="contact-way__value">{phoneDisplay}</span>
-                  <span class="contact-way__badge">{ui.urgentBadge}</span>
+                <span class="contact-way__value">{phoneDisplay}</span>
+                {/* "Auch für Notfälle" on the number's own tile (2026-10-12), since
+                    2026-12-21 (asked for: shown differently) a bordeaux band
+                    across its foot with a warning sign. */}
+                <span class="contact-way__urgent">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+                  {ui.urgentBadge}
                 </span>
               </span>
               <span aria-hidden="true" class="contact-way__go"><Arrow dir="right" /></span>
@@ -322,7 +324,20 @@ const ui =
             {siteConfig.address.addressLocality}
           </p>
           <p class="contact-foot__region">{ui.region}</p>
-          <p class="contact-foot__area">{areaSentence(lang)}</p>
+          <dl class="contact-area">
+            <div>
+              <dt>{AREA_UI[lang].onSite}</dt>
+              <dd>
+                <ul class="contact-area__places">
+                  {REGION_PLACES.map((place) => <li>{place}</li>)}
+                </ul>
+              </dd>
+            </div>
+            <div>
+              <dt>{AREA_UI[lang].remote}</dt>
+              <dd>{AREA_UI[lang].remoteArea}</dd>
+            </div>
+          </dl>
         </div>
         <div class="contact-foot__actions">
           <a class="contact-action" href={businessCardHref(lang)}>

@@ -198,11 +198,9 @@ const ui =
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: scale 600ms var(--lp-ease-soft, var(--tds-ease-out));
   }
-  .product-tile__link:is(:hover, :focus-visible) .product-tile__img {
-    scale: 1.04;
-  }
+  /* No zoom on hover (2026-12-21, asked for): the words turn bordeaux and
+     the button lifts. */
   /* The words stand on solid navy, in both themes. */
   .product-tile__body {
     position: relative;
@@ -258,12 +256,8 @@ const ui =
   }
   @media (prefers-reduced-motion: reduce) {
     .product-tile__link,
-    .product-tile__img,
     .product-tile__go {
       transition: none;
-    }
-    .product-tile__link:is(:hover, :focus-visible) .product-tile__img {
-      scale: none;
     }
     .product-tile__link:is(:hover, :focus-visible) .product-tile__go {
       translate: 0 -50%;

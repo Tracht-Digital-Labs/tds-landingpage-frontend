@@ -31,12 +31,12 @@ or photo ground; the navy contact block (`.tds-tone-navy`) paints over it.
   Services: three columns from 64rem, two from 40rem, the pictures whole at 16:10; a short last row widens
   (a grid of six, spans from the markup); the Leistungsfinder is a centred band across the card on a periwinkle
   tint (a tool, not a service: compass, label, one line on what it does, "Finder starten").
-  Projects: picture, origin and title only (`ui/ProjectThumb.astro`), on hover a bordeaux frame instead of a zoom; the texts live on `/projekte`. The hero carousel shows each title as a round white pill on its picture (no bar under it), kind and origin read out only. Savings: one
-  surface under a colour strip in the questions' colours (filling as they are answered) and a large title; the estimate takes the questions' place after the third answer, centred: the hours large,
-  the days as a chip, a bar of the task's year with the saved part (a ring below 40rem), "Nochmal ausfüllen" brings
-  the questions back. "Mehr …" under a card is a pink bar as wide as the card with a plus in a navy disc, the card's
+  Projects: picture, origin and title only (`ui/ProjectThumb.astro`), on hover a bordeaux frame instead of a zoom; the texts live on `/projekte`. The hero carousel shows each title as a bookmark on its picture, flush with its left edge like the site's bookmarks (navy, square left and round right, pink hard shadow, bordeaux on hover; no bar under it), kind and origin read out only. Service tiles do not zoom on hover. Savings: one
+  surface under a colour strip in the questions' colours (filling as they are answered) and a large title; the estimate takes the questions' place after the third answer, in rows: three figure
+  tiles (hours per year in bordeaux, working days, share of the task), a bar of the task's year with its legend at
+  both ends (a ring with the share below 40rem), a foot with the note and "Nochmal ausfüllen" / the CTA. "Mehr …" under a card is a pink bar as wide as the card with a plus in a navy disc, the card's
   lower corners squared (`ui/MoreLink.astro`). The process card ends in a large bordeaux "Erstgespräch vereinbaren"
-  bar the same way. Contact: the ways to reach a person are white tiles, the profiles tiles in their brand colours with black or white type by contrast (`SocialLinks` `tiles`), both with the hard shadow and lifted on hover; business card and .vcf are one split button of two equal halves. The finder's compass needle points at the header logo. The FAQ's way out is one rosé card whose end is the accent action, flush to the edge. Process: scene + title band only, the two short
+  bar the same way. Contact: the ways to reach a person and the profiles are white tiles with the hard shadow, lifted on hover, where a profile takes its brand colour with black or white type by contrast (`SocialLinks` `tiles`); the mobile number's tile carries a bordeaux "Auch für Notfälle" band across its foot; the form's stepper is a bar of three parts in the savings tool's colours; the service area is a list of towns plus "Remote"; About's two buttons are a split like the hero's; business card and .vcf are one split button of two equal halves. The finder's compass needle points at the header logo. The FAQ's way out is one rosé card whose end is the accent action, flush to the edge. Process: scene + title band only, the two short
   lines wipe over the scene on hover (stand under the title where nothing hovers). A
   tinted panel BEHIND a section was tried the same day and rejected: it only changed the background.
 

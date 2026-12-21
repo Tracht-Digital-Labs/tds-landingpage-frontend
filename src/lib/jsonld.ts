@@ -378,11 +378,6 @@ export function speakableSchema(cssSelectors: readonly string[]): object {
 }
 
 /**
- * Combine multiple schemas into a single @graph node — the canonical
- * way to emit several typed entities in one <script> block without
- * duplicating the @context.
- */
-/**
  * The service area as typed places (2026-11-11). A bare `Place` with a name
  * leaves an engine to guess whether "Hamburg" is a city or a street; the type
  * and, for the two towns, the Wikipedia article settle it. "Norddeutschland"
@@ -403,10 +398,33 @@ export function areaServedNodes(): object[] {
   });
 }
 
+/**
+ * Combine multiple schemas into a single @graph node — the canonical
+ * way to emit several typed entities in one <script> block without
+ * duplicating the @context.
+ *
+ * A subpage names its author by `@id` only; the full Person lives on the
+ * home page. A reference nothing on the page declares cannot be resolved by
+ * whoever reads that page alone (the geo audit, 2026-12-21), so a graph that
+ * points at the author without declaring them gets the author's name and
+ * page: the byline's own words, nothing more.
+ */
 export function asGraph(...nodes: object[]): WithContext {
+  const declares = nodes.some((node) => (node as { "@id"?: string })["@id"] === PERSON_ID);
+  const refers = JSON.stringify(nodes).includes(`{"@id":"${PERSON_ID}"}`);
   return {
     "@context": "https://schema.org",
-    "@graph": nodes,
+    "@graph": refers && !declares ? [...nodes, authorNode()] : nodes,
+  };
+}
+
+/** The author as a page that only names them sees them: name and own page. */
+export function authorNode(): object {
+  return {
+    "@type": "Person",
+    "@id": PERSON_ID,
+    name: siteConfig.founder.name,
+    url: `${siteConfig.freelanceUrl}/`,
   };
 }
 

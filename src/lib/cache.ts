@@ -20,6 +20,7 @@ import { platformDefinitions, platformHref } from "./platforms";
 import { PROJECTS_SLUG, projectsHref } from "./projects";
 import { serviceDefinitions, serviceHref } from "./services";
 import { SITEMAP_PATHS } from "./sitemapSections";
+import { SITEMAP_PAGE_SLUG } from "./siteMapPage";
 
 export { contentCache } from "./contentCache";
 
@@ -55,6 +56,10 @@ function contentPages(lang: "de" | "en"): string[] {
     faqPageHref(lang),
     // Its tiles are code-owned, but it renders the footer and contact blocks.
     projectsHref(lang),
+    // The sitemap page (2026-12-21) lists the pages and renders the footer
+    // block; the exclusion list decides which pages it names, so the
+    // `sitemap` event reaches it through this list as well.
+    SITEMAP_PAGE_SLUG[lang],
   ];
 }
 
@@ -168,5 +173,7 @@ export const alwaysPaths = [
   // The freelancer network (2026-12-16): code-owned, no CMS block dates it.
   NETWORK_SLUG.de,
   NETWORK_SLUG.en,
+  SITEMAP_PAGE_SLUG.de,
+  SITEMAP_PAGE_SLUG.en,
   ...SITEMAP_PATHS,
 ];

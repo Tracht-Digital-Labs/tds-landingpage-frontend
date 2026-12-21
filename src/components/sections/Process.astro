@@ -14,7 +14,9 @@
  * under a mouse the section holds still while the page scrolls (sticky), and
  * the scroll drives the strip and starts each step's scene in turn; the call
  * to action comes up once the last one has played. Elsewhere the scenes play
- * once, in order, as the card scrolls in. Without the script, under reduced
+ * once, in order, as the card scrolls in. Either way it is a small show from
+ * nothing (2026-12-21, asked for): the card starts empty and each step wipes
+ * in from the left when its turn comes; its lines are there to read after. Without the script, under reduced
  * motion or the site's motion switch, everything stands finished: the strip
  * full, the scenes at rest, the call to action in place.
  *
@@ -150,6 +152,7 @@ const resultLabel = lang === "en" ? "Result" : "Ergebnis";
     background: var(--color-accent);
     transform-origin: left center;
     scale: var(--process-progress, 1) 1;
+    transition: scale var(--process-fill-ms, 200ms) linear;
   }
   .process-strip__node {
     position: relative;
@@ -294,7 +297,8 @@ const resultLabel = lang === "en" ? "Result" : "Ergebnis";
     .process-step__more,
     .process-step__head,
     .process-step__icon,
-    .process-strip__node {
+    .process-strip__node,
+    .process-strip__fill {
       transition: none;
     }
   }
@@ -361,6 +365,18 @@ const resultLabel = lang === "en" ? "Result" : "Ergebnis";
   }
   [data-pin] .process-step[data-current] .process-step__head {
     background: var(--color-surface-accent);
+  }
+  /* The show (set by the script only): a step waits clipped to nothing at
+     its left edge and wipes in, left to right, when its turn comes. Shown,
+     the clip leaves room on the right for the arrow on the hairline. Moved
+     by a clip, never faded. */
+  [data-show] .process-step {
+    clip-path: inset(0 -1.5rem 0 0);
+    transition: clip-path 640ms var(--lp-ease-soft, var(--tds-ease-out)) var(--step-delay, 0ms);
+  }
+  [data-show] .process-step:not([data-shown]) {
+    clip-path: inset(0 100% 0 0);
+    transition: none;
   }
   /* Held to scroll, the bar unfolds from the card once the last step has
      played: wiped down, never faded, and out of the tab order before. */
@@ -463,6 +479,7 @@ const resultLabel = lang === "en" ? "Result" : "Ergebnis";
     // Only ever reset what is off screen: nothing visible jumps back.
     if (!(box.bottom <= 0 || box.top >= window.innerHeight)) continue;
     for (const scene of scenes) scene.dataset.scene = "armed";
+    section.setAttribute("data-show", "");
     for (const node of nodes) delete node.dataset.on;
     strip.style.setProperty("--process-progress", "0");
 
@@ -471,7 +488,10 @@ const resultLabel = lang === "en" ? "Result" : "Ergebnis";
     const reach = (count: number, spacing: number) => {
       const from = reached;
       for (; reached < count; reached++) {
+        nodes[reached]?.style.setProperty("transition-delay", `${(reached - from) * spacing}ms`);
         nodes[reached]?.setAttribute("data-on", "");
+        steps[reached]?.style.setProperty("--step-delay", `${(reached - from) * spacing}ms`);
+        steps[reached]?.setAttribute("data-shown", "");
         const scene = scenes[reached];
         if (scene) playScene(scene, (reached - from) * spacing);
         steps.forEach((step, index) => step.toggleAttribute("data-current", index === reached));
@@ -523,6 +543,7 @@ const resultLabel = lang === "en" ? "Result" : "Ergebnis";
       (entries) => {
         if (!entries.some((entry) => entry.isIntersecting)) return;
         observer.disconnect();
+        strip.style.setProperty("--process-fill-ms", `${(steps.length - 1) * SCENE_STEP_MS}ms`);
         reach(steps.length, SCENE_STEP_MS);
         strip.style.setProperty("--process-progress", "1");
         steps.forEach((step) => step.removeAttribute("data-current"));

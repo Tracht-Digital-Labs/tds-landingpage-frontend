@@ -170,20 +170,18 @@ const credentialsUi =
             promised booking and led to the profile. */}
         <div class="about-freelance">
           <p class="about-freelance__note">{about.portfolioNote}</p>
-          <div class="about-freelance__actions">
+          <div class="about-freelance__actions about-split" data-cta>
             <a
-              class="about-portfolio lp-ink"
+              class="about-portfolio"
               href={`${siteConfig.freelanceUrl}${lang === "en" ? "/en/contact/" : "/kontakt/"}`}
-              data-cta
               data-track="freelance-about-contact"
             >
               {about.portfolioContact}
               <span aria-hidden="true"><Arrow dir="up-right" /></span>
             </a>
             <a
-              class="about-portfolio about-portfolio--secondary lp-ink"
+              class="about-portfolio about-portfolio--secondary"
               href={`${siteConfig.freelanceUrl}${lang === "en" ? "/en/" : "/"}`}
-              data-cta
               data-track="freelance-about"
             >
               {about.portfolioLink}
@@ -404,38 +402,59 @@ const credentialsUi =
     border-radius: 3px;
   }
 
+  /* Ask and look: one split button again (2026-12-21, asked for), drawn
+     like the hero's. "Anfrage stellen" is a whole bordeaux pill ringed in
+     the page's paper, overlapping the rounded end of the profile, an
+     outline in the same bordeaux. */
+  .about-split {
+    --split-overlap: 1.75rem;
+    display: inline-flex;
+    align-items: stretch;
+    overflow: visible;
+    box-shadow: none;
+  }
+  .about-split > :global(.cta-shine) {
+    display: none;
+  }
   .about-portfolio {
-    --lp-fill: var(--color-accent);
-    --lp-shade: initial;
+    position: relative;
+    z-index: 1;
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    min-height: 2.75rem;
-    padding: 0.625rem 1.25rem;
+    min-height: 3rem;
+    padding: 0.625rem 1.375rem;
     border-radius: 100px;
-    background: var(--lp-fill);
-    color: var(--color-paper);
+    background: var(--color-surface-accent);
+    color: #fff;
     font-size: 0.9375rem;
     font-weight: 600;
     text-decoration: none;
-    transition: background-color 200ms var(--tds-ease-out);
+    box-shadow: 0 0 0 4px var(--color-paper);
+    transition:
+      background-color 200ms var(--tds-ease-out),
+      color 200ms var(--tds-ease-out);
   }
   .about-portfolio:hover {
-    --lp-fill: var(--color-surface-navy);
-    --lp-shade: var(--color-accent-pink);
+    background: var(--color-surface-navy);
   }
   .about-portfolio:focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 3px;
   }
-  /* The profile is the second choice: card fill, ink type, same shape. */
   .about-portfolio--secondary {
-    --lp-fill: var(--color-card);
-    color: var(--color-black);
+    z-index: 0;
+    margin-left: calc(-1 * var(--split-overlap));
+    padding-left: calc(var(--split-overlap) + 1.25rem);
+    border: 2px solid var(--color-surface-accent);
+    border-radius: 0 100px 100px 0;
+    background: transparent;
+    color: var(--color-accent);
+    box-shadow: none;
   }
   .about-portfolio--secondary:hover {
-    --lp-fill: color-mix(in srgb, var(--color-primary) 10%, var(--color-card));
-    color: var(--color-primary);
+    background: color-mix(in srgb, var(--color-accent-pink) 22%, var(--color-paper));
+    color: var(--color-accent);
   }
 
   .about-freelance {
@@ -446,11 +465,6 @@ const credentialsUi =
     margin: 0 0 0.875rem;
     font-size: 0.9375rem;
     color: var(--color-muted);
-  }
-  .about-freelance__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
   }
 
   /* A phone centres the text; the lists keep their own left edge. */

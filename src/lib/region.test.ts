@@ -1,6 +1,6 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { REGION_PLACES, REGION_SLUG, areaSentence, getRegionCopy } from "./region";
+import { AREA_UI, REGION_PLACES, REGION_SLUG, getRegionCopy } from "./region";
 import { siteConfig } from "./seo";
 import { SITEMAP_ENTRIES } from "./sitemap";
 
@@ -25,23 +25,17 @@ describe("the region page (2026-12-03)", () => {
   });
 });
 
-describe("the service area under the contact map (2026-12-15)", () => {
-  it("names every town of the one place list as readable text in both languages", () => {
-    for (const lang of ["de", "en"] as const) {
-      const sentence = areaSentence(lang);
-      for (const place of REGION_PLACES) expect(sentence, `${lang}: ${place}`).toContain(place);
-      expect(sentence).toMatch(lang === "de" ? /remote in ganz Deutschland\.$/ : /remote across Germany\.$/);
-    }
+describe("the service area under the contact map (2026-12-15, a list since 2026-12-21)", () => {
+  const contact = readFileSync("src/components/sections/Contact.astro", "utf8");
+
+  it("lists every town of the one place list in the contact card, then remote", () => {
+    expect(contact).toContain("{REGION_PLACES.map((place) => <li>{place}</li>)}");
+    expect(contact).toContain("{AREA_UI[lang].remoteArea}");
+    expect(AREA_UI.de.remoteArea).toBe("In ganz Deutschland");
+    expect(AREA_UI.en.remoteArea).toBe("Across Germany");
   });
 
   it("feeds the JSON-LD areaServed from the same list, never a second one", () => {
     expect(siteConfig.areaServed.slice(0, REGION_PLACES.length)).toEqual([...REGION_PLACES]);
-    for (const place of siteConfig.areaServed.filter((p) => REGION_PLACES.includes(p as never))) {
-      expect(areaSentence("de")).toContain(place);
-    }
-  });
-
-  it("shows the sentence in the contact card", () => {
-    expect(readFileSync("src/components/sections/Contact.astro", "utf8")).toContain("{areaSentence(lang)}");
   });
 });

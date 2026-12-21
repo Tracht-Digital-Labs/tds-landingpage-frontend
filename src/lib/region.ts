@@ -42,18 +42,16 @@ export const REGION_AREAS: Record<Lang, readonly string[]> = {
 };
 
 /**
- * The service area as one sentence a reader, a search engine and an assistant
- * can read (2026-12-15): the map under the contact card is a picture. Built
- * from `REGION_PLACES`, so the sentence, the region page and the JSON-LD
- * `areaServed` name the same towns.
+ * The service area under the contact map as readable text (2026-12-15; since
+ * 2026-12-21, asked for: better structured, a list instead of a sentence):
+ * "Vor Ort" with the towns of `REGION_PLACES`, so the list, the region page
+ * and the JSON-LD `areaServed` name the same towns, then "Remote" with the
+ * rest of the country.
  */
-export function areaSentence(lang: Lang): string {
-  const places: string[] = [...REGION_PLACES];
-  const last = places.pop();
-  return lang === "de"
-    ? `Vor Ort in ${places.join(", ")} und ${last}, remote in ganz Deutschland.`
-    : `On site in ${places.join(", ")} and ${last}, remote across Germany.`;
-}
+export const AREA_UI: Record<Lang, { onSite: string; remote: string; remoteArea: string }> = {
+  de: { onSite: "Vor Ort", remote: "Remote", remoteArea: "In ganz Deutschland" },
+  en: { onSite: "On site", remote: "Remote", remoteArea: "Across Germany" },
+};
 
 export interface RegionCopy {
   seoTitle: string;
@@ -75,7 +73,7 @@ export interface RegionCopy {
 
 const copy: Record<Lang, RegionCopy> = {
   de: {
-    seoTitle: "IT und Websites für Betriebe in Schwarzenbek und Umgebung | Tracht Digital",
+    seoTitle: "IT und Websites für Betriebe um Schwarzenbek | Tracht Digital",
     headline: "IT und Websites für Betriebe",
     headlineAccent: "rund um Schwarzenbek",
     answer:
