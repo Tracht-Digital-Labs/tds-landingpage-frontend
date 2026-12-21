@@ -32,6 +32,11 @@ export interface HeroTone {
   groundDark: string;
   textDark: string;
   accentDark: string;
+  /** The primary button: a full-bodied shade of the hue, and its label. */
+  action: string;
+  onAction: string;
+  actionDark: string;
+  onActionDark: string;
 }
 
 /** The copy's contrast goal (WCAG AAA body text) and the accent's (AA). */
@@ -39,6 +44,8 @@ const TEXT_RATIO = 7;
 const ACCENT_RATIO = 4.5;
 /** Where 7:1 is out of reach, the share of black's or white's contrast the text keeps. */
 const NEAR_BEST = 0.92;
+/** How far the primary button's fill stands from the ground, so it reads as a shape. */
+const SET_APART = 2.2;
 
 /** OKLab lightness of the dark-theme stage, and the most chroma it keeps. */
 const DARK_L = 0.27;
@@ -138,6 +145,28 @@ function typeOn(ground: string, ink: HeroInk): { text: string; accent: string } 
   return { text, accent };
 }
 
+/**
+ * The primary button's fill and label (2026-12-21, asked for: in the
+ * picture's colour, not plain black). On a light ground a full-bodied shade
+ * of the hue under white, at the first lightness where white reads at 4.5:1
+ * and the fill stands 2.2:1 apart from the ground;
+ * on a dark one a pale shade under the ground's own colour.
+ */
+function actionOn(ground: string, ink: HeroInk): { fill: string; label: string } {
+  if (ink === "dark") {
+    for (let lightness = 0.52; lightness >= 0.2; lightness -= 0.02) {
+      const fill = shade(ground, lightness, 0.16);
+      if (contrast("#ffffff", fill) >= ACCENT_RATIO && contrast(fill, ground) >= SET_APART) return { fill, label: "#ffffff" };
+    }
+    return { fill: "#000000", label: "#ffffff" };
+  }
+  for (let lightness = 0.84; lightness <= 1; lightness += 0.02) {
+    const fill = shade(ground, lightness, 0.1);
+    if (contrast(fill, ground) >= ACCENT_RATIO) return { fill, label: ground };
+  }
+  return { fill: "#ffffff", label: ground };
+}
+
 /** The ground and its readable type; an unusable colour falls back to paper. */
 export function heroTone(colour: string | undefined): HeroTone {
   const ground = colour && HEX.test(colour) ? colour.toLowerCase() : HERO_GROUND_FALLBACK;
@@ -145,7 +174,21 @@ export function heroTone(colour: string | undefined): HeroTone {
   const { text, accent } = typeOn(ground, ink);
   const groundDark = darkGround(ground);
   const night = typeOn(groundDark, "light");
-  return { ink, ground, text, accent, groundDark, textDark: night.text, accentDark: night.accent };
+  const day = actionOn(ground, ink);
+  const nightAction = actionOn(groundDark, "light");
+  return {
+    ink,
+    ground,
+    text,
+    accent,
+    groundDark,
+    textDark: night.text,
+    accentDark: night.accent,
+    action: day.fill,
+    onAction: day.label,
+    actionDark: nightAction.fill,
+    onActionDark: nightAction.label,
+  };
 }
 
 const PROPERTIES = {
@@ -155,6 +198,10 @@ const PROPERTIES = {
   "--hero-ground-dark": "groundDark",
   "--hero-text-dark": "textDark",
   "--hero-accent-dark": "accentDark",
+  "--hero-action": "action",
+  "--hero-on-action": "onAction",
+  "--hero-action-dark": "actionDark",
+  "--hero-on-action-dark": "onActionDark",
 } as const satisfies Record<string, keyof HeroTone>;
 
 /** The custom properties `Hero.astro` paints with, as an inline style. */

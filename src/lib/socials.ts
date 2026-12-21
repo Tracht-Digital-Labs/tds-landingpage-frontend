@@ -11,6 +11,8 @@ import { siteConfig } from "./seo";
 export interface SocialLink {
   id: "linkedin" | "xing" | "github" | "freelancermap" | "google" | "whatsapp";
   label: string;
+  /** A shorter name for a tile, contained in `label` (the accessible name). */
+  short?: string;
   href: string;
   /** Brand colour for the hover state. */
   brand: string;
@@ -48,7 +50,7 @@ export function socialLinks(phone: string): SocialLink[] {
     links.push({ id: "freelancermap", label: "Freelancermap", href: siteConfig.socials.freelancermap, brand: "#1D1D1D", icon: ICONS.freelancermap });
   }
   if (siteConfig.socials.google) {
-    links.push({ id: "google", label: "Google-Unternehmensprofil", href: siteConfig.socials.google, brand: "#4285F4", icon: ICONS.google });
+    links.push({ id: "google", label: "Google-Unternehmensprofil", short: "Google", href: siteConfig.socials.google, brand: "#4285F4", icon: ICONS.google });
   }
   links.push({ id: "whatsapp", label: "WhatsApp", href: whatsappHref(phone), brand: "#25D366", icon: ICONS.whatsapp });
   return links;

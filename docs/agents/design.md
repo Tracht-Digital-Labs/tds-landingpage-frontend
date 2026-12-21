@@ -28,12 +28,15 @@ or photo ground; the navy contact block (`.tds-tone-navy`) paints over it.
   home page's projects and the journal articles are each ONE card: one frame, 6 px corners, one `--tds-shadow-hard`, `overflow: clip`,
   hairlines between the segments (a 1px grid gap over the card's fill, or a 1px border), one `data-reveal` on the
   card. Segments never lift or tilt on their own; they answer in place (fill turns bordeaux, picture leans in).
-  Services: three columns from 64rem, two from 40rem, the pictures whole at 16:10; the last segment is the
-  Leistungsfinder on a pink tint (a tool, not a service: label, one line on what it does, "Finder starten").
+  Services: three columns from 64rem, two from 40rem, the pictures whole at 16:10; a short last row widens
+  (a grid of six, spans from the markup); the Leistungsfinder is a centred band across the card on a periwinkle
+  tint (a tool, not a service: compass, label, one line on what it does, "Finder starten").
   Projects: picture, origin and title only (`ui/ProjectThumb.astro`), the texts live on `/projekte`. Savings: one
-  surface under one band; the estimate takes the questions' place after the third answer, "Nochmal ausfüllen"
-  brings them back. "Mehr …" under a card is a navy tab hung from its lower edge with a plus in a pink disc
-  (`ui/MoreLink.astro`). The FAQ's way out is one rosé card whose end is the accent action, flush to the edge. Process: scene + title band only, the two short
+  surface under one band; the estimate takes the questions' place after the third answer, centred: the hours large,
+  the days as a chip, a bar of the task's year with the saved part (a ring below 40rem), "Nochmal ausfüllen" brings
+  the questions back. "Mehr …" under a card is a pink bar as wide as the card with a plus in a navy disc, the card's
+  lower corners squared (`ui/MoreLink.astro`). The process card ends in a large bordeaux "Erstgespräch vereinbaren"
+  bar the same way. Contact: the ways to reach a person and the profiles are tiles (`SocialLinks` `tiles`). The FAQ's way out is one rosé card whose end is the accent action, flush to the edge. Process: scene + title band only, the two short
   lines wipe over the scene on hover (stand under the title where nothing hovers). A
   tinted panel BEHIND a section was tried the same day and rejected: it only changed the background.
 
@@ -150,7 +153,7 @@ from tds-shared, the portal from `siteConfig.portalUrl`).
 
 ## Hero background
 
-Since 2026-12-20 (asked for; full screen since 2026-12-21) the hero fills the window edge to edge, from behind the docked header to the fold, flat in the key colour of the carousel's front screenshot (`scripts/media-colours.mjs` measures it at build time, top 16:10 only: the strongest hue by chroma-weighted vote, held to OKLab L 0.6–0.92 and chroma ≤ 0.13; a nearly colourless picture keeps its linear average; `lib/heroGround.ts` chooses the dark or light side, then takes the type from the ground's own hue: the text at 7:1 where possible, else 92 % of black's or white's contrast (never under 4.5:1), the topic accent a stronger shade at 4.5:1; the dark theme gets its own pale type the same way). On a light-ink picture the docked header turns white with it (`--lp-nav-ink`, logo inverted). The two actions are one split pill drawn in the text colour: "Erstgespräch vereinbaren" filled, the services (on a phone the call) as its outlined half. At its foot the paper rises over it as a sheet with rounded upper corners (`.hero::after`). In the dark theme the hero takes `darkGround()`: the same OKLab hue at lightness 0.27 (chroma ≤ 0.06) under pale type in the same hue, so it does not glare. The one exception to [One ground](#one-ground); no gradient. Before (2026-11-03): no background of its own; the photo, the capsule, the quarter and the conduit are gone. The hero lay on the
+Since 2026-12-20 (asked for; full screen since 2026-12-21) the hero fills the window edge to edge, from behind the docked header to the fold, flat in the key colour of the carousel's front screenshot (`scripts/media-colours.mjs` measures it at build time, top 16:10 only: the strongest hue by chroma-weighted vote, held to OKLab L 0.6–0.92 and chroma ≤ 0.13; a nearly colourless picture keeps its linear average; `lib/heroGround.ts` chooses the dark or light side, then takes the type from the ground's own hue: the text at 7:1 where possible, else 92 % of black's or white's contrast (never under 4.5:1), the topic accent a stronger shade at 4.5:1; the dark theme gets its own pale type the same way). On a light-ink picture the docked header turns white with it (`--lp-nav-ink`, logo inverted). The two actions are one split button: "Erstgespräch vereinbaren" a whole round pill in a full-bodied shade of the picture's hue (`action`, label at 4.5:1, set 2.2:1 apart from the ground), overlapping the rounded end of the services (on a phone the call), an outline in the same shade. At its foot the paper rises over it as a sheet with rounded upper corners (`.hero::after`). In the dark theme the hero takes `darkGround()`: the same OKLab hue at lightness 0.27 (chroma ≤ 0.06) under pale type in the same hue, so it does not glare. The one exception to [One ground](#one-ground); no gradient. Before (2026-11-03): no background of its own; the photo, the capsule, the quarter and the conduit are gone. The hero lay on the
 page ground ([One ground](#one-ground)), whose bodies are built the same way — a filled face plus outline rings
 (`translateZ` steps in `transform-style: preserve-3d`); outline rings, not filled layers, because stacked
 translucent fills darken the face. Under the slogan a `.tds-brandbar` draws itself by a round `clip-path` (never a scale: every brand-bar segment stays a pill, tds-shared ≥ 0.54) and the copy drifts up on scroll-out. Motion

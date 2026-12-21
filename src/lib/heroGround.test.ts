@@ -66,10 +66,19 @@ describe("the hero's type on a picture's colour", () => {
     expect(heroTone("red").ground).toBe(HERO_GROUND_FALLBACK);
   });
 
-  it("writes the six properties Hero.astro paints with", () => {
+  it("fills the primary button with the ground's hue, its label at 4.5:1, never plain black (2026-12-21)", () => {
+    for (const ground of grounds) {
+      const tone = heroTone(ground);
+      expect(contrast(tone.action, tone.onAction), ground).toBeGreaterThanOrEqual(4.5);
+      expect(contrast(tone.actionDark, tone.onActionDark), ground).toBeGreaterThanOrEqual(4.5);
+    }
+    expect(heroTone("#818551").action).not.toBe("#000000");
+  });
+
+  it("writes the ten properties Hero.astro paints with", () => {
     const tone = heroTone("#e9e7e6");
     expect(heroToneStyle(tone)).toBe(
-      `--hero-ground: #e9e7e6; --hero-text: ${tone.text}; --hero-accent: ${tone.accent}; --hero-ground-dark: ${tone.groundDark}; --hero-text-dark: ${tone.textDark}; --hero-accent-dark: ${tone.accentDark}`,
+      `--hero-ground: #e9e7e6; --hero-text: ${tone.text}; --hero-accent: ${tone.accent}; --hero-ground-dark: ${tone.groundDark}; --hero-text-dark: ${tone.textDark}; --hero-accent-dark: ${tone.accentDark}; --hero-action: ${tone.action}; --hero-on-action: ${tone.onAction}; --hero-action-dark: ${tone.actionDark}; --hero-on-action-dark: ${tone.onActionDark}`,
     );
   });
 });

@@ -1,10 +1,12 @@
 ---
 /**
  * The "Mehr …" link under a home section's card (Leistungen, Projekte,
- * Ratgeber). Since 2026-12-21 (asked for) a tab hung from the card's lower
- * edge: flush under it, centred, rounded only below, with a plus in a pink
- * disc before the words. It belongs to the card, so it does not lean toward
- * the pointer like a free call to action (no `data-cta`).
+ * Ratgeber): a bar as wide as the card, hung from its lower edge
+ * (2026-12-21, asked for). Pink with navy type, so it never reads as one more
+ * segment of the navy or light card above it; a plus in a navy disc before
+ * the words. The card above loses its lower corners, so the two read as one
+ * piece. It belongs to the card, so it does not lean toward the pointer like
+ * a free call to action (no `data-cta`).
  *
  * No `.btn`: unlayered tds-shared beats a custom fill.
  */
@@ -21,34 +23,35 @@ interface Props {
 const { href, label, external = false, track } = Astro.props;
 ---
 
-<div class="more-link">
-  <a class="more-link__a" href={href} data-track={track}>
-    <span class="more-link__plus" aria-hidden="true">
-      <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-        <path d="M8 3v10M3 8h10" />
-      </svg>
-    </span>
-    {label}
-    {external && <span class="more-link__out" aria-hidden="true"><Arrow dir="up-right" /></span>}
-  </a>
-</div>
+<a class="more-link" href={href} data-track={track}>
+  <span class="more-link__plus" aria-hidden="true">
+    <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+      <path d="M8 3v10M3 8h10" />
+    </svg>
+  </span>
+  {label}
+  {external && <span class="more-link__out" aria-hidden="true"><Arrow dir="up-right" /></span>}
+</a>
 
 <style>
-  .more-link {
-    display: flex;
-    justify-content: center;
+  /* The card the bar hangs from: square lower corners. */
+  :global(:has(+ .more-link)) {
+    border-bottom-left-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
   }
-  .more-link__a {
-    display: inline-flex;
+  .more-link {
+    position: relative;
+    display: flex;
     align-items: center;
-    gap: 0.625rem;
-    min-height: 2.75rem;
-    padding: 0.5rem 1.25rem 0.625rem 0.625rem;
-    border-radius: 0 0 12px 12px;
-    background: var(--color-surface-navy);
-    color: #fff;
-    font-size: 0.9375rem;
-    font-weight: 600;
+    justify-content: center;
+    gap: 0.75rem;
+    min-height: 3.5rem;
+    padding: 0.625rem 1.25rem;
+    border-radius: 0 0 6px 6px;
+    background: var(--color-accent-pink);
+    color: #050f68;
+    font-size: 1rem;
+    font-weight: 700;
     text-decoration: none;
     box-shadow: var(--tds-shadow-hard);
     transition: background-color 200ms var(--tds-ease-out);
@@ -58,23 +61,23 @@ const { href, label, external = false, track } = Astro.props;
     flex: none;
     align-items: center;
     justify-content: center;
-    width: 1.75rem;
-    height: 1.75rem;
+    width: 2rem;
+    height: 2rem;
     border-radius: var(--tds-radius-pill, 100px);
-    background: var(--color-accent-pink);
-    color: #050f68;
+    background: #050f68;
+    color: #fff;
     transition: rotate 320ms var(--lp-ease-bounce, var(--tds-ease-out));
   }
   .more-link__out {
     font-size: 0.8125rem;
   }
-  .more-link__a:hover {
-    background: var(--color-surface-accent);
+  .more-link:hover {
+    background: color-mix(in srgb, var(--color-accent-pink) 72%, #fff);
   }
-  .more-link__a:hover .more-link__plus {
+  .more-link:hover .more-link__plus {
     rotate: 90deg;
   }
-  .more-link__a:focus-visible {
+  .more-link:focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 3px;
   }

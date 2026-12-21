@@ -116,7 +116,14 @@ export function mountTimeSavings(): void {
       const pending = section.querySelector<HTMLElement>("[data-savings-pending]");
       const handoff = section.querySelector<HTMLElement>("[data-savings-handoff]");
       const arc = section.querySelector<SVGCircleElement>("[data-savings-arc]");
-      const label = section.querySelector<SVGTitleElement>("[data-savings-chart-label]");
+      const bar = section.querySelector<HTMLElement>("[data-savings-bar]");
+      // The ring's title and the bar's label: one sentence for both pictures.
+      const describe = (text: string) => {
+        for (const node of section.querySelectorAll<Element>("[data-savings-chart-label]")) {
+          if (node instanceof SVGElement) node.textContent = text;
+          else node.setAttribute("aria-label", text);
+        }
+      };
       const announce = section.querySelector<HTMLElement>("[data-savings-announce]");
       card.dataset.state = input ? "ready" : "pending";
       if (handoff) handoff.hidden = !input;
@@ -129,27 +136,31 @@ export function mountTimeSavings(): void {
 
       if (!input) {
         arc?.setAttribute("stroke-dasharray", `0 ${ring}`);
+        bar?.style.setProperty("--share", "0");
         cancelAnimationFrame(frame);
         Object.assign(shown, { year: 0, days: 0 });
-        if (label) label.textContent = pendingCopy;
+        describe(pendingCopy);
         wasReady = false;
         return;
       }
       const result = savings(input);
-      for (const key of ["year", "rest"] as const) {
+      for (const key of ["year", "kept"] as const) {
         for (const node of section.querySelectorAll<HTMLElement>(`[data-savings-value="${key}"]`)) {
           node.textContent = formatSavings(result[key], lang);
         }
       }
       // At least a sliver, so a small saving still shows on the ring.
-      const slice = result.year > 0 ? Math.max(result.yearShare, 0.015) : 0;
+      // The saved part of the task's year; at least a sliver, so a small
+      // saving still shows.
+      const slice = result.year > 0 ? Math.max(result.share, 0.015) : 0;
       arc?.setAttribute("stroke-dasharray", `${(ring * slice).toFixed(2)} ${ring}`);
+      bar?.style.setProperty("--share", slice.toFixed(3));
       countTo(result.year, result.days);
       const sentence = (form.dataset.chartLabel ?? "")
         .replace("{year}", formatSavings(result.year, lang))
         .replace("{days}", formatSavings(result.days, lang))
-        .replace("{work}", formatSavings(Number(form.dataset.workHours ?? 0), lang));
-      if (label) label.textContent = sentence;
+        .replace("{total}", formatSavings(result.total, lang));
+      describe(sentence);
       if (announce) announce.textContent = sentence;
 
       // The third answer: the questions gave way, so focus moves to the

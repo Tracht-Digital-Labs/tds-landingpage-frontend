@@ -57,11 +57,11 @@ an internal navigation), and nothing under reduced motion. `src/__tests__/motion
 
 - **The process section is held to scroll** (2026-12-21, asked for, `sections/Process.astro`): from 72rem wide and
   46rem tall under a mouse the section is 250svh tall and its content sticky under the header; the scroll fills
-  the time strip and starts each step's scene in turn, and the call to action rises in once the last has played
-  (hidden until then, set by the script only). Elsewhere the scenes play in order on scroll-in. Without the
+  the time strip and starts each step's scene in turn, and the call-to-action bar unfolds from the card (clip-path
+  wipe) once the last has played (hidden until then, set by the script only). Elsewhere the scenes play in order on scroll-in. Without the
   script, under reduced motion or the motion switch, it stands finished.
-- **The savings estimate replaces the questions** after the third answer (`lib/timeSavings.ts`): it rises in,
-  focus moves to its heading; "Nochmal ausfüllen" resets the form and focuses the first answer.
+- **The savings estimate replaces the questions** after the third answer (`lib/timeSavings.ts`): its parts rise
+  one after another, the bar fills on `--lp-ease-spring` (transform only), focus moves to its heading; "Nochmal ausfüllen" resets the form and focuses the first answer.
 | Element | Module | Behaviour |
 |---|---|---|
 | CTAs (`[data-cta]`) | `cta.ts` | Magnetic pull (6 px since 2026-12-08, was 14) under a fine pointer with a short return (bounce 0.2, 0.3 s), press squeeze, one light sweep on arrival. The floating pill is **not** a `[data-cta]` |

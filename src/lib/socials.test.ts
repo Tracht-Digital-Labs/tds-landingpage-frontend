@@ -13,8 +13,8 @@ describe("social links", () => {
     expect(footer).toContain("<SocialLinks");
     expect(footer).toContain('socialLinks(contact.phone).filter((link) => link.id !== "whatsapp")');
     const contact = src("components/sections/Contact.astro");
-    // Both rows are the one social component, the full list here.
-    expect(contact).toContain("<SocialLinks links={socials} />");
+    // The one social component, the full list here as tiles (2026-12-21).
+    expect(contact).toContain("<SocialLinks links={socials} tiles />");
     expect(contact).toContain("const socials = socialLinks(contact.phone);");
     expect(contact).toContain('channelsLabel: "Profile und Messenger",');
     expect(socialLinks(siteConfig.telephone).map((l) => l.id)).toEqual(["linkedin", "xing", "github", "freelancermap", "google", "whatsapp"]);

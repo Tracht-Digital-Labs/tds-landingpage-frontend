@@ -92,7 +92,7 @@ const resultLabel = lang === "en" ? "Result" : "Ergebnis";
       </div>
 
       <div class="process-cta">
-        <a href={contactHref} class="process-cta__link lp-ink" data-cta data-track="process-first-call">
+        <a href={contactHref} class="process-cta__link" data-track="process-first-call">
           {firstCall.cta}
           <span aria-hidden="true"><Arrow dir="right" /></span>
         </a>
@@ -336,10 +336,16 @@ const resultLabel = lang === "en" ? "Result" : "Ergebnis";
     }
   }
 
+  /* The call to action hangs from the card (2026-12-21, asked for: larger,
+     bound to the element): a bordeaux bar as wide as the card, the card's
+     lower corners squared above it. No magnetic pull: it is part of the
+     card, not a free button. */
+  .process-card:has(+ .process-cta) {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
   .process-cta {
-    display: flex;
-    justify-content: center;
-    margin-top: 2.5rem;
+    position: relative;
   }
   /* Held to scroll (set by the script only): the section is taller than the
      screen and its content sticks under the header, so the scroll plays the
@@ -356,35 +362,53 @@ const resultLabel = lang === "en" ? "Result" : "Ergebnis";
   [data-pin] .process-step[data-current] .process-step__head {
     background: var(--color-surface-accent);
   }
+  /* Held to scroll, the bar unfolds from the card once the last step has
+     played: wiped down, never faded, and out of the tab order before. */
   [data-pin] .process-cta {
     transition:
-      translate 520ms var(--lp-ease-bounce, var(--tds-ease-out)),
+      clip-path 520ms var(--lp-ease-bounce, var(--tds-ease-out)),
       visibility 0s;
   }
   [data-pin]:not([data-done]) .process-cta {
     visibility: hidden;
-    translate: 0 1.5rem;
+    clip-path: inset(0 0 100% 0);
     transition: none;
   }
   .process-cta__link {
-    --lp-fill: var(--color-accent);
-    --lp-shade: initial;
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    gap: 0.5rem;
-    min-height: 2.75rem;
-    padding: 0.75rem 1.75rem;
-    border-radius: 100px;
-    background: var(--lp-fill);
-    color: var(--color-paper);
-    font-size: 0.9375rem;
-    font-weight: 600;
+    justify-content: center;
+    gap: 0.75rem;
+    min-height: 4.5rem;
+    padding: 1rem 1.5rem;
+    border-radius: 0 0 6px 6px;
+    background: var(--color-surface-accent);
+    color: #fff;
+    font-family: var(--font-display);
+    font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+    font-weight: 700;
+    letter-spacing: -0.01em;
     text-decoration: none;
+    box-shadow: var(--tds-shadow-hard);
     transition: background-color 200ms var(--tds-ease-out);
   }
+  .process-cta__link > span {
+    display: inline-flex;
+    transition: translate 280ms var(--lp-ease-bounce, var(--tds-ease-out));
+  }
   .process-cta__link:hover {
-    --lp-fill: var(--color-surface-navy);
-    --lp-shade: var(--color-accent-pink);
+    background: var(--color-surface-navy);
+  }
+  .process-cta__link:hover > span {
+    translate: 4px 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .process-cta__link > span {
+      transition: none;
+    }
+    .process-cta__link:hover > span {
+      translate: none;
+    }
   }
   .process-cta__link:focus-visible {
     outline: 2px solid var(--color-accent);
