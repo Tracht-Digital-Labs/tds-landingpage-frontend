@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { averageColour } from "../../scripts/media-colours.mjs";
+import { averageColour, keyColour } from "../../scripts/media-colours.mjs";
 import { contrast, HERO_GROUND_FALLBACK, heroTone, heroToneStyle } from "./heroGround";
 import { mediaColour } from "./mediaColour";
 
@@ -76,5 +76,29 @@ describe("a picture's average colour", () => {
     expect(colour).toMatch(/^#[0-9a-f]{6}$/);
     expect(mediaColour("/images/business-card.webp?v=0123456789")).toBe(colour);
     expect(mediaColour("/nowhere.webp")).toBeUndefined();
+  });
+});
+
+describe("a picture's key colour", () => {
+  const fill = (n: number, rgb: [number, number, number]) => Array.from({ length: n }, () => rgb).flat();
+
+  it("takes the colour on a white page, not the grey the average gives", () => {
+    // 90 % white page, 10 % strong green bar.
+    const pixels = new Uint8Array([...fill(90, [255, 255, 255]), ...fill(10, [30, 140, 60])]);
+    const [r, g, b] = [1, 3, 5].map((i) => parseInt(keyColour(pixels).slice(i, i + 2), 16)) as [number, number, number];
+    expect(g).toBeGreaterThan(r + 20);
+    expect(g).toBeGreaterThan(b + 20);
+  });
+
+  it("keeps the average of a picture with almost no colour", () => {
+    const pixels = new Uint8Array([...fill(200, [240, 240, 240]), ...fill(1, [255, 0, 0])]);
+    expect(keyColour(pixels)).toBe(averageColour(pixels));
+  });
+
+  it("is light enough for dark ink on every picture the hero can show", () => {
+    for (const rgb of [[20, 30, 120], [120, 10, 10], [10, 60, 10], [250, 220, 60]] as const) {
+      const ground = keyColour(new Uint8Array(fill(4, [...rgb])));
+      expect(heroTone(ground).ink, ground).toBe("dark");
+    }
   });
 });

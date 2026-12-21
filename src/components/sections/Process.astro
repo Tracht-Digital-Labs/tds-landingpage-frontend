@@ -1,23 +1,18 @@
 ---
 /**
- * So arbeiten wir zusammen: four steps.
+ * Ablauf eines Projekts: four steps on one card (2026-12-21, asked for).
  *
- * From 40rem every step is open side by side. On a phone the steps are an
- * accordion: the step's head (number, icon, title) is a button, and opening
- * one closes the others. Without JavaScript every step stays open: `hidden`
- * is only ever set by the script below.
+ * A step shows a small drawn scene (`ui/ProcessScene.astro`) with its title
+ * underneath, on a navy band that runs across the card. Its two short lines
+ * (what happens, what you get) come up over the scene on hover. Where nothing
+ * hovers (touch, or a phone's single column) the lines simply stand under
+ * the title. They are always in the document, so assistive technology reads
+ * every step in full.
  *
- * The four steps are one card in the site's language (2026-12-21, asked for):
- * a navy band across the top, a pink marker per step, one hard offset shadow,
- * hairlines between the steps with an arrow on each. Under a mouse a step's
- * band turns bordeaux. Nothing has to be opened.
+ * The scenes play once, in order, as the card scrolls in, and then rest.
  *
- * Each step opens with a small drawn scene (`ui/ProcessScene.astro`). The
- * four play once, in order, as the row scrolls in, and then rest; on a phone a
- * step's scene plays when the step is opened.
- *
- * The copy is code-owned (`lib/processContent.ts`). The `<ol>` carries the order
- * for assistive technology and reveals as one piece.
+ * The copy is code-owned (`lib/processContent.ts`). The `<ol>` carries the
+ * order for assistive technology and reveals as one piece.
  */
 import Arrow from "~/components/ui/Arrow.astro";
 import { resolveLang } from "~/lib/i18n";
@@ -52,32 +47,21 @@ const resultLabel = lang === "en" ? "Result" : "Ergebnis";
       {
         process.steps.map((step, index) => (
           <li class="process-step">
-            <div class="process-step__card">
-              <h3 class="process-step__head">
-                <button
-                  type="button"
-                  class="process-step__band"
-                  data-process-toggle
-                  aria-controls={`process-step-${step.number}`}
-                >
-                  <span aria-hidden="true" class="process-step__icon">
-                    <ProcessIcon number={step.number} />
-                  </span>
-                  <span class="process-step__title">{step.title}</span>
-                  <span class="process-step__chevron" aria-hidden="true"></span>
-                </button>
-              </h3>
-              <div class="process-step__body" id={`process-step-${step.number}`}>
-                <ProcessScene number={step.number} />
-                <ul class="process-step__actions">
-                  {step.actions.map((action) => <li>{action}</li>)}
-                </ul>
-                {/* The card's footer, behind a 1px rule. */}
-                <p class="process-step__result">
-                  <span class="process-step__result-label">{resultLabel}:</span>{" "}
-                  {step.outcome}
-                </p>
-              </div>
+            <div class="process-step__stage">
+              <ProcessScene number={step.number} />
+            </div>
+            <h3 class="process-step__head">
+              <span aria-hidden="true" class="process-step__icon">
+                <ProcessIcon number={step.number} />
+              </span>
+              <span class="process-step__title">{step.title}</span>
+            </h3>
+            <div class="process-step__more">
+              <p class="process-step__summary">{step.summary}</p>
+              <p class="process-step__result">
+                <span class="process-step__result-label">{resultLabel}:</span>{" "}
+                {step.outcome}
+              </p>
             </div>
             {/* From one step to the next, on the hairline between them:
                 pointing right in a row, down when they stack. */}
@@ -103,12 +87,13 @@ const resultLabel = lang === "en" ? "Result" : "Ergebnis";
 </section>
 
 <style>
-  /* One card (2026-12-21, asked for): the four steps are its columns (stacked
-     below 72rem), one frame, one hard offset shadow, a hairline between them;
-     the navy bands meet into one band across the top. `overflow: clip`, so
-     the corners cut the bands without making the card a scroll container. */
+  /* One card: the steps are its columns (stacked below 72rem), one frame, one
+     hard offset shadow, a hairline between them; the title bands meet into
+     one band across the card. `overflow: clip`, so the corners cut the bands
+     without making the card a scroll container. */
   .process-steps {
     --process-rule: color-mix(in srgb, var(--color-black) 12%, transparent);
+    --process-stage: 10.5rem;
     display: grid;
     margin: 0;
     padding: 0;
@@ -120,8 +105,7 @@ const resultLabel = lang === "en" ? "Result" : "Ergebnis";
   }
   @media (min-width: 40rem) and (max-width: 71.99rem) {
     .process-steps {
-      max-width: 40rem;
-      margin-inline: auto;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
   @media (min-width: 72rem) {
@@ -131,10 +115,24 @@ const resultLabel = lang === "en" ? "Result" : "Ergebnis";
   }
   .process-step {
     position: relative;
+    display: flex;
+    flex-direction: column;
     min-width: 0;
   }
+  /* Hairlines: a step's top edge in one column, its left edge in a row. */
   .process-step + .process-step {
     border-top: 1px solid var(--process-rule);
+  }
+  @media (min-width: 40rem) and (max-width: 71.99rem) {
+    .process-step + .process-step {
+      border-top: 0;
+    }
+    .process-step:nth-child(even) {
+      border-left: 1px solid var(--process-rule);
+    }
+    .process-step:nth-child(n + 3) {
+      border-top: 1px solid var(--process-rule);
+    }
   }
   @media (min-width: 72rem) {
     .process-step + .process-step {
@@ -142,98 +140,26 @@ const resultLabel = lang === "en" ? "Result" : "Ergebnis";
       border-left: 1px solid var(--process-rule);
     }
   }
-  /* The arrow is a small disc on the hairline: centred on the line below a
-     stacked step, pointing down; on the line beside a step in the row,
-     pointing right. Above the next step, which comes later in the order. */
-  .process-step__arrow {
-    position: absolute;
-    z-index: 1;
-    top: 100%;
-    left: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 2rem;
-    height: 2rem;
-    border: 1px solid var(--process-rule);
-    border-radius: var(--tds-radius-pill, 100px);
-    background: var(--color-soft);
-    translate: -50% -50%;
-    rotate: 90deg;
-    color: var(--color-accent);
-    pointer-events: none;
-  }
-  .process-step__arrow svg {
-    width: 1rem;
-    height: 1rem;
-  }
-  /* The phone accordion reads as a list of heads; discs on its lines only
-     crowd it. */
-  @media (max-width: 39.99rem) {
-    .process-step__arrow {
-      display: none;
-    }
-  }
-  @media (min-width: 72rem) {
-    .process-step__arrow {
-      top: 50%;
-      left: 100%;
-      rotate: none;
-    }
-  }
 
-  .process-step__card {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
+  .process-step__stage {
+    display: grid;
+    place-items: center;
+    height: var(--process-stage);
+    padding: 1rem 1.25rem;
+  }
+  .process-step__stage :global(.ps) {
+    width: 100%;
   }
 
   .process-step__head {
-    margin: 0;
-  }
-  .process-step__band {
     display: flex;
     align-items: center;
     gap: 0.875rem;
-    width: 100%;
+    margin: 0;
     padding: 0.875rem 1.25rem;
-    border: 0;
     background: var(--color-surface-navy);
     color: #fff;
-    font: inherit;
-    text-align: left;
-    cursor: default;
     transition: background-color 200ms var(--tds-ease-out);
-  }
-  .process-step__band[aria-expanded] {
-    cursor: pointer;
-  }
-  .process-step__band:disabled {
-    opacity: 1;
-    color: #fff;
-  }
-  .process-step__band:focus-visible {
-    outline: 2px solid var(--color-accent-pink);
-    outline-offset: -4px;
-  }
-  .process-step__chevron {
-    display: none;
-    flex: none;
-    width: 0.5rem;
-    height: 0.5rem;
-    margin-left: auto;
-    border-right: 2px solid currentColor;
-    border-bottom: 2px solid currentColor;
-    rotate: 45deg;
-    translate: 0 -25%;
-    transition: rotate 200ms var(--tds-ease-out);
-  }
-  .process-step__band[aria-expanded] .process-step__chevron {
-    display: block;
-  }
-  .process-step__band[aria-expanded="true"] .process-step__chevron {
-    rotate: 225deg;
-    translate: 0 25%;
   }
   .process-step__icon {
     display: inline-flex;
@@ -247,57 +173,100 @@ const resultLabel = lang === "en" ? "Result" : "Ergebnis";
     color: #050f68;
     transition: rotate 420ms var(--lp-ease-bounce, var(--tds-ease-out));
   }
-
-  .process-step__body {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-  }
   .process-step__title {
     font-family: var(--font-display);
     font-weight: 700;
     font-size: 1.25rem;
     line-height: 1.15;
     letter-spacing: -0.015em;
-    color: #fff;
   }
-  .process-step__body[hidden] {
-    display: none;
-  }
-  .process-step__actions {
+
+  /* The two lines: under the title where nothing hovers. */
+  .process-step__more {
     display: grid;
-    gap: 0.5rem;
-    margin: 0;
-    padding: 1.25rem 1.25rem 1.25rem 2.25rem;
-    list-style: disc;
+    gap: 0.625rem;
+    padding: 1rem 1.25rem 1.125rem;
     font-size: 0.9375rem;
-    line-height: 1.5;
+    line-height: 1.45;
     color: var(--color-black);
   }
-  .process-step__actions li::marker {
-    color: var(--color-accent);
+  .process-step__summary,
+  .process-step__result {
+    margin: 0;
   }
   .process-step__result {
-    margin: auto 0 0;
-    padding: 0.875rem 1.25rem 1rem;
-    border-top: 1px solid color-mix(in srgb, var(--color-black) 12%, transparent);
-    font-size: 0.9375rem;
     font-weight: 700;
-    line-height: 1.3;
-    color: var(--color-black);
   }
   .process-step__result-label {
     font-weight: 500;
     color: color-mix(in srgb, var(--color-muted) 82%, var(--color-black));
   }
 
-  /* Only under a mouse: a finger has no hover. */
-  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    .process-step:hover .process-step__band {
+  /* Under a mouse, from two columns: the card shows scenes and titles only;
+     a step's lines wipe down over its scene while the pointer is on it.
+     Wiped, never faded: the lines are never at opacity 0. */
+  @media (hover: hover) and (pointer: fine) and (min-width: 40rem) {
+    .process-step__more {
+      position: absolute;
+      inset: 0 0 auto;
+      height: var(--process-stage);
+      align-content: center;
+      background: var(--color-soft);
+      clip-path: inset(0 0 100% 0);
+      transition: clip-path 280ms var(--tds-ease-out);
+    }
+    .process-step:hover .process-step__more {
+      clip-path: inset(0);
+    }
+    .process-step:hover .process-step__head {
       background: var(--color-surface-accent);
     }
     .process-step:hover .process-step__icon {
       rotate: -8deg;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .process-step__more,
+    .process-step__head,
+    .process-step__icon {
+      transition: none;
+    }
+  }
+
+  /* The arrow is a small disc on the hairline, level with the scenes: below a
+     stacked step pointing down, beside a step in the row pointing right.
+     Above the next step, which comes later in the order. */
+  .process-step__arrow {
+    position: absolute;
+    z-index: 1;
+    top: calc(var(--process-stage) / 2);
+    left: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid var(--process-rule);
+    border-radius: var(--tds-radius-pill, 100px);
+    background: var(--color-soft);
+    translate: -50% -50%;
+    color: var(--color-accent);
+    pointer-events: none;
+  }
+  .process-step__arrow svg {
+    width: 1rem;
+    height: 1rem;
+  }
+  /* One column, and the end of a row of two: the next step is not beside
+     this one, so no arrow points at it. */
+  @media (max-width: 39.99rem) {
+    .process-step__arrow {
+      display: none;
+    }
+  }
+  @media (min-width: 40rem) and (max-width: 71.99rem) {
+    .process-step:nth-child(even) .process-step__arrow {
+      display: none;
     }
   }
 
@@ -381,39 +350,4 @@ const resultLabel = lang === "en" ? "Result" : "Ergebnis";
       );
       observer.observe(list);
     }
-  }
-
-  /* Phone accordion: one step open at a time. From 40rem every step shows and
-     the heads are plain headings again: disabled, no aria-expanded, no tab stop. */
-  const phone = matchMedia("(max-width: 39.99rem)");
-  for (const list of document.querySelectorAll<HTMLElement>(".process-steps")) {
-    const toggles = [...list.querySelectorAll<HTMLButtonElement>("[data-process-toggle]")];
-    const panel = (toggle: HTMLButtonElement) => document.getElementById(toggle.getAttribute("aria-controls") ?? "");
-    let open = 0;
-    const apply = () => {
-      toggles.forEach((toggle, index) => {
-        const body = panel(toggle);
-        if (phone.matches) {
-          toggle.disabled = false;
-          toggle.setAttribute("aria-expanded", String(index === open));
-          if (body) body.hidden = index !== open;
-        } else {
-          toggle.disabled = true;
-          toggle.removeAttribute("aria-expanded");
-          if (body) body.hidden = false;
-        }
-      });
-    };
-    toggles.forEach((toggle, index) => {
-      toggle.addEventListener("click", () => {
-        if (!phone.matches) return;
-        open = open === index ? -1 : index;
-        apply();
-        const scene = panel(toggle)?.querySelector<HTMLElement>("[data-process-scene]");
-        if (open === index && scene) playScene(scene);
-      });
-    });
-    phone.addEventListener("change", apply);
-    apply();
-  }
-</script>
+  }</script>

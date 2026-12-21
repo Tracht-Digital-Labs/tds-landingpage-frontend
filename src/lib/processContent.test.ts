@@ -4,7 +4,7 @@ import { getProcessContent } from "./processContent";
 describe("the process steps", () => {
   it.each(["de", "en"] as const)("say what happens without 'und' or 'and' (%s)", (lang) => {
     for (const step of getProcessContent(lang).steps) {
-      const text = [step.title, step.duration, step.outcome, ...step.actions].join(" ");
+      const text = [step.title, step.summary, step.outcome].join(" ");
       expect(text).not.toMatch(/\b(und|and)\b|&/i);
     }
   });

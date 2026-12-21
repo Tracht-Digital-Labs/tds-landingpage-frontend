@@ -122,7 +122,7 @@ within 72 px of the right edge.
   is fine, the page ground's bodies lean toward it (up to 16°/20°) and the planes shift by depth (14/30/52 px);
   one smoothing loop (τ 0.45 s, never a spring per pointer event: a restarted spring loses its velocity) parks when
   settled and eases back to the centre when the hero leaves. Reduced motion: the turned resting pose.
-- **The carousel** (`ui/HeroCarousel.astro`, from 64rem): seven examples sampled per render. The wheel is one number, its position in cards (`lib/heroWheel.ts`); hand, spring and the own turn all move it and the script writes each card's `--slot`, so a press mid-turn holds the wheel. A swipe of 12 % of a card turns one card; a throw carries further. Only the fade is a CSS transition. No card is ever shown cut off (2026-11-04): the script fades each card to 0 over the last 48 px before the hero's box or the window edge, so cards fade out and in as they turn.
+- **The carousel** (`ui/HeroCarousel.astro`, from 64rem): a stack since 2026-12-21 (asked for): the front card stands large on the right (width = the room right of `--hero-copy-max` with the next card's strip, or the hero's height, whichever is smaller), the next card waits behind it on the left at 0.6 opacity, 14 % of a card out and 12 % smaller; the stack moves left to right, and a drag to the right brings the next card. seven examples sampled per render. The wheel is one number, its position in cards (`lib/heroWheel.ts`); hand, spring and the own turn all move it and the script writes each card's `--slot`, so a press mid-turn holds the wheel. A swipe of 12 % of a card turns one card; a throw carries further. Only the fade is a CSS transition. No card is ever shown cut off (2026-11-04): the script fades each card to 0 over the last 48 px before the hero's box or the window edge, so cards fade out and in as they turn.
 - `npm run audit:perf` measures 390 px and 1440 px and pins `h1#hero-heading` as the LCP element on both.
 
 ## The service explorer and assistant
@@ -140,7 +140,7 @@ within 72 px of the right edge.
   `data-step`; back turns it back. 600 ms on `--lp-ease-bounce`; reduced motion and the motion switch jump.
 
 
-- Hero carousel (2026-10-12): front card 24vw (`--hc-focus` 0.2), centred on the section's vertical middle
+- Hero carousel, replaced by the stack on 2026-12-21 (see above). The wheel before (2026-10-12): front card 24vw (`--hc-focus` 0.2), centred on the section's vertical middle
   (`top: 50%` + `translate(0, -50%)`), `--hc-center` 80 % / 77 % from 80rem (≥ 21 px clear of the slogan at
   1024–1920); earlier: `--hc-focus` 0.18 (cos⁸ bump), flatter rim (`--hc-ry` 80svh,
   `--hc-tilt` 0.1), snappy turn (`--hc-turn` 1400ms = `TURN_MS`, rest 11 s); shots are 16:10 and width-fitted, never `cover`-cropped. The left neighbour rises

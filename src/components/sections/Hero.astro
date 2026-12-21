@@ -150,6 +150,9 @@ const proof = heroProof(lang);
      of ending on a straight cut. No gradient: the site uses none. */
   .hero {
     --hero-sheet: clamp(1.25rem, 3vw, 2.5rem);
+    /* The copy's width beside the carousel; the carousel takes the rest
+       (`ui/HeroCarousel.astro`). */
+    --hero-copy-max: min(40vw, 34rem);
     min-height: 100svh;
     padding-block: calc(var(--lp-header-clearance) + 2.5rem) calc(var(--hero-sheet) + 2.5rem);
     background-color: var(--hero-ground, var(--color-paper));
@@ -185,6 +188,11 @@ const proof = heroProof(lang);
     --lp-fill: #ffffff;
     --lp-shade: initial;
     color: var(--color-surface-navy);
+  }
+  /* Docked over the flat ground the islands' frosted glass has nothing to
+     blur, and its `saturate()` only stamps a brighter patch of the colour. */
+  :global(body:has(.hero) .site-header[data-scrolled="false"] .site-island::before) {
+    backdrop-filter: none;
   }
   /* The docked header lies on the ground with clear islands, so on a dark
      picture (light ink) its words and logo turn white with the hero's. Once
@@ -235,6 +243,16 @@ const proof = heroProof(lang);
   @media (min-width: 768px) {
     .hero-copy {
       text-align: left;
+    }
+  }
+  /* Beside the large carousel card, the copy keeps to its column and the
+     H1 scales so its longest line fits it. */
+  @media (min-width: 64rem) and (min-height: 36rem) {
+    .hero-copy {
+      max-width: var(--hero-copy-max);
+    }
+    .hero-copy .hero-title {
+      font-size: clamp(2.375rem, 0.5rem + 3.2vw, 4.5rem);
     }
   }
 
@@ -345,6 +363,7 @@ const proof = heroProof(lang);
   }
 
   .hero-cta {
+    white-space: nowrap;
     display: inline-flex;
     align-items: center;
     justify-content: center;

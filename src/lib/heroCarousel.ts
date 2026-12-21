@@ -85,7 +85,7 @@ export function mountHeroCarousel(): void {
         card.dataset.depth = depth;
         card.dataset.nearest = String(nearest);
         if (nearest === 0) delete card.dataset.side;
-        else card.dataset.side = nearest < 0 ? "left" : "right";
+        else card.dataset.side = nearest < 0 ? "previous" : "next";
         const front = nearest === 0;
         card.querySelector("a")?.setAttribute("tabindex", front ? "0" : "-1");
         if (front) {
@@ -176,7 +176,9 @@ export function mountHeroCarousel(): void {
         root.dataset.dragging = "";
         window.clearTimeout(timer);
       }
-      position = press.from - dx / pxPerCard();
+      // A throw to the right sends the front card off and brings the next,
+      // which waits behind it on the left (the stack, 2026-12-21).
+      position = press.from + dx / pxPerCard();
       paint();
       tracker.push(event.clientX, event.timeStamp);
     });
@@ -195,9 +197,9 @@ export function mountHeroCarousel(): void {
       swallowClick = !cancelled;
       delete root.dataset.dragging;
       const coast = lessMotion() ? 0 : projectedDistance(speed);
-      target = releaseTarget({ position, origin, coast: -coast / pxPerCard(), limit: half });
+      target = releaseTarget({ position, origin, coast: coast / pxPerCard(), limit: half });
       // The hand's speed carries into the spring: no stop between the two.
-      velocity = lessMotion() ? 0 : (-speed * 1000) / pxPerCard();
+      velocity = lessMotion() ? 0 : (speed * 1000) / pxPerCard();
       run();
       schedule();
     };
