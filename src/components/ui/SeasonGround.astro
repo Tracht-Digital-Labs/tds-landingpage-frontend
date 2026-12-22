@@ -12,6 +12,12 @@
  * Drawn here, solid colours only; one is shown, by `html[data-season]`
  * (`styles/seasons.css`). Motion is small and slow, and stops under reduced
  * motion or the motion switch.
+ *
+ * Small surprises for whoever points at them (2026-12-22, asked for: more
+ * seasonal easter eggs): the large snowman lifts his hat, the small one
+ * hops; the glasses clink quickly; the rabbit hops; the ghost fades to almost
+ * nothing and the pumpkins glow. Only the drawn shapes take the pointer, so
+ * nothing beside them is blocked; nothing depends on it.
  */
 ---
 
@@ -26,9 +32,11 @@
       <g class="sg-wave">
         <path class="sg-twig" d="m97 60 16-12m-4 3 6-5" />
       </g>
-      <rect x="72" y="17" width="20" height="13" rx="2" fill="#050f68" />
-      <rect x="68" y="28" width="28" height="4" rx="2" fill="#050f68" />
-      <rect x="72" y="25" width="20" height="3" fill="#ff6f9c" />
+      <g class="sg-hat">
+        <rect x="72" y="17" width="20" height="13" rx="2" fill="#050f68" />
+        <rect x="68" y="28" width="28" height="4" rx="2" fill="#050f68" />
+        <rect x="72" y="25" width="20" height="3" fill="#ff6f9c" />
+      </g>
       <circle cx="78" cy="35" r="1.6" fill="#2a2140" />
       <circle cx="86" cy="35" r="1.6" fill="#2a2140" />
       <path d="m82 38 12 2.5-12 1.5z" fill="#ff8a2a" />
@@ -51,6 +59,7 @@
   </svg>
 
   <svg class="season-ground__art season-ground__art--newyear" viewBox="0 0 240 124">
+    <g class="sg-toast">
     <g class="sg-bubbles">
       <circle cx="104" cy="58" r="1.6" />
       <circle cx="110" cy="52" r="1.2" />
@@ -71,6 +80,7 @@
     </g>
     <g class="sg-clink">
       <path d="M120 30v-8M112 33l-5-5M128 33l5-5" />
+    </g>
     </g>
   </svg>
 

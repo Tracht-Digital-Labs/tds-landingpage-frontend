@@ -186,6 +186,13 @@ Asked for: clearly visible, never in the way.
   line of the hero's H1, in its face at 0.46em, bold, in the hero's accent colour (4.5:1 on every ground), with the
   season's line mark before it. Its words are generated content from data attributes, so the served HTML (what
   crawlers and the cache keep) never carries a season; a screen reader reads the line as it is shown.
+- **Details and easter eggs** (2026-12-22, asked for: more of them):
+  - the logo wears the season's hat (`ui/SeasonHat.astro`: Santa hat, party hat, rabbit ears, witch's hat);
+  - the footer's top edge carries the season (`ui/SeasonEdge.astro`: a string of lights, streamers, an egg in the
+    grass, a cobweb with a spider);
+  - the hero's figures answer the pointer: the snowman lifts his hat, the small one and the rabbit hop, the glasses
+    clink quickly, the ghost fades and the pumpkins glow. Only their drawn shapes take the pointer
+    (`visiblePainted`); the hero's words and carousel stay clickable around them.
 - Bare pages (embeds, the business card) get none of it.
 
 ## Hero background

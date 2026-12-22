@@ -617,3 +617,282 @@ html[data-season="halloween"] .season-headline__mark--halloween {
     scale: 0.3;
   }
 }
+
+/* === Easter eggs on the hero's figures (2026-12-22, asked for) ======= */
+/* Only the drawn figures take the pointer; the scene around them stays
+   clear, so nothing beside them is blocked. */
+.sg-snowman,
+.sg-toast,
+.sg-rabbit,
+.sg-ghost,
+.sg-pumpkin {
+  pointer-events: visiblePainted;
+}
+.sg-ghost {
+  transition: opacity 400ms var(--lp-ease-soft, ease-out);
+}
+.sg-ghost:hover {
+  opacity: 0.15;
+}
+.sg-pumpkin:hover .sg-face {
+  fill: #fff3b0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-a11y-motion]) .sg-hat {
+    transition: translate 350ms var(--lp-ease-bounce, ease-out), rotate 350ms var(--lp-ease-bounce, ease-out);
+  }
+  html:not([data-a11y-motion]) .sg-snowman--big:hover .sg-hat {
+    translate: 3px -9px;
+    rotate: 14deg;
+  }
+  html:not([data-a11y-motion]) .sg-snowman--small:hover,
+  html:not([data-a11y-motion]) .sg-rabbit:hover {
+    animation: sg-hop 600ms var(--lp-ease-soft, ease-out) 2;
+  }
+  html:not([data-a11y-motion]) .sg-toast:hover .sg-glass--left,
+  html:not([data-a11y-motion]) .sg-toast:hover .sg-glass--right,
+  html:not([data-a11y-motion]) .sg-toast:hover .sg-clink {
+    animation-duration: 1.2s;
+  }
+  html:not([data-a11y-motion]) .sg-toast:hover .sg-bubbles circle {
+    animation-duration: 0.9s;
+  }
+}
+@keyframes sg-hop {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  40% {
+    translate: 0 -10px;
+  }
+}
+
+/* === The logo's hat ================================================= */
+.season-hat {
+  display: none;
+  position: absolute;
+  left: -0.125rem;
+  top: -0.7rem;
+  width: 1.5rem;
+  rotate: -18deg;
+  pointer-events: none;
+}
+html[data-season] .season-hat {
+  display: block;
+}
+.season-hat__art {
+  display: none;
+  width: 100%;
+  height: auto;
+}
+html[data-season="christmas"] .season-hat__art--christmas,
+html[data-season="newyear"] .season-hat__art--newyear,
+html[data-season="easter"] .season-hat__art--easter,
+html[data-season="halloween"] .season-hat__art--halloween {
+  display: block;
+}
+@media (min-width: 1024px) {
+  .season-hat {
+    width: 1.75rem;
+    top: -0.8rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-a11y-motion]) #logo-link:hover .season-hat {
+    animation: season-hat-tip 700ms var(--lp-ease-soft, ease-out);
+  }
+}
+@keyframes season-hat-tip {
+  40% {
+    translate: 0 -0.3rem;
+    rotate: -30deg;
+  }
+}
+
+/* === The footer's top edge ========================================== */
+.season-edge {
+  display: none;
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4rem;
+  overflow: visible;
+  pointer-events: none;
+}
+html[data-season] .season-edge {
+  display: block;
+}
+.season-edge__art {
+  display: none;
+  position: absolute;
+  inset: 0;
+}
+html[data-season="christmas"] .season-edge__art--christmas,
+html[data-season="newyear"] .season-edge__art--newyear,
+html[data-season="easter"] .season-edge__art--easter,
+html[data-season="halloween"] .season-edge__art--halloween {
+  display: block;
+}
+/* Christmas: a sagging wire with a bulb at each low point. */
+.season-edge__wire {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: 1.75rem;
+}
+.season-edge__wire path {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.35);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+.season-edge__bulb {
+  --bulb: var(--color-accent-pink);
+  position: absolute;
+  left: var(--x);
+  top: 1.3rem;
+  width: 0.55rem;
+  height: 0.8rem;
+  translate: -50% 0;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  background: var(--bulb);
+}
+.season-edge__bulb::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -0.2rem;
+  width: 0.3rem;
+  height: 0.25rem;
+  translate: -50% 0;
+  border-radius: 1px;
+  background: rgb(255 255 255 / 0.5);
+}
+.season-edge__bulb:nth-child(4n + 2) {
+  --bulb: #f2b84b;
+}
+.season-edge__bulb:nth-child(4n + 3) {
+  --bulb: #8f9cff;
+}
+.season-edge__bulb:nth-child(4n) {
+  --bulb: #4fbf7b;
+}
+/* New year: curled streamers hanging from the edge. */
+.season-edge__streamer {
+  --ribbon: var(--color-accent-pink);
+  position: absolute;
+  left: var(--x);
+  top: 0;
+  width: 0.9rem;
+  height: 3.5rem;
+  transform-origin: 50% 0;
+}
+.season-edge__streamer path {
+  fill: none;
+  stroke: var(--ribbon);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.season-edge__streamer:nth-child(3n + 2) {
+  --ribbon: #f2b84b;
+}
+.season-edge__streamer:nth-child(3n) {
+  --ribbon: #8f9cff;
+}
+/* Easter: one egg in the grass, at the right end of the edge. */
+.season-edge__nest {
+  position: absolute;
+  right: max(1.25rem, 6vw);
+  top: -2.3rem;
+  width: 4rem;
+  height: auto;
+}
+/* Halloween: a web in the corner, a spider on its thread. */
+.season-edge__web {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 5.5rem;
+  height: auto;
+}
+.season-edge__web path {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.35);
+  stroke-width: 1;
+}
+.season-edge__spider {
+  position: absolute;
+  left: 7.5rem;
+  top: 0;
+  width: 1.25rem;
+}
+.season-edge__spider svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+/* The thread runs up out of sight; the edge cuts it at the footer's top. */
+.season-edge__art--halloween {
+  overflow: clip;
+}
+.season-edge__thread {
+  stroke: rgb(255 255 255 / 0.45);
+  stroke-width: 1;
+}
+.season-edge__legs {
+  fill: none;
+  stroke: #9d8fd6;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-a11y-motion]) .season-edge__bulb {
+    animation: season-glow 2.4s steps(1, end) infinite;
+  }
+  html:not([data-a11y-motion]) .season-edge__bulb:nth-child(3n + 1) {
+    animation-delay: -0.8s;
+  }
+  html:not([data-a11y-motion]) .season-edge__bulb:nth-child(3n + 2) {
+    animation-delay: -1.6s;
+  }
+  html:not([data-a11y-motion]) .season-edge__streamer {
+    animation: season-streamer 3.2s ease-in-out infinite alternate;
+  }
+  html:not([data-a11y-motion]) .season-edge__streamer:nth-child(even) {
+    animation-delay: -1.6s;
+  }
+  html:not([data-a11y-motion]) .season-edge__spider {
+    animation: season-spider 7s ease-in-out infinite;
+  }
+}
+@keyframes season-glow {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  33% {
+    opacity: 0.45;
+  }
+  66% {
+    opacity: 0.8;
+  }
+}
+@keyframes season-streamer {
+  from {
+    rotate: -6deg;
+  }
+  to {
+    rotate: 6deg;
+  }
+}
+@keyframes season-spider {
+  0%,
+  100% {
+    translate: 0 -0.5rem;
+  }
+  45%,
+  60% {
+    translate: 0 1.5rem;
+  }
+}
