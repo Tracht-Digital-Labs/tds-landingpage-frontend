@@ -160,7 +160,7 @@
 #contact .contact-card__group-label {
   margin: 0 0 0.75rem;
 }
-#contact .contact-action {
+.contact-place .contact-action {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -177,10 +177,10 @@
     background-color 200ms var(--tds-ease-out),
     color 200ms var(--tds-ease-out);
 }
-#contact .contact-action:hover {
+.contact-place .contact-action:hover {
   background: #ffd3df;
 }
-#contact .contact-action:focus-visible {
+.contact-place .contact-action:focus-visible {
   outline: 2px solid #050f68;
   outline-offset: -4px;
 }
