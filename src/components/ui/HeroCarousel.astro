@@ -241,7 +241,9 @@ const ui =
       background-color 200ms var(--tds-ease-out),
       translate 160ms var(--tds-ease-out);
   }
-  .hero-carousel__card[data-depth="0"] .hero-carousel__link:hover,
+  /* The card, not the link, takes the hover: the link clips its picture, and
+     lifting it would carry its edge away from the pointer. */
+  .hero-carousel__card[data-depth="0"]:hover .hero-carousel__link,
   .hero-carousel__link:focus-visible {
     background: color-mix(in srgb, var(--color-primary) 6%, var(--color-soft));
     box-shadow: var(--tds-shadow-hard-hover, var(--tds-shadow-hard));

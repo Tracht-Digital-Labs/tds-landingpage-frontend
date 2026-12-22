@@ -247,7 +247,7 @@ const ui =
 
         <ul class="contact-ways">
           <li>
-            <a class="contact-way" href={`mailto:${contact.email}`}>
+            <a class="contact-way tds-hover-hold" href={`mailto:${contact.email}`}>
               <span class="contact-disc" aria-hidden="true">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                   <rect x="2" y="4" width="20" height="16" rx="2" />
@@ -265,7 +265,7 @@ const ui =
           {/* The landline is a desk telephone, the mobile a handset
               (2026-11-03, asked for; `ui/PhoneIcon.astro`, same in the footer). */}
           <li>
-            <a class="contact-way" href={`tel:${landlineHref}`}>
+            <a class="contact-way tds-hover-hold" href={`tel:${landlineHref}`}>
               <span class="contact-disc" aria-hidden="true">
                 <PhoneIcon kind="landline" />
               </span>
@@ -278,7 +278,7 @@ const ui =
           </li>
 
           <li>
-            <a class="contact-way contact-way--urgent" href={`tel:${phoneHref}`}>
+            <a class="contact-way contact-way--urgent tds-hover-hold" href={`tel:${phoneHref}`}>
               <span class="contact-disc" aria-hidden="true">
                 <PhoneIcon kind="mobile" />
               </span>

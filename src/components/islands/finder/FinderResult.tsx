@@ -98,11 +98,11 @@ export default function FinderResult({
         </a>
       </p>
       <div className="finder__actions">
-        <a className="finder__cta finder__cta--contact" href={contactHref} onClick={onHandOff}>
+        <a className="finder__cta finder__cta--contact tds-hover-hold" href={contactHref} onClick={onHandOff}>
           {copy.cta}
           <span aria-hidden="true"><Arrow dir="right" /></span>
         </a>
-        <button type="button" className="finder__secondary" onClick={onRestart}>
+        <button type="button" className="finder__secondary tds-hover-hold" onClick={onRestart}>
           {copy.restart}
         </button>
         <p className="finder__handoff">{copy.handoffNote}</p>

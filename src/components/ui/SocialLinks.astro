@@ -44,7 +44,7 @@ const inkOn = (brand: string) => (contrast(brand, "#000000") >= contrast(brand, 
           aria-label={`${link.label} (${newTab})`}
           rel="noopener noreferrer"
           target="_blank"
-          class="social-link"
+          class="social-link tds-hover-hold"
           style={tiles ? `--social-brand: ${link.brand}; --social-ink: ${inkOn(link.brand)}` : `--social-brand: ${link.brand}`}
           data-social={link.id}
         >

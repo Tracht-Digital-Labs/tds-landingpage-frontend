@@ -49,11 +49,15 @@ export function mountCta({ animate, hover, press, inView, pointerSpring, hasFine
     });
 
     // The arrival sweep: a child layer, so the button's own background and
-    // its hover colour are untouched.
+    // its hover colour are untouched. Its track clips it to the pill, so the
+    // button itself does not clip (its hover hold reaches past it).
+    const track = document.createElement("span");
+    track.className = "cta-shine-track";
+    track.setAttribute("aria-hidden", "true");
     const shine = document.createElement("span");
     shine.className = "cta-shine";
-    shine.setAttribute("aria-hidden", "true");
-    button.append(shine);
+    track.append(shine);
+    button.append(track);
     inView(
       button,
       () => {

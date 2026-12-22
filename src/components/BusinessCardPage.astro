@@ -299,7 +299,7 @@ const profileSchema = {
               aside makes: with the `text/vcard` MIME (public/.htaccess in
               production) a phone opens its "add contact" flow while a desktop
               browser saves the file. `download` would force the save on both. */}
-          <a class="card__save" href="/kontakt.vcf">
+          <a class="card__save tds-hover-hold" href="/kontakt.vcf">
             <svg
               class="card__save-icon"
               width="20"
@@ -332,7 +332,7 @@ const profileSchema = {
                 {group.items.map((link) => (
                   <li>
                     <a
-                      class="card__tile"
+                      class="card__tile tds-hover-hold"
                       href={link.href}
                       target={link.external ? "_blank" : undefined}
                       rel={link.external ? "noopener noreferrer" : undefined}

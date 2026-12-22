@@ -1,8 +1,17 @@
 /* === CTA arrival sweep (lib/motion/cta.ts) ================================== */
+/* The CTA does not clip: its hover hold (tds-shared `base/hover-hold.css`)
+   reaches past its edge. The sweep's own track clips the sweep to the pill. */
 :where([data-cta]) {
   position: relative;
-  overflow: hidden;
   isolation: isolate;
+}
+.cta-shine-track {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: -1;
 }
 /* Motion owns the transform of every CTA once it is mounted. A CSS
    transition on `transform` (`.btn` has one) would smear each frame it

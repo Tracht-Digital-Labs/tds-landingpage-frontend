@@ -332,7 +332,7 @@ export default function ServiceFinder({ lang = "de", products, contactHref, cata
 
               <div className="finder__nav">
                 {step > 0 && (
-                  <button type="button" className="finder__secondary" onClick={back}>
+                  <button type="button" className="finder__secondary tds-hover-hold" onClick={back}>
                     {copy.back}
                   </button>
                 )}
