@@ -37,7 +37,7 @@ const playScene = (scene: HTMLElement, delay = 0) => {
 const PIN_QUERY = "(min-width: 72rem) and (min-height: 46rem) and (hover: hover) and (pointer: fine)";
 /** Where in the held scroll (0 to 1) the last step has been held. */
 const PLAY_SPAN = 0.92;
-/** The share of a step's stretch of scroll spent wiping it in; it holds for the rest. */
+/** The share of a step's stretch of scroll spent filling its line; it holds for the rest. */
 const WIPE = 0.4;
 
 /** Wires every `[data-process]` section on the page. */
@@ -84,7 +84,7 @@ export function initProcessShow(): void {
 
     const pin = window.matchMedia(PIN_QUERY);
     if (pin.matches) {
-      // Every card waits wiped out before the section is held.
+      // Every step's line waits empty before the section is held.
       for (const step of steps) step.style.setProperty("--wipe", "1");
       section.setAttribute("data-pin", "");
       let frame = 0;
@@ -97,8 +97,8 @@ export function initProcessShow(): void {
         const progress = Math.min(1, Math.max(0, (clearance - top) / Math.max(room, 1)));
         cancelAnimationFrame(frame);
         frame = requestAnimationFrame(() => {
-          // 0 to the number of steps: step i owns [i, i + 1), wiping in
-          // over its first WIPE and held for the rest.
+          // 0 to the number of steps: step i owns [i, i + 1), its line
+          // filling over its first WIPE and held for the rest.
           const play = Math.min(1, progress / PLAY_SPAN) * steps.length;
           let current = -1;
           steps.forEach((step, index) => {
