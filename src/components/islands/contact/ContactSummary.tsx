@@ -7,6 +7,7 @@ export default function ContactSummary({
   edit,
   rows,
   onGo,
+  note,
 }: {
   title: string;
   /** The "Ändern" label. */
@@ -14,6 +15,8 @@ export default function ContactSummary({
   /** One row per earlier step: its title and the values given there. */
   rows: readonly { step: string; values: readonly unknown[] }[];
   onGo: (index: number) => void;
+  /** What else goes along, e.g. a seasonal event's win. */
+  note?: string;
 }) {
   return (
     <div className="contact-summary">
@@ -29,6 +32,7 @@ export default function ContactSummary({
           </div>
         ))}
       </dl>
+      {note && <p className="contact-summary__note">{note}</p>}
     </div>
   );
 }

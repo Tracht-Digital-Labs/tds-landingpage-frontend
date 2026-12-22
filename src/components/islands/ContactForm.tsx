@@ -5,7 +5,8 @@ import { ContactSchema, type ContactFormData } from "@tracht-digital-labs/tds-sh
 import { runtimeSetting } from "@tracht-digital-labs/tds-shared/api";
 import { Collapse, Presence } from "@tracht-digital-labs/tds-shared/motion/react";
 import { contactFormCopy } from "~/lib/contactCopy";
-import { LAST_STEP, STEP_FIELDS, fieldValid, firstInvalidStep, subjectFor } from "~/lib/contactSteps";
+import { LAST_STEP, STEP_FIELDS, fieldValid, firstInvalidStep, subjectFor, withEventMark } from "~/lib/contactSteps";
+import { eventCopy } from "~/lib/seasonEvent/copy";
 import ContactProgress from "./contact/ContactProgress";
 import ContactSuccess, { type NextSteps } from "./contact/ContactSuccess";
 import ConsentField from "./contact/ConsentField";
@@ -14,6 +15,7 @@ import ReasonFields from "./contact/ReasonFields";
 import StepperActions from "./contact/StepperActions";
 import { FieldError, Step, TextRow, a11yFor, errorId, fieldClass, filled, rowClass } from "./contact/fields";
 import { useContactDraft } from "./contact/useContactDraft";
+import { useEventMark } from "./contact/useEventMark";
 
 /**
  * Where this form posts if the host has not been configured.
@@ -95,6 +97,8 @@ export default function ContactForm({
   // The emergency checkbox. Not a form field: `ContactSchema` knows no such
   // key and zodResolver would drop it. It marks the subject instead.
   const [urgent, setUrgent] = useState(false);
+  // A win in the seasonal event goes along in the subject, like the emergency.
+  const eventMark = useEventMark(lang);
   const shake = useShake();
   // The stepper: which step shows, and how far the visitor has come.
   const [stage, setStage] = useState(0);
@@ -150,7 +154,11 @@ export default function ContactForm({
       const res = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, subject: subjectFor(data.subject, urgent, copy.urgentSubject), lang }),
+        body: JSON.stringify({
+          ...data,
+          subject: withEventMark(subjectFor(data.subject, urgent, copy.urgentSubject), eventMark),
+          lang,
+        }),
         // A hanging endpoint left the form in "submitting" for good, with the
         // button disabled and nothing to say why. 20s, then the error view.
         signal: AbortSignal.timeout(20_000),
@@ -277,6 +285,7 @@ export default function ContactForm({
               { step: steps[1], values: [subjectValue, urgent ? copy.urgentLabel : ""] },
             ]}
             onGo={goTo}
+            note={eventMark ? eventCopy(lang).attached(eventMark) : undefined}
           />
           <div className={`${rowClass(Boolean(errors.message))} contact-field-row--message`} data-filled={filled(messageOk)}>
             <label htmlFor="message" className="contact-field-label">
