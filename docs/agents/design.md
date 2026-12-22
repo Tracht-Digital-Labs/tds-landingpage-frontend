@@ -192,8 +192,10 @@ Asked for: clearly visible, never in the way.
   - the footer's top edge carries the season (`ui/SeasonEdge.astro`: a string of lights, streamers, an egg in the
     grass, a cobweb with a spider);
   - the hero's figures answer the pointer: the snowman lifts his hat, the small one and the rabbit hop, the glasses
-    clink quickly, the ghost fades and the pumpkins glow. Only their drawn shapes take the pointer
-    (`visiblePainted`); the hero's words and carousel stay clickable around them.
+    clink quickly, the ghost fades and the pumpkins glow. Each answers through a still, invisible box
+    (`.sg-spot` > `.sg-hit`), so a hop or a lifted hat never slips out from under the pointer and restarts the
+    hover (it flickered before); the hero's words and carousel stay clickable around them. The Easter egg in the
+    footer works the same way.
 - **Small easter eggs** (2026-12-22, asked for: more of them):
   - a visitor crosses the hero's sky about every 40 seconds (`ui/SeasonSky.astro`: sleigh with reindeer, shooting
     star, butterfly, witch on a broom), only where motion is welcome;

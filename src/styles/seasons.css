@@ -619,42 +619,38 @@ html[data-season="halloween"] .season-headline__mark--halloween {
 }
 
 /* === Easter eggs on the hero's figures (2026-12-22, asked for) ======= */
-/* Only the drawn figures take the pointer; the scene around them stays
-   clear, so nothing beside them is blocked. */
-.sg-snowman,
-.sg-toast,
-.sg-rabbit,
-.sg-ghost,
-.sg-pumpkin {
-  pointer-events: visiblePainted;
+/* Each figure takes the pointer through a still, invisible box
+   (`.sg-spot` > `.sg-hit`): the drawing inside may hop, lift or fade without
+   slipping out from under the pointer, which made the hover start over and
+   over (2026-12-22). The scene around them stays clear. */
+.sg-hit {
+  fill: transparent;
+  pointer-events: all;
 }
 .sg-ghost {
   transition: opacity 400ms var(--lp-ease-soft, ease-out);
 }
-.sg-ghost:hover {
+.sg-spot:hover .sg-ghost {
   opacity: 0.15;
 }
-.sg-pumpkin:hover .sg-face {
+.sg-spot:hover .sg-face {
   fill: #fff3b0;
 }
 @media (prefers-reduced-motion: no-preference) {
   html:not([data-a11y-motion]) .sg-hat {
     transition: translate 350ms var(--lp-ease-bounce, ease-out), rotate 350ms var(--lp-ease-bounce, ease-out);
   }
-  html:not([data-a11y-motion]) .sg-snowman--big:hover .sg-hat {
+  html:not([data-a11y-motion]) .sg-spot:hover .sg-hat {
     translate: 3px -9px;
     rotate: 14deg;
   }
-  html:not([data-a11y-motion]) .sg-snowman--small:hover,
-  html:not([data-a11y-motion]) .sg-rabbit:hover {
+  html:not([data-a11y-motion]) .sg-spot:hover :is(.sg-snowman--small, .sg-rabbit) {
     animation: sg-hop 600ms var(--lp-ease-soft, ease-out) 2;
   }
-  html:not([data-a11y-motion]) .sg-toast:hover .sg-glass--left,
-  html:not([data-a11y-motion]) .sg-toast:hover .sg-glass--right,
-  html:not([data-a11y-motion]) .sg-toast:hover .sg-clink {
+  html:not([data-a11y-motion]) .sg-spot:hover :is(.sg-glass--left, .sg-glass--right, .sg-clink) {
     animation-duration: 1.2s;
   }
-  html:not([data-a11y-motion]) .sg-toast:hover .sg-bubbles circle {
+  html:not([data-a11y-motion]) .sg-spot:hover .sg-bubbles circle {
     animation-duration: 0.9s;
   }
 }
@@ -978,9 +974,10 @@ html[data-season] .season-headline__mark {
   }
 }
 
-/* The Easter egg opens for a chick when pointed at. */
+/* The Easter egg opens for a chick when pointed at, through the same still
+   box as the figures, so the tipping lid never ends its own hover. */
 .season-edge__nest {
-  pointer-events: visiblePainted;
+  pointer-events: none;
 }
 .season-edge__shell {
   transform-origin: 20% 100%;
