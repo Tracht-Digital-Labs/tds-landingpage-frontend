@@ -21,7 +21,7 @@
 Used by both trees (`pages/index.astro`, `pages/en/index.astro` are wrappers). The order follows a visitor's
 questions:
 
-Hero → Leistungen (five product tiles with the assistant as sixth tile) → Projekte und Referenzen
+Hero → logo band → Leistungen (the service overview, the Leistungsfinder centred under it) → Projekte und Referenzen
 (`sections/ProjectReferences.astro`) → Zeitersparnis (`sections/TimeSavings.astro`) → Vorgehen (with the first-conversation card) → compact Journal → Wieso ich? (with the qualifications teaser) →
 Preise (`sections/Pricing.astro`, with the assistant's second button) → FAQ → Kontakt.
 
@@ -286,7 +286,7 @@ cookie-, session- or `Accept-Language`-dependent content on a cached route.**
 
 ## Services and prices (2026-11-02)
 
-- The home page shows the most important services as products (`lib/serviceProducts.ts`) and states no amount. The Pricing section, its calculator and the `pricingSchema` call are gone; `/preise` and its twins 301 to the Shop.
-- "Mehr Leistungen" leads to the shop's `?art=own`. A tile with a `landing` service links to that service page (the Shop redirects the product there too, 2026-12-02); any other tile links to its product page only when the API lists the slug, otherwise to that filtered list.
+- The home page shows every service of the catalog as an overview (`sections/Services.astro`, 2026-12-22: picture, title, `summary`, link to the service page) and states no amount; `lib/serviceProducts.ts` keeps only the Shop links the finder needs. The Pricing section, its calculator and the `pricingSchema` call are gone; `/preise` and its twins 301 to the Shop.
+- "Mehr Leistungen" leads to the shop's `?art=own`.
 - The shop's "Angebot anfordern" arrives as `?anfrage=` (`lib/quoteRequest.ts`) and becomes a draft in the contact form. It never changes what the server renders.
 - `/bildrechte` is where every image's `license` points (tds-shared `imageRights`).
