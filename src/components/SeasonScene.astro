@@ -1,20 +1,25 @@
 ---
 /**
  * The seasonal scene (2026-12-22, asked for: seasonal themes for holidays,
- * clearly visible, never in the way): one fixed layer right after the page's
- * ground, so it lies over the paper and under every section, link and button,
- * and takes no pointer. It renders the same particles in every season; CSS
- * keyed to `html[data-season]` (set by `lib/seasons.ts`'s boot script) makes
- * them snow, fireworks, Easter eggs or bats (`styles/seasons.css`). Without a
- * season it is not displayed.
+ * clearly visible, never in the way; finer motion and figures such as
+ * snowmen): one fixed layer right after the page's ground, so it lies over
+ * the paper and under every section, link and button, and takes no pointer.
+ * It renders the same particles in every season; CSS keyed to
+ * `html[data-season]` (set by `lib/seasons.ts`'s boot script) makes them
+ * snowflakes, fireworks and confetti, blossoms, or bats and leaves
+ * (`styles/seasons.css`). Without a season it is not displayed.
  *
  * The hero paints its own ground over that layer, so it carries a second
- * scene of its own (`local`): absolute, behind the hero's words and buttons.
+ * scene of its own (`local`): absolute, behind the hero's words and buttons,
+ * with the season's figures standing at its foot (`ui/SeasonGround.astro`).
  *
- * Particle positions, sizes and timings are spread by the golden ratio, the
- * same on every render. Under reduced motion or the site's motion switch the
- * particles stand still where they are.
+ * Every particle has a depth (0 far, 1 near): near ones are larger, faster
+ * and fully opaque, far ones small, slow and pale, so the layer reads as
+ * space rather than a pattern. Positions, depths and timings are spread by
+ * the golden ratio, the same on every render. Under reduced motion or the
+ * site's motion switch the particles stand still where they are.
  */
+import SeasonGround from "~/components/ui/SeasonGround.astro";
 import "~/styles/seasons.css";
 
 interface Props {
@@ -25,18 +30,22 @@ interface Props {
 }
 
 const { bare = false, local = false } = Astro.props;
-const COUNT = 24;
+const COUNT = 32;
 const PHI = 0.618033988749895;
 const frac = (n: number) => n - Math.floor(n);
+const round = (n: number, places = 2) => Math.round(n * 10 ** places) / 10 ** places;
 const particles = Array.from({ length: COUNT }, (_, i) => {
   const a = frac((i + 1) * PHI);
-  const b = frac((i + 1) * PHI * PHI);
+  const depth = frac((i + 1) * PHI * PHI);
   return {
-    x: Math.round(a * 1000) / 10,
-    y: Math.round(b * 1000) / 10,
-    size: Math.round((0.6 + b * 0.8) * 100) / 100,
-    duration: Math.round((9 + a * 9) * 10) / 10,
-    delay: -Math.round(b * 18 * 10) / 10,
+    x: round(a * 100, 1),
+    y: round(frac((i + 1) * 0.381966 + 0.13) * 100, 1),
+    depth: round(depth),
+    fall: round(26 - depth * 12, 1),
+    sway: round(3.2 + a * 2.6, 1),
+    // A sequence of its own (the plastic number), so start and place never
+    // line up into a diagonal.
+    delay: -round(frac((i + 1) * 0.7548776662) * 26, 1),
   };
 });
 ---
@@ -47,9 +56,10 @@ const particles = Array.from({ length: COUNT }, (_, i) => {
       {particles.map((p) => (
         <span
           class="season-scene__p"
-          style={`--x: ${p.x}%; --y: ${p.y}%; --s: ${p.size}; --d: ${p.duration}s; --delay: ${p.delay}s`}
+          style={`--x: ${p.x}%; --y: ${p.y}%; --z: ${p.depth}; --fall: ${p.fall}s; --sway: ${p.sway}s; --delay: ${p.delay}s`}
         />
       ))}
+      {local && <SeasonGround />}
     </div>
   )
 }

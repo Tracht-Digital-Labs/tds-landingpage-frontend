@@ -175,10 +175,17 @@ Asked for: clearly visible, never in the way.
 - **Preview:** `?season=weihnachten|jahreswechsel|ostern|halloween` (or the ids) on any day, `?season=aus` for none.
 - **The scene** (`components/SeasonScene.astro`, `styles/seasons.css`): one fixed layer over the page ground and
   under every section, plus a second one inside the hero (whose own ground covers the first), behind its words.
-  `pointer-events: none`, `aria-hidden`. Snow (periwinkle on paper, white on dark), fireworks bursts (pink, gold,
-  periwinkle), Easter eggs (pastel shells, one band), bats (night colour, orange on dark). Solid colours only.
-- **The greeting** (`ui/SeasonGreeting.astro`): a navy pill with the season's icon over the hero slogan. Its words
-  are generated content from data attributes, so the page's text never carries a season.
+  `pointer-events: none`, `aria-hidden`. 32 particles with a depth each (near: larger, faster, opaque; far: small,
+  slow, pale): snowflakes (six-armed near, dots far; periwinkle on paper, white in the hero and on dark), fireworks
+  bursts in two rings plus confetti, pastel blossoms, bats and autumn leaves (bats orange on dark). Solid colours only.
+- **The figures** (`ui/SeasonGround.astro`, 2026-12-22, asked for: snowmen "oder sonst etwas"): drawn SVG at the
+  hero's foot on the paper sheet, behind its content. Christmas two snowmen on a drift, New Year two glasses of
+  sparkling wine, Easter a rabbit with three eggs in the grass, Halloween two pumpkins and a ghost. On a phone small
+  in the left corner, from 48rem at the right beside the carousel.
+- **The greeting** (`ui/SeasonGreeting.astro`, in the headline since 2026-12-22, asked for: not as a pill): the first
+  line of the hero's H1, in its face at 0.46em, bold, in the hero's accent colour (4.5:1 on every ground), with the
+  season's line mark before it. Its words are generated content from data attributes, so the served HTML (what
+  crawlers and the cache keep) never carries a season; a screen reader reads the line as it is shown.
 - Bare pages (embeds, the business card) get none of it.
 
 ## Hero background

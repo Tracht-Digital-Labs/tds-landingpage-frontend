@@ -99,10 +99,10 @@ const proof = heroProof(lang);
           per-word split made every word an inline-block, which fragmented the
           H1 into small LCP candidates and removed every chance for
           `hyphens: auto` to break a long word. */}
-      {/* Shown only in a holiday season (lib/seasons.ts, 2026-12-22). */}
-      <SeasonGreeting lang={lang} />
       <p class="hero-slogan hero-rise">{slogan}</p>
       <h1 id="hero-heading" class="hero-title hero-rise">
+        {/* The holiday greeting, its first line, only in a season (lib/seasons.ts). */}
+        <SeasonGreeting lang={lang} />
         <span class="hero-topic" data-hero-topic-target>{topic}</span>{" "}
         {heroTitleSuffix[lang]}
       </h1>
