@@ -1,22 +1,31 @@
 ---
 /**
- * Leistungen, as products: the most important ones and, across the card's foot,
- * the Leistungsfinder for whoever cannot say yet which one fits (2026-12-21,
- * asked for: centred and long). The last row of services widens to fill the
- * card, so no cell stands empty above the finder. The Shop carries all of
- * them with their "ab" price; the link below leads to its filtered catalogue.
+ * Leistungen as an overview (2026-12-22, asked for): every service of the
+ * catalog (`lib/services.ts`) with its picture, title and short description,
+ * each leading to its own page. One card, the services as its segments; a
+ * short last row widens, so no cell stands empty.
+ *
+ * Under the card, centred and narrower, the Leistungsfinder for whoever cannot
+ * say yet which one fits (2026-12-22, asked for: "in die Mitte"). The link
+ * below leads to the Shop's catalogue with every service and its "ab" price.
  */
 import Arrow from "~/components/ui/Arrow.astro";
 import { resolveLang } from "~/lib/i18n";
 import { avifSrcSet, imageHints } from "~/lib/imageCatalog";
-import { getServiceProducts, shopServicesHref } from "~/lib/serviceProducts";
+import { resolveServiceContent, serviceDefinitions, serviceHref } from "~/lib/services";
+import { shopServicesHref } from "~/lib/serviceProducts";
 import SectionHeader from "~/components/ui/SectionHeader.astro";
 import AssistantCard from "~/components/ui/AssistantCard.astro";
 import MoreLink from "~/components/ui/MoreLink.astro";
 
 const lang = resolveLang(Astro.currentLocale);
 
-const products = await getServiceProducts(lang);
+const services = await Promise.all(
+  serviceDefinitions.map(async (service) => {
+    const content = await resolveServiceContent(service, lang);
+    return { id: service.id, image: service.image, href: serviceHref(service, lang), title: content.title, summary: content.summary };
+  }),
+);
 /** How many of a row's `grid` columns tile `index` of `count` spans at `perRow` a row: a short last row widens. */
 const spanOf = (index: number, count: number, perRow: number, grid: number) => {
   const rest = count % perRow;
@@ -24,7 +33,7 @@ const spanOf = (index: number, count: number, perRow: number, grid: number) => {
 };
 /** The picture's width at each layout, from the columns its tile spans. */
 const sizesOf = (index: number) =>
-  `(min-width: 64rem) ${Math.round((spanOf(index, products.length, 3, 6) / 6) * 92)}vw, (min-width: 40rem) ${Math.round((spanOf(index, products.length, 2, 2) / 2) * 92)}vw, 92vw`;
+  `(min-width: 64rem) ${Math.round((spanOf(index, services.length, 3, 6) / 6) * 92)}vw, (min-width: 40rem) ${Math.round((spanOf(index, services.length, 2, 2) / 2) * 92)}vw, 92vw`;
 // Code-owned, whatever a stored block still says: the masthead names the
 // section ("Leistungen", 2026-11-13) and the link reads "Mehr Leistungen" (2026-11-03).
 const ui =
@@ -47,53 +56,54 @@ const ui =
       headingClass="mb-10"
       bar
     />
-    <ul class="product-grid" data-reveal>
+    <ul class="service-grid" data-reveal>
       {
-        products.map((product, index) => (
-          <li
-            class="product-tile"
-            style={`--span-2: ${spanOf(index, products.length, 2, 2)}; --span-3: ${spanOf(index, products.length, 3, 6)}`}
-          >
-            <a class="product-tile__link" href={product.href} data-track="service-product">
-              <span class="product-tile__media">
-                <picture class="product-tile__picture">
-                  {avifSrcSet(product.image, lang) && (
-                    <source
-                      type="image/avif"
-                      srcset={avifSrcSet(product.image, lang)}
-                      sizes={sizesOf(index)}
-                    />
-                  )}
-                  <img
-                    class="product-tile__img"
-                    src={product.image}
-                    srcset={imageHints(product.image, lang)?.srcSet}
-                    sizes={sizesOf(index)}
-                    alt={product.alt[lang]}
-                    width="1440"
-                    height="900"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </picture>
-              </span>
-              <span class="product-tile__body">
-                <span class="product-tile__go" aria-hidden="true"><Arrow dir="right" /></span>
-                <span class="product-tile__kind">{product.kind[lang]}</span>
-                <span class="product-tile__title">{product.title[lang]}</span>
-              </span>
-            </a>
-          </li>
-        ))
+        services.map((service, index) => {
+          const hints = service.image ? imageHints(service.image, lang) : undefined;
+          const avif = service.image ? avifSrcSet(service.image, lang) : undefined;
+          return (
+            <li
+              class="service-tile"
+              style={`--span-2: ${spanOf(index, services.length, 2, 2)}; --span-3: ${spanOf(index, services.length, 3, 6)}`}
+            >
+              <a class="service-tile__link" href={service.href} data-track="service-overview">
+                {service.image && (
+                  <span class="service-tile__media">
+                    <picture class="service-tile__picture">
+                      {avif && <source type="image/avif" srcset={avif} sizes={sizesOf(index)} />}
+                      <img
+                        class="service-tile__img"
+                        src={service.image}
+                        srcset={hints?.srcSet}
+                        sizes={sizesOf(index)}
+                        alt={hints?.alt ?? ""}
+                        width={hints?.width ?? 1536}
+                        height={hints?.height ?? 960}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </picture>
+                  </span>
+                )}
+                <span class="service-tile__body">
+                  <span class="service-tile__go" aria-hidden="true"><Arrow dir="right" /></span>
+                  <span class="service-tile__title">{service.title}</span>
+                  <span class="service-tile__summary">{service.summary}</span>
+                </span>
+              </a>
+            </li>
+          );
+        })
       }
-      {/* The dialog is `components/ServiceAssistant.astro`, which also reveals
-          the tile once it can open anything. Without it the card ends with the services. */}
-      <li class="product-tile product-tile--assistant">
-        <AssistantCard lang={lang} />
-      </li>
     </ul>
 
     <MoreLink href={shopServicesHref(lang)} label={ui.more} track="services-more" />
+
+    {/* The dialog is `components/ServiceAssistant.astro`, which also reveals
+        the card once it can open anything. Without it nothing stands here. */}
+    <div class="service-finder">
+      <AssistantCard lang={lang} />
+    </div>
   </div>
 </section>
 
@@ -101,7 +111,7 @@ const ui =
   /* One card (2026-12-21, asked for): the services are segments of a single
      piece, one frame, one hard shadow, a hairline between them (the grid's
      own fill showing through a 1px gap), not a row of separate tiles. */
-  .product-grid {
+  .service-grid {
     display: grid;
     gap: 1px;
     margin: 0;
@@ -112,124 +122,92 @@ const ui =
     background: color-mix(in srgb, var(--color-surface-navy) 70%, var(--color-paper));
     box-shadow: var(--tds-shadow-hard);
   }
-  .product-tile {
+  .service-tile {
     container-type: inline-size;
     min-width: 0;
   }
-  .product-tile--assistant:has(> [hidden]) {
-    display: none;
-  }
-  /* Room for every picture (2026-12-21, asked for: six in a row read
-     squeezed): one column on a phone, two from 40rem, three from 64rem (on a
-     grid of six, so a short last row can widen: `--span-2`, `--span-3` from
-     the markup). The finder spans the whole card. */
+  /* One column on a phone, two from 40rem, three from 64rem (on a grid of
+     six, so a short last row can widen: `--span-2`, `--span-3` from the
+     markup). */
   @media (min-width: 40rem) {
-    .product-grid {
+    .service-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .product-tile {
+    .service-tile {
       grid-column: span var(--span-2, 1);
     }
   }
   @media (min-width: 64rem) {
-    .product-grid {
+    .service-grid {
       grid-template-columns: repeat(6, minmax(0, 1fr));
     }
-    .product-tile {
+    .service-tile {
       grid-column: span var(--span-3, 2);
     }
   }
-  .product-grid .product-tile--assistant {
-    grid-column: 1 / -1;
-  }
-  .product-tile__link {
+  .service-tile__link {
     display: flex;
     flex-direction: column;
     height: 100%;
     overflow: hidden;
-    padding: 0;
     background: var(--color-surface-navy);
     color: #fff;
     text-decoration: none;
     transition: background-color 200ms var(--tds-ease-out);
   }
   /* Inside one card a segment cannot lift off its own shadow: it answers in
-     place, the words' ground turns bordeaux and the picture leans in. The
-     focus ring sits inside, where the card's clip cannot cut it. */
-  .product-tile__link:is(:hover, :focus-visible) {
+     place, the words' ground turns bordeaux. The focus ring sits inside,
+     where the card's clip cannot cut it. No zoom (2026-12-21, asked for). */
+  .service-tile__link:is(:hover, :focus-visible) {
     background: var(--color-surface-accent);
   }
-  .product-tile__link:focus-visible {
+  .service-tile__link:focus-visible {
     outline: 2px solid var(--color-accent-pink);
     outline-offset: -4px;
   }
-  /* The Leistungsfinder is the card's last segment, and no service: it
-     stands on its own periwinkle ground (`ui/AssistantCard.astro`), apart
-     from the navy services and the pink "Mehr Leistungen" bar under it. */
-  .product-tile--assistant {
-    padding: clamp(1rem, 1.6vw, 1.5rem);
-    background: color-mix(in srgb, #b9c3ff 42%, var(--lp-surface-card));
-  }
-  /* Dark: a light tint, so the coral label keeps 4.5:1 on it. */
-  :is(:root, .tds-theme-preview__page)[data-theme="dark"] .product-tile--assistant:not(:where([data-theme="dark"] [data-theme="light"] *)) {
-    background: color-mix(in srgb, #b9c3ff 12%, var(--lp-surface-card));
-  }
-  .product-grid .product-tile--assistant .assistant-tile {
-    height: 100%;
-    aspect-ratio: auto;
-  }
-  .product-grid .product-tile--assistant .assistant-tile:focus-visible {
-    outline-offset: -2px;
-  }
-  /* The whole picture: the box has the pictures' own 16:10 (1440 × 900), so
-     `cover` crops nothing. */
-  .product-tile__media {
+  /* The whole picture: the box has the pictures' own 16:10, so `cover`
+     crops nothing. */
+  .service-tile__media {
     display: block;
     aspect-ratio: 16 / 10;
     overflow: hidden;
   }
-  /* Only a format switch (AVIF twin): the box stays the media span's, so the
-     image's `height: 100%` resolves exactly as before. */
-  .product-tile__picture {
+  .service-tile__picture {
     display: contents;
   }
-  .product-tile__img {
+  .service-tile__img {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
   }
-  /* No zoom on hover (2026-12-21, asked for): the words turn bordeaux and
-     the button lifts. */
   /* The words stand on solid navy, in both themes. */
-  .product-tile__body {
+  .service-tile__body {
     position: relative;
     flex: 1;
     display: flex;
     flex-direction: column;
-    justify-content: flex-end;
-    gap: 0.25rem;
-    padding: clamp(0.875rem, 9cqi, 1.25rem) clamp(0.75rem, 8cqi, 1.125rem) clamp(0.625rem, 6cqi, 0.875rem);
+    gap: 0.5rem;
+    padding: clamp(1.125rem, 9cqi, 1.5rem) clamp(0.875rem, 8cqi, 1.25rem) clamp(1rem, 7cqi, 1.25rem);
   }
-  .product-tile__kind {
-    font-family: var(--font-mono);
-    font-size: clamp(0.625rem, 5.4cqi, 0.75rem);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: rgb(255 255 255 / 0.85);
-  }
-  .product-tile__title {
+  .service-tile__title {
+    padding-right: 2.75rem;
     font-family: var(--font-display);
     font-weight: 700;
-    font-size: clamp(1rem, 9.5cqi, 1.5rem);
+    font-size: clamp(1.125rem, 8.5cqi, 1.5rem);
     line-height: 1.12;
     letter-spacing: -0.015em;
     overflow-wrap: anywhere;
     hyphens: auto;
   }
+  .service-tile__summary {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: rgb(255 255 255 / 0.88);
+  }
   /* The button rides the seam between picture and words, with the site's hard
      offset. It answers the tile: pink fill, the shadow's lift. */
-  .product-tile__go {
+  .service-tile__go {
     position: absolute;
     top: 0;
     right: clamp(0.75rem, 8cqi, 1.125rem);
@@ -249,19 +227,40 @@ const ui =
       translate 160ms var(--tds-ease-out),
       box-shadow 160ms var(--tds-ease-out);
   }
-  .product-tile__link:is(:hover, :focus-visible) .product-tile__go {
+  .service-tile__link:is(:hover, :focus-visible) .service-tile__go {
     background: var(--color-accent-pink);
     translate: -1px calc(-50% - 1px);
     box-shadow: 3px 3px 0 0 #fff;
   }
+
+  /* The Leistungsfinder (2026-12-22, asked for: centred under the overview):
+     a card of its own, narrower than the services, on the periwinkle ground
+     that sets the tool apart from them (`ui/AssistantCard.astro`). */
+  .service-finder {
+    width: min(100%, 48rem);
+    margin: 2.5rem auto 0;
+    padding: clamp(1rem, 2.4vw, 1.5rem) clamp(1rem, 3vw, 2rem);
+    border-radius: 6px;
+    background: color-mix(in srgb, #b9c3ff 42%, var(--lp-surface-card));
+    box-shadow: var(--tds-shadow-hard);
+  }
+  .service-finder:has(> [hidden]) {
+    display: none;
+  }
+  /* Dark: a light tint, so the coral label keeps 4.5:1 on it. */
+  :is(:root, .tds-theme-preview__page)[data-theme="dark"] .service-finder:not(:where([data-theme="dark"] [data-theme="light"] *)) {
+    background: color-mix(in srgb, #b9c3ff 12%, var(--lp-surface-card));
+  }
+  .service-finder .assistant-tile:focus-visible {
+    outline-offset: 4px;
+  }
   @media (prefers-reduced-motion: reduce) {
-    .product-tile__link,
-    .product-tile__go {
+    .service-tile__link,
+    .service-tile__go {
       transition: none;
     }
-    .product-tile__link:is(:hover, :focus-visible) .product-tile__go {
+    .service-tile__link:is(:hover, :focus-visible) .service-tile__go {
       translate: 0 -50%;
     }
   }
-
 </style>

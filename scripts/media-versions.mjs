@@ -21,10 +21,11 @@ import { join, relative, sep } from "node:path";
  * Used by `astro.config.mjs` and `vitest.config.ts`; read through
  * `mediaSrc()` in `src/lib/imageVariants.ts`.
  */
-// `images/products` since 2026-11-11: its AVIF twins have no catalog hash
-// (`imageCatalog.json` records the WebP files only), so `avifSrcSet()` reads
-// theirs from here.
-const ROOTS = ["demos", "references", "designstudien", "zertifikate", "images/business-card.webp", "images/products"];
+// `images/services` since 2026-12-22 (the home page's service overview, which
+// replaced the product tiles and `images/products`): its AVIF twins have no
+// catalog hash (`imageCatalog.json` records the WebP files only), so
+// `avifSrcSet()` reads theirs from here.
+const ROOTS = ["demos", "references", "designstudien", "zertifikate", "images/business-card.webp", "images/services"];
 const MEDIA = /\.(webp|png|jpe?g|avif|gif|svg|ico)$/i;
 
 function walk(path) {
