@@ -31,7 +31,9 @@ or photo ground; the navy contact block (`.tds-tone-navy`) paints over it.
   Services: three columns from 64rem, two from 40rem, the pictures whole at 16:10; a short last row widens
   (a grid of six, spans from the markup); the Leistungsfinder is a centred band across the card on a periwinkle
   tint (a tool, not a service: compass, label, one line on what it does, "Finder starten").
-  Projects: picture, origin and title only (`ui/ProjectThumb.astro`), on hover a bordeaux frame instead of a zoom; the texts live on `/projekte`. The hero carousel shows each title as a bookmark on its picture, flush with its left edge like the site's bookmarks (navy, square left and round right, pink hard shadow, bordeaux on hover; no bar under it), kind and origin read out only. Service tiles do not zoom on hover. Savings: one
+  Projects (2026-12-22): rows with picture and text alternating sides (`ui/ProjectRow.astro`, `styles/projects.css`): the picture
+  framed over a coloured plate shifted to the row's outer side (pink, periwinkle, bordeaux in turn), origin badge, title, one sentence,
+  "Zum Projekt"; the title's link covers the row; phones show three. On hover the plate reaches further out, nothing zooms. The hero carousel shows each title as a bookmark on its picture, flush with its left edge like the site's bookmarks (navy, square left and round right, pink hard shadow, bordeaux on hover; no bar under it), kind and origin read out only. Service tiles do not zoom on hover. Savings: one
   surface under a colour strip in the questions' colours (filling as they are answered) and a large title; the estimate takes the questions' place after the third answer, in rows: three figure
   tiles (hours per year in bordeaux, working days, share of the task), a bar of the task's year with its legend at
   both ends (a ring with the share below 40rem), a foot with the note and "Nochmal ausfüllen" / the CTA. "Mehr …" under a card is a pink bar as wide as the card with a plus in a navy disc, the card's

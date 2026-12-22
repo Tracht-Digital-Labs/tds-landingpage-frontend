@@ -1,0 +1,248 @@
+/* Projekte und Referenzen as rows (`sections/ProjectReferences.astro`,
+   `ui/ProjectRow.astro`, 2026-12-22, asked for: picture and text
+   alternating, with motion graphics). Global, like `process.css`: the
+   selectors start at the rows' own classes. */
+
+.project-rows {
+  display: grid;
+  gap: 3rem;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+/* Phones show the first three; the link under them leads to the rest. */
+@media (max-width: 39.99rem) {
+  .project-rows__item:nth-child(n + 4) {
+    display: none;
+  }
+}
+
+/* A row: stacked on a phone, side by side from 48rem, the picture the wider
+   part. Every second row swaps the sides, and its plate sits on the other
+   side too. */
+.project-row {
+  --row-plate: var(--color-accent-pink);
+  --row-shift: 1rem;
+  position: relative;
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+}
+.project-rows__item:nth-child(3n + 2) .project-row {
+  --row-plate: #b9c3ff;
+}
+.project-rows__item:nth-child(3n + 3) .project-row {
+  --row-plate: var(--color-surface-accent);
+}
+@media (min-width: 48rem) {
+  .project-row {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+  }
+  .project-rows__item:nth-child(even) .project-row {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+  .project-rows__item:nth-child(even) .project-row__media {
+    order: 2;
+  }
+}
+
+/* The picture in a frame with the site's hard shadow, a coloured plate
+   behind it, shifted out to the row's outer side. */
+.project-row__media {
+  position: relative;
+  margin: 0 var(--row-shift) var(--row-shift) 0;
+}
+.project-rows__item:nth-child(even) .project-row__media {
+  margin: 0 0 var(--row-shift) var(--row-shift);
+}
+.project-row__plate {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  background: var(--row-plate);
+  translate: var(--row-shift) var(--row-shift);
+}
+.project-rows__item:nth-child(even) .project-row__plate {
+  translate: calc(var(--row-shift) * -1) var(--row-shift);
+}
+.project-row__frame {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: clip;
+  border-radius: 6px;
+  background: var(--color-paper);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-black) 12%, transparent);
+}
+.project-row__frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.project-row__words {
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+}
+.project-row__origin {
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--tds-radius-pill, 100px);
+  background: var(--color-surface-navy);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.project-row__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 1.1rem + 1vw, 2rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+}
+.project-row__link {
+  color: var(--color-black);
+  text-decoration: none;
+}
+/* The title's link covers the whole row: one target, one anchor text. */
+.project-row__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.project-row__link:focus-visible {
+  outline: none;
+}
+.project-row:has(.project-row__link:focus-visible) {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 0.5rem;
+  border-radius: 6px;
+}
+.project-row__rule {
+  width: 3rem;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--color-accent);
+  transform-origin: left center;
+}
+.project-row__text {
+  margin: 0;
+  max-width: 34rem;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: color-mix(in srgb, var(--color-muted) 82%, var(--color-black));
+}
+.project-row__go {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+.project-row__arrow {
+  display: inline-flex;
+}
+
+/* Hover: the title turns bordeaux, the plate reaches further out and the
+   arrow steps forward. Nothing zooms. */
+@media (hover: hover) and (pointer: fine) {
+  .project-row__plate,
+  .project-row__arrow {
+    transition: translate 260ms var(--lp-ease-bounce, var(--tds-ease-out));
+  }
+  .project-row:hover .project-row__link {
+    color: var(--color-accent);
+  }
+  .project-row:hover .project-row__plate {
+    translate: calc(var(--row-shift) * 1.5) calc(var(--row-shift) * 1.5);
+  }
+  .project-rows__item:nth-child(even) .project-row:hover .project-row__plate {
+    translate: calc(var(--row-shift) * -1.5) calc(var(--row-shift) * 1.5);
+  }
+  .project-row:hover .project-row__arrow {
+    translate: 0.25rem 0;
+  }
+}
+
+/* The entrance (set by `lib/projectRows.ts` only, on rows that were off
+   screen): the picture wipes in from the row's outer side and settles from
+   a slight scale while the plate wipes in after it and slides out, the badge pops, the
+   title and the sentence wipe up, the rule draws, the arrow comes last.
+   Moved by clips and transforms, never faded. Under reduced motion or the
+   motion switch none of it applies. */
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-a11y-motion]) .project-row {
+    --row-ease: var(--lp-ease-soft, var(--tds-ease-out));
+  }
+  html:not([data-a11y-motion]) .project-row__frame {
+    clip-path: inset(0);
+    transition: clip-path 820ms var(--row-ease);
+  }
+  html:not([data-a11y-motion]) .project-row__frame img {
+    transition: scale 1400ms var(--row-ease);
+  }
+  html:not([data-a11y-motion]) .project-row__plate {
+    clip-path: inset(0);
+    transition:
+      translate 760ms var(--lp-ease-bounce, var(--tds-ease-out)),
+      clip-path 820ms var(--row-ease) 140ms;
+  }
+  html:not([data-a11y-motion]) .project-row__origin {
+    transition: scale 520ms var(--lp-ease-bounce, var(--tds-ease-out)) 360ms;
+  }
+  html:not([data-a11y-motion]) :is(.project-row__title, .project-row__text) {
+    clip-path: inset(-0.25em -0.25em -0.35em);
+    transition:
+      clip-path 640ms var(--row-ease) 440ms,
+      translate 640ms var(--row-ease) 440ms;
+  }
+  html:not([data-a11y-motion]) .project-row__text {
+    transition-delay: 560ms;
+  }
+  html:not([data-a11y-motion]) .project-row__rule {
+    transition: scale 560ms var(--row-ease) 620ms;
+  }
+  html:not([data-a11y-motion]) .project-row__go {
+    transition: translate 560ms var(--lp-ease-bounce, var(--tds-ease-out)) 760ms, clip-path 560ms var(--row-ease) 760ms;
+    clip-path: inset(-0.25em -1em);
+  }
+
+  html:not([data-a11y-motion]) .project-row[data-armed] :is(.project-row__frame, .project-row__frame img, .project-row__plate, .project-row__origin, .project-row__title, .project-row__text, .project-row__rule, .project-row__go) {
+    transition: none;
+  }
+  html:not([data-a11y-motion]) .project-row[data-armed] :is(.project-row__frame, .project-row__plate) {
+    clip-path: inset(0 100% 0 0);
+  }
+  html:not([data-a11y-motion]) .project-rows__item:nth-child(even) .project-row[data-armed] :is(.project-row__frame, .project-row__plate) {
+    clip-path: inset(0 0 0 100%);
+  }
+  html:not([data-a11y-motion]) .project-row[data-armed] .project-row__frame img {
+    scale: 1.12;
+  }
+  html:not([data-a11y-motion]) .project-row[data-armed] .project-row__plate {
+    translate: 0 0;
+  }
+  html:not([data-a11y-motion]) .project-row[data-armed] .project-row__origin {
+    scale: 0;
+  }
+  html:not([data-a11y-motion]) .project-row[data-armed] :is(.project-row__title, .project-row__text) {
+    clip-path: inset(100% -0.25em -0.35em);
+    translate: 0 1rem;
+  }
+  html:not([data-a11y-motion]) .project-row[data-armed] .project-row__rule {
+    scale: 0 1;
+  }
+  html:not([data-a11y-motion]) .project-row[data-armed] .project-row__go {
+    clip-path: inset(-0.25em 100% -0.25em -1em);
+    translate: -1rem 0;
+  }
+}

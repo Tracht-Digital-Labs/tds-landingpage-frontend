@@ -28,6 +28,8 @@ export interface HeroExample {
   /** Set when the title is in another language than the page (a German demo on /en/). */
   titleLang?: string;
   kind: string;
+  /** One or two sentences on the work, for the home page's rows; absent where there is none. */
+  text?: string;
   origin: string;
   service: ServiceId;
   href: string;
@@ -79,6 +81,7 @@ export function heroExamples(pool: HeroPool, lang: Lang): HeroExample[] {
             key: `case:${entry.id}`,
             title: entry.reference.title,
             kind: entry.reference.context,
+            text: entry.reference.result,
             origin: clientBadge,
             service: caseService(entry.id),
             href: href(`case:${entry.id}`),
@@ -96,6 +99,7 @@ export function heroExamples(pool: HeroPool, lang: Lang): HeroExample[] {
       key: `project:${project.id}`,
       title: project.copy[lang].title,
       kind: project.copy[lang].kind,
+      text: project.copy[lang].text,
       origin: DEMO_ORIGINS.own[lang],
       service: project.service,
       href: href(`project:${project.id}`),
@@ -109,6 +113,7 @@ export function heroExamples(pool: HeroPool, lang: Lang): HeroExample[] {
     key: "business-card",
     title: card.title,
     kind: card.kind,
+    text: card.text,
     origin: card.eyebrow,
     service: "web-presence",
     href: href("business-card"),
@@ -126,6 +131,7 @@ export function heroExamples(pool: HeroPool, lang: Lang): HeroExample[] {
       title: text.title,
       titleLang: text.textLang && text.textLang.split("-")[0] !== lang ? text.textLang : undefined,
       kind: DEMO_KINDS[demo.definition.kind][lang],
+      text: text.description ?? undefined,
       origin: DEMO_ORIGINS[demo.definition.origin][lang],
       service: "web-presence",
       href: href(key),
@@ -144,6 +150,7 @@ export function heroExamples(pool: HeroPool, lang: Lang): HeroExample[] {
       key,
       title: study.title,
       kind: DEMO_KINDS[study.kind][lang],
+      text: study.description[lang],
       origin: DEMO_ORIGINS.study[lang],
       service: "web-presence",
       href: href(key),
