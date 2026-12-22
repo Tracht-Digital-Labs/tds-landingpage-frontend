@@ -68,7 +68,6 @@ export interface WhyMeContent {
   p1: string;
   p2: string;
   /** One line above the two freelance buttons: what Julian takes on as a freelancer. */
-  portfolioNote: string;
   /** Secondary button: the freelance profile (freelance.tracht-digital.de). */
   portfolioLink: string;
   /** Primary button: the freelance contact page. */
@@ -286,7 +285,6 @@ const content: Record<Lang, HomeContent> = {
       lead: "*Ein Ansprechpartner* statt fünf Anbieter.",
       p1: "Statt alles neu zu machen, baue ich auf dem auf, was schon da ist.",
       p2: "Hinter Tracht Digital Solutions mit Sitz nahe Hamburg stehe ich, Julian Tracht. Vom ersten Gespräch bis zur Betreuung nach dem Start sprechen Sie mit mir, unabhängig davon, wo in Deutschland Ihr Betrieb sitzt.",
-      portfolioNote: "Außerdem unterstütze ich als Freelancer Teams in Projekten mit C#/.NET, TypeScript und im Projektmanagement.",
       portfolioLink: "Freelancer-Profil ansehen",
       portfolioContact: "Als Freelancer anfragen",
       motivation: {
@@ -440,7 +438,6 @@ const content: Record<Lang, HomeContent> = {
     whyMe: {
       headline: "About Julian Tracht",
       headlineAccent: "",
-      portfolioNote: "I also support teams as a freelancer on projects in C#/.NET, TypeScript and project management.",
       portfolioLink: "View freelance profile",
       portfolioContact: "Hire me as a freelancer",
       lead: "*One point of contact* instead of five suppliers.",

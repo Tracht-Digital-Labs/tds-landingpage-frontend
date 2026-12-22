@@ -108,7 +108,6 @@ const credentialsUi =
         <figcaption class="about-portrait__caption">
           <span class="about-portrait__name">{siteConfig.founder.name}</span>
           <span>{siteConfig.founder.jobTitles[lang]}</span>
-          <span>Schwarzenbek</span>
         </figcaption>
       </figure>
 
@@ -169,7 +168,6 @@ const credentialsUi =
             intents, so each gets its own button instead of one label that
             promised booking and led to the profile. */}
         <div class="about-freelance">
-          <p class="about-freelance__note">{about.portfolioNote}</p>
           <div class="about-freelance__actions about-split" data-cta>
             <a
               class="about-portfolio"
@@ -460,12 +458,6 @@ const credentialsUi =
   .about-freelance {
     margin-top: 2rem;
   }
-  .about-freelance__note {
-    max-width: 34rem;
-    margin: 0 0 0.875rem;
-    font-size: 0.9375rem;
-    color: var(--color-muted);
-  }
 
   /* A phone centres the text; the lists keep their own left edge. */
   @media (max-width: 47.99rem) {
@@ -474,8 +466,7 @@ const credentialsUi =
     }
     .about-intro,
     .about-facts,
-    .credentials-teaser,
-    .about-freelance__note {
+    .credentials-teaser {
       margin-inline: auto;
     }
     .about-freelance__actions {
