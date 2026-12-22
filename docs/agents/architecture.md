@@ -286,7 +286,7 @@ cookie-, session- or `Accept-Language`-dependent content on a cached route.**
 
 ## Services and prices (2026-11-02)
 
-- The home page shows every service of the catalog as an overview (`sections/Services.astro`, 2026-12-22: picture, title, `summary`, link to the service page) and states no amount; `lib/serviceProducts.ts` keeps only the Shop links the finder needs. The Pricing section, its calculator and the `pricingSchema` call are gone; `/preise` and its twins 301 to the Shop.
+- The home page shows every service of the catalog as an overview (`sections/Services.astro`, 2026-12-22: picture, title, `summary`, link to the service page) and states no amount; `lib/serviceProducts.ts` keeps only the Shop links the finder needs. The Pricing section, its calculator and `pricingSchema` are gone; `/preise` and its twins 301 to the Shop.
 - "Mehr Leistungen" leads to the shop's `?art=own`.
 - The shop's "Angebot anfordern" arrives as `?anfrage=` (`lib/quoteRequest.ts`) and becomes a draft in the contact form. It never changes what the server renders.
 - `/bildrechte` is where every image's `license` points (tds-shared `imageRights`).

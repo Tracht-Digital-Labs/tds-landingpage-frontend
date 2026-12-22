@@ -186,53 +186,37 @@ export function breadcrumbSchema(
   };
 }
 
-/** A fixed-price package, as it appears in the offer catalogue. */
-export interface PackageOffering {
-  name: string;
-  description: string;
-  /** Net EUR, a single figure for the whole package. */
-  price: number;
-}
-
 /**
- * Service + OfferCatalog for the pricing section: one Offer per fixed-price
- * package. The site publishes no hourly rates any more (2026-09-22), so the
- * catalogue holds only what the page shows.
- *
- * A package total is a plain `PriceSpecification` with no unit — never a
- * `UnitPriceSpecification` with `unitCode: "HUR"`, which states "this many
- * euros per hour" and would publish a four-figure hourly rate to every
- * consumer that reads the markup rather than the page. The figures are net;
- * the gross view on the page is derived and is not a second price.
+ * The services the home page lists (2026-12-22, asked for: found fast,
+ * SEO/AEO/GEO): an `ItemList` whose entries carry the same `@id` as each
+ * service page's `Service` node (`serviceNode`), so an engine joins the
+ * overview, the organisation and the detail pages into one entity. Only what
+ * the overview shows: name, short description, page; no prices.
  */
-export function pricingSchema(packages: PackageOffering[]): WithContext {
-  const offers = packages.map((item) => ({
-    "@type": "Offer",
-    itemOffered: {
-      "@type": "Service",
-      name: item.name,
-      ...(item.description ? { description: item.description } : {}),
-    },
-    priceSpecification: {
-      "@type": "PriceSpecification",
-      price: item.price,
-      priceCurrency: "EUR",
-      valueAddedTaxIncluded: false,
-    },
-  }));
-
+export function serviceListNode(input: {
+  id: string;
+  name: string;
+  lang: "de" | "en";
+  services: readonly { name: string; description: string; url: string }[];
+}): object {
   return {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: `${siteConfig.name}: Festpreise`,
-    provider: { "@id": `${siteConfig.url}/#organization` },
-    serviceType: "Software development & digital consulting",
-    areaServed: areaServedNodes(),
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "Festpreise",
-      itemListElement: offers,
-    },
+    "@type": "ItemList",
+    "@id": input.id,
+    name: input.name,
+    numberOfItems: input.services.length,
+    itemListElement: input.services.map((service, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      item: {
+        "@type": "Service",
+        "@id": `${service.url}#service`,
+        url: service.url,
+        name: service.name,
+        description: service.description,
+        provider: { "@id": `${siteConfig.url}/#organization` },
+        inLanguage: input.lang === "de" ? "de-DE" : "en-GB",
+      },
+    })),
   };
 }
 

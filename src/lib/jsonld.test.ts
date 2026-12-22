@@ -6,6 +6,7 @@ import {
   faqPageSchema,
   organizationSchema,
   personSchema,
+  serviceListNode,
   serviceNode,
   webPageNode,
   websiteSchema,
@@ -193,5 +194,21 @@ describe("the website node", () => {
   it("claims no search it does not have", () => {
     // The docblock promised a SearchAction for years; the site has no search.
     expect((websiteSchema("de") as any).potentialAction).toBeUndefined();
+  });
+});
+
+describe("the home page's service list", () => {
+  const services = [{ name: "Webauftritt", description: "Websites und Onlineshops.", url: "https://tracht-digital.de/leistungen/webauftritt" }];
+  const list = serviceListNode({ id: "https://tracht-digital.de/#services-de", name: "Leistungen", lang: "de", services }) as Record<string, any>;
+
+  it("names each service by the @id its own page gives it", () => {
+    const page = serviceNode({ url: services[0]!.url, name: "Webauftritt", description: "…", lang: "de", serviceType: "Webauftritt" }) as Record<string, any>;
+    expect(list.itemListElement[0].item["@id"]).toBe(page["@id"]);
+    expect(list.itemListElement[0].position).toBe(1);
+    expect(list.numberOfItems).toBe(1);
+  });
+
+  it("states no price", () => {
+    expect(JSON.stringify(list)).not.toMatch(/price|offers/i);
   });
 });

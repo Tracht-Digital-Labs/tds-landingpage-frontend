@@ -6,7 +6,6 @@ import {
   grossPrice,
   validatePricePackages,
 } from "./pricing";
-import { pricingSchema } from "./jsonld";
 import { serviceDefinitions } from "./services";
 
 describe("pricing defaults", () => {
@@ -91,32 +90,5 @@ describe("validatePricePackages", () => {
       expect(pkg.includes.length, pkg.title).toBeLessThanOrEqual(3);
       expect(pkg.description.length, pkg.title).toBeGreaterThan(0);
     }
-  });
-});
-
-describe("fixed prices in structured data", () => {
-  it("never marks a package total as an hourly rate", () => {
-    // `UnitPriceSpecification` with unitCode HUR states "this many euros per
-    // HOUR". A four-figure package total published that way would read as an
-    // hourly rate to every consumer that parses the markup instead of the page.
-    const schema = pricingSchema([
-      { name: "Website übernehmen", description: "…", price: 1900 },
-    ]) as Record<string, any>;
-    const offers = schema.hasOfferCatalog.itemListElement;
-    expect(offers).toHaveLength(1);
-
-    const fixed = offers[0].priceSpecification;
-    expect(fixed["@type"]).toBe("PriceSpecification");
-    expect(fixed.unitCode).toBeUndefined();
-    expect(fixed.referenceQuantity).toBeUndefined();
-    expect(fixed.price).toBe(1900);
-    expect(fixed.valueAddedTaxIncluded).toBe(false);
-    expect(JSON.stringify(schema)).not.toContain("HUR");
-  });
-
-  it("names the catalogue after what it holds", () => {
-    const schema = pricingSchema([]) as Record<string, any>;
-    expect(schema.hasOfferCatalog.name).toBe("Festpreise");
-    expect(schema.hasOfferCatalog.itemListElement).toHaveLength(0);
   });
 });
