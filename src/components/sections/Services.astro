@@ -3,7 +3,9 @@
  * Leistungen as an overview (2026-12-22, asked for): every service of the
  * catalog (`lib/services.ts`) with its picture, title and short description,
  * each leading to its own page. One card, the services as its segments; a
- * short last row widens, so no cell stands empty.
+ * short last row widens, so no cell stands empty. Smaller since 2026-12-22
+ * (asked for: the pictures were far too large): all in one row from 72rem,
+ * below that the pictures cut to 2:1.
  *
  * Under the card, centred and narrower, the Leistungsfinder for whoever cannot
  * say yet which one fits (2026-12-22, asked for: "in die Mitte"). The link
@@ -33,7 +35,7 @@ const spanOf = (index: number, count: number, perRow: number, grid: number) => {
 };
 /** The picture's width at each layout, from the columns its tile spans. */
 const sizesOf = (index: number) =>
-  `(min-width: 64rem) ${Math.round((spanOf(index, services.length, 3, 6) / 6) * 92)}vw, (min-width: 40rem) ${Math.round((spanOf(index, services.length, 2, 2) / 2) * 92)}vw, 92vw`;
+  `(min-width: 72rem) ${Math.round(92 / services.length)}vw, (min-width: 40rem) ${Math.round((spanOf(index, services.length, 2, 2) / 2) * 92)}vw, 92vw`;
 // Code-owned, whatever a stored block still says: the masthead names the
 // section ("Leistungen", 2026-11-13) and the link reads "Mehr Leistungen" (2026-11-03).
 const ui =
@@ -56,7 +58,7 @@ const ui =
       headingClass="mb-10"
       bar
     />
-    <ul class="service-grid" data-reveal>
+    <ul class="service-grid" data-reveal style={`--services: ${services.length}`}>
       {
         services.map((service, index) => {
           const hints = service.image ? imageHints(service.image, lang) : undefined;
@@ -64,7 +66,7 @@ const ui =
           return (
             <li
               class="service-tile"
-              style={`--span-2: ${spanOf(index, services.length, 2, 2)}; --span-3: ${spanOf(index, services.length, 3, 6)}`}
+              style={`--span-2: ${spanOf(index, services.length, 2, 2)}`}
             >
               <a class="service-tile__link" href={service.href} data-track="service-overview">
                 {service.image && (
@@ -126,9 +128,8 @@ const ui =
     container-type: inline-size;
     min-width: 0;
   }
-  /* One column on a phone, two from 40rem, three from 64rem (on a grid of
-     six, so a short last row can widen: `--span-2`, `--span-3` from the
-     markup). */
+  /* One column on a phone, two from 40rem (a short last row widens:
+     `--span-2` from the markup), every service in one row from 72rem. */
   @media (min-width: 40rem) {
     .service-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -137,12 +138,12 @@ const ui =
       grid-column: span var(--span-2, 1);
     }
   }
-  @media (min-width: 64rem) {
+  @media (min-width: 72rem) {
     .service-grid {
-      grid-template-columns: repeat(6, minmax(0, 1fr));
+      grid-template-columns: repeat(var(--services), minmax(0, 1fr));
     }
     .service-tile {
-      grid-column: span var(--span-3, 2);
+      grid-column: auto;
     }
   }
   .service-tile__link {
@@ -165,12 +166,17 @@ const ui =
     outline: 2px solid var(--color-accent-pink);
     outline-offset: -4px;
   }
-  /* The whole picture: the box has the pictures' own 16:10, so `cover`
-     crops nothing. */
+  /* Cut to 2:1 where a tile is wide (2026-12-22, asked for: smaller); the
+     pictures' own 16:10 where all stand in one row. */
   .service-tile__media {
     display: block;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 2 / 1;
     overflow: hidden;
+  }
+  @media (min-width: 72rem) {
+    .service-tile__media {
+      aspect-ratio: 16 / 10;
+    }
   }
   .service-tile__picture {
     display: contents;
@@ -194,14 +200,14 @@ const ui =
     padding-right: 2.75rem;
     font-family: var(--font-display);
     font-weight: 700;
-    font-size: clamp(1.125rem, 8.5cqi, 1.5rem);
+    font-size: clamp(1.0625rem, 7.5cqi, 1.3125rem);
     line-height: 1.12;
     letter-spacing: -0.015em;
     overflow-wrap: anywhere;
     hyphens: auto;
   }
   .service-tile__summary {
-    font-size: 0.9375rem;
+    font-size: 0.875rem;
     line-height: 1.5;
     color: rgb(255 255 255 / 0.88);
   }

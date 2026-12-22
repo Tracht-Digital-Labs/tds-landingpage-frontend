@@ -125,16 +125,3 @@ export async function logoBandFor(lang: Lang): Promise<LogoBand> {
     label: own.label,
   };
 }
-
-/**
- * How often the set repeats in each half of the loop, so a half is always
- * wider than the band: sixteen logos at 11rem is 176rem, wider than a
- * 2560px screen, since the band spans the container without a maximum. The
- * track holds two equal halves and moving it by exactly one half joins the
- * loop without a seam.
- */
-export const BAND_MIN_PER_HALF = 16;
-
-export function repeatsPerHalf(count: number): number {
-  return count === 0 ? 0 : Math.ceil(BAND_MIN_PER_HALF / count);
-}

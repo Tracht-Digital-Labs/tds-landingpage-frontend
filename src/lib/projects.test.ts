@@ -5,39 +5,49 @@ import type { ReferenceCardData } from "./caseCards";
 import type { ResolvedDemo } from "./demos";
 import type { DesignStudy } from "./designStudies";
 import type { OwnProject } from "./ownProjects";
-import { HOME_PROJECT_LIMIT, PROJECTS_SLUG, selectHomeProjects } from "./projects";
+import { HOME_PROJECT_LIMIT, HOME_PROJECT_PICKS, PROJECTS_SLUG, selectHomeProjects } from "./projects";
 import { SITEMAP_ENTRIES } from "./sitemap";
 
 const read = (path: string) => readFileSync(resolve(process.cwd(), path), "utf8");
 
 const cases = ["a", "b"].map((id) => ({ id }) as ReferenceCardData);
-const projects = ["p1", "p2"].map((id) => ({ id }) as OwnProject);
-const demos = ["d1", "d2", "d3", "d4"].map((id) => ({ definition: { id } }) as ResolvedDemo);
+const projects = ["p1", "wparted", "kanlo", "pi-imager-android"].map((id) => ({ id }) as OwnProject);
+const demos = ["d1", "demo3", "d2"].map((id) => ({ definition: { id } }) as ResolvedDemo);
 const studies = ["s1", "s2"].map((id) => ({ id }) as DesignStudy);
 const keys = (pool: Parameters<typeof selectHomeProjects>[0], limit?: number) =>
   selectHomeProjects(pool, limit).map((entry) => entry.key);
 
 describe("the home page's project selection", () => {
-  it("leads with client work and shows each kind of sample", () => {
+  it("leads with client work, then the picks in their order", () => {
     expect(keys({ cases, projects, demos, studies })).toEqual([
       "case:a",
       "case:b",
-      "project:p1",
-      "demo:d1",
-      "demo:d2",
-      "study:s1",
+      "project:wparted",
+      "project:kanlo",
+      "demo:demo3",
+      "project:pi-imager-android",
     ]);
   });
 
-  it("stays full when every demo host is down", () => {
+  it("stays full when a pick's demo host is down", () => {
     const shown = keys({ cases, projects, demos: [], studies });
     expect(shown).toHaveLength(HOME_PROJECT_LIMIT);
-    expect(shown).toEqual(["case:a", "case:b", "project:p1", "project:p2", "study:s2", "study:s1"]);
+    expect(shown).toEqual(["case:a", "case:b", "project:wparted", "project:kanlo", "project:pi-imager-android", "project:p1"]);
   });
 
   it("never exceeds the limit, and keeps client work when space is short", () => {
     expect(keys({ cases, projects, demos, studies }, 2)).toEqual(["case:a", "case:b"]);
-    expect(keys({ cases, projects, demos, studies }, 3)).toEqual(["case:a", "case:b", "project:p1"]);
+    expect(keys({ cases, projects, demos, studies }, 3)).toEqual(["case:a", "case:b", "project:wparted"]);
+  });
+
+  it("names only picks that exist in the catalog", async () => {
+    const { ownProjects } = await import("./ownProjects");
+    const { demoDefinitions } = await import("./demoCatalog");
+    const known = new Set([
+      ...ownProjects.map((project) => `project:${project.id}`),
+      ...demoDefinitions.map((demo) => `demo:${demo.id}`),
+    ]);
+    for (const key of HOME_PROJECT_PICKS) expect(known.has(key), key).toBe(true);
   });
 });
 
@@ -52,7 +62,7 @@ describe("the home page and the overview", () => {
   });
 
   it("links to the overview under the tiles", () => {
-    expect(section.indexOf("<MoreLink")).toBeGreaterThan(section.indexOf("project-rows"));
+    expect(section.indexOf("projects-more__link")).toBeGreaterThan(section.indexOf("project-rows"));
     expect(section).toMatch(/href=\{projectsHref\(lang\)\}/);
   });
 

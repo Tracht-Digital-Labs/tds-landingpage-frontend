@@ -50,21 +50,34 @@ export const demoEntry = (demo: ResolvedDemo): ProjectEntry => ({ kind: "demo", 
 export const studyEntry = (study: DesignStudy): ProjectEntry => ({ kind: "study", key: `study:${study.id}`, study });
 
 /**
- * The tiles on the home page: client work first, then one own project, running
- * demos, and one design study last. A demo host that is down gives its place
- * to the next piece of work, so the grid stays full.
+ * The best work after the client cases (2026-12-22, asked for: the best
+ * projects on the home page), in this order: the two own programs with
+ * releases, the demo that shows a management panel, the Android app.
+ * Code-owned; a key the pool does not hold (a demo host that is down) is
+ * skipped.
+ */
+export const HOME_PROJECT_PICKS: readonly string[] = [
+  "project:wparted",
+  "project:kanlo",
+  "demo:demo3",
+  "project:pi-imager-android",
+];
+
+/**
+ * The rows on the home page: every client case first, then the picks, then
+ * whatever else there is (demos, own projects, studies), so the list stays
+ * full when a pick is missing.
  */
 export function selectHomeProjects(pool: ProjectPool, limit = HOME_PROJECT_LIMIT): ProjectEntry[] {
-  const cases = pool.cases.map(caseEntry);
-  const [firstProject, ...moreProjects] = pool.projects.map(projectEntry);
-  const [firstStudy, ...moreStudies] = pool.studies.map(studyEntry);
-  const demos = pool.demos.map(demoEntry);
-
-  const leading = [...cases, ...(firstProject ? [firstProject] : [])].slice(0, limit);
-  const closing = firstStudy && leading.length < limit ? [firstStudy] : [];
-  const room = limit - leading.length - closing.length;
-  const filling = [...demos, ...moreProjects, ...moreStudies].slice(0, Math.max(room, 0));
-  return [...leading, ...filling, ...closing];
+  const rest = [
+    ...pool.demos.map(demoEntry),
+    ...pool.projects.map(projectEntry),
+    ...pool.studies.map(studyEntry),
+  ];
+  const byKey = new Map(rest.map((entry) => [entry.key, entry]));
+  const picks = HOME_PROJECT_PICKS.flatMap((key) => byKey.get(key) ?? []);
+  const others = rest.filter((entry) => !HOME_PROJECT_PICKS.includes(entry.key));
+  return [...pool.cases.map(caseEntry), ...picks, ...others].slice(0, limit);
 }
 
 export const projectsCopy = {

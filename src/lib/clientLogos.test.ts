@@ -21,7 +21,7 @@ vi.mock("./siteKey", () => ({
 const cms = await import("./cms");
 const siteKey = await import("./siteKey");
 const { contentCache } = await import("./contentCache");
-const { BAND_MIN_PER_HALF, logoBandCopy, logoBandFor, parseLogoBand, repeatsPerHalf } = await import("./clientLogos");
+const { logoBandCopy, logoBandFor, parseLogoBand } = await import("./clientLogos");
 const { GET } = await import("../pages/media/[key]");
 
 const A = "a1b2c3d4e5f6a1b2c3d4e5f6";
@@ -101,15 +101,6 @@ describe("logoBandFor", () => {
     vi.mocked(siteKey.readContentJson).mockResolvedValue({ media: { [A]: { mime: "text/html" } } });
     vi.mocked(cms.fetchBlocks).mockResolvedValue({ client_logos: { items: [{ name: "X", image: A }] } });
     expect((await logoBandFor("de")).logos).toEqual([]);
-  });
-});
-
-describe("the loop", () => {
-  it("fills each half with enough logos to be wider than the band", () => {
-    for (const count of [1, 2, 3, 5, 8, 16, 17]) {
-      expect(repeatsPerHalf(count) * count, String(count)).toBeGreaterThanOrEqual(BAND_MIN_PER_HALF);
-    }
-    expect(repeatsPerHalf(0)).toBe(0);
   });
 });
 

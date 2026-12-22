@@ -3,6 +3,9 @@
  * Projekte und Referenzen: client work and samples under one heading, with
  * "Mehr Projekte" leading to every tile on `/projekte`.
  *
+ * The best work first since 2026-12-22 (asked for): client cases, then the
+ * picks in `HOME_PROJECT_PICKS` (`lib/projects.ts`).
+ *
  * Picture and text alternating since 2026-12-22 (asked for, with motion
  * graphics): one row per project (`ui/ProjectRow.astro`), the picture on the
  * left, then on the right, beside its origin, title and a sentence on the
@@ -19,7 +22,7 @@
  *
  * The id stays `cases`: the navigation and the trust facts link to it.
  */
-import MoreLink from "~/components/ui/MoreLink.astro";
+import Arrow from "~/components/ui/Arrow.astro";
 import { resolveLang } from "~/lib/i18n";
 import { getCaseCards } from "~/lib/caseCards";
 import { getDemos } from "~/lib/demos";
@@ -64,7 +67,18 @@ const rows = selectHomeProjects(pool, HOME_PROJECT_LIMIT + pool.cases.length)
       }
     </ul>
 
-    <MoreLink href={projectsHref(lang)} label={copy.more} track="projects-more" />
+    {/* "Mehr Projekte" in the rows' own style (2026-12-22, asked for): no card
+        above to hang a bar from, so a navy button over a pink plate shifted
+        like the pictures' plates. */}
+    <div class="projects-more">
+      <a class="projects-more__link" href={projectsHref(lang)} data-track="projects-more">
+        <span class="projects-more__plate" aria-hidden="true"></span>
+        <span class="projects-more__face">
+          {copy.more}
+          <span class="projects-more__arrow" aria-hidden="true"><Arrow dir="right" /></span>
+        </span>
+      </a>
+    </div>
   </div>
 </section>
 

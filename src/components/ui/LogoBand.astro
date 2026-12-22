@@ -7,23 +7,19 @@
  * Pictures only, nothing to click: no link, no hover effect. The name is the
  * image's alternative text.
  *
- * Every logo stands on a light field in both themes (`data-theme="light"`
- * pins the light palette for the subtree): a customer's mark is drawn for a
- * light ground, and a dark logo on the dark page would vanish.
- *
- * The loop is CSS only: the track holds two equal halves and moves by one
- * half, so it joins without a seam. Only the first set is announced; every
- * repeat is `aria-hidden`. Off screen tds-shared's `offscreenAnimationScript`
- * pauses it. Under reduced motion or the motion switch the repeats go and the
- * real set stands still, wrapped into rows.
+ * Every logo once, standing still, without a border (2026-12-22, asked for:
+ * no logo twice, the spacing grows and shrinks with the number of logos): the
+ * row spreads its logos evenly over the width and wraps into a second row
+ * when they no longer fit. Each logo keeps a light field in both themes
+ * (`data-theme="light"` pins the light palette for the subtree): a
+ * customer's mark is drawn for a light ground, and a dark logo on the dark
+ * page would vanish. On the light page that field is the page's own paper.
  */
 import { resolveLang } from "~/lib/i18n";
-import { logoBandFor, repeatsPerHalf } from "~/lib/clientLogos";
+import { logoBandFor } from "~/lib/clientLogos";
 
 const lang = resolveLang(Astro.currentLocale);
 const band = await logoBandFor(lang);
-const sets = repeatsPerHalf(band.logos.length) * 2;
-const items = Array.from({ length: sets }, (_, set) => band.logos.map((logo) => ({ logo, set }))).flat();
 ---
 
 {
@@ -32,27 +28,13 @@ const items = Array.from({ length: sets }, (_, set) => band.logos.map((logo) => 
       <p id="logo-band-label" class="logo-band__label">
         {band.label}
       </p>
-      <div class="logo-band__viewport">
-        <ul class="logo-band__track" style={`--band-items: ${items.length}`}>
-          {items.map(({ logo, set }) => (
-            <li
-              class="logo-band__item"
-              data-theme="light"
-              aria-hidden={set > 0 ? "true" : undefined}
-              data-repeat={set > 0 ? "" : undefined}
-            >
-              <img
-                class="logo-band__logo"
-                src={logo.src}
-                alt={set > 0 ? "" : logo.name}
-                loading="lazy"
-                decoding="async"
-                draggable="false"
-              />
-            </li>
-          ))}
-        </ul>
-      </div>
+      <ul class="logo-band__row">
+        {band.logos.map((logo) => (
+          <li class="logo-band__item" data-theme="light">
+            <img class="logo-band__logo" src={logo.src} alt={logo.name} loading="lazy" decoding="async" draggable="false" />
+          </li>
+        ))}
+      </ul>
     </div>
   )
 }
@@ -71,29 +53,24 @@ const items = Array.from({ length: sets }, (_, set) => band.logos.map((logo) => 
     color: var(--color-accent);
     text-align: center;
   }
-  /* Clipped at its edges: a hard cut, no fade (no gradients). */
-  .logo-band__viewport {
-    overflow: clip;
-  }
-  .logo-band__track {
+  /* The free width goes evenly around the logos: two stand far apart,
+     eight close together, and a row that is full wraps. */
+  .logo-band__row {
     display: flex;
-    width: max-content;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    align-items: center;
+    gap: 1rem 1.5rem;
     margin: 0;
     padding: 0;
     list-style: none;
   }
-  /* The gap is a margin on every field, not `gap`: the two halves then
-     measure exactly the same and the move by one half joins without a seam. */
   .logo-band__item {
-    --plate-line: color-mix(in srgb, var(--color-black) 12%, var(--color-paper));
-    flex: none;
     display: grid;
     place-items: center;
-    width: 6.75rem;
+    width: 7.5rem;
     height: 4rem;
-    margin-right: 0.625rem;
-    padding: 0.625rem 0.75rem;
-    border: 1px solid var(--plate-line);
+    padding: 0.5rem 0.75rem;
     border-radius: 6px;
     background: var(--color-paper);
   }
@@ -112,43 +89,9 @@ const items = Array.from({ length: sets }, (_, set) => band.logos.map((logo) => 
       text-align: left;
     }
     .logo-band__item {
-      width: 10rem;
+      width: 11rem;
       height: 5.5rem;
-      margin-right: 1rem;
-      padding: 1rem 1.25rem;
+      padding: 0.75rem 1rem;
     }
-  }
-
-  /* The loop: 5 s per logo in a half, so the speed stays the same however
-     many logos there are. */
-  @keyframes logo-band-run {
-    to {
-      transform: translateX(-50%);
-    }
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    :global(html:not([data-a11y-motion])) .logo-band__track {
-      animation: logo-band-run calc(var(--band-items) * 2.5s) linear infinite;
-    }
-  }
-  /* Standing still: only the real set, wrapped into rows. Wrapping rather than
-     a sideways scroll, which would be a region the keyboard cannot reach. */
-  @media (prefers-reduced-motion: reduce) {
-    .logo-band__track {
-      flex-wrap: wrap;
-      width: auto;
-      row-gap: 0.625rem;
-    }
-    .logo-band__item[data-repeat] {
-      display: none;
-    }
-  }
-  :global(html[data-a11y-motion]) .logo-band__track {
-    flex-wrap: wrap;
-    width: auto;
-    row-gap: 0.625rem;
-  }
-  :global(html[data-a11y-motion]) .logo-band__item[data-repeat] {
-    display: none;
   }
 </style>
