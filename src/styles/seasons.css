@@ -334,6 +334,26 @@ html[data-season="halloween"] .season-ground__art--halloween {
 html[data-theme="dark"] .hero:not(:where([data-theme="dark"] [data-theme="light"] *)) .hero-title .tds-season-greeting {
   --tds-season-greeting-color: var(--hero-accent-dark, #ffa6c0);
 }
+/* The wish reads on from the logo, on the logo's plate, in the bar's ink
+   (both themes). Narrow phones have no room for it beside the logo. */
+.site-island--brand {
+  display: flex;
+  align-items: center;
+}
+.site-island--brand .tds-season-wish {
+  padding-inline: 0.125rem 0.5rem;
+  --tds-season-wish-color: var(--lp-nav-ink, var(--color-ink));
+}
+@media (max-width: 39.99rem) {
+  html[data-season] .site-island--brand .tds-season-wish {
+    display: none;
+  }
+}
+@media (min-width: 1024px) {
+  .site-island--brand .tds-season-wish {
+    --tds-season-wish-size: 0.875rem;
+  }
+}
 @media (min-width: 1024px) {
   #logo-link .tds-season-hat {
     --tds-season-hat-size: 1.75rem;
