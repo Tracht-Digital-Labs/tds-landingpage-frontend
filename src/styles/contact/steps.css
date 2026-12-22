@@ -160,6 +160,13 @@
   overflow-wrap: anywhere;
   color: #fff;
 }
+/* A seasonal event win that goes along (lib/seasonEvent). */
+.contact-summary__note {
+  margin: 0.625rem 0 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-accent-pink);
+}
 .contact-summary__edit {
   min-height: 2rem;
   padding: 0 0.25rem;

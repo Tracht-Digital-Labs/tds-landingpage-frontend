@@ -25,6 +25,14 @@ Hero → logo band → Leistungen (the service overview, the Leistungsfinder cen
 (`sections/ProjectReferences.astro`) → Zeitersparnis (`sections/TimeSavings.astro`) → Vorgehen (with the first-conversation card) → compact Journal → Wieso ich? (with the qualifications teaser) →
 Preise (`sections/Pricing.astro`, with the assistant's second button) → FAQ → Kontakt.
 
+**Seasonal event** (`sections/SeasonEvent.astro`, 2026-12-22, asked for): between "Wieso ich?" and the FAQ, with its
+own seam, a mini-game per season (Christmas snowballs, New Year rockets, Easter eggs, Halloween sweets; `lib/seasonEvent/`).
+No words on it, only accessible names (`lib/seasonEvent/copy.ts`). Rendered for everyone, shown only while
+`html[data-season]` is set (`display`, cache-safe); the game loads when the section comes into view. A win is stored like
+the splash (tab session; across visits only with Komfort consent) and goes along with the contact form in the subject,
+behind it like the emergency mark (`withEventMark`), shown in the summary step. No amount anywhere: the discount is granted
+in the quote. `seasonEvent.test.ts` holds the rules.
+
 - The FAQ stays directly above the navy contact block.
 - Removed for good (don't bring back): positioning band, pricing teaser with drawer, hero slider,
   TechMarquee, Currently. Portfolio stays hidden.

@@ -38,6 +38,15 @@ export function subjectFor(subject: string | undefined, urgent: boolean, urgentS
 }
 
 /**
+ * The subject with the seasonal event's win behind it (2026-12-22), the same
+ * way an emergency goes in front: no new field in `ContactSchema`.
+ */
+export function withEventMark(subject: string | undefined, mark: string | null): string | undefined {
+  if (!mark) return subject;
+  return (subject ? `${subject} · ${mark}` : mark).slice(0, 200);
+}
+
+/**
  * The message after a draft arrives: what the visitor typed stays on top and
  * the draft goes underneath, once. `null` when the draft is already there.
  */
