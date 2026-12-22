@@ -178,10 +178,13 @@ live in `lib/serviceFinder.ts`, its words in `lib/serviceFinderCopy.ts`. `Servic
   `ContactForm.test.tsx` renders it (steps, payload, failure, drafts); source-level rules read the whole
   island through `__tests__/contactIslandSource.ts`.
 - The card's grid (2026-11-03): the emergency row on top; the form and "Direkt erreichbar" (e-mail, landline,
-  mobile, then "Profile und Messenger") side by side from `lg`; one row across the bottom (`.contact-foot`) with
+  mobile, then "Profile und Messenger") side by side from `lg`; below it the place (`.contact-foot`) with
   the map (`ui/PlaceBubble.astro` with `inline`: the drawn map, the live OSM map over it from the first hover,
   focus or tap), the town (no postal code, `contactForm.test.ts`) and the business card and .vcf buttons. The map
-  moved out of the right column because the stepper left a large empty field beside it. The footer uses the same component as a
+  moved out of the right column because the stepper left a large empty field beside it. Since 2026-12-22 (asked
+  for: set off from the form by another ground) the row is a section of its own without a heading (`section.contact-place`, named by its
+  "Standort" label): a full-width band after the contact section, pale periwinkle under navy type, the map on a navy
+  tile, a lighter navy in the dark theme (`styles/contact/foot.css`). The footer uses the same component as a
   bubble behind "21493 Schwarzenbek". Leaflet's CSS is imported `?inline` (`lib/placeMap.ts`): a dynamic CSS
   chunk is never emitted under `inlineStylesheets: "always"` and 404'd.
 - **Footer contact** shows an icon per line, no labels (2026-10-12); "21493 Schwarzenbek" is a button that opens a

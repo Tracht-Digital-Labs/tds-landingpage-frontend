@@ -17,15 +17,13 @@
 }
 /* The card's grid (2026-11-03, reordered because the stepper left a large
    empty field under the form): the emergency row on top, the form and the
-   direct ways side by side from `lg`, and one row across the bottom with
-   the map, the town and the two take-aways. Each half holds about as much as
+   direct ways side by side from `lg` (the place below is a section of its
+   own since 2026-12-22, `foot.css`). Each half holds about as much as
    the other, so neither column ends in a hole. */
 @media (min-width: 64rem) {
   #contact .contact-panel {
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-    grid-template-areas:
-      "form card"
-      "foot foot";
+    grid-template-areas: "form card";
   }
   #contact .contact-panel__form {
     grid-area: form;
@@ -36,8 +34,5 @@
     border-top: 0;
     border-left: 1px solid rgb(255 255 255 / 0.14);
     padding: 0.5rem 0 2.5rem clamp(2.5rem, 4vw, 4rem);
-  }
-  #contact .contact-foot {
-    grid-area: foot;
   }
 }
