@@ -3,15 +3,18 @@
  * Projekte und Referenzen: client work and samples under one heading, with
  * "Mehr Projekte" leading to every tile on `/projekte`.
  *
- * Minimalist since 2026-12-21 (asked for): one joined card of tiles that show
- * the picture, the origin and the title, nothing more (`ui/ProjectThumb.astro`);
- * the descriptions and actions live on the overview. Client cases lead and
- * carry the badge "Kundenprojekt"; every other tile carries its origin. The
+ * Picture and text alternating since 2026-12-22 (asked for, with motion
+ * graphics): one row per project (`ui/ProjectRow.astro`), the picture on the
+ * left, then on the right, beside its origin, title and a sentence on the
+ * work. As a row scrolls in, the picture wipes in from its side, a coloured
+ * plate slides out behind it and the words follow (`lib/projectRows.ts`,
+ * styles in `styles/projects.css`). Client cases lead and carry the badge
+ * "Kundenprojekt"; every other row carries its origin. The
  * copy is code-owned because the stored `references_home` headline says "für
  * Kunden", which would be false over a grid that also holds samples.
  *
- * A grid, not a scroller, so nothing on the home page hides behind a gesture.
- * Phones show the first three tiles, and the tab under the card leads to the
+ * A list, not a scroller, so nothing on the home page hides behind a gesture.
+ * Phones show the first three rows, and the link under them leads to the
  * rest.
  *
  * The id stays `cases`: the navigation and the trust facts link to it.
@@ -24,7 +27,8 @@ import { designStudies } from "~/lib/designStudies";
 import { heroExamples } from "~/lib/heroExamples";
 import { ownProjects } from "~/lib/ownProjects";
 import { HOME_PROJECT_LIMIT, projectsCopy, projectsHref, selectHomeProjects } from "~/lib/projects";
-import ProjectThumb from "~/components/ui/ProjectThumb.astro";
+import ProjectRow from "~/components/ui/ProjectRow.astro";
+import "~/styles/projects.css";
 import SectionHeader from "~/components/ui/SectionHeader.astro";
 
 const lang = resolveLang(Astro.currentLocale);
@@ -32,9 +36,9 @@ const copy = projectsCopy[lang].home;
 
 const pool = { cases: await getCaseCards(lang), projects: ownProjects, demos: await getDemos(), studies: designStudies };
 const examples = new Map(heroExamples(pool, lang).map((example) => [example.key, example]));
-// The home selection, in its order. A case without a picture has no tile, so
-// the selection runs long and is cut back to the grid's six after.
-const tiles = selectHomeProjects(pool, HOME_PROJECT_LIMIT + pool.cases.length)
+// The home selection, in its order. A case without a picture has no row, so
+// the selection runs long and is cut back to six after.
+const rows = selectHomeProjects(pool, HOME_PROJECT_LIMIT + pool.cases.length)
   .flatMap((entry) => examples.get(entry.key) ?? [])
   .slice(0, HOME_PROJECT_LIMIT);
 ---
@@ -50,11 +54,11 @@ const tiles = selectHomeProjects(pool, HOME_PROJECT_LIMIT + pool.cases.length)
       />
     </div>
 
-    <ul class="projects-grid" data-reveal>
+    <ul class="project-rows" data-project-rows>
       {
-        tiles.map((example) => (
-          <li class="projects-grid__cell">
-            <ProjectThumb example={example} lang={lang} />
+        rows.map((example) => (
+          <li class="project-rows__item">
+            <ProjectRow example={example} lang={lang} />
           </li>
         ))
       }
@@ -64,6 +68,12 @@ const tiles = selectHomeProjects(pool, HOME_PROJECT_LIMIT + pool.cases.length)
   </div>
 </section>
 
+<script>
+  import { initProjectRows } from "~/lib/projectRows";
+
+  initProjectRows();
+</script>
+
 <style>
   /* Left-aligned like every masthead on the page (2026-11-03). */
   .projects-head {
@@ -72,38 +82,6 @@ const tiles = selectHomeProjects(pool, HOME_PROJECT_LIMIT + pool.cases.length)
   @media (min-width: 48rem) {
     .projects-head {
       text-align: left;
-    }
-  }
-  /* One joined card, like the services and the guide (docs/agents/design.md). */
-  .projects-grid {
-    display: grid;
-    gap: 1px;
-    grid-template-columns: minmax(0, 1fr);
-    margin: 2.5rem 0 0;
-    padding: 0;
-    overflow: clip;
-    list-style: none;
-    border-radius: 6px;
-    background: color-mix(in srgb, var(--color-black) 12%, var(--lp-surface-card));
-    box-shadow: var(--tds-shadow-hard);
-  }
-  .projects-grid__cell {
-    min-width: 0;
-  }
-  .projects-grid__cell:nth-child(n + 4) {
-    display: none;
-  }
-  @media (min-width: 40rem) {
-    .projects-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .projects-grid__cell:nth-child(n + 4) {
-      display: block;
-    }
-  }
-  @media (min-width: 64rem) {
-    .projects-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 </style>

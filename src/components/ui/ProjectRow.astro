@@ -1,0 +1,68 @@
+---
+/**
+ * One project on the home page as a row: picture on one side, origin, title,
+ * a sentence on the work and the way on, on the other (2026-12-22, asked
+ * for: picture and text alternating, with motion graphics). Every second row
+ * swaps the sides (`sections/ProjectReferences.astro`).
+ *
+ * One link, the title's, stretched over the row, so the whole row is one
+ * target and the anchor text is the title. The picture is decorative beside
+ * it: the title says what it shows.
+ *
+ * Fed by the same `HeroExample` the hero's carousel shows, so the picture,
+ * its sizes and the link are worked out once (`lib/heroExamples.ts`).
+ */
+import Arrow from "~/components/ui/Arrow.astro";
+import type { HeroExample } from "~/lib/heroExamples";
+import { cardActionUi } from "~/lib/cardActions";
+import type { Lang } from "~/lib/i18n";
+
+interface Props {
+  example: HeroExample;
+  lang: Lang;
+}
+
+const { example, lang } = Astro.props;
+const external = /^https?:\/\//.test(example.href);
+const newTab = cardActionUi[lang].newTab;
+const more = lang === "de" ? "Zum Projekt" : "View project";
+---
+
+<article class="project-row">
+  <div class="project-row__media">
+    <span class="project-row__plate" aria-hidden="true"></span>
+    <span class="project-row__frame">
+      <img
+        src={example.src}
+        srcset={example.srcset}
+        sizes={example.srcset ? "(min-width: 48rem) 36rem, 100vw" : undefined}
+        width={example.width}
+        height={example.height}
+        alt=""
+        loading="lazy"
+        decoding="async"
+      />
+    </span>
+  </div>
+  <div class="project-row__words">
+    <span class="project-row__origin">{example.origin}</span>
+    <h3 class="project-row__title" lang={example.titleLang}>
+      <a
+        class="project-row__link"
+        href={example.href}
+        target={external ? "_blank" : undefined}
+        rel={external ? "noopener noreferrer" : undefined}
+        data-track="projects-row"
+      >
+        {example.title}
+        {external && <span class="sr-only"> ({newTab})</span>}
+      </a>
+    </h3>
+    <span class="project-row__rule" aria-hidden="true"></span>
+    {example.text && <p class="project-row__text" lang={example.titleLang}>{example.text}</p>}
+    <span class="project-row__go" aria-hidden="true">
+      {more}
+      <span class="project-row__arrow"><Arrow dir={external ? "up-right" : "right"} /></span>
+    </span>
+  </div>
+</article>
