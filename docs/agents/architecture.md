@@ -34,8 +34,9 @@ Preise (`sections/Pricing.astro`, with the assistant's second button) → FAQ �
 - **"Mehr …" links** (Leistungen, Projekte, Ratgeber: "Mehr Artikel") are one component, `ui/MoreLink.astro`,
   centred at every width.
 - **Client work and samples share one section, told apart by badges** (2026-11-02). `ProjectReferences` shows at
-  most four rows (2026-12-22; three on a phone, `selectHomeProjects` in `lib/projects.ts`): cases with the badge "Kundenprojekt", then
-  samples with an origin badge (`DEMO_ORIGINS`). "Mehr Projekte" leads to `/projekte`, `/en/projects`
+  most four rows (2026-12-22; three on a phone, `selectHomeProjects` in `lib/projects.ts`): cases first, then
+  samples. No pill over the titles since 2026-12-22 (asked for): a case carries no label, a sample names its origin
+  (`DEMO_ORIGINS`) in a plain line under its sentence, so it never passes for client work. "Mehr Projekte" leads to `/projekte`, `/en/projects`
   (`components/ProjectsPage.astro`), every tile in four groups. No origin label may name a client, not even to
   deny one (`demos.test.ts`). The heading is code-owned: a stored `references_home` headline says "für Kunden".
 - **Seams between sections** are `ui/SectionSeam.astro` elements in `HomePage.astro` (content width, faded
