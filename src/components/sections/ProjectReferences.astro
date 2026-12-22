@@ -40,7 +40,7 @@ const copy = projectsCopy[lang].home;
 const pool = { cases: await getCaseCards(lang), projects: ownProjects, demos: await getDemos(), studies: designStudies };
 const examples = new Map(heroExamples(pool, lang).map((example) => [example.key, example]));
 // The home selection, in its order. A case without a picture has no row, so
-// the selection runs long and is cut back to six after.
+// the selection runs long and is cut back to the limit (four) after.
 const rows = selectHomeProjects(pool, HOME_PROJECT_LIMIT + pool.cases.length)
   .flatMap((entry) => examples.get(entry.key) ?? [])
   .slice(0, HOME_PROJECT_LIMIT);

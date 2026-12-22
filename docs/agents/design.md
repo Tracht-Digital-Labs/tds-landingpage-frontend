@@ -35,7 +35,8 @@ or photo ground; the navy contact block (`.tds-tone-navy`) paints over it.
   Projects (2026-12-22): rows with picture and text alternating sides (`ui/ProjectRow.astro`, `styles/projects.css`): the picture
   framed over a coloured plate shifted to the row's outer side (pink, periwinkle, bordeaux in turn), origin badge, title, one sentence,
   "Zum Projekt"; the title's link covers the row; phones show three. On hover the plate reaches further out, nothing zooms.
-  Client cases first, then `HOME_PROJECT_PICKS` (`lib/projects.ts`, the best work). "Mehr Projekte" is no bar here but a
+  At most four rows: client cases first, then `HOME_PROJECT_PICKS` (`lib/projects.ts`, the best work); WParted, its
+  website and Kanlo never stand here (`HOME_PROJECT_EXCLUDED`, 2026-12-22, asked for). "Mehr Projekte" is no bar here but a
   navy pill over a pink plate shifted like the pictures' plates (2026-12-22, asked for: in the section's style). The hero carousel shows each title as a bookmark on its picture, flush with its left edge like the site's bookmarks (navy, square left and round right, pink hard shadow, bordeaux on hover; no bar under it), kind and origin read out only. Service tiles do not zoom on hover. Savings: one
   surface under a colour strip in the questions' colours (filling as they are answered) and a large title; the estimate takes the questions' place after the third answer, in rows: three figure
   tiles (hours per year in bordeaux, working days, share of the task), a bar of the task's year with its legend at
