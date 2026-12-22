@@ -1,5 +1,5 @@
 /**
- * The digital business card's identity: its two routes, the rows the card
+ * The digital business card's identity: its two routes, the tiles the card
  * stacks, and the tile copy the showcase and the Webauftritt page render.
  *
  * A module of its own rather than constants inside the page, for the same
@@ -93,7 +93,7 @@ export const businessCardCopy: Record<Lang, BusinessCardCopy> = {
    =================================================================== */
 
 /**
- * Which block of the card a row belongs to.
+ * Which block of the card a tile belongs to.
  *
  * Two, and deliberately not more: the card answers "how do I reach this
  * person" first and "where else does he exist" second. A third group would
@@ -104,14 +104,12 @@ export type BusinessCardLinkGroup = "contact" | "more";
 export interface BusinessCardLink {
   /**
    * Stable, language-independent id. It keys the icon in the page and is what
-   * `businessCard.test.ts` names a row by, so it must never carry copy.
+   * `businessCard.test.ts` names a tile by, so it must never carry copy.
    */
   id: string;
   group: BusinessCardLinkGroup;
-  /** First line — what the row offers. */
+  /** The tile's only text: what it offers. The number or address is behind the link. */
   label: string;
-  /** Second line — the number, the address, the handle. */
-  meta: string;
   href: string;
   /** Leaves this site: gets `target="_blank"`, `rel` and the ↗ mark. */
   external?: boolean;
@@ -144,7 +142,7 @@ const SITE_LINKS: Record<Lang, { home: string; services: string; projects: strin
 };
 
 /**
- * Every row the card stacks, in the order it stacks them.
+ * Every tile the card shows, in the order it shows them.
  *
  * The order is the point of the list: dial, message, write — the three things
  * someone who just scanned a code off a screen actually wants — before
@@ -168,21 +166,18 @@ export function businessCardLinks(lang: Lang): BusinessCardLink[] {
       id: "phone",
       group: "contact",
       label: de ? "Anrufen" : "Call",
-      meta: telephone,
       href: `tel:${phoneHref}`,
     },
     {
       id: "mobile",
       group: "contact",
       label: de ? "Mobil anrufen" : "Call mobile",
-      meta: mobile,
       href: `tel:${mobileHref}`,
     },
     {
       id: "whatsapp",
       group: "contact",
       label: "WhatsApp",
-      meta: de ? "Nachricht statt Anruf" : "Message instead of calling",
       href: `https://wa.me/${mobileHref.replace(/^\+/, "")}`,
       external: true,
     },
@@ -190,44 +185,36 @@ export function businessCardLinks(lang: Lang): BusinessCardLink[] {
       id: "mail",
       group: "contact",
       label: de ? "E-Mail" : "Email",
-      meta: email,
       href: `mailto:${email}`,
     },
     {
       id: "website",
       group: "more",
       label: de ? "Website" : "Website",
-      meta: name,
       href: site.home,
     },
     {
       id: "services",
       group: "more",
       label: de ? "Leistungen" : "Services",
-      meta: de
-        ? "Kundenportale, Abläufe, Beratung, Software, Webauftritt"
-        : "Portals, workflows, advice, software, web presence",
       href: site.services,
     },
     {
       id: "projects",
       group: "more",
       label: de ? "Projekte" : "Projects",
-      meta: de ? "Kundenprojekte, Demos und Designstudien" : "Client work, demos and design studies",
       href: site.projects,
     },
     {
       id: "shop",
       group: "more",
       label: "Shop",
-      meta: de ? "Leistungen ansehen und anfragen" : "Browse and request services",
       href: site.shop,
     },
     {
       id: "freelance",
       group: "more",
       label: de ? "Freelancer-Profil" : "Freelance profile",
-      meta: de ? "Werdegang, Fähigkeiten, Zertifikate" : "Career, skills, certificates",
       href: site.freelance,
       external: true,
     },
@@ -235,7 +222,6 @@ export function businessCardLinks(lang: Lang): BusinessCardLink[] {
       id: "journal",
       group: "more",
       label: "Ratgeber",
-      meta: de ? "Beiträge zur Digitalisierung" : "Notes on digitalization",
       href: blogUrl,
       external: true,
     },
@@ -248,7 +234,6 @@ export function businessCardLinks(lang: Lang): BusinessCardLink[] {
       id: "linkedin",
       group: "more",
       label: "LinkedIn",
-      meta: "/in/julian-tracht",
       href: socials.linkedin,
       external: true,
     });
@@ -258,7 +243,6 @@ export function businessCardLinks(lang: Lang): BusinessCardLink[] {
       id: "xing",
       group: "more",
       label: "Xing",
-      meta: "Julian Tracht",
       href: socials.xing,
       external: true,
     });
@@ -268,7 +252,6 @@ export function businessCardLinks(lang: Lang): BusinessCardLink[] {
       id: "github",
       group: "more",
       label: "GitHub",
-      meta: "Tracht-Digital-Labs",
       href: socials.github,
       external: true,
     });
@@ -278,7 +261,6 @@ export function businessCardLinks(lang: Lang): BusinessCardLink[] {
       id: "freelancermap",
       group: "more",
       label: "Freelancermap",
-      meta: de ? "Projektprofil" : "Project profile",
       href: socials.freelancermap,
       external: true,
     });
@@ -288,7 +270,6 @@ export function businessCardLinks(lang: Lang): BusinessCardLink[] {
       id: "google",
       group: "more",
       label: "Google",
-      meta: de ? "Unternehmensprofil" : "Business profile",
       href: socials.google,
       external: true,
     });

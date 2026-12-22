@@ -43,7 +43,7 @@
  *
  * Every value comes from `siteConfig` — the same object the vCard endpoint and
  * the LocalBusiness JSON-LD read — through `businessCardLinks()`, which owns
- * the rows and their order. Nothing here is typed out a second time, so the
+ * the tiles and their order. Nothing here is typed out a second time, so the
  * card cannot drift from the Impressum. The postal address is deliberately
  * ABSENT, matching `kontakt.vcf.ts`: it is a private home address.
  *
@@ -96,7 +96,6 @@ const ui =
         eyebrow: "Digitale Visitenkarte",
         bio: "Websites, Kundenportale, digitale Abläufe und eigene Software für Betriebe. Ein Ansprechpartner vom ersten Gespräch bis zur Wartung.",
         save: "Kontakt speichern",
-        saveMeta: "Telefon, Mobil, E-Mail und Profile als vCard",
         groupContact: "Direkt erreichbar",
         groupMore: "Mehr ansehen",
         qrTitle: "Zum Weitergeben",
@@ -119,7 +118,6 @@ const ui =
         eyebrow: "Digital business card",
         bio: "Websites, customer portals, digital workflows and custom software for businesses. One point of contact from the first conversation to maintenance.",
         save: "Save contact",
-        saveMeta: "Phone, mobile, email and profiles as a vCard",
         groupContact: "Reach me directly",
         groupMore: "See more",
         qrTitle: "To pass on",
@@ -151,11 +149,11 @@ const otherLang: Lang = lang === "de" ? "en" : "de";
 const cardUrl = `${siteConfig.url}${businessCardHref(lang)}`;
 
 /**
- * The row icons, as bare path data.
+ * The tile icons, as bare path data.
  *
  * One `<svg>` element in the markup carries the shared attributes and only the
  * geometry varies, so the stroke width, the cap style and the 24-unit box
- * cannot drift row to row. Keyed by `BusinessCardLink.id`, which is exactly
+ * cannot drift tile to tile. Keyed by `BusinessCardLink.id`, which is exactly
  * why that id may never carry copy. Line icons in the same voice as the ones
  * already drawn by hand elsewhere on this site.
  */
@@ -315,10 +313,7 @@ const profileSchema = {
               aria-hidden="true"
               set:html={ICONS.save}
             />
-            <span>
-              {ui.save}
-              <span class="card__save-meta">{ui.saveMeta}</span>
-            </span>
+            <span>{ui.save}</span>
           </a>
 
         </div>
@@ -337,15 +332,15 @@ const profileSchema = {
                 {group.items.map((link) => (
                   <li>
                     <a
-                      class="card__row"
+                      class="card__tile"
                       href={link.href}
                       target={link.external ? "_blank" : undefined}
                       rel={link.external ? "noopener noreferrer" : undefined}
                     >
-                      <span class="card__row-icon" aria-hidden="true">
+                      <span class="card__tile-icon" aria-hidden="true">
                         <svg
-                          width="20"
-                          height="20"
+                          width="22"
+                          height="22"
                           viewBox="0 0 24 24"
                           fill="none"
                           stroke="currentColor"
@@ -355,16 +350,13 @@ const profileSchema = {
                           set:html={ICONS[link.id]}
                         />
                       </span>
-                      <span class="card__row-text">
-                        <span class="card__row-label">
-                          {link.label}
-                          {link.external && <span class="sr-only"> ({ui.newTab})</span>}
-                        </span>
-                        <span class="card__row-meta">{link.meta}</span>
+                      <span class="card__tile-label">
+                        {link.label}
+                        {link.external && <span class="sr-only"> ({ui.newTab})</span>}
                       </span>
-                      {/* Decoration: the row's accessible name is already the
-                          label plus, on an external row, the spoken hint. */}
-                      <span class="card__row-mark" aria-hidden="true">
+                      {/* Decoration: the tile's accessible name is already the
+                          label plus, on an external tile, the spoken hint. */}
+                      <span class="card__tile-mark" aria-hidden="true">
                         <Arrow dir={link.external ? "up-right" : "right"} />
                       </span>
                     </a>
@@ -387,7 +379,7 @@ const profileSchema = {
           </aside>
         </div>
 
-        {/* After the rows in the DOM: someone holding a phone wants to call
+        {/* After the tiles in the DOM: someone holding a phone wants to call
             first and pass the card on second. On the wide layout it moves
             under the card. */}
         <section class="card__qr" aria-labelledby="card-qr-title">
@@ -501,7 +493,7 @@ const profileSchema = {
 
 <style>
   /* The page IS the card. One column on a phone; from 60rem the card, the
-     save action and the QR code stand left (and stay in view) and the rows
+     save action and the QR code stand left (and stay in view) and the tiles
      run beside them (2026-11-04). `100svh` (not `100vh`) because this page is
      opened on a phone more than anywhere else. */
   .card {
@@ -702,7 +694,7 @@ const profileSchema = {
     line-height: 1.65;
   }
 
-  /* The one filled, full-width action. Everything else on the page is a row
+  /* The one filled, full-width action. Everything else on the page is a tile
      on the page ground; this is the thing the page is FOR. */
   .card__save {
     display: flex;
@@ -737,11 +729,6 @@ const profileSchema = {
   }
   .card__save-icon {
     flex: none;
-  }
-  .card__save-meta {
-    display: block;
-    font-size: 0.75rem;
-    opacity: 0.8;
   }
 
   .card__qr {
@@ -804,7 +791,8 @@ const profileSchema = {
     display: none;
   }
 
-  /* ---- The rows. */
+  /* ---- The tiles: icon and label, nothing else. The number or address a
+     tile leads to is behind the link (and in the vCard), not printed on it. */
   .card__group + .card__group {
     margin-top: 2.25rem;
   }
@@ -814,6 +802,7 @@ const profileSchema = {
   }
   .card__list {
     display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.625rem;
     margin: 0;
     padding: 0;
@@ -823,40 +812,27 @@ const profileSchema = {
     display: grid;
     min-width: 0;
   }
-  /* The four ways to reach a person as a 2 × 2 block of tiles from 26rem,
-     the rest as rows; on the wide layout both groups run two abreast. */
-  @media (min-width: 26rem) {
-    .card__group--contact .card__list {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .card__group--contact .card__row {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 0.75rem;
-    }
-    .card__group--contact .card__row-mark {
-      position: absolute;
-      top: 1rem;
-      right: 1rem;
-    }
-  }
-  @media (min-width: 72rem) {
+  /* The four ways to reach a person stay a 2 × 2 block; the longer shelf
+     runs three abreast once the wide layout gives it the room. */
+  @media (min-width: 60rem) {
     .card__group--more .card__list {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 
-  /* Borderless, per the design invariants: the row is told apart from the
+  /* Borderless, per the design invariants: the tile is told apart from the
      page by its FILL, and the hover response is what confirms it is live. */
-  .card__row {
+  .card__tile {
     position: relative;
     display: flex;
-    align-items: center;
-    gap: 0.875rem;
-    /* Comfortably past the 44px touch floor — this is the row a thumb aims
-       at while its owner is standing up. */
-    min-height: 3.75rem;
-    padding: 0.875rem 1rem;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    /* Well past the 44px touch floor: the tile a thumb aims at while its
+       owner is standing up. */
+    min-height: 6.5rem;
+    padding: 1rem;
     border-radius: 6px;
     background: var(--lp-surface-card);
     color: var(--color-black);
@@ -868,54 +844,47 @@ const profileSchema = {
   }
   /* Up-LEFT into a growing offset, the site's one hover for a box that leads
      somewhere. */
-  .card__row:hover,
-  .card__row:focus-visible {
+  .card__tile:hover,
+  .card__tile:focus-visible {
     background: color-mix(in srgb, var(--color-accent) 8%, var(--lp-surface-card));
     translate: -2px -2px;
     box-shadow: var(--tds-shadow-hard-sm-hover);
   }
-  .card__row:focus-visible {
+  .card__tile:focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 3px;
   }
-  .card__row:active {
+  .card__tile:active {
     translate: 2px 2px;
     box-shadow: var(--tds-shadow-hard-press);
   }
-  .card__row-icon {
+  .card__tile-icon {
     display: grid;
     place-items: center;
     flex: none;
-    width: 2.5rem;
-    height: 2.5rem;
+    width: 2.75rem;
+    height: 2.75rem;
     border-radius: 6px;
     background: color-mix(in srgb, var(--color-accent) 10%, transparent);
     color: var(--color-accent);
   }
-  .card__row-text {
-    display: flex;
-    flex-direction: column;
-    gap: 0.1rem;
-    min-width: 0;
-  }
-  .card__row-label {
+  .card__tile-label {
+    max-width: 100%;
     font-weight: 600;
     line-height: 1.3;
-  }
-  .card__row-meta {
-    font-size: 0.8125rem;
-    color: var(--color-muted);
-    /* A phone number and an email address both have to survive a 320px
-       column without pushing the card wider than the page. */
+    /* "Freelancer-Profil" in a 320px column: break at the hyphen, never
+       push the tile wider than its track. */
     overflow-wrap: anywhere;
+    hyphens: auto;
   }
-  .card__row-mark {
-    margin-left: auto;
-    padding-left: 0.5rem;
+  .card__tile-mark {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
     color: var(--color-muted);
     transition: transform 200ms var(--tds-ease-out);
   }
-  .card__row:hover .card__row-mark {
+  .card__tile:hover .card__tile-mark {
     transform: translateX(2px);
   }
 
@@ -987,13 +956,13 @@ const profileSchema = {
     .card__save,
     .card__save:hover,
     .card__save:active,
-    .card__row,
-    .card__row:hover,
-    .card__row:focus-visible,
-    .card__row:active {
+    .card__tile,
+    .card__tile:hover,
+    .card__tile:focus-visible,
+    .card__tile:active {
       translate: none;
     }
-    .card__row:hover .card__row-mark {
+    .card__tile:hover .card__tile-mark {
       transform: none;
     }
   }
