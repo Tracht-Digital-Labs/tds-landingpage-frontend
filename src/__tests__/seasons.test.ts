@@ -22,7 +22,9 @@ describe("holiday seasons (tds-shared seasons, the figures local)", () => {
     expect(hero).toContain("seasonSceneMarkup({ local: true, sky: true })");
     // First in the hero: the carousel and every word paint over it.
     expect(hero.indexOf("seasonSceneMarkup(")).toBeLessThan(hero.indexOf("<HeroCarousel"));
-    expect(hero.indexOf("<SeasonGround />")).toBeLessThan(hero.indexOf("<HeroCarousel"));
+    // The figures in front of the carousel, the words in front of them.
+    expect(hero.indexOf("<SeasonGround />")).toBeGreaterThan(hero.indexOf("<HeroCarousel"));
+    expect(hero.indexOf("<SeasonGround />")).toBeLessThan(hero.indexOf('<div class="hero-body'));
     const h1 = hero.slice(hero.indexOf("<h1"), hero.indexOf("</h1>"));
     // The wish stands by the logo only (2026-12-22, asked for).
     expect(h1).not.toContain("seasonGreeting");

@@ -183,7 +183,7 @@ the greeting and the hat sit on this site.
   slow, pale): snowflakes (six-armed near, dots far; periwinkle on paper, white in the hero and on dark), fireworks
   bursts in two rings plus confetti, pastel blossoms, bats and autumn leaves (bats orange on dark). Solid colours only.
 - **The figures** (`ui/SeasonGround.astro`, 2026-12-22, asked for: snowmen "oder sonst etwas"): drawn SVG at the
-  hero's foot on the paper sheet, behind its content. Christmas two snowmen on a drift, New Year two glasses of
+  hero's foot on the paper sheet, in front of the carousel (as at first, asked for again 2026-12-22), under the words. Christmas two snowmen on a drift, New Year two glasses of
   sparkling wine, Easter a rabbit with three eggs in the grass, Halloween two pumpkins and a ghost. On a phone small
   in the left corner, from 48rem at the right beside the carousel.
 - **No greeting in a heading** (2026-12-22, asked for): the season's words stand only beside the logo (below).
@@ -204,8 +204,8 @@ the greeting and the hat sit on this site.
   - the magic word (`mountSeasonEggs()` in `Layout.astro`): typing "schnee"/"snow", "prost"/"cheers", "hase"/"bunny" or "buh"/"boo"
     outside form fields sets `html[data-season-flurry]` for 6 s: the particles grow, the figures (`tds-season-hops`) and the logo's
     hat hop. The browser console names the word in the page's language.
-- **Text stays in front** (asked for): the hero's scene and figures come first in the hero, so the carousel and every
-  word paint over them; the hat and the footer edge lie behind their host's letters (tds-shared).
+- **Text stays in front** (asked for): the hero's scene comes first in the hero, so the carousel and every word paint
+  over it; the figures come after the carousel and before the words, so they stand in front of the carousel only; the hat and the footer edge lie behind their host's letters (tds-shared).
 - **A press in the season** (`mountSeasonPress`, asked for: themed animations on a press): a click on a button or on
   `.hero-cta`, `.process-cta__link`, `.faq-cta`, `.floating-cta` fills it briefly with the season's particles,
   behind its label and clipped to its shape. The Christmas sky's reindeer gallops.
