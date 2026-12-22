@@ -166,15 +166,18 @@ from tds-shared, the portal from `siteConfig.portalUrl`).
 
 ## Seasonal themes (2026-12-22)
 
-Four holiday seasons, switched on and off by the visitor's own date (`lib/seasons.ts`): Christmas 1–26 December,
+Four holiday seasons, switched on and off by the visitor's own date: Christmas 1–26 December,
 New Year 27 December–6 January, Easter Good Friday–Easter Monday (computed per year), Halloween 24–31 October.
-Asked for: clearly visible, never in the way.
+Asked for: clearly visible, never in the way. Since 2026-12-22 everything but the hero's figures comes from
+tds-shared (`@tracht-digital-labs/tds-shared/seasons` ≥ 0.68.15, `styles/seasons.css` imported in `global.css`), the
+same module the journal, the tools and the login page use; `styles/seasons.css` here holds only the figures and where
+the greeting and the hat sit on this site.
 
 - **Decided in the browser, never on the server.** `seasonBootScript()` runs inline in `<head>` before the first paint
   and sets `html[data-season]`; the page cache keeps one page for everyone and for days, so a season rendered on
   the server would outlive its dates. The script carries the windows of last, this and next year.
 - **Preview:** `?season=weihnachten|jahreswechsel|ostern|halloween` (or the ids) on any day, `?season=aus` for none.
-- **The scene** (`components/SeasonScene.astro`, `styles/seasons.css`): one fixed layer over the page ground and
+- **The scene** (`seasonSceneMarkup()`; in the hero `seasonSceneMarkup({ local: true, sky: true })`): one fixed layer over the page ground and
   under every section, plus a second one inside the hero (whose own ground covers the first), behind its words.
   `pointer-events: none`, `aria-hidden`. 32 particles with a depth each (near: larger, faster, opaque; far: small,
   slow, pale): snowflakes (six-armed near, dots far; periwinkle on paper, white in the hero and on dark), fireworks
@@ -183,27 +186,27 @@ Asked for: clearly visible, never in the way.
   hero's foot on the paper sheet, behind its content. Christmas two snowmen on a drift, New Year two glasses of
   sparkling wine, Easter a rabbit with three eggs in the grass, Halloween two pumpkins and a ghost. On a phone small
   in the left corner, from 48rem at the right beside the carousel.
-- **The greeting** (`ui/SeasonGreeting.astro`, in the headline since 2026-12-22, asked for: not as a pill): the first
+- **The greeting** (`seasonGreetingMarkup(lang)`, in the headline since 2026-12-22, asked for: not as a pill): the first
   line of the hero's H1, in its face at 0.46em, bold, in the hero's accent colour (4.5:1 on every ground), with the
   season's line mark before it. Its words are generated content from data attributes, so the served HTML (what
   crawlers and the cache keep) never carries a season; a screen reader reads the line as it is shown.
 - **Details and easter eggs** (2026-12-22, asked for: more of them):
-  - the logo wears the season's hat (`ui/SeasonHat.astro`: Santa hat, party hat, rabbit ears, witch's hat);
-  - the footer's top edge carries the season (`ui/SeasonEdge.astro`: a string of lights, streamers, an egg in the
+  - the logo wears the season's hat (`seasonHatMarkup()` on `#logo-link.tds-season-hat-host`: Santa hat, party hat, rabbit ears, witch's hat);
+  - the footer's top edge carries the season (`seasonEdgeMarkup()` on `footer.tds-season-edge-host`: a string of lights, streamers, an egg in the
     grass, a cobweb with a spider);
   - the hero's figures answer the pointer: the snowman lifts his hat, the small one and the rabbit hop, the glasses
     clink quickly, the ghost fades and the pumpkins glow. Each answers through a still, invisible box
-    (`.sg-spot` > `.sg-hit`), so a hop or a lifted hat never slips out from under the pointer and restarts the
+    (`.sg-spot` > `.tds-season-hit`), so a hop or a lifted hat never slips out from under the pointer and restarts the
     hover (it flickered before); the hero's words and carousel stay clickable around them. The Easter egg in the
     footer works the same way.
 - **Small easter eggs** (2026-12-22, asked for: more of them):
-  - a visitor crosses the hero's sky about every 40 seconds (`ui/SeasonSky.astro`: sleigh with reindeer, shooting
+  - a visitor crosses the hero's sky about every 40 seconds (`sky: true`: sleigh with reindeer, shooting
     star, butterfly, witch on a broom), only where motion is welcome;
   - the greeting's mark turns when pointed at;
   - the Easter egg in the footer opens for a chick when pointed at; at Halloween a pair of eyes blinks in the footer;
-  - the magic word (`lib/seasonEggs.ts`): typing "schnee"/"snow", "prost"/"cheers", "hase"/"bunny" or "buh"/"boo"
-    outside form fields sets `html[data-season-flurry]` for 6 s: the particles grow, the figures and the logo's hat
-    hop. The browser console names the word in the page's language.
+  - the magic word (`mountSeasonEggs()` in `Layout.astro`): typing "schnee"/"snow", "prost"/"cheers", "hase"/"bunny" or "buh"/"boo"
+    outside form fields sets `html[data-season-flurry]` for 6 s: the particles grow, the figures (`tds-season-hops`) and the logo's
+    hat hop. The browser console names the word in the page's language.
 - Bare pages (embeds, the business card) get none of it.
 
 ## Hero background

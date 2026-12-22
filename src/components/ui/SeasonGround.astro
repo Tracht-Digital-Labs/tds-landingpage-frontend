@@ -17,18 +17,19 @@
  * seasonal easter eggs): the large snowman lifts his hat, the small one
  * hops; the glasses clink quickly; the rabbit hops; the ghost fades to almost
  * nothing and the pumpkins glow. Each figure answers through an invisible
- * box that stays where it is (`.sg-spot` > `.sg-hit`), so a figure that hops
+ * box that stays where it is (`.sg-spot` > `.tds-season-hit`), so a figure that hops
  * or a hat that lifts never slips out from under the pointer and starts the
  * hover over again (2026-12-22, it flickered). Nothing depends on it.
  */
+import "~/styles/seasons.css";
 ---
 
 <div class="season-ground">
   <svg class="season-ground__art season-ground__art--christmas" viewBox="0 0 240 124">
     <path class="sg-drift" d="M0 124c18-20 52-26 86-18 30-14 74-16 104-6 22-4 38 0 50 8v16z" />
     <g class="sg-spot">
-      <rect class="sg-hit" x="48" y="12" width="70" height="108" />
-    <g class="sg-snowman sg-snowman--big">
+      <rect class="tds-season-hit" x="48" y="12" width="70" height="108" />
+    <g class="sg-snowman sg-snowman--big tds-season-hops">
       <circle class="sg-snow" cx="82" cy="94" r="23" />
       <circle class="sg-snow" cx="82" cy="61" r="16" />
       <circle class="sg-snow" cx="82" cy="36" r="12" />
@@ -51,8 +52,8 @@
     </g>
     </g>
     <g class="sg-spot">
-      <rect class="sg-hit" x="144" y="44" width="40" height="76" />
-    <g class="sg-snowman sg-snowman--small">
+      <rect class="tds-season-hit" x="144" y="44" width="40" height="76" />
+    <g class="sg-snowman sg-snowman--small tds-season-hops">
       <circle class="sg-snow" cx="164" cy="102" r="16" />
       <circle class="sg-snow" cx="164" cy="79" r="11" />
       <circle class="sg-snow" cx="164" cy="61" r="9" />
@@ -68,8 +69,8 @@
 
   <svg class="season-ground__art season-ground__art--newyear" viewBox="0 0 240 124">
     <g class="sg-spot">
-      <rect class="sg-hit" x="92" y="18" width="56" height="100" />
-    <g class="sg-toast">
+      <rect class="tds-season-hit" x="92" y="18" width="56" height="100" />
+    <g class="sg-toast tds-season-hops">
     <g class="sg-bubbles">
       <circle cx="104" cy="58" r="1.6" />
       <circle cx="110" cy="52" r="1.2" />
@@ -111,8 +112,8 @@
       <circle cx="105" cy="111" r="1.8" fill="#8f9cff" />
     </g>
     <g class="sg-spot">
-      <rect class="sg-hit" x="148" y="26" width="66" height="94" />
-    <g class="sg-rabbit">
+      <rect class="tds-season-hit" x="148" y="26" width="66" height="94" />
+    <g class="sg-rabbit tds-season-hops">
       <g class="sg-ear sg-ear--left">
         <ellipse cx="160" cy="46" rx="6" ry="18" fill="#efe6da" />
         <ellipse cx="160" cy="47" rx="3" ry="13" fill="#ffc2d1" />
@@ -134,16 +135,16 @@
 
   <svg class="season-ground__art season-ground__art--halloween" viewBox="0 0 240 124">
     <g class="sg-spot">
-      <rect class="sg-hit" x="174" y="40" width="48" height="60" />
-    <g class="sg-ghost">
+      <rect class="tds-season-hit" x="174" y="40" width="48" height="60" />
+    <g class="sg-ghost tds-season-hops">
       <path d="M176 70c0-16 10-26 22-26s22 10 22 26v26l-5.5-5-5.5 5-5.5-5-5.5 5-5.5-5-5.5 5-5.5-5-5.5 5z" fill="#f4f1ff" />
       <ellipse cx="191" cy="64" rx="2.6" ry="3.6" fill="#2a2140" />
       <ellipse cx="205" cy="64" rx="2.6" ry="3.6" fill="#2a2140" />
     </g>
     </g>
     <g class="sg-spot">
-      <rect class="sg-hit" x="44" y="48" width="72" height="76" />
-    <g class="sg-pumpkin">
+      <rect class="tds-season-hit" x="44" y="48" width="72" height="76" />
+    <g class="sg-pumpkin tds-season-hops">
       <path d="M78 66c2-8 6-12 10-14" class="sg-stem" />
       <ellipse cx="80" cy="96" rx="34" ry="26" fill="#ff8a2a" />
       <ellipse cx="80" cy="96" rx="16" ry="26" fill="#ff9b3d" />
@@ -154,8 +155,8 @@
     </g>
     </g>
     <g class="sg-spot">
-      <rect class="sg-hit" x="116" y="78" width="46" height="48" />
-    <g class="sg-pumpkin sg-pumpkin--small">
+      <rect class="tds-season-hit" x="116" y="78" width="46" height="48" />
+    <g class="sg-pumpkin sg-pumpkin--small tds-season-hops">
       <path d="M138 90c1-5 4-8 7-9" class="sg-stem" />
       <ellipse cx="139" cy="108" rx="21" ry="16" fill="#ff8a2a" />
       <ellipse cx="139" cy="108" rx="9" ry="16" fill="#ff9b3d" />

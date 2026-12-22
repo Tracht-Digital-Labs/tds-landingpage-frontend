@@ -35,8 +35,8 @@
 import Arrow from "~/components/ui/Arrow.astro";
 import type { Lang } from "~/lib/i18n";
 import HeroCarousel from "~/components/ui/HeroCarousel.astro";
-import SeasonGreeting from "~/components/ui/SeasonGreeting.astro";
-import SeasonScene from "~/components/SeasonScene.astro";
+import { seasonGreetingMarkup, seasonSceneMarkup } from "@tracht-digital-labs/tds-shared/seasons";
+import SeasonGround from "~/components/ui/SeasonGround.astro";
 import { getCaseCards } from "~/lib/caseCards";
 import { getDemos } from "~/lib/demos";
 import { designStudies } from "~/lib/designStudies";
@@ -92,7 +92,10 @@ const proof = heroProof(lang);
       slogan from 64rem. Plain Astro: it paints in its resting pose. */}
   <HeroCarousel lang={lang} examples={examples} />
 
-  <SeasonScene local />
+  {/* The hero paints its own ground, so it carries its own season: the
+      particles and the sky visitor (tds-shared), the figures at its foot. */}
+  <Fragment set:html={seasonSceneMarkup({ local: true, sky: true })} />
+  <SeasonGround />
   <div class="hero-body lp-container relative">
     <div class="hero-copy">
       {/* One text block, and the LCP element. It rises as ONE block: a
@@ -101,8 +104,8 @@ const proof = heroProof(lang);
           `hyphens: auto` to break a long word. */}
       <p class="hero-slogan hero-rise">{slogan}</p>
       <h1 id="hero-heading" class="hero-title hero-rise">
-        {/* The holiday greeting, its first line, only in a season (lib/seasons.ts). */}
-        <SeasonGreeting lang={lang} />
+        {/* The holiday greeting, its first line, only in a season (tds-shared seasons). */}
+        <Fragment set:html={seasonGreetingMarkup(lang)} />
         <span class="hero-topic" data-hero-topic-target>{topic}</span>{" "}
         {heroTitleSuffix[lang]}
       </h1>

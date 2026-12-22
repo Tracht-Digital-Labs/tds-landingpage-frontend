@@ -45,8 +45,7 @@ import {
 import { PAGE_ENTER_SCRIPT } from "~/lib/motion/constants";
 import { canonicalPath } from "~/lib/share";
 import { A11Y_BOOT_SCRIPT } from "~/lib/a11yPrefs";
-import { seasonBootScript } from "~/lib/seasons";
-import SeasonScene from "~/components/SeasonScene.astro";
+import { seasonBootScript, seasonSceneMarkup } from "@tracht-digital-labs/tds-shared/seasons";
 import { siteConfig } from "~/lib/seo";
 import { isExcluded } from "~/lib/sitemap";
 import { tFor } from "~/lib/i18n";
@@ -164,7 +163,7 @@ const showCookieNotice = !bare;
         page-enter flag below reads the motion switch. */}
     <script is:inline set:html={A11Y_BOOT_SCRIPT} />
     <script is:inline set:html={PAGE_ENTER_SCRIPT} />
-    {/* The holiday season by the visitor's own date (lib/seasons.ts): before
+    {/* The holiday season by the visitor's own date (tds-shared seasons): before
         the first paint, so no greeting or scene pops in. Decided here, never
         on the server, because the page cache serves one page for days. */}
     {!bare && <script is:inline set:html={seasonBootScript()} />}
@@ -270,7 +269,20 @@ const showCookieNotice = !bare;
     {/* The page's ONE ground, with its generated shapes: see the component. */}
     <PageGround bare={bare} />
     {/* Over the ground, under every section: the holiday scene, if any. */}
-    <SeasonScene bare={bare} />
+    {/* The season's particles on one fixed layer over the page's ground and
+        under every section (tds-shared seasons); bare pages keep the paper. */}
+    {!bare && <Fragment set:html={seasonSceneMarkup()} />}
+    {/* The magic word and the console note, only in a season and never while
+        a form field has the keys (tds-shared mountSeasonEggs). */}
+    {
+      !bare && (
+        <script>
+          import { mountSeasonEggs } from "@tracht-digital-labs/tds-shared/seasons";
+
+          mountSeasonEggs();
+        </script>
+      )
+    }
     {/* In the page's language: it said "Skip to content" on every German page.
         z-50 lifts it over the fixed header (z-40) when it takes focus. */}
     <a
