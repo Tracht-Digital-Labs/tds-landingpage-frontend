@@ -3,6 +3,7 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 
 import {
+  BUSINESS_CARD_GROUPS,
   BUSINESS_CARD_SLUG,
   businessCardHref,
   businessCardLinks,
@@ -42,6 +43,16 @@ describe("the link stack", () => {
       .filter((link) => link.group === "contact")
       .map((link) => link.id);
     expect(contact).toEqual(["phone", "mobile", "whatsapp", "mail"]);
+  });
+
+  it("keeps the tiles in category order, each category in one block", () => {
+    // The page renders one headed block per group; a tile listed out of
+    // group order would still land in its block, but the list would no
+    // longer read the way the card does.
+    const groups = businessCardLinks("de").map((link) => link.group);
+    const order = groups.map((group) => BUSINESS_CARD_GROUPS.indexOf(group));
+    expect(order).toEqual([...order].sort((a, b) => a - b));
+    expect(new Set(groups)).toEqual(new Set(BUSINESS_CARD_GROUPS));
   });
 
   it("dials and writes the details the Impressum publishes", () => {
