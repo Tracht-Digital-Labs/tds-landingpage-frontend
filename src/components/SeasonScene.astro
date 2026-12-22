@@ -1,0 +1,55 @@
+---
+/**
+ * The seasonal scene (2026-12-22, asked for: seasonal themes for holidays,
+ * clearly visible, never in the way): one fixed layer right after the page's
+ * ground, so it lies over the paper and under every section, link and button,
+ * and takes no pointer. It renders the same particles in every season; CSS
+ * keyed to `html[data-season]` (set by `lib/seasons.ts`'s boot script) makes
+ * them snow, fireworks, Easter eggs or bats (`styles/seasons.css`). Without a
+ * season it is not displayed.
+ *
+ * The hero paints its own ground over that layer, so it carries a second
+ * scene of its own (`local`): absolute, behind the hero's words and buttons.
+ *
+ * Particle positions, sizes and timings are spread by the golden ratio, the
+ * same on every render. Under reduced motion or the site's motion switch the
+ * particles stand still where they are.
+ */
+import "~/styles/seasons.css";
+
+interface Props {
+  /** Bare pages (embeds, the business card) keep the plain paper. */
+  bare?: boolean;
+  /** Inside a section with its own ground (the hero), behind its content. */
+  local?: boolean;
+}
+
+const { bare = false, local = false } = Astro.props;
+const COUNT = 24;
+const PHI = 0.618033988749895;
+const frac = (n: number) => n - Math.floor(n);
+const particles = Array.from({ length: COUNT }, (_, i) => {
+  const a = frac((i + 1) * PHI);
+  const b = frac((i + 1) * PHI * PHI);
+  return {
+    x: Math.round(a * 1000) / 10,
+    y: Math.round(b * 1000) / 10,
+    size: Math.round((0.6 + b * 0.8) * 100) / 100,
+    duration: Math.round((9 + a * 9) * 10) / 10,
+    delay: -Math.round(b * 18 * 10) / 10,
+  };
+});
+---
+
+{
+  !bare && (
+    <div class:list={["season-scene", { "season-scene--local": local }]} aria-hidden="true">
+      {particles.map((p) => (
+        <span
+          class="season-scene__p"
+          style={`--x: ${p.x}%; --y: ${p.y}%; --s: ${p.size}; --d: ${p.duration}s; --delay: ${p.delay}s`}
+        />
+      ))}
+    </div>
+  )
+}

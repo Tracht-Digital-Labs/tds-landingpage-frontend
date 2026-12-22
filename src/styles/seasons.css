@@ -1,0 +1,236 @@
+/* Seasonal themes (`lib/seasons.ts`, `components/SeasonScene.astro`,
+   2026-12-22, asked for: clearly visible, never in the way of what the page
+   does). Everything here hangs off `html[data-season]`, which only the boot
+   script writes; without it nothing seasonal shows. Solid colours only (no
+   gradients), the site's tokens where they fit. The scene lies under every
+   section and takes no pointer; a word never moves. */
+
+/* === The scene ===================================================== */
+.season-scene {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: clip;
+  pointer-events: none;
+}
+html[data-season] .season-scene {
+  display: block;
+}
+/* Inside the hero, over its own ground and under its words. */
+.season-scene--local {
+  position: absolute;
+  z-index: 0;
+}
+.season-scene__p {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  display: none;
+}
+
+/* Christmas: snow. Periwinkle flakes on the paper, white on the dark page. */
+html[data-season="christmas"] .season-scene__p {
+  --flake: #b9c3ff;
+  display: block;
+  width: calc(var(--s) * 0.875rem);
+  aspect-ratio: 1;
+  border-radius: 100px;
+  background: var(--flake);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--flake) 35%, transparent);
+}
+html[data-season="christmas"][data-theme="dark"] .season-scene__p {
+  --flake: #fff;
+}
+
+/* New year: bursts, eight sparks each, in the brand's colours and gold. */
+html[data-season="newyear"] .season-scene__p:nth-child(-n + 9) {
+  --spark: var(--color-accent-pink);
+  --r: calc(var(--s) * 4.5rem);
+  display: block;
+  top: calc(var(--y) * 0.7 + 4%);
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 100px;
+  color: var(--spark);
+  background: currentColor;
+  box-shadow:
+    0 calc(var(--r) * -1) currentColor,
+    calc(var(--r) * 0.71) calc(var(--r) * -0.71) currentColor,
+    var(--r) 0 currentColor,
+    calc(var(--r) * 0.71) calc(var(--r) * 0.71) currentColor,
+    0 var(--r) currentColor,
+    calc(var(--r) * -0.71) calc(var(--r) * 0.71) currentColor,
+    calc(var(--r) * -1) 0 currentColor,
+    calc(var(--r) * -0.71) calc(var(--r) * -0.71) currentColor;
+}
+html[data-season="newyear"] .season-scene__p:nth-child(3n + 2) {
+  --spark: #f2b84b;
+}
+html[data-season="newyear"] .season-scene__p:nth-child(3n + 3) {
+  --spark: #8f9cff;
+}
+
+/* Easter: eggs, pastel shells with one band in a deeper tone. */
+html[data-season="easter"] .season-scene__p:nth-child(-n + 16) {
+  --shell: #ffd3de;
+  --band: #ff8fab;
+  display: block;
+  width: calc(var(--s) * 1.75rem);
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: var(--shell);
+}
+html[data-season="easter"] .season-scene__p::after {
+  content: "";
+  position: absolute;
+  inset: 42% 0 38%;
+  background: var(--band);
+}
+html[data-season="easter"] .season-scene__p:nth-child(4n + 2) {
+  --shell: #c9efd6;
+  --band: #4fbf7b;
+}
+html[data-season="easter"] .season-scene__p:nth-child(4n + 3) {
+  --shell: #fff0b3;
+  --band: #f2b84b;
+}
+html[data-season="easter"] .season-scene__p:nth-child(4n + 4) {
+  --shell: #d9ddff;
+  --band: #8f9cff;
+}
+
+/* Halloween: bats crossing the page. Night colour on the paper, orange on
+   the dark page. */
+html[data-season="halloween"] .season-scene__p:nth-child(-n + 10) {
+  --bat: #2a2140;
+  display: block;
+  width: calc(var(--s) * 4rem);
+  aspect-ratio: 2 / 1;
+  background: var(--bat);
+  clip-path: polygon(
+    0% 20%, 14% 30%, 26% 22%, 36% 40%, 44% 30%, 48% 14%, 50% 26%, 52% 14%, 56% 30%,
+    64% 40%, 74% 22%, 86% 30%, 100% 20%, 92% 52%, 80% 46%, 70% 62%, 60% 56%, 50% 80%,
+    40% 56%, 30% 62%, 20% 46%, 8% 52%
+  );
+}
+html[data-season="halloween"][data-theme="dark"] .season-scene__p {
+  --bat: #ff9b3d;
+}
+
+/* === Motion: only where motion is welcome ========================== */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-season="christmas"]:not([data-a11y-motion]) .season-scene__p {
+    top: -2rem;
+    animation: season-fall var(--d) linear var(--delay) infinite;
+  }
+  html[data-season="easter"]:not([data-a11y-motion]) .season-scene__p {
+    top: -2rem;
+    animation: season-fall calc(var(--d) * 1.6) linear var(--delay) infinite;
+  }
+  html[data-season="newyear"]:not([data-a11y-motion]) .season-scene__p {
+    animation: season-burst calc(var(--d) * 0.35) var(--lp-ease-soft, ease-out) var(--delay) infinite;
+  }
+  html[data-season="halloween"]:not([data-a11y-motion]) .season-scene__p {
+    left: -3rem;
+    animation:
+      season-fly calc(var(--d) * 1.5) linear var(--delay) infinite,
+      season-flap 0.4s ease-in-out infinite alternate;
+  }
+}
+@keyframes season-fall {
+  0% {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  25% {
+    translate: 1.5rem 27vh;
+  }
+  50% {
+    translate: -1rem 54vh;
+  }
+  75% {
+    translate: 1.25rem 81vh;
+  }
+  100% {
+    translate: 0 calc(100vh + 4rem);
+    rotate: 200deg;
+  }
+}
+@keyframes season-burst {
+  0% {
+    scale: 0.05;
+    opacity: 1;
+  }
+  55% {
+    opacity: 1;
+  }
+  80%,
+  100% {
+    scale: 1;
+    opacity: 0;
+  }
+}
+@keyframes season-fly {
+  0% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 55vw -6vh;
+  }
+  100% {
+    translate: calc(100vw + 6rem) 4vh;
+  }
+}
+@keyframes season-flap {
+  to {
+    scale: 1 0.55;
+  }
+}
+
+/* === The greeting over the hero =================================== */
+/* The words come from the element's own data attributes as generated
+   content, so no season's words sit in the page's text for crawlers. */
+.season-greeting {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 auto 1rem;
+  padding: 0.375rem 0.875rem 0.375rem 0.5rem;
+  border-radius: var(--tds-radius-pill, 100px);
+  background: var(--color-surface-navy);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  box-shadow: 3px 3px 0 0 var(--color-accent-pink);
+}
+html[data-season] .season-greeting {
+  display: inline-flex;
+}
+html[data-season="christmas"] .season-greeting::after {
+  content: attr(data-christmas);
+}
+html[data-season="newyear"] .season-greeting::after {
+  content: attr(data-newyear);
+}
+html[data-season="easter"] .season-greeting::after {
+  content: attr(data-easter);
+}
+html[data-season="halloween"] .season-greeting::after {
+  content: attr(data-halloween);
+}
+html[data-season="halloween"] .season-greeting {
+  box-shadow: 3px 3px 0 0 #ff9b3d;
+}
+.season-greeting__icon {
+  display: none;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+html[data-season="christmas"] .season-greeting__icon--christmas,
+html[data-season="newyear"] .season-greeting__icon--newyear,
+html[data-season="easter"] .season-greeting__icon--easter,
+html[data-season="halloween"] .season-greeting__icon--halloween {
+  display: block;
+}
