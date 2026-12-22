@@ -28,13 +28,15 @@ or photo ground; the navy contact block (`.tds-tone-navy`) paints over it.
   home page's projects and the journal articles are each ONE card: one frame, 6 px corners, one `--tds-shadow-hard`, `overflow: clip`,
   hairlines between the segments (a 1px grid gap over the card's fill, or a 1px border), one `data-reveal` on the
   card. Segments never lift or tilt on their own; they answer in place (fill turns bordeaux, picture leans in).
-  Services: three columns from 64rem, two from 40rem, the pictures whole at 16:10; a short last row widens
-  (a grid of six, spans from the markup); each segment shows the service's picture, title and summary (2026-12-22,
+  Services: every service in one row from 72rem (pictures 16:10), two columns from 40rem and one below with the
+  pictures cut to 2:1 (2026-12-22, asked for: smaller); a short last row widens (spans from the markup); each segment shows the service's picture, title and summary (2026-12-22,
   the service overview). The Leistungsfinder is a card of its own centred under the services, at most 48rem wide,
   on a periwinkle tint (a tool, not a service: compass, label, one line on what it does, "Finder starten").
   Projects (2026-12-22): rows with picture and text alternating sides (`ui/ProjectRow.astro`, `styles/projects.css`): the picture
   framed over a coloured plate shifted to the row's outer side (pink, periwinkle, bordeaux in turn), origin badge, title, one sentence,
-  "Zum Projekt"; the title's link covers the row; phones show three. On hover the plate reaches further out, nothing zooms. The hero carousel shows each title as a bookmark on its picture, flush with its left edge like the site's bookmarks (navy, square left and round right, pink hard shadow, bordeaux on hover; no bar under it), kind and origin read out only. Service tiles do not zoom on hover. Savings: one
+  "Zum Projekt"; the title's link covers the row; phones show three. On hover the plate reaches further out, nothing zooms.
+  Client cases first, then `HOME_PROJECT_PICKS` (`lib/projects.ts`, the best work). "Mehr Projekte" is no bar here but a
+  navy pill over a pink plate shifted like the pictures' plates (2026-12-22, asked for: in the section's style). The hero carousel shows each title as a bookmark on its picture, flush with its left edge like the site's bookmarks (navy, square left and round right, pink hard shadow, bordeaux on hover; no bar under it), kind and origin read out only. Service tiles do not zoom on hover. Savings: one
   surface under a colour strip in the questions' colours (filling as they are answered) and a large title; the estimate takes the questions' place after the third answer, in rows: three figure
   tiles (hours per year in bordeaux, working days, share of the task), a bar of the task's year with its legend at
   both ends (a ring with the share below 40rem), a foot with the note and "Nochmal ausfüllen" / the CTA. "Mehr …" under a card is a pink bar as wide as the card with a plus in a navy disc, the card's
@@ -84,10 +86,12 @@ Every section, the header and footer sit in `.lp-container`: full width, gutter
   body. Labels are code-owned: `DemoDefinition.labels`, `OwnProject.labels`, a study's sector split at " · ", the
   business card's two. Demos no longer show their host as a caption.
 - Logo band (2026-12-22, `ui/LogoBand.astro`, replaces the wordmark client band): between the hero and the
-  services, image logos only, each on its own light field (`data-theme="light"`, paper ground, hairline, radius
-  6px) in both themes, so a mark drawn for a light ground stays visible in dark mode. Fields are 6.75rem × 4rem on
-  phones and 10rem × 5.5rem from `md`, logos `object-fit: contain`. Nothing to click: no link, no hover effect.
-  No fade at the edges (no gradients); the label sits centred on phones, left from `md`.
+  services, image logos only, each once (2026-12-22, asked for: no logo twice, no border). One row,
+  `justify-content: space-evenly`, so the spacing follows the number of logos; a full row wraps. Each logo sits
+  on a light field without a border (`data-theme="light"`, paper ground, radius 6px) in both themes, so a mark
+  drawn for a light ground stays visible in dark mode. Fields are 7.5rem × 4rem on phones and 11rem × 5.5rem
+  from `md`, logos `object-fit: contain`. Nothing to click, nothing moves; the label sits centred on phones,
+  left from `md`.
 
 ## Mastheads (2026-11-03)
 
