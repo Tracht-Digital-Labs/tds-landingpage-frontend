@@ -94,11 +94,10 @@ describe("the link stack", () => {
     }
   });
 
-  it("gives every row a label, a meta line and a unique id", () => {
+  it("gives every tile a label and a unique id", () => {
     const links = businessCardLinks("de");
     for (const link of links) {
       expect(link.label.trim(), link.id).toBeTruthy();
-      expect(link.meta.trim(), link.id).toBeTruthy();
     }
     expect(new Set(links.map((l) => l.id)).size).toBe(links.length);
   });
