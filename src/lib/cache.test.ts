@@ -6,6 +6,7 @@ import { projectsHref } from "./projects";
 import { BUSINESS_CARD_SLUG } from "./businessCard";
 import { faqPageHref } from "./faq";
 import { platformDefinitions, platformHref } from "./platforms";
+import { useCaseDefinitions, useCaseHref } from "./useCases";
 import { serviceDefinitions, serviceHref } from "./services";
 import { SITEMAP_ENTRIES } from "./sitemap";
 import { SITEMAP_PAGE_SLUG } from "./siteMapPage";
@@ -29,6 +30,7 @@ describe("cacheEvents", () => {
       ...serviceDefinitions.map((service) => serviceHref(service, lang)),
       // The platform pages render the first-call, footer and contact blocks.
       ...platformDefinitions.map((platform) => platformHref(platform, lang)),
+      ...useCaseDefinitions.map((useCase) => useCaseHref(useCase, lang)),
       // The questions page renders the same `faq_v2` block the home page's FAQ
       // section does, so editing an answer has to rebuild it.
       faqPageHref(lang),

@@ -17,7 +17,7 @@ import type { FaqItem } from "./faq";
 
 export const REGION_SLUG = { de: "/region", en: "/en/region" } as const;
 /** When the page's text last changed: `dateModified`, the "Stand" line and the sitemap. */
-export const REGION_UPDATED_AT = "2026-12-03";
+export const REGION_UPDATED_AT = "2026-12-22";
 
 export function regionHref(lang: Lang): string {
   return REGION_SLUG[lang];
@@ -61,6 +61,9 @@ export interface RegionCopy {
   placesTitle: string;
   placesText: string;
   servicesTitle: string;
+  /** The use cases (`lib/useCases.ts`), linked: what businesses here bring most often. */
+  casesTitle: string;
+  casesText: string;
   stepsTitle: string;
   steps: string[];
   faqTitle: string;
@@ -82,6 +85,8 @@ const copy: Record<Lang, RegionCopy> = {
     placesText:
       "Rund um Schwarzenbek, im Kreis Herzogtum Lauenburg, in Hamburg-Ost und im Raum Lüneburg, unter anderem in:",
     servicesTitle: "Was Betriebe hier beauftragen",
+    casesTitle: "Typische Vorhaben",
+    casesText: "Jedes dieser Vorhaben hat eine eigene Seite mit Ablauf und häufigen Fragen.",
     stepsTitle: "So läuft es ab",
     steps: [
       "Sie schreiben über das Formular oder rufen an und nennen kurz, worum es geht.",
@@ -102,6 +107,18 @@ const copy: Record<Lang, RegionCopy> = {
         q: "Wo sitzt Tracht Digital Solutions?",
         a: "In Schwarzenbek im Kreis Herzogtum Lauenburg, Elbinger Straße 19, 21493 Schwarzenbek.",
       },
+      {
+        q: "Haben wir eine feste Ansprechperson?",
+        a: "Ja. Julian Tracht plant, baut und betreut Ihr Vorhaben selbst, von der ersten Abstimmung bis zur weiteren Betreuung.",
+      },
+      {
+        q: "Was findet bei uns vor Ort statt, was aus der Ferne?",
+        a: "Abstimmungen, Bestandsaufnahmen und die Einweisung Ihres Teams finden auf Wunsch bei Ihnen statt. Die Umsetzung selbst läuft aus Schwarzenbek.",
+      },
+      {
+        q: "Betreuen Sie auch Websites, die eine andere Agentur gebaut hat?",
+        a: "Ja. Mit den Zugängen zu Hosting, Domain und System wird die Seite übernommen, gesichert und weiter betreut.",
+      },
     ],
     ctaTitle: "Ein Vorhaben in Ihrem Betrieb besprechen",
     ctaButton: "Termin anfragen",
@@ -118,6 +135,8 @@ const copy: Record<Lang, RegionCopy> = {
     placesText:
       "Around Schwarzenbek, in Kreis Herzogtum Lauenburg, east Hamburg and the Lüneburg area, among others in:",
     servicesTitle: "What businesses here commission",
+    casesTitle: "Typical projects",
+    casesText: "Each of these projects has a page of its own with the process and common questions.",
     stepsTitle: "How it works",
     steps: [
       "You write through the form or call and say briefly what it is about.",
@@ -137,6 +156,18 @@ const copy: Record<Lang, RegionCopy> = {
       {
         q: "Where is Tracht Digital Solutions based?",
         a: "In Schwarzenbek in Kreis Herzogtum Lauenburg, Elbinger Straße 19, 21493 Schwarzenbek.",
+      },
+      {
+        q: "Do we have one fixed contact?",
+        a: "Yes. Julian Tracht plans, builds and looks after your project in person, from the first conversation to ongoing care.",
+      },
+      {
+        q: "What happens on site, what remotely?",
+        a: "Meetings, assessments and the introduction for your team take place at your premises if you like. The work itself is done from Schwarzenbek.",
+      },
+      {
+        q: "Do you also look after websites another agency built?",
+        a: "Yes. With access to hosting, domain and system the site is taken over, backed up and looked after.",
       },
     ],
     ctaTitle: "Discuss a project at your business",

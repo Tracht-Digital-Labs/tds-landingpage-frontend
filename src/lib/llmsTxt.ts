@@ -28,6 +28,7 @@ import { PROPERTY_ORIGINS } from "@tracht-digital-labs/tds-shared/nav";
 import { HOME_FAQ_COUNT, type FaqItem } from "./faq";
 import { networkHref } from "./freelancerNetwork";
 import { platformDefinitions, platformHref } from "./platforms";
+import { useCaseDefinitions, useCaseHref } from "./useCases";
 import { siteConfig } from "./seo";
 import type { SitemapEntry } from "./sitemap";
 import { absolute } from "./sitemap";
@@ -103,6 +104,7 @@ export function renderLlmsTxt(input: LlmsInput): string {
 
   const serviceByPath = new Map(serviceDefinitions.map((service) => [serviceHref(service, "de"), service]));
   const platformByPath = new Map(platformDefinitions.map((platform) => [platformHref(platform, "de"), platform]));
+  const caseByPath = new Map(useCaseDefinitions.map((useCase) => [useCaseHref(useCase, "de"), useCase]));
 
   const pair = (entry: SitemapEntry) => `  ${absolute(entry.de)}\n  (English: ${absolute(entry.en)})`;
 
@@ -175,8 +177,23 @@ export function renderLlmsTxt(input: LlmsInput): string {
     out();
   }
 
+  // ── use cases ───────────────────────────────────────────────────────────
+  const caseEntries = entries.filter((entry) => caseByPath.has(entry.de));
+  if (caseEntries.length > 0) {
+    out("## Anwendungsfälle");
+    out();
+    // Title and addresses only: the file has a size budget.
+    for (const entry of caseEntries) {
+      out(`- ${caseByPath.get(entry.de)!.content.de.title}:`);
+      out(pair(entry));
+    }
+    out();
+  }
+
   // ── everything else in the inventory ────────────────────────────────────
-  const otherEntries = entries.filter((entry) => !serviceByPath.has(entry.de) && !platformByPath.has(entry.de));
+  const otherEntries = entries.filter(
+    (entry) => !serviceByPath.has(entry.de) && !platformByPath.has(entry.de) && !caseByPath.has(entry.de),
+  );
   if (otherEntries.length > 0) {
     out("## Weitere Seiten");
     out();

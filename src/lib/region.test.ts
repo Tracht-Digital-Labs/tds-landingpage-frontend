@@ -20,7 +20,8 @@ describe("the region page (2026-12-03)", () => {
       expect(ui.answer).toMatch(/Schwarzenbek/);
       const text = [ui.answer, ...ui.steps, ...ui.faq.flatMap((f) => [f.q, f.a])].join(" ");
       expect(text).not.toMatch(/€|EUR|\d+\s*(Euro|km)/);
-      expect(ui.faq).toHaveLength(3);
+      // Three since 2026-12-03, six since 2026-12-22 (asked for: /region built out).
+      expect(ui.faq).toHaveLength(6);
     }
   });
 });

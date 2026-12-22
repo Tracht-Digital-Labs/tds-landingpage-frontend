@@ -22,6 +22,7 @@ import { NETWORK_SLUG, NETWORK_UPDATED_AT } from "./freelancerNetwork";
 import { REGION_SLUG, REGION_UPDATED_AT } from "./region";
 import { SITEMAP_PAGE_SLUG, SITEMAP_PAGE_UPDATED_AT } from "./siteMapPage";
 import { platformDefinitions, platformHref } from "./platforms";
+import { useCaseDefinitions, useCaseHref } from "./useCases";
 import { PROJECTS_SLUG, PROJECTS_UPDATED_AT } from "./projects";
 import { siteConfig } from "./seo";
 import { serviceDefinitions, serviceHref } from "./services";
@@ -158,6 +159,15 @@ export const SITEMAP_ENTRIES: SitemapEntry[] = [
     changefreq: "monthly" as const,
     priority: 0.7,
     lastmod: platform.updatedAt,
+  })),
+  // The use cases sit below their service, like the platform pages.
+  ...useCaseDefinitions.map((useCase) => ({
+    de: useCaseHref(useCase, "de"),
+    en: useCaseHref(useCase, "en"),
+    section: "cases" as const,
+    changefreq: "monthly" as const,
+    priority: 0.7,
+    lastmod: useCase.updatedAt,
   })),
 ];
 

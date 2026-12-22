@@ -108,8 +108,8 @@ Preise (`sections/Pricing.astro`, with the assistant's second button) → FAQ �
   one panel right (click, or hover with 140 ms intent); on a phone an accordion. Without JavaScript every panel
   shows (`hidden` is only set by the script; the desktop grid needs `[data-enhanced]`). `ServiceCard.astro`
   remains for related services.
-- **Detail routes** `/leistungen/[slug]` and `/en/services/[slug]` resolve, in order: a service, a platform
-  page, a retired slug (301), else 404. Each service has a code-owned `seoTitle` (search term first,
+- **Detail routes** `/leistungen/[slug]` and `/en/services/[slug]` resolve, in order: a retired slug (301), a
+  service, a platform page, a use case, else 404. Each service has a code-owned `seoTitle` (search term first,
   "— Tracht Digital" last, ≤ 65 characters, distinct) and `updatedAt` (visible "Stand" and JSON-LD
   `dateModified`; raise it only when content changes).
 - **Platform pages** (WooCommerce, Shopware 6, WordPress, TYPO3, STRATO) at `/leistungen/<system>` and
@@ -120,6 +120,15 @@ Preise (`sections/Pricing.astro`, with the assistant's second button) → FAQ �
   question headings; a comparison table linking sources with a "Stand" date; "Unabhängig, kein offizieller
   Partner"; no manufacturer logos; only `disclosure: "named"` cases listing the platform
   (`referencesForPlatform`); re-check facts and raise `updatedAt` when one changes.
+
+- **Use case pages** (2026-12-22, asked for: subpages for cases, for search and AI answers): one page per situation
+  people search with ("Website übernehmen", "Kundenportal statt Excel" …), code-owned in `lib/useCases.ts` (one file
+  per case under `lib/useCases/`, localized slugs), rendered by `components/useCases/UseCaseDetailPage.astro` from the
+  `components/detail/` bands without the vendor table. Each belongs to one service (back link, breadcrumb, "Typische
+  Anwendungsfälle" cards on the service page) and may link system pages, named cases (`referencesByIds`) and journal
+  articles. Sitemap section `cases`, cache `contentPages` and `alwaysPaths`, the HTML sitemap, llms.txt and the og
+  cards list them. Never one page per town or industry. Rules: `useCases.test.ts` (shape, lengths, no amount, the
+  cost sentence, Sie, named cases only, no slug shared with services, platforms or retired slugs).
 
 ## Leistungsassistent (button + dialog)
 

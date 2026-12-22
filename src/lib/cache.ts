@@ -17,6 +17,7 @@ import { FAQ_PAGE_SLUG, faqPageHref } from "./faq";
 import { NETWORK_SLUG } from "./freelancerNetwork";
 import { REGION_SLUG } from "./region";
 import { platformDefinitions, platformHref } from "./platforms";
+import { useCaseDefinitions, useCaseHref } from "./useCases";
 import { PROJECTS_SLUG, projectsHref } from "./projects";
 import { serviceDefinitions, serviceHref } from "./services";
 import { SITEMAP_PATHS } from "./sitemapSections";
@@ -50,6 +51,8 @@ function contentPages(lang: "de" | "en"): string[] {
     // contact blocks and name the Webauftritt service's title — a block save
     // can date them like any other page.
     ...platformDefinitions.map((platform) => platformHref(platform, lang)),
+    // Code-owned like the platform pages, and they render the same blocks.
+    ...useCaseDefinitions.map((useCase) => useCaseHref(useCase, lang)),
     // The questions page reads the same `faq_v2` block the home page section
     // does, so an admin editing an answer has to date this page too. Unlike the
     // business card and the certificates, it is NOT code-owned throughout.
@@ -162,6 +165,7 @@ export const alwaysPaths = [
     platformHref(platform, "de"),
     platformHref(platform, "en"),
   ]),
+  ...useCaseDefinitions.flatMap((useCase) => [useCaseHref(useCase, "de"), useCaseHref(useCase, "en")]),
   BUSINESS_CARD_SLUG.de,
   BUSINESS_CARD_SLUG.en,
   // Like the business card: code-owned throughout, so no block save can date

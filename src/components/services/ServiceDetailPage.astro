@@ -32,6 +32,7 @@ import { localizePath, type Lang } from "~/lib/i18n";
 import { siteConfig } from "~/lib/seo";
 import { businessCardCopy } from "~/lib/businessCard";
 import { platformDefinitions, platformHref } from "~/lib/platforms";
+import { useCaseHref, useCasesForService } from "~/lib/useCases";
 import {
   serviceHref,
   type ServiceContent,
@@ -86,6 +87,8 @@ const platformHub =
 
 // No `offers`: the site publishes no hourly rates (2026-09-22). The price box
 // links to the packages instead, like the platform pages do.
+const useCases = useCasesForService(service.id);
+const casesTitle = lang === "de" ? "Typische Anwendungsfälle" : "Typical use cases";
 const breadcrumbId = `${canonical}#breadcrumb`;
 /** The page's own questions (2026-10-12): visible below and the FAQPage node. */
 const faq = serviceFaq(service.id, lang);
@@ -171,6 +174,30 @@ const jsonLd = asGraph(
         references={content.references}
         lang={lang}
       />
+    )}
+
+    {/* The situations this service is commissioned for, each with its own
+        page (`lib/useCases.ts`, 2026-12-22). */}
+    {useCases.length > 0 && (
+      <section class="section-spacing" aria-labelledby="service-cases-title">
+        <div class="lp-container">
+          <h2 id="service-cases-title" class="display text-4xl md:text-5xl text-[var(--color-black)] mb-12">
+            {casesTitle}
+          </h2>
+          <div class="-mx-6 md:mx-0 overflow-hidden rounded-none md:rounded-[6px] bg-[var(--color-line)] grid gap-px sm:grid-cols-2 lg:grid-cols-3">
+            {useCases.map((useCase) => (
+              <ServiceCard
+                href={useCaseHref(useCase, lang)}
+                title={useCase.content[lang].title}
+                problem={useCase.content[lang].situations[0] ?? ""}
+                result={useCase.content[lang].outcomes[0] ?? ""}
+                keywords={[]}
+                lang={lang}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
     )}
 
     {service.id === "web-presence" && (

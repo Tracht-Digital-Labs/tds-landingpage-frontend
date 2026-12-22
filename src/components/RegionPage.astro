@@ -20,6 +20,7 @@ import { asGraph, breadcrumbNode, faqPageSchema, organizationSchema, webPageNode
 import { absolute } from "~/lib/sitemap";
 import { REGION_PLACES, REGION_UPDATED_AT, getRegionCopy, regionHref } from "~/lib/region";
 import { serviceDefinitions, serviceHref } from "~/lib/services";
+import { useCaseDefinitions, useCaseHref } from "~/lib/useCases";
 
 interface Props {
   lang: Lang;
@@ -125,6 +126,24 @@ const graph = asGraph(
             serviceDefinitions.map((service) => (
               <li>
                 <a href={serviceHref(service, lang)}>{service.fallback[lang].title}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section class="pb-12 md:pb-16" aria-labelledby="region-cases">
+      <div class="lp-container">
+        <h2 id="region-cases" class="display text-2xl md:text-3xl text-[var(--color-black)] mb-4">
+          {ui.casesTitle}
+        </h2>
+        <p class="text-[var(--color-muted)] mb-6">{ui.casesText}</p>
+        <ul class="region-services">
+          {
+            useCaseDefinitions.map((useCase) => (
+              <li>
+                <a href={useCaseHref(useCase, lang)}>{useCase.content[lang].title}</a>
               </li>
             ))
           }

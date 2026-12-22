@@ -11,6 +11,7 @@
  */
 import type { Lang } from "./i18n";
 import { platformDefinitions, platformHref } from "./platforms";
+import { useCaseDefinitions, useCaseHref } from "./useCases";
 import { serviceDefinitions, serviceHref } from "./services";
 import type { SitemapEntry } from "./sitemap";
 
@@ -41,9 +42,9 @@ const PAGE_NAMES: Record<string, Record<Lang, string>> = {
   [SITEMAP_PAGE_SLUG.de]: { de: "Seitenübersicht", en: "Sitemap" },
 };
 
-const GROUP_TITLES: Record<Lang, { pages: string; services: string; platforms: string; legal: string }> = {
-  de: { pages: "Seiten", services: "Leistungen", platforms: "Shopsysteme und CMS", legal: "Rechtliches" },
-  en: { pages: "Pages", services: "Services", platforms: "Shop systems and CMS", legal: "Legal" },
+const GROUP_TITLES: Record<Lang, { pages: string; services: string; platforms: string; cases: string; legal: string }> = {
+  de: { pages: "Seiten", services: "Leistungen", platforms: "Shopsysteme und CMS", cases: "Anwendungsfälle", legal: "Rechtliches" },
+  en: { pages: "Pages", services: "Services", platforms: "Shop systems and CMS", cases: "Use cases", legal: "Legal" },
 };
 
 /** The legal pages, in the footer's order; the German texts are the binding ones. */
@@ -61,6 +62,7 @@ export function legalLinks(lang: Lang): SiteMapLink[] {
 export function siteMapGroups(entries: readonly SitemapEntry[], lang: Lang): SiteMapGroup[] {
   const serviceTitle = new Map(serviceDefinitions.map((s) => [serviceHref(s, "de"), s.fallback[lang].title]));
   const platformTitle = new Map(platformDefinitions.map((p) => [platformHref(p, "de"), p.content[lang].title]));
+  const caseTitle = new Map(useCaseDefinitions.map((u) => [useCaseHref(u, "de"), u.content[lang].title]));
   const link = (entry: SitemapEntry, label: string): SiteMapLink => ({ href: entry[lang], label });
 
   const pages = entries
@@ -72,12 +74,16 @@ export function siteMapGroups(entries: readonly SitemapEntry[], lang: Lang): Sit
   const platforms = entries
     .filter((entry) => entry.section === "platforms")
     .map((entry) => link(entry, platformTitle.get(entry.de) ?? entry[lang]));
+  const cases = entries
+    .filter((entry) => entry.section === "cases")
+    .map((entry) => link(entry, caseTitle.get(entry.de) ?? entry[lang]));
 
   const titles = GROUP_TITLES[lang];
   return [
     { title: titles.pages, links: pages },
     { title: titles.services, links: services },
     { title: titles.platforms, links: platforms },
+    { title: titles.cases, links: cases },
     { title: titles.legal, links: legalLinks(lang) },
   ].filter((group) => group.links.length > 0);
 }

@@ -257,6 +257,17 @@ export function referencesForPlatform(platform: PlatformId, lang: Lang): Service
     .map((entry) => resolveCase(entry, lang));
 }
 
+/**
+ * The cases shown on one use case page (`lib/useCases.ts`), by id and in the
+ * order given — named cases only, by the same rule as on a platform page.
+ */
+export function referencesByIds(ids: readonly string[], lang: Lang): ServiceReference[] {
+  return ids
+    .map((id) => referenceCases.find((entry) => entry.id === id))
+    .filter((entry): entry is ReferenceCase => entry?.disclosure === "named")
+    .map((entry) => resolveCase(entry, lang));
+}
+
 function resolveCase(entry: ReferenceCase, lang: Lang): ServiceReference {
   return {
     ...entry.content[lang],
