@@ -89,15 +89,17 @@ const proof = heroProof(lang);
   data-hero-ink={tone.ink}
 >
   {/* The hero paints its own ground, so it carries its own season: the
-      particles and the sky visitor (tds-shared), the figures at its foot.
-      First in the hero, so the carousel and every word paint over it: text
-      stays in front. */}
+      particles and the sky visitor (tds-shared), first in the hero, so the
+      carousel and every word paint over them. */}
   <Fragment set:html={seasonSceneMarkup({ local: true, sky: true })} />
-  <SeasonGround />
 
   {/* A random handful of our own examples on a turning wheel, right of the
       slogan from 64rem. Plain Astro: it paints in its resting pose. */}
   <HeroCarousel lang={lang} examples={examples} />
+
+  {/* The figures at the hero's foot stand in front of the carousel, as they
+      did at first (2026-12-22, asked for); the words still paint over them. */}
+  <SeasonGround />
 
   <div class="hero-body lp-container relative">
     <div class="hero-copy">
