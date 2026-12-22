@@ -33,7 +33,7 @@ or photo ground; the navy contact block (`.tds-tone-navy`) paints over it.
   the service overview). The Leistungsfinder is a card of its own centred under the services, at most 48rem wide,
   on a periwinkle tint (a tool, not a service: compass, label, one line on what it does, "Finder starten").
   Projects (2026-12-22): rows with picture and text alternating sides (`ui/ProjectRow.astro`, `styles/projects.css`): the picture
-  framed over a coloured plate shifted to the row's outer side (pink, periwinkle, bordeaux in turn), origin badge, title, one sentence,
+  framed over a coloured plate shifted to the row's outer side (pink, periwinkle, bordeaux in turn), title, one sentence (samples add their origin as a plain line; no pill since 2026-12-22),
   "Zum Projekt"; the title's link covers the row; phones show three. On hover the plate reaches further out, nothing zooms.
   At most four rows: client cases first, then `HOME_PROJECT_PICKS` (`lib/projects.ts`, the best work); WParted, its
   website and Kanlo never stand here (`HOME_PROJECT_EXCLUDED`, 2026-12-22, asked for). "Mehr Projekte" is no bar here but a

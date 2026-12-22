@@ -66,6 +66,13 @@ describe("the home page and the overview", () => {
     expect(section).toMatch(/href=\{projectsHref\(lang\)\}/);
   });
 
+  it("puts no pill over a row's title and names a sample's origin under its sentence", () => {
+    const row = read("src/components/ui/ProjectRow.astro");
+    expect(row).not.toMatch(/project-row__origin/);
+    expect(row).toMatch(/example\.key\.startsWith\("case:"\) \? null : example\.origin/);
+    expect(row.indexOf("project-row__note")).toBeGreaterThan(row.indexOf("project-row__text"));
+  });
+
   it("labels client work on every grid", () => {
     expect(tile).toMatch(/Kundenprojekt/);
     expect(tile).toMatch(/Client project/);

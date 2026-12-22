@@ -161,9 +161,11 @@ export const referenceCases: readonly ReferenceCase[] = [
     // The site runs on WordPress (visible in its own markup), and the work
     // described below is exactly what the WordPress page offers.
     platforms: ["wordpress"],
+    // Titles name the customer and the work (2026-12-22, asked for: better
+    // project titles); naming is approved for both named cases.
     content: {
       de: {
-        title: "Eine bestehende Webseite, wieder auf dem Stand",
+        title: "Hof Meerheck: Website übernommen und aktualisiert",
         context: "Schäferei mit eigener Direktvermarktung",
         challenge:
           "Die Webseite war über die Jahre stehen geblieben: ein veralteter Stand, Fehler im Detail, auf dem Telefon umständlich zu bedienen und für die Suche nicht aufgestellt.",
@@ -174,7 +176,7 @@ export const referenceCases: readonly ReferenceCase[] = [
         metric: "",
       },
       en: {
-        title: "An existing website, brought back up to date",
+        title: "Hof Meerheck: website taken over and brought up to date",
         context: "Sheep farm selling directly to its customers",
         challenge:
           "The website had stood still over the years: out of date, faults in the detail, awkward to use on a phone and not set up to be found.",
@@ -200,7 +202,7 @@ export const referenceCases: readonly ReferenceCase[] = [
     platforms: ["typo3"],
     content: {
       de: {
-        title: "Eine zweisprachige Firmenwebsite auf TYPO3 14",
+        title: "Astera: zweisprachige Firmenwebsite auf TYPO3 14",
         context: "Astera GbR, Software-Audits und individuelle Softwareentwicklung",
         challenge:
           "Für die Leistungen der Astera GbR fehlte ein Webauftritt auf Deutsch und Englisch, den das Team selbst pflegen kann.",
@@ -211,7 +213,7 @@ export const referenceCases: readonly ReferenceCase[] = [
         metric: "",
       },
       en: {
-        title: "A bilingual company website on TYPO3 14",
+        title: "Astera: bilingual company website on TYPO3 14",
         context: "Astera GbR, software audits and custom software development",
         challenge:
           "Astera GbR needed a website in German and English for its services that the team can maintain itself.",

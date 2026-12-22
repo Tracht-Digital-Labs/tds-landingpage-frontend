@@ -148,17 +148,6 @@
   justify-items: start;
   gap: 0.75rem;
 }
-.project-row__origin {
-  padding: 0.25rem 0.625rem;
-  border-radius: var(--tds-radius-pill, 100px);
-  background: var(--color-surface-navy);
-  color: #fff;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
 .project-row__title {
   margin: 0;
   font-family: var(--font-display);
@@ -198,6 +187,13 @@
   max-width: 34rem;
   font-size: 1rem;
   line-height: 1.55;
+  color: color-mix(in srgb, var(--color-muted) 82%, var(--color-black));
+}
+/* What a sample is, in plain words under its sentence (no pill). */
+.project-row__note {
+  margin: 0;
+  font-size: 0.875rem;
+  font-style: italic;
   color: color-mix(in srgb, var(--color-muted) 82%, var(--color-black));
 }
 .project-row__go {
@@ -256,16 +252,13 @@
       translate 760ms var(--lp-ease-bounce, var(--tds-ease-out)),
       clip-path 820ms var(--row-ease) 140ms;
   }
-  html:not([data-a11y-motion]) .project-row__origin {
-    transition: scale 520ms var(--lp-ease-bounce, var(--tds-ease-out)) 360ms;
-  }
-  html:not([data-a11y-motion]) :is(.project-row__title, .project-row__text) {
+  html:not([data-a11y-motion]) :is(.project-row__title, .project-row__text, .project-row__note) {
     clip-path: inset(-0.25em -0.25em -0.35em);
     transition:
       clip-path 640ms var(--row-ease) 440ms,
       translate 640ms var(--row-ease) 440ms;
   }
-  html:not([data-a11y-motion]) .project-row__text {
+  html:not([data-a11y-motion]) :is(.project-row__text, .project-row__note) {
     transition-delay: 560ms;
   }
   html:not([data-a11y-motion]) .project-row__rule {
@@ -276,7 +269,7 @@
     clip-path: inset(-0.25em -1em);
   }
 
-  html:not([data-a11y-motion]) .project-row[data-armed] :is(.project-row__frame, .project-row__frame img, .project-row__plate, .project-row__origin, .project-row__title, .project-row__text, .project-row__rule, .project-row__go) {
+  html:not([data-a11y-motion]) .project-row[data-armed] :is(.project-row__frame, .project-row__frame img, .project-row__plate, .project-row__title, .project-row__text, .project-row__note, .project-row__rule, .project-row__go) {
     transition: none;
   }
   html:not([data-a11y-motion]) .project-row[data-armed] :is(.project-row__frame, .project-row__plate) {
@@ -291,10 +284,7 @@
   html:not([data-a11y-motion]) .project-row[data-armed] .project-row__plate {
     translate: 0 0;
   }
-  html:not([data-a11y-motion]) .project-row[data-armed] .project-row__origin {
-    scale: 0;
-  }
-  html:not([data-a11y-motion]) .project-row[data-armed] :is(.project-row__title, .project-row__text) {
+  html:not([data-a11y-motion]) .project-row[data-armed] :is(.project-row__title, .project-row__text, .project-row__note) {
     clip-path: inset(100% -0.25em -0.35em);
     translate: 0 1rem;
   }
