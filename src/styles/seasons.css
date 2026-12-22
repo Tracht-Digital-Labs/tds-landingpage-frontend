@@ -324,16 +324,6 @@ html[data-season="halloween"] .season-ground__art--halloween {
 }
 
 /* === Placement on this site ========================================== */
-/* The greeting is the H1's first line, in the headline's face and the
-   hero's accent colour, which `lib/heroGround.ts` holds at 4.5:1 on every
-   ground. */
-.hero-title .tds-season-greeting {
-  --tds-season-greeting-size: 0.46em;
-  --tds-season-greeting-color: var(--hero-accent, var(--color-primary));
-}
-html[data-theme="dark"] .hero:not(:where([data-theme="dark"] [data-theme="light"] *)) .hero-title .tds-season-greeting {
-  --tds-season-greeting-color: var(--hero-accent-dark, #ffa6c0);
-}
 /* The wish reads on from the logo, on the logo's plate, in the bar's ink
    (both themes). Narrow phones have no room for it beside the logo. */
 .site-island--brand {

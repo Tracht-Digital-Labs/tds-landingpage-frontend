@@ -18,13 +18,14 @@ describe("holiday seasons (tds-shared seasons, the figures local)", () => {
     expect(layout).toMatch(/!bare && \(\s*<script>[\s\S]*?mountSeasonEggs\(\);[\s\S]*?mountSeasonPress\(\{ also: "\.hero-cta[^"]*" \}\);/);
   });
 
-  it("gives the hero its own scene with the sky visitor, the figures and the greeting in the H1", () => {
+  it("gives the hero its own scene with the sky visitor, the figures, and no greeting in the H1", () => {
     expect(hero).toContain("seasonSceneMarkup({ local: true, sky: true })");
     // First in the hero: the carousel and every word paint over it.
     expect(hero.indexOf("seasonSceneMarkup(")).toBeLessThan(hero.indexOf("<HeroCarousel"));
     expect(hero.indexOf("<SeasonGround />")).toBeLessThan(hero.indexOf("<HeroCarousel"));
     const h1 = hero.slice(hero.indexOf("<h1"), hero.indexOf("</h1>"));
-    expect(h1).toContain("seasonGreetingMarkup(lang)");
+    // The wish stands by the logo only (2026-12-22, asked for).
+    expect(h1).not.toContain("seasonGreeting");
   });
 
   it("has the logo wish the season beside it, on the logo's plate", () => {
