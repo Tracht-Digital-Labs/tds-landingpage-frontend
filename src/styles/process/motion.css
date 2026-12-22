@@ -33,7 +33,7 @@
     animation: process-ring 720ms var(--lp-ease-soft, var(--tds-ease-out)) var(--step-delay, 0ms) backwards;
   }
 
-  /* A step arrives: its icon spins in from nothing and a bordeaux sweep
+  /* A step arrives: its icon spins up from rest and a bordeaux sweep
      crosses its title band once. The words stay where they are. */
   html:not([data-a11y-motion]) [data-process][data-show] .process-step__icon {
     transition:
@@ -41,8 +41,9 @@
       rotate 620ms var(--lp-ease-soft, var(--tds-ease-out)) var(--step-delay, 0ms);
   }
   html:not([data-a11y-motion]) [data-process][data-show] .process-step:not([data-shown]) .process-step__icon {
-    scale: 0;
+    scale: 0.6;
     rotate: -180deg;
+    filter: grayscale(1);
     transition: none;
   }
   html:not([data-a11y-motion]) [data-process][data-show] .process-step__head {

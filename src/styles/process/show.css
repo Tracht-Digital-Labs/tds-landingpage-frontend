@@ -1,12 +1,31 @@
+/* Waiting, never empty (2026-12-22, asked for: scrolling into an empty card
+   looked clumsy): a step that has not played yet stands at rest, its scene
+   in grey and dimmed, its band light with its title readable, its icon
+   small. Arriving (`data-shown`) it takes its colours; the scene plays. */
+[data-process][data-show] .process-step__stage {
+  transition:
+    filter 560ms var(--lp-ease-soft, var(--tds-ease-out)) var(--step-delay, 0ms),
+    opacity 560ms var(--lp-ease-soft, var(--tds-ease-out)) var(--step-delay, 0ms);
+}
+[data-process][data-show] .process-step:not([data-shown]) .process-step__stage {
+  filter: grayscale(1);
+  opacity: 0.4;
+}
+[data-process][data-show] .process-step:not([data-shown]) .process-step__head {
+  background: color-mix(in srgb, var(--color-surface-navy) 12%, var(--color-soft));
+  color: var(--color-ink);
+}
+
 /* Held to scroll (set by the script only): the section is taller than the
    screen and its content sticks under the header, so the scroll plays the
    show (2026-12-21, asked for: a real show that stops at every step). Each
-   step has its stretch of the scroll: the first part wipes the card in
-   with the scroll itself (`--wipe`, 1 hidden to 0 shown), the rest holds
-   it with its two lines over the scene and its band in bordeaux. The call
-   to action waits off its place until the last step has been held. */
+   step has its stretch of the scroll: over the first part a line under its
+   band fills with the scroll itself (`--wipe`, 1 empty to 0 full) and the
+   step arrives; the rest holds it with its two lines over the scene and its
+   band in bordeaux. The call to action waits off its place until the last
+   step has been held. 45svh a step: the hold is a show, not a wait. */
 [data-process][data-pin] .process-track {
-  height: calc(100svh + var(--process-steps, 4) * 75svh);
+  height: calc(100svh + var(--process-steps, 4) * 45svh);
 }
 [data-process][data-pin] .process-pin {
   position: sticky;
@@ -18,21 +37,20 @@
 [data-process][data-pin] .process-step[data-current] .process-step__more {
   clip-path: inset(0);
 }
-[data-process][data-pin] .process-step {
-  clip-path: inset(0 calc(var(--wipe, 0) * 100% + (var(--wipe, 0) - 1) * 1.5rem) 0 0);
+[data-process][data-pin] .process-step__head {
+  position: relative;
 }
-/* Not held (a phone, a short screen, no mouse): each step waits clipped
-   to nothing at its left edge and wipes in when it scrolls into view.
-   Shown, the clip leaves room on the right for the arrow on the hairline.
-   Moved by a clip, never faded. */
-[data-process][data-show]:not([data-pin]) .process-step {
-  clip-path: inset(0 -1.5rem 0 0);
-  transition: clip-path 640ms var(--lp-ease-soft, var(--tds-ease-out)) var(--step-delay, 0ms);
+[data-process][data-pin] .process-step__head::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: var(--color-accent-pink);
+  transform-origin: 0 50%;
+  scale: calc(1 - var(--wipe, 0)) 1;
 }
-[data-process][data-show]:not([data-pin]) .process-step:not([data-shown]) {
-  clip-path: inset(0 100% 0 0);
-  transition: none;
-}
+/* Not held (a phone, a short screen, no mouse): each step waits at rest and
+   arrives when it scrolls into view (above). */
 /* Held to scroll, the bar unfolds from the card once the last step has
    played: wiped down, never faded, and out of the tab order before. */
 [data-process][data-pin] .process-cta {
