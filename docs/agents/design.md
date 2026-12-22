@@ -186,10 +186,7 @@ the greeting and the hat sit on this site.
   hero's foot on the paper sheet, behind its content. Christmas two snowmen on a drift, New Year two glasses of
   sparkling wine, Easter a rabbit with three eggs in the grass, Halloween two pumpkins and a ghost. On a phone small
   in the left corner, from 48rem at the right beside the carousel.
-- **The greeting** (`seasonGreetingMarkup(lang)`, in the headline since 2026-12-22, asked for: not as a pill): the first
-  line of the hero's H1, in its face at 0.46em, bold, in the hero's accent colour (4.5:1 on every ground), with the
-  season's line mark before it. Its words are generated content from data attributes, so the served HTML (what
-  crawlers and the cache keep) never carries a season; a screen reader reads the line as it is shown.
+- **No greeting in a heading** (2026-12-22, asked for): the season's words stand only beside the logo (below).
 - **Details and easter eggs** (2026-12-22, asked for: more of them):
   - the logo wears the season's hat (`seasonHatMarkup()` on `#logo-link.tds-season-hat-host`: Santa hat, party hat, rabbit ears, witch's hat);
   - the footer's top edge carries the season (`seasonEdgeMarkup()` on `footer.tds-season-edge-host`: a string of lights, streamers, an egg in the
