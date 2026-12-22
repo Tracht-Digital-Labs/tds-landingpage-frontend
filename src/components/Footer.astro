@@ -1,4 +1,5 @@
 ---
+import SeasonEdge from "~/components/ui/SeasonEdge.astro";
 import { consentLinkMarkup } from "@tracht-digital-labs/tds-shared/dom";
 import { networkHref } from "~/lib/freelancerNetwork";
 import { regionHref } from "~/lib/region";
@@ -67,7 +68,9 @@ const systemsTitle = lang === "de" ? "Shopsysteme & CMS" : "Shop systems & CMS";
     `text-white/40` at 12px, which is 3.77:1 on this ground — below the 4.5:1
     AA needs for small text, and flagged by axe on every page. It is `/70`
     now; the column labels moved from `/50` to `/60` with it. */}
-<footer class="site-footer tds-tone-ink pt-16">
+<footer class="site-footer tds-tone-ink relative pt-16">
+  {/* The season along the top edge, only while one is set (lib/seasons.ts). */}
+  <SeasonEdge />
   <div class="lp-container">
     <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
       <div>

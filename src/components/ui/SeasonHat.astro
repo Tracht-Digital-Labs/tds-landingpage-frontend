@@ -1,0 +1,35 @@
+---
+/**
+ * The logo's seasonal hat (2026-12-22, asked for: more seasonal easter eggs
+ * and details): a Santa hat at Christmas, a party hat at the new year, rabbit
+ * ears at Easter and a witch's hat at Halloween, set at a tilt on the corner
+ * of the logo mark in the header. Decoration only (`aria-hidden`, no pointer);
+ * one is shown, by `html[data-season]` (`styles/seasons.css`).
+ */
+import "~/styles/seasons.css";
+---
+
+<span class="season-hat" aria-hidden="true">
+  <svg class="season-hat__art season-hat__art--christmas" viewBox="0 0 32 28">
+    <path d="M4 22C8 10 16 3 26 6l-4 6c2 3 2 6 1 10z" fill="#d7263d" />
+    <rect x="2" y="20" width="23" height="6" rx="3" fill="#fff" />
+    <circle cx="26" cy="7" r="3.6" fill="#fff" />
+  </svg>
+  <svg class="season-hat__art season-hat__art--newyear" viewBox="0 0 32 28">
+    <path d="M6 25 16 3l10 22z" fill="#8f9cff" />
+    <path d="m8.8 19 3.4-7.6 7.6 3.8 2.4 5.4zM14 7.4l2-4.4 2.3 5z" fill="#f2b84b" />
+    <rect x="4" y="23" width="24" height="3" rx="1.5" fill="#ff6f9c" />
+    <circle cx="16" cy="3" r="2.6" fill="#ff6f9c" />
+  </svg>
+  <svg class="season-hat__art season-hat__art--easter" viewBox="0 0 32 28">
+    <ellipse cx="10" cy="13" rx="4.5" ry="12" fill="#efe6da" transform="rotate(-14 10 13)" />
+    <ellipse cx="10" cy="14" rx="2.2" ry="8.5" fill="#ffc2d1" transform="rotate(-14 10 14)" />
+    <ellipse cx="22" cy="13" rx="4.5" ry="12" fill="#efe6da" transform="rotate(12 22 13)" />
+    <ellipse cx="22" cy="14" rx="2.2" ry="8.5" fill="#ffc2d1" transform="rotate(12 22 14)" />
+  </svg>
+  <svg class="season-hat__art season-hat__art--halloween" viewBox="0 0 32 28">
+    <path d="M9 21 15 4c3-2 7-2 9 1-3 0-5 1-6 4l4 12z" fill="#2a2140" />
+    <rect x="1" y="20" width="30" height="5" rx="2.5" fill="#2a2140" />
+    <rect x="10" y="17" width="12.5" height="3.2" fill="#ff8a2a" />
+  </svg>
+</span>

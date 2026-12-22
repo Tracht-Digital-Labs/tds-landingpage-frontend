@@ -45,6 +45,8 @@ import {
 import { PAGE_ENTER_SCRIPT } from "~/lib/motion/constants";
 import { canonicalPath } from "~/lib/share";
 import { A11Y_BOOT_SCRIPT } from "~/lib/a11yPrefs";
+import { seasonBootScript } from "~/lib/seasons";
+import SeasonScene from "~/components/SeasonScene.astro";
 import { siteConfig } from "~/lib/seo";
 import { isExcluded } from "~/lib/sitemap";
 import { tFor } from "~/lib/i18n";
@@ -162,6 +164,10 @@ const showCookieNotice = !bare;
         page-enter flag below reads the motion switch. */}
     <script is:inline set:html={A11Y_BOOT_SCRIPT} />
     <script is:inline set:html={PAGE_ENTER_SCRIPT} />
+    {/* The holiday season by the visitor's own date (lib/seasons.ts): before
+        the first paint, so no greeting or scene pops in. Decided here, never
+        on the server, because the page cache serves one page for days. */}
+    {!bare && <script is:inline set:html={seasonBootScript()} />}
     {/* First-load splash of every TDS frontend, once per tab session
         (tds-shared splashScript, 2026-12-02): after the a11y script, whose
         motion switch it reads. */}
@@ -263,6 +269,8 @@ const showCookieNotice = !bare;
   <body data-bare={bare ? "" : undefined}>
     {/* The page's ONE ground, with its generated shapes: see the component. */}
     <PageGround bare={bare} />
+    {/* Over the ground, under every section: the holiday scene, if any. */}
+    <SeasonScene bare={bare} />
     {/* In the page's language: it said "Skip to content" on every German page.
         z-50 lifts it over the fixed header (z-40) when it takes focus. */}
     <a

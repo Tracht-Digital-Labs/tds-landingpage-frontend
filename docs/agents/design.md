@@ -164,6 +164,38 @@ from tds-shared, the portal from `siteConfig.portalUrl`).
 - The nav is `overflow: clip`, or parked parts count as overflow in `audit:ux`.
 - Over a dark band the colour changes at the line like the pill (twin + `splitClip`, hover mirrored with `:has()`).
 
+## Seasonal themes (2026-12-22)
+
+Four holiday seasons, switched on and off by the visitor's own date (`lib/seasons.ts`): Christmas 1–26 December,
+New Year 27 December–6 January, Easter Good Friday–Easter Monday (computed per year), Halloween 24–31 October.
+Asked for: clearly visible, never in the way.
+
+- **Decided in the browser, never on the server.** `seasonBootScript()` runs inline in `<head>` before the first paint
+  and sets `html[data-season]`; the page cache keeps one page for everyone and for days, so a season rendered on
+  the server would outlive its dates. The script carries the windows of last, this and next year.
+- **Preview:** `?season=weihnachten|jahreswechsel|ostern|halloween` (or the ids) on any day, `?season=aus` for none.
+- **The scene** (`components/SeasonScene.astro`, `styles/seasons.css`): one fixed layer over the page ground and
+  under every section, plus a second one inside the hero (whose own ground covers the first), behind its words.
+  `pointer-events: none`, `aria-hidden`. 32 particles with a depth each (near: larger, faster, opaque; far: small,
+  slow, pale): snowflakes (six-armed near, dots far; periwinkle on paper, white in the hero and on dark), fireworks
+  bursts in two rings plus confetti, pastel blossoms, bats and autumn leaves (bats orange on dark). Solid colours only.
+- **The figures** (`ui/SeasonGround.astro`, 2026-12-22, asked for: snowmen "oder sonst etwas"): drawn SVG at the
+  hero's foot on the paper sheet, behind its content. Christmas two snowmen on a drift, New Year two glasses of
+  sparkling wine, Easter a rabbit with three eggs in the grass, Halloween two pumpkins and a ghost. On a phone small
+  in the left corner, from 48rem at the right beside the carousel.
+- **The greeting** (`ui/SeasonGreeting.astro`, in the headline since 2026-12-22, asked for: not as a pill): the first
+  line of the hero's H1, in its face at 0.46em, bold, in the hero's accent colour (4.5:1 on every ground), with the
+  season's line mark before it. Its words are generated content from data attributes, so the served HTML (what
+  crawlers and the cache keep) never carries a season; a screen reader reads the line as it is shown.
+- **Details and easter eggs** (2026-12-22, asked for: more of them):
+  - the logo wears the season's hat (`ui/SeasonHat.astro`: Santa hat, party hat, rabbit ears, witch's hat);
+  - the footer's top edge carries the season (`ui/SeasonEdge.astro`: a string of lights, streamers, an egg in the
+    grass, a cobweb with a spider);
+  - the hero's figures answer the pointer: the snowman lifts his hat, the small one and the rabbit hop, the glasses
+    clink quickly, the ghost fades and the pumpkins glow. Only their drawn shapes take the pointer
+    (`visiblePainted`); the hero's words and carousel stay clickable around them.
+- Bare pages (embeds, the business card) get none of it.
+
 ## Hero background
 
 Since 2026-12-20 (asked for; full screen since 2026-12-21) the hero fills the window edge to edge, from behind the docked header to the fold, flat in the key colour of the carousel's front screenshot (`scripts/media-colours.mjs` measures it at build time, top 16:10 only: the strongest hue by chroma-weighted vote, held to OKLab L 0.6–0.92 and chroma ≤ 0.13; a nearly colourless picture keeps its linear average; `lib/heroGround.ts` chooses the dark or light side, then takes the type from the ground's own hue: the text at 7:1 where possible, else 92 % of black's or white's contrast (never under 4.5:1), the topic accent a stronger shade at 4.5:1; the dark theme gets its own pale type the same way). On a light-ink picture the docked header turns white with it (`--lp-nav-ink`, logo inverted). The two actions are one split button: "Erstgespräch vereinbaren" a whole round pill in a full-bodied shade of the picture's hue (`action`, label at 4.5:1, set 2.2:1 apart from the ground), overlapping the rounded end of the services (on a phone the call), an outline in the same shade. At its foot the paper rises over it as a sheet with rounded upper corners (`.hero::after`). In the dark theme the hero takes `darkGround()`: the same OKLab hue at lightness 0.27 (chroma ≤ 0.06) under pale type in the same hue, so it does not glare. The one exception to [One ground](#one-ground); no gradient. Before (2026-11-03): no background of its own; the photo, the capsule, the quarter and the conduit are gone. The hero lay on the
