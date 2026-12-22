@@ -242,7 +242,7 @@ const ui =
           WhatsApp appears ONCE, as a messenger, not again among the profile
           icons. `lib/socials.ts` makes the same distinction: it is a deep
           link, not a profile, which is why it is absent from `sameAs`. */}
-      <aside class="contact-card" aria-labelledby="contact-card-title">
+      <aside class="contact-card" aria-labelledby="contact-card-title" data-season-find="contact" data-season-find-edge="br">
         <p id="contact-card-title" class="eyebrow contact-card__title">{ui.reachTitle}</p>
 
         <ul class="contact-ways">
