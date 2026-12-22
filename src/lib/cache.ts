@@ -103,6 +103,12 @@ export const cacheEvents: EventMap = {
   legal: (event) => forLanguages(event, (lang) => legalPages(event.id ?? "agb", lang)),
 
   /**
+   * A CMS image was deleted (2026-12-22). Images appear only in the home
+   * page's logo band, which shows an entry only while its image exists.
+   */
+  media: (event) => forLanguages(event, homePages),
+
+  /**
    * A blog post changed.
    *
    * This is not the blog — but the home page's Journal section

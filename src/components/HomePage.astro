@@ -32,6 +32,7 @@ import Footer from "~/components/Footer.astro";
 import Hero from "~/components/sections/Hero.astro";
 import About from "~/components/sections/About.astro";
 import Services from "~/components/sections/Services.astro";
+import LogoBand from "~/components/ui/LogoBand.astro";
 import ProjectReferences from "~/components/sections/ProjectReferences.astro";
 import Process from "~/components/sections/Process.astro";
 import TimeSavings from "~/components/sections/TimeSavings.astro";
@@ -134,6 +135,7 @@ const jsonLd = asGraph(
       cta1={hero.cta1}
       cta2={hero.cta2}
     />
+    <LogoBand />
     <Services />
     <SectionSeam />
     <ProjectReferences />

@@ -94,6 +94,11 @@ describe("cacheEvents", () => {
     expect(await paths([{ type: "post", id: "my-article", lang: "en" }])).toEqual(["/en/"]);
   });
 
+  it("re-renders both home pages, and only those, when a CMS image is deleted", async () => {
+    // The CMS sends `media` without a language: a logo is the same in both trees.
+    expect(await paths([{ type: "media", id: "a1b2c3d4e5f6a1b2c3d4e5f6" }])).toEqual(["/", "/en/"]);
+  });
+
   it("reports an event type it does not know instead of silently doing nothing", async () => {
     const result = await resolveEvents(cacheEvents, [{ type: "tool", id: "qr" }]);
     expect(result.paths).toEqual([]);
