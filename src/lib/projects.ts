@@ -28,7 +28,7 @@ export function projectsHref(lang: Lang): string {
 export const PROJECTS_UPDATED_AT = "2026-11-09";
 
 /** Six divides into the one, two and three columns the home grid uses, so no row is left half empty. */
-export const HOME_PROJECT_LIMIT = 6;
+export const HOME_PROJECT_LIMIT = 4;
 
 export type ProjectEntry =
   | { kind: "case"; key: string; card: ReferenceCardData }
@@ -51,17 +51,18 @@ export const studyEntry = (study: DesignStudy): ProjectEntry => ({ kind: "study"
 
 /**
  * The best work after the client cases (2026-12-22, asked for: the best
- * projects on the home page), in this order: the two own programs with
- * releases, the demo that shows a management panel, the Android app.
- * Code-owned; a key the pool does not hold (a demo host that is down) is
- * skipped.
+ * projects on the home page), in this order: the demo that shows a
+ * management panel, the Android app. Code-owned; a key the pool does not
+ * hold (a demo host that is down) is skipped.
  */
-export const HOME_PROJECT_PICKS: readonly string[] = [
-  "project:wparted",
-  "project:kanlo",
-  "demo:demo3",
-  "project:pi-imager-android",
-];
+export const HOME_PROJECT_PICKS: readonly string[] = ["demo:demo3", "project:pi-imager-android"];
+
+/**
+ * Never featured on the home page (2026-12-22, asked for: WParted and Kanlo
+ * out of the highlighted references), not even to fill a gap; WParted's
+ * website goes with the program. All three stay on `/projekte`.
+ */
+export const HOME_PROJECT_EXCLUDED: readonly string[] = ["project:wparted", "project:wparted-website", "project:kanlo"];
 
 /**
  * The rows on the home page: every client case first, then the picks, then
@@ -76,7 +77,9 @@ export function selectHomeProjects(pool: ProjectPool, limit = HOME_PROJECT_LIMIT
   ];
   const byKey = new Map(rest.map((entry) => [entry.key, entry]));
   const picks = HOME_PROJECT_PICKS.flatMap((key) => byKey.get(key) ?? []);
-  const others = rest.filter((entry) => !HOME_PROJECT_PICKS.includes(entry.key));
+  const others = rest.filter(
+    (entry) => !HOME_PROJECT_PICKS.includes(entry.key) && !HOME_PROJECT_EXCLUDED.includes(entry.key),
+  );
   return [...pool.cases.map(caseEntry), ...picks, ...others].slice(0, limit);
 }
 

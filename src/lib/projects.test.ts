@@ -5,7 +5,7 @@ import type { ReferenceCardData } from "./caseCards";
 import type { ResolvedDemo } from "./demos";
 import type { DesignStudy } from "./designStudies";
 import type { OwnProject } from "./ownProjects";
-import { HOME_PROJECT_LIMIT, HOME_PROJECT_PICKS, PROJECTS_SLUG, selectHomeProjects } from "./projects";
+import { HOME_PROJECT_EXCLUDED, HOME_PROJECT_LIMIT, HOME_PROJECT_PICKS, PROJECTS_SLUG, selectHomeProjects } from "./projects";
 import { SITEMAP_ENTRIES } from "./sitemap";
 
 const read = (path: string) => readFileSync(resolve(process.cwd(), path), "utf8");
@@ -18,26 +18,26 @@ const keys = (pool: Parameters<typeof selectHomeProjects>[0], limit?: number) =>
   selectHomeProjects(pool, limit).map((entry) => entry.key);
 
 describe("the home page's project selection", () => {
-  it("leads with client work, then the picks in their order", () => {
+  it("shows at most four: client work, then the picks in their order", () => {
+    expect(HOME_PROJECT_LIMIT).toBe(4);
     expect(keys({ cases, projects, demos, studies })).toEqual([
       "case:a",
       "case:b",
-      "project:wparted",
-      "project:kanlo",
       "demo:demo3",
       "project:pi-imager-android",
     ]);
   });
 
-  it("stays full when a pick's demo host is down", () => {
+  it("stays full when a pick's demo host is down, without WParted or Kanlo", () => {
     const shown = keys({ cases, projects, demos: [], studies });
-    expect(shown).toHaveLength(HOME_PROJECT_LIMIT);
-    expect(shown).toEqual(["case:a", "case:b", "project:wparted", "project:kanlo", "project:pi-imager-android", "project:p1"]);
+    expect(shown).toEqual(["case:a", "case:b", "project:pi-imager-android", "project:p1"]);
+    const sparse = keys({ cases: [], projects, demos: [], studies: [] }, 10);
+    for (const key of HOME_PROJECT_EXCLUDED) expect(sparse).not.toContain(key);
   });
 
   it("never exceeds the limit, and keeps client work when space is short", () => {
     expect(keys({ cases, projects, demos, studies }, 2)).toEqual(["case:a", "case:b"]);
-    expect(keys({ cases, projects, demos, studies }, 3)).toEqual(["case:a", "case:b", "project:wparted"]);
+    expect(keys({ cases, projects, demos, studies }, 3)).toEqual(["case:a", "case:b", "demo:demo3"]);
   });
 
   it("names only picks that exist in the catalog", async () => {
@@ -47,7 +47,7 @@ describe("the home page's project selection", () => {
       ...ownProjects.map((project) => `project:${project.id}`),
       ...demoDefinitions.map((demo) => `demo:${demo.id}`),
     ]);
-    for (const key of HOME_PROJECT_PICKS) expect(known.has(key), key).toBe(true);
+    for (const key of [...HOME_PROJECT_PICKS, ...HOME_PROJECT_EXCLUDED]) expect(known.has(key), key).toBe(true);
   });
 });
 

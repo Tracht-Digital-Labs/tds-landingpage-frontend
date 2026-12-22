@@ -81,8 +81,8 @@ writes the WebP; PNG originals stay out of the repo.
 ## The project grids
 
 No shelf any more (2026-11-02): everything is a grid in a `display: grid` cell, or a card root under
-`container-type: inline-size` collapses. Column counts are explicit on the home page (1/2/3), so six tiles never
-leave a half-empty row; `/projekte` uses `auto-fill`, so every group has one tile size. Tiles beside a neighbour stay
+`container-type: inline-size` collapses. The home page shows rows, not a grid (`ui/ProjectRow.astro`, at most four);
+`/projekte` uses `auto-fill`, so every group has one tile size. Tiles beside a neighbour stay
 below 30rem, where only some card families widen their screenshot band.
 
 ## The demos' closing brand bar (`public/embed/tds-brand-bar.js`)

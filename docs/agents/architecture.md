@@ -33,8 +33,8 @@ Preise (`sections/Pricing.astro`, with the assistant's second button) → FAQ �
   there ("Projektdetails"). This site has no project detail routes of its own.
 - **"Mehr …" links** (Leistungen, Projekte, Ratgeber: "Mehr Artikel") are one component, `ui/MoreLink.astro`,
   centred at every width.
-- **Client work and samples share one section, told apart by badges** (2026-11-02). `ProjectReferences` shows six
-  tiles (three on a phone, `selectHomeProjects` in `lib/projects.ts`): cases with the badge "Kundenprojekt", then
+- **Client work and samples share one section, told apart by badges** (2026-11-02). `ProjectReferences` shows at
+  most four rows (2026-12-22; three on a phone, `selectHomeProjects` in `lib/projects.ts`): cases with the badge "Kundenprojekt", then
   samples with an origin badge (`DEMO_ORIGINS`). "Mehr Projekte" leads to `/projekte`, `/en/projects`
   (`components/ProjectsPage.astro`), every tile in four groups. No origin label may name a client, not even to
   deny one (`demos.test.ts`). The heading is code-owned: a stored `references_home` headline says "für Kunden".

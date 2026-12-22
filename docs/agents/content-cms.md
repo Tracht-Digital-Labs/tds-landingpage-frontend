@@ -3,7 +3,7 @@
 ## Copy rules
 
 - **Short and clear:** one statement per sentence, about three points per list, four questions on a platform
-  page, six on the home page, no filler. Cut before adding. SEO duties stay: summaries 81–160 characters, an
+  page, six on the home page, at most four projects there, no filler. Cut before adding. SEO duties stay: summaries 81–160 characters, an
   answer-first paragraph (who, what, where), question headings, sources for facts.
 - **Customers are addressed with "Sie"** (2026-12-02, asked for: more personal, easier to read; replacing the
   neutral voice of 2026-10-12): "Sie erhalten …", "Ihr Betrieb". Never "du". FAQ questions stay phrased the way
