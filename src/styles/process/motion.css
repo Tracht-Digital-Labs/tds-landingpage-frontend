@@ -1,0 +1,104 @@
+/* The show's motion graphics (2026-12-22, asked for: more motion, animated
+   like a show). Each one hangs off a hook the script sets as the show runs
+   (`data-show`, `data-shown`, `data-on`, `data-done`), plays
+   once and ends on the finished picture. None of it touches words: the
+   moving parts are the spark, rings, discs, sweeps and the icons
+   (`aria-hidden`). Without the script, under reduced motion or the site's
+   motion switch, none of these rules apply. */
+@media (prefers-reduced-motion: no-preference) {
+  /* The time strip: a spark rides the head of the fill while the show runs
+     (it comes to rest under the last node), and a node fires a ring as it
+     comes on. */
+  html:not([data-a11y-motion]) [data-process][data-show]:not([data-pin][data-done]) .process-strip__line::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: calc(var(--process-progress, 1) * 100%);
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 100px;
+    background: var(--color-accent-pink);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-accent-pink) 35%, transparent);
+    translate: -50% -50%;
+    transition: left var(--process-fill-ms, 200ms) linear;
+  }
+  html:not([data-a11y-motion]) [data-process][data-show] .process-strip__node[data-on]::after {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border: 2px solid var(--color-accent-pink);
+    border-radius: inherit;
+    scale: 3;
+    opacity: 0;
+    animation: process-ring 720ms var(--lp-ease-soft, var(--tds-ease-out)) var(--step-delay, 0ms) backwards;
+  }
+
+  /* A step arrives: its icon spins in from nothing and a bordeaux sweep
+     crosses its title band once. The words stay where they are. */
+  html:not([data-a11y-motion]) [data-process][data-show] .process-step__icon {
+    transition:
+      scale 620ms var(--lp-ease-bounce, var(--tds-ease-out)) var(--step-delay, 0ms),
+      rotate 620ms var(--lp-ease-soft, var(--tds-ease-out)) var(--step-delay, 0ms);
+  }
+  html:not([data-a11y-motion]) [data-process][data-show] .process-step:not([data-shown]) .process-step__icon {
+    scale: 0;
+    rotate: -180deg;
+    transition: none;
+  }
+  html:not([data-a11y-motion]) [data-process][data-show] .process-step__head {
+    position: relative;
+    overflow: hidden;
+  }
+  html:not([data-a11y-motion]) [data-process][data-show] .process-step__head > * {
+    position: relative;
+  }
+  html:not([data-a11y-motion]) [data-process][data-show] .process-step[data-shown] .process-step__head::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--color-surface-accent);
+    translate: 101% 0;
+    animation: process-sweep 760ms var(--lp-ease-soft, var(--tds-ease-out)) calc(var(--step-delay, 0ms) + 120ms) backwards;
+  }
+
+  /* The hand-over: once the next step has arrived, the arrow on the
+     hairline turns pink and gives it a nudge. */
+  html:not([data-a11y-motion]) [data-process][data-show] .process-step__arrow {
+    transition:
+      background-color 240ms var(--tds-ease-out),
+      color 240ms var(--tds-ease-out);
+  }
+  html:not([data-a11y-motion]) [data-process][data-show] .process-step:has(+ .process-step[data-shown]) .process-step__arrow {
+    background: var(--color-accent-pink);
+    color: #050f68;
+    animation: process-nudge 560ms var(--lp-ease-bounce, var(--tds-ease-out)) both;
+  }
+
+  /* The call to action, once unfolded: its arrow pushes forward once. */
+  html:not([data-a11y-motion]) [data-process][data-pin][data-done] .process-cta__link > span {
+    animation: process-push 640ms var(--lp-ease-bounce, var(--tds-ease-out)) 420ms both;
+  }
+
+  @keyframes process-ring {
+    from {
+      scale: 1;
+      opacity: 1;
+    }
+  }
+  @keyframes process-sweep {
+    from {
+      translate: -101% 0;
+    }
+  }
+  @keyframes process-nudge {
+    40% {
+      translate: calc(-50% + 0.5rem) -50%;
+      scale: 1.15;
+    }
+  }
+  @keyframes process-push {
+    50% {
+      translate: 0.5rem 0;
+    }
+  }
+}

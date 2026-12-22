@@ -29,8 +29,9 @@ or photo ground; the navy contact block (`.tds-tone-navy`) paints over it.
   hairlines between the segments (a 1px grid gap over the card's fill, or a 1px border), one `data-reveal` on the
   card. Segments never lift or tilt on their own; they answer in place (fill turns bordeaux, picture leans in).
   Services: three columns from 64rem, two from 40rem, the pictures whole at 16:10; a short last row widens
-  (a grid of six, spans from the markup); the Leistungsfinder is a centred band across the card on a periwinkle
-  tint (a tool, not a service: compass, label, one line on what it does, "Finder starten").
+  (a grid of six, spans from the markup); each segment shows the service's picture, title and summary (2026-12-22,
+  the service overview). The Leistungsfinder is a card of its own centred under the services, at most 48rem wide,
+  on a periwinkle tint (a tool, not a service: compass, label, one line on what it does, "Finder starten").
   Projects (2026-12-22): rows with picture and text alternating sides (`ui/ProjectRow.astro`, `styles/projects.css`): the picture
   framed over a coloured plate shifted to the row's outer side (pink, periwinkle, bordeaux in turn), origin badge, title, one sentence,
   "Zum Projekt"; the title's link covers the row; phones show three. On hover the plate reaches further out, nothing zooms. The hero carousel shows each title as a bookmark on its picture, flush with its left edge like the site's bookmarks (navy, square left and round right, pink hard shadow, bordeaux on hover; no bar under it), kind and origin read out only. Service tiles do not zoom on hover. Savings: one
