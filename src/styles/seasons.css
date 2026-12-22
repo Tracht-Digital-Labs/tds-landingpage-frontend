@@ -619,42 +619,38 @@ html[data-season="halloween"] .season-headline__mark--halloween {
 }
 
 /* === Easter eggs on the hero's figures (2026-12-22, asked for) ======= */
-/* Only the drawn figures take the pointer; the scene around them stays
-   clear, so nothing beside them is blocked. */
-.sg-snowman,
-.sg-toast,
-.sg-rabbit,
-.sg-ghost,
-.sg-pumpkin {
-  pointer-events: visiblePainted;
+/* Each figure takes the pointer through a still, invisible box
+   (`.sg-spot` > `.sg-hit`): the drawing inside may hop, lift or fade without
+   slipping out from under the pointer, which made the hover start over and
+   over (2026-12-22). The scene around them stays clear. */
+.sg-hit {
+  fill: transparent;
+  pointer-events: all;
 }
 .sg-ghost {
   transition: opacity 400ms var(--lp-ease-soft, ease-out);
 }
-.sg-ghost:hover {
+.sg-spot:hover .sg-ghost {
   opacity: 0.15;
 }
-.sg-pumpkin:hover .sg-face {
+.sg-spot:hover .sg-face {
   fill: #fff3b0;
 }
 @media (prefers-reduced-motion: no-preference) {
   html:not([data-a11y-motion]) .sg-hat {
     transition: translate 350ms var(--lp-ease-bounce, ease-out), rotate 350ms var(--lp-ease-bounce, ease-out);
   }
-  html:not([data-a11y-motion]) .sg-snowman--big:hover .sg-hat {
+  html:not([data-a11y-motion]) .sg-spot:hover .sg-hat {
     translate: 3px -9px;
     rotate: 14deg;
   }
-  html:not([data-a11y-motion]) .sg-snowman--small:hover,
-  html:not([data-a11y-motion]) .sg-rabbit:hover {
+  html:not([data-a11y-motion]) .sg-spot:hover :is(.sg-snowman--small, .sg-rabbit) {
     animation: sg-hop 600ms var(--lp-ease-soft, ease-out) 2;
   }
-  html:not([data-a11y-motion]) .sg-toast:hover .sg-glass--left,
-  html:not([data-a11y-motion]) .sg-toast:hover .sg-glass--right,
-  html:not([data-a11y-motion]) .sg-toast:hover .sg-clink {
+  html:not([data-a11y-motion]) .sg-spot:hover :is(.sg-glass--left, .sg-glass--right, .sg-clink) {
     animation-duration: 1.2s;
   }
-  html:not([data-a11y-motion]) .sg-toast:hover .sg-bubbles circle {
+  html:not([data-a11y-motion]) .sg-spot:hover .sg-bubbles circle {
     animation-duration: 0.9s;
   }
 }
@@ -803,8 +799,8 @@ html[data-season="halloween"] .season-edge__art--halloween {
 .season-edge__nest {
   position: absolute;
   right: max(1.25rem, 6vw);
-  top: -2.3rem;
-  width: 4rem;
+  top: -2.9rem;
+  width: 5rem;
   height: auto;
 }
 /* Halloween: a web in the corner, a spider on its thread. */
@@ -894,5 +890,153 @@ html[data-season="halloween"] .season-edge__art--halloween {
   45%,
   60% {
     translate: 0 1.5rem;
+  }
+}
+
+/* === More small easter eggs (2026-12-22, asked for) ================= */
+/* The visitor in the hero's sky, about every 40 seconds. */
+.season-sky {
+  display: none;
+}
+.season-sky__art {
+  display: none;
+  position: absolute;
+  left: -9rem;
+  top: 16%;
+  width: clamp(6rem, 10vw, 9rem);
+  height: auto;
+}
+.sky-rein {
+  stroke: #c9a26b;
+  stroke-width: 1.2;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-season]:not([data-a11y-motion]) .season-sky {
+    display: block;
+  }
+  html[data-season="christmas"]:not([data-a11y-motion]) .season-sky__art--christmas,
+  html[data-season="newyear"]:not([data-a11y-motion]) .season-sky__art--newyear,
+  html[data-season="easter"]:not([data-a11y-motion]) .season-sky__art--easter,
+  html[data-season="halloween"]:not([data-a11y-motion]) .season-sky__art--halloween {
+    display: block;
+    animation: season-sky 40s linear 5s infinite;
+  }
+  html[data-season="newyear"]:not([data-a11y-motion]) .season-sky__art--newyear {
+    top: 6%;
+    animation-name: season-shooting-star;
+  }
+  html:not([data-a11y-motion]) .sky-wing {
+    transform-origin: 50% 50%;
+    animation: sky-flutter 0.35s ease-in-out infinite alternate;
+  }
+}
+@keyframes season-sky {
+  0% {
+    translate: 0 0;
+  }
+  10% {
+    translate: calc(50vw + 4.5rem) -1.5rem;
+  }
+  20%,
+  100% {
+    translate: calc(100vw + 18rem) 0.5rem;
+  }
+}
+@keyframes season-shooting-star {
+  0% {
+    translate: 0 0;
+    opacity: 1;
+  }
+  4% {
+    translate: calc(70vw + 9rem) 9rem;
+    opacity: 1;
+  }
+  5%,
+  100% {
+    translate: calc(70vw + 9rem) 9rem;
+    opacity: 0;
+  }
+}
+@keyframes sky-flutter {
+  to {
+    scale: 1 0.35;
+  }
+}
+
+/* The greeting's mark turns when pointed at. */
+html[data-season] .season-headline__mark {
+  pointer-events: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-season]:not([data-a11y-motion]) .season-headline__mark:hover {
+    rotate: 360deg;
+    transition: rotate 800ms var(--lp-ease-soft, ease-out);
+  }
+}
+
+/* The Easter egg opens for a chick when pointed at, through the same still
+   box as the figures, so the tipping lid never ends its own hover. */
+.season-edge__nest {
+  pointer-events: none;
+}
+.season-edge__shell {
+  transform-origin: 20% 100%;
+  transform-box: fill-box;
+  transition: rotate 450ms var(--lp-ease-bounce, ease-out), translate 450ms var(--lp-ease-bounce, ease-out);
+}
+.season-edge__chick {
+  transform-box: fill-box;
+  transition: translate 450ms var(--lp-ease-bounce, ease-out) 120ms;
+}
+.season-edge__nest:hover .season-edge__shell {
+  translate: -2px -7px;
+  rotate: -32deg;
+}
+.season-edge__nest:hover .season-edge__chick {
+  translate: 0 -5px;
+}
+
+/* Halloween: a pair of eyes in the dark, blinking now and then. */
+.season-edge__eyes {
+  position: absolute;
+  right: max(2rem, 8vw);
+  top: 1.25rem;
+  width: 2.25rem;
+  height: auto;
+  transform-origin: 50% 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-a11y-motion]) .season-edge__eyes {
+    animation: season-blink 5s steps(1, end) infinite;
+  }
+}
+@keyframes season-blink {
+  0%,
+  100% {
+    scale: 1 1;
+  }
+  46%,
+  50% {
+    scale: 1 0.1;
+  }
+  48% {
+    scale: 1 1;
+  }
+}
+
+/* The magic word (`lib/seasonEggs.ts`): for a few seconds the particles
+   grow and the figures and the logo's hat hop. */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-season]:not([data-a11y-motion]) .season-scene__p {
+    transition: scale 700ms var(--lp-ease-soft, ease-out);
+  }
+  html[data-season-flurry]:not([data-a11y-motion]) .season-scene__p {
+    scale: 1.7;
+  }
+  html[data-season-flurry]:not([data-a11y-motion]) :is(.sg-snowman, .sg-toast, .sg-rabbit, .sg-ghost, .sg-pumpkin) {
+    animation: sg-hop 600ms var(--lp-ease-soft, ease-out) 4;
+  }
+  html[data-season-flurry]:not([data-a11y-motion]) .season-hat {
+    animation: season-hat-tip 700ms var(--lp-ease-soft, ease-out) 3;
   }
 }

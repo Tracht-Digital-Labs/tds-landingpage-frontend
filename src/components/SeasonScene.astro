@@ -20,6 +20,7 @@
  * site's motion switch the particles stand still where they are.
  */
 import SeasonGround from "~/components/ui/SeasonGround.astro";
+import SeasonSky from "~/components/ui/SeasonSky.astro";
 import "~/styles/seasons.css";
 
 interface Props {
@@ -59,7 +60,34 @@ const particles = Array.from({ length: COUNT }, (_, i) => {
           style={`--x: ${p.x}%; --y: ${p.y}%; --z: ${p.depth}; --fall: ${p.fall}s; --sway: ${p.sway}s; --delay: ${p.delay}s`}
         />
       ))}
+      {local && <SeasonSky />}
       {local && <SeasonGround />}
     </div>
   )
 }
+
+<script>
+  // The magic word and the console note (`lib/seasonEggs.ts`, 2026-12-22,
+  // asked for: more small easter eggs). Only in a season; never while a form
+  // field, a select or an editable area has the keys.
+  import { FLURRY_MS, WORD_BUFFER, endsWithSeasonWord, isSeason, seasonConsoleNote } from "~/lib/seasonEggs";
+
+  const root = document.documentElement;
+  const season = root.dataset.season;
+  if (isSeason(season)) {
+    console.info(seasonConsoleNote(root.lang.startsWith("en") ? "en" : "de", season));
+    let typed = "";
+    let timer = 0;
+    addEventListener("keydown", (event) => {
+      const target = event.target as HTMLElement | null;
+      if (target?.closest("input, textarea, select, [contenteditable]")) return;
+      if (event.key.length !== 1 || event.ctrlKey || event.metaKey || event.altKey) return;
+      typed = (typed + event.key.toLowerCase()).slice(-WORD_BUFFER);
+      if (!endsWithSeasonWord(typed, season)) return;
+      typed = "";
+      root.setAttribute("data-season-flurry", "");
+      clearTimeout(timer);
+      timer = window.setTimeout(() => root.removeAttribute("data-season-flurry"), FLURRY_MS);
+    });
+  }
+</script>

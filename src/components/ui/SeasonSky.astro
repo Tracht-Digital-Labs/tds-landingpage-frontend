@@ -1,0 +1,45 @@
+---
+/**
+ * A visitor crossing the hero's sky now and then (2026-12-22, asked for: more
+ * small easter eggs): a sleigh with its reindeer at Christmas, a shooting
+ * star at the new year, a butterfly at Easter, a witch on her broom at
+ * Halloween. Once about every 40 seconds, behind the hero's words, no
+ * pointer. Only where motion is welcome; otherwise it never shows
+ * (`styles/seasons.css`).
+ */
+---
+
+<div class="season-sky">
+  <svg class="season-sky__art season-sky__art--christmas" viewBox="0 0 120 40">
+    <path d="M20 26h44" class="sky-rein" />
+    <g fill="#6b4a2b">
+      <ellipse cx="88" cy="20" rx="12" ry="6" />
+      <path d="M78 23l-3 11M84 24l-1 10M93 24l2 10M98 22l4 10" stroke="#6b4a2b" stroke-width="2" stroke-linecap="round" />
+      <circle cx="102" cy="12" r="5" />
+      <path d="M103 7l-3-6M100 4l-4-1M105 7l3-6M107 3l4-1" stroke="#6b4a2b" stroke-width="1.6" stroke-linecap="round" fill="none" />
+    </g>
+    <circle cx="106" cy="12" r="2" fill="#d7263d" />
+    <path d="M4 22h32l-4 10H10z" fill="#d7263d" />
+    <path d="M2 34h38" stroke="#f2b84b" stroke-width="2.4" stroke-linecap="round" />
+    <rect x="12" y="14" width="16" height="9" rx="3" fill="#4fbf7b" />
+  </svg>
+  <svg class="season-sky__art season-sky__art--newyear" viewBox="0 0 120 40">
+    <path d="M6 30 96 12" stroke="#f2b84b" stroke-width="2" stroke-linecap="round" opacity="0.6" />
+    <path d="M100 4l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#f2b84b" />
+  </svg>
+  <svg class="season-sky__art season-sky__art--easter" viewBox="0 0 120 40">
+    <g class="sky-wing">
+      <path d="M60 20C48 4 36 8 40 18c-8 2-6 14 6 10 4-2 10-6 14-8z" fill="#ffc2d1" />
+      <path d="M60 20c12-16 24-12 20-2 8 2 6 14-6 10-4-2-10-6-14-8z" fill="#ffc2d1" />
+    </g>
+    <path d="M60 12v18" stroke="#2a2140" stroke-width="2.4" stroke-linecap="round" />
+  </svg>
+  <svg class="season-sky__art season-sky__art--halloween" viewBox="0 0 120 40">
+    <path d="M22 30 110 24" stroke="#6b4a2b" stroke-width="3" stroke-linecap="round" />
+    <path d="M24 30c-6-4-14-5-20-1 6 3 14 5 20 1z" fill="#c9a26b" />
+    <path d="M44 28c-2-8 2-14 8-16l4 14z" fill="#2a2140" />
+    <circle cx="54" cy="10" r="4.5" fill="#9fd48a" />
+    <path d="M47 8l9-10 3 10z" fill="#2a2140" />
+    <path d="M44 8h18" stroke="#2a2140" stroke-width="2.4" stroke-linecap="round" />
+  </svg>
+</div>

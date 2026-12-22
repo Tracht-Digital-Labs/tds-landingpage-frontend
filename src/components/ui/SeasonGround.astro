@@ -16,14 +16,18 @@
  * Small surprises for whoever points at them (2026-12-22, asked for: more
  * seasonal easter eggs): the large snowman lifts his hat, the small one
  * hops; the glasses clink quickly; the rabbit hops; the ghost fades to almost
- * nothing and the pumpkins glow. Only the drawn shapes take the pointer, so
- * nothing beside them is blocked; nothing depends on it.
+ * nothing and the pumpkins glow. Each figure answers through an invisible
+ * box that stays where it is (`.sg-spot` > `.sg-hit`), so a figure that hops
+ * or a hat that lifts never slips out from under the pointer and starts the
+ * hover over again (2026-12-22, it flickered). Nothing depends on it.
  */
 ---
 
 <div class="season-ground">
   <svg class="season-ground__art season-ground__art--christmas" viewBox="0 0 240 124">
     <path class="sg-drift" d="M0 124c18-20 52-26 86-18 30-14 74-16 104-6 22-4 38 0 50 8v16z" />
+    <g class="sg-spot">
+      <rect class="sg-hit" x="48" y="12" width="70" height="108" />
     <g class="sg-snowman sg-snowman--big">
       <circle class="sg-snow" cx="82" cy="94" r="23" />
       <circle class="sg-snow" cx="82" cy="61" r="16" />
@@ -45,6 +49,9 @@
       <circle cx="82" cy="59" r="1.8" fill="#050f68" />
       <circle cx="82" cy="67" r="1.8" fill="#050f68" />
     </g>
+    </g>
+    <g class="sg-spot">
+      <rect class="sg-hit" x="144" y="44" width="40" height="76" />
     <g class="sg-snowman sg-snowman--small">
       <circle class="sg-snow" cx="164" cy="102" r="16" />
       <circle class="sg-snow" cx="164" cy="79" r="11" />
@@ -56,9 +63,12 @@
       <path d="m164 63.5 8 1.8-8 1.2z" fill="#ff8a2a" />
       <rect x="155" y="68" width="18" height="4.5" rx="2.2" fill="#8f9cff" />
     </g>
+    </g>
   </svg>
 
   <svg class="season-ground__art season-ground__art--newyear" viewBox="0 0 240 124">
+    <g class="sg-spot">
+      <rect class="sg-hit" x="92" y="18" width="56" height="100" />
     <g class="sg-toast">
     <g class="sg-bubbles">
       <circle cx="104" cy="58" r="1.6" />
@@ -82,6 +92,7 @@
       <path d="M120 30v-8M112 33l-5-5M128 33l5-5" />
     </g>
     </g>
+    </g>
   </svg>
 
   <svg class="season-ground__art season-ground__art--easter" viewBox="0 0 240 124">
@@ -99,6 +110,8 @@
       <circle cx="111" cy="106" r="1.8" fill="#8f9cff" />
       <circle cx="105" cy="111" r="1.8" fill="#8f9cff" />
     </g>
+    <g class="sg-spot">
+      <rect class="sg-hit" x="148" y="26" width="66" height="94" />
     <g class="sg-rabbit">
       <g class="sg-ear sg-ear--left">
         <ellipse cx="160" cy="46" rx="6" ry="18" fill="#efe6da" />
@@ -115,15 +128,21 @@
       <ellipse cx="154" cy="75" rx="2.2" ry="1.6" fill="#ff8fab" />
       <ellipse cx="160" cy="114" rx="9" ry="4" fill="#fff" />
     </g>
+    </g>
     <path class="sg-grass" d="M0 124v-8l6-10 4 10 6-14 5 14 7-11 4 11 8-13 4 13 7-10 5 10 6-12 5 12 8-9 4 9 6-13 5 13 7-10 4 10 8-12 4 12 6-11 5 11 7-9 4 9 6-12 5 12 7-10 4 10 6-11 5 11 6-8v24z" />
   </svg>
 
   <svg class="season-ground__art season-ground__art--halloween" viewBox="0 0 240 124">
+    <g class="sg-spot">
+      <rect class="sg-hit" x="174" y="40" width="48" height="60" />
     <g class="sg-ghost">
       <path d="M176 70c0-16 10-26 22-26s22 10 22 26v26l-5.5-5-5.5 5-5.5-5-5.5 5-5.5-5-5.5 5-5.5-5-5.5 5z" fill="#f4f1ff" />
       <ellipse cx="191" cy="64" rx="2.6" ry="3.6" fill="#2a2140" />
       <ellipse cx="205" cy="64" rx="2.6" ry="3.6" fill="#2a2140" />
     </g>
+    </g>
+    <g class="sg-spot">
+      <rect class="sg-hit" x="44" y="48" width="72" height="76" />
     <g class="sg-pumpkin">
       <path d="M78 66c2-8 6-12 10-14" class="sg-stem" />
       <ellipse cx="80" cy="96" rx="34" ry="26" fill="#ff8a2a" />
@@ -133,6 +152,9 @@
         <path d="m64 88 8-9 6 9zM84 88l8-9 6 9zM62 102q18 14 36 0l-5 3-4-3-5 4-4-4-5 4-4-4-4 3z" />
       </g>
     </g>
+    </g>
+    <g class="sg-spot">
+      <rect class="sg-hit" x="116" y="78" width="46" height="48" />
     <g class="sg-pumpkin sg-pumpkin--small">
       <path d="M138 90c1-5 4-8 7-9" class="sg-stem" />
       <ellipse cx="139" cy="108" rx="21" ry="16" fill="#ff8a2a" />
@@ -140,6 +162,7 @@
       <g class="sg-face">
         <path d="m129 103 5-5 3 5zM141 103l5-5 3 5zM128 112q11 8 22 0l-3 2-3-2-3 2-2-2-3 2-2-2-3 2z" />
       </g>
+    </g>
     </g>
   </svg>
 </div>
