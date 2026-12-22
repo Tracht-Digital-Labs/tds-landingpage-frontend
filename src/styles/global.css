@@ -37,6 +37,7 @@
 @import "@tracht-digital-labs/tds-shared/styles/base.css";
 @import "@tracht-digital-labs/tds-shared/styles/primitives.css";
 @import "@tracht-digital-labs/tds-shared/styles/surfaces/marketing.css";
+@import "@tracht-digital-labs/tds-shared/styles/seasons.css";
 
 /* This site's own rules, in cascade order: a new rule goes into the partial
    it belongs to. */
