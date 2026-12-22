@@ -62,6 +62,11 @@ an internal navigation), and nothing under reduced motion. `src/__tests__/motion
   into view (`data-show`/`data-shown`); all set by the script only, the strip fills in step; the call-to-action bar unfolds from the card (clip-path
   wipe) once the last has played (hidden until then, set by the script only). Elsewhere the scenes play in order on scroll-in. Without the
   script, under reduced motion or the motion switch, it stands finished.
+  Motion graphics on top (2026-12-22, asked for: animated like a show, `styles/process/motion.css`), each played once off a hook
+  the script sets, none on words: a spark on the strip's fill head and a ring as each node comes on; a step's icon spins in
+  from nothing and a bordeaux sweep crosses its title band; the arrow on the hairline turns pink and nudges once the next step has arrived; the call to
+  action's arrow pushes once after the bar unfolds. Guarded by `prefers-reduced-motion: no-preference` and
+  `html:not([data-a11y-motion])`.
 - **The savings estimate replaces the questions** after the third answer (`lib/timeSavings.ts`): its parts rise
   one after another, the bar fills on `--lp-ease-spring` (transform only), focus moves to its heading; "Nochmal ausfüllen" resets the form and focuses the first answer.
 | Element | Module | Behaviour |

@@ -65,6 +65,7 @@ export function initProcessShow(): void {
       if (shown.has(index)) return;
       shown.add(index);
       nodes[index]?.style.setProperty("transition-delay", `${delay}ms`);
+      nodes[index]?.style.setProperty("--step-delay", `${delay}ms`);
       nodes[index]?.setAttribute("data-on", "");
       steps[index]?.style.setProperty("--step-delay", `${delay}ms`);
       steps[index]?.setAttribute("data-shown", "");
