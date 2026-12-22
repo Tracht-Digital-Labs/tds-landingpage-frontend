@@ -28,7 +28,7 @@ export default function FinderOption({
   still: Still;
 }) {
   return (
-    <label className={type === "radio" ? "finder__option finder__option--radio" : "finder__option"}>
+    <label className={type === "radio" ? "finder__option finder__option--radio tds-hover-hold" : "finder__option tds-hover-hold"}>
       <input className="finder__input" type={type} name={name} value={value} checked={checked} onChange={onChange} />
       <Tick on={checked} still={still} />
       <span className="finder__option-body">

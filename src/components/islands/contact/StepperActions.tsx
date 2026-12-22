@@ -24,7 +24,7 @@ export default function StepperActions({
         </button>
       )}
       {!isLast ? (
-        <button key="next" type="button" className="submit-button contact-next-button min-h-[3.25rem] px-8 py-4 text-[0.9375rem] font-semibold rounded-full inline-flex items-center justify-center gap-2 cursor-pointer" onClick={onNext}>
+        <button key="next" type="button" className="tds-hover-hold submit-button contact-next-button min-h-[3.25rem] px-8 py-4 text-[0.9375rem] font-semibold rounded-full inline-flex items-center justify-center gap-2 cursor-pointer" onClick={onNext}>
           {labels.next} <span aria-hidden="true"><Arrow dir="right" /></span>
         </button>
       ) : (
@@ -34,7 +34,7 @@ export default function StepperActions({
           key="submit"
           type="submit"
           disabled={submitting}
-          className="submit-button group relative w-full sm:w-auto min-h-[3.25rem] px-8 py-4 text-[0.9375rem] font-semibold rounded-full flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
+          className="tds-hover-hold submit-button group relative w-full sm:w-auto min-h-[3.25rem] px-8 py-4 text-[0.9375rem] font-semibold rounded-full flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
         >
           <span className="relative z-10 inline-flex items-center gap-2 transition-transform duration-200 group-hover:translate-x-0.5">
             {submitting ? labels.submitting : labels.submit}

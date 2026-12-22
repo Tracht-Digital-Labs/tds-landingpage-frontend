@@ -108,6 +108,10 @@ alternating left/right order was tried and dropped the same day; don't bring it 
   container.
 - Hover and keyboard focus lift an interactive element 2 px up-left while the offset grows
   (`--tds-shadow-hard(-sm)-hover`, tds-shared ≥ 0.42.2). FAQ rows are round cards that lift the same way.
+- **A lifting control holds its resting area** (2026-12-22): it carries `tds-hover-hold` (tds-shared
+  `base/hover-hold.css`), or it loses the pointer at its edge and flickers. A CTA does not clip (the sweep clips itself
+  in `.cta-shine-track`); a card that clips its picture lifts from its slot (`.post-card-slot:hover > .post-card`).
+  `hoverHold.test.ts` names the marked controls.
 - **A control's hard shadow is a dark shade of its own fill:** each control names its fill `--lp-fill` (rest and
   hover), and the `:where()` list in `global/shadow-colour.css` re-declares the shadow tokens on it. A new control
   joins that list (or takes `.lp-ink`). Twins over dark bands keep black ink.

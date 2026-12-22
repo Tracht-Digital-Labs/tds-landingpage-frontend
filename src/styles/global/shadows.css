@@ -90,12 +90,18 @@
   translate: -2px -2px;
   box-shadow: var(--tds-shadow-hard-sm-hover);
 }
+/* A card that clips its picture (`overflow: hidden`) would clip a hover hold
+   too, and lose the pointer at its edge as it lifts: its slot, the same size
+   and never moving, takes the hover instead. */
 :where(
-  a.post-card,
-  .credential-card,
-  .reference-card,
-  a.faq-cta
-):where(:hover, :focus-within) {
+  .post-card-slot:hover > a.post-card,
+  .credential-card-slot:hover > .credential-card,
+  .reference-card-slot:hover > .reference-card,
+  a.post-card:focus-within,
+  .credential-card:focus-within,
+  .reference-card:focus-within,
+  a.faq-cta:is(:hover, :focus-within)
+) {
   translate: -2px -2px;
   box-shadow: var(--tds-shadow-hard-hover);
 }
@@ -124,7 +130,8 @@
     .credential-card,
     .reference-card,
       a.faq-cta
-  ):where(:hover, :focus-visible, :focus-within) {
+  ):where(:hover, :focus-visible, :focus-within),
+  :where(.post-card-slot, .credential-card-slot, .reference-card-slot):hover > * {
     translate: none;
   }
 }

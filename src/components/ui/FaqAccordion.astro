@@ -28,7 +28,7 @@ const { items, name = "faq" } = Astro.props;
 
 {items.map((item, i) => (
   <details name={name} open={i === 0} class="faq-item tds-disclosure" data-reveal>
-    <summary class="faq-summary">
+    <summary class="faq-summary tds-hover-hold">
       <span class="faq-q">{item.q}</span>
       <span aria-hidden="true" class="faq-chevron">
         <svg
@@ -78,7 +78,8 @@ const { items, name = "faq" } = Astro.props;
      row lifts it. */
   .faq-item {
     border-radius: 1.5rem;
-    overflow: hidden;
+    /* No clip: the fold clips in `::details-content` (tds-shared), and the
+       question's hover hold has to reach past the row's edge. */
     background: var(--lp-surface-card);
     transition: translate 160ms var(--tds-ease-out);
   }

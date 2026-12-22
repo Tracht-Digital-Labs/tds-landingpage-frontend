@@ -126,12 +126,12 @@ const proof = heroProof(lang);
           lib/motion/cta.ts), so its halves never move apart. */}
       <div class="hero-actions hero-rise">
         <div class="hero-split" data-cta>
-          <a href="#contact" class="hero-cta hero-cta--primary" data-track="hero-primary">
+          <a href="#contact" class="hero-cta hero-cta--primary tds-hover-hold" data-track="hero-primary">
             {cta1}
             <span aria-hidden="true" class="hero-cta__arrow"><Arrow dir="right" /></span>
           </a>
-          <a href="#services" class="hero-cta hero-cta--secondary hero-cta--wide" data-track="hero-secondary">{cta2}</a>
-          <a href={telHref(siteConfig.telephone)} class="hero-cta hero-cta--secondary hero-cta--phone" data-track="hero-call">{callLabel}</a>
+          <a href="#services" class="hero-cta hero-cta--secondary hero-cta--wide tds-hover-hold" data-track="hero-secondary">{cta2}</a>
+          <a href={telHref(siteConfig.telephone)} class="hero-cta hero-cta--secondary hero-cta--phone tds-hover-hold" data-track="hero-call">{callLabel}</a>
         </div>
       </div>
       {/* The proof line (#8): only items whose data exists, see lib/heroProof.ts. */}
@@ -393,9 +393,9 @@ const proof = heroProof(lang);
     overflow: visible;
     box-shadow: none;
   }
-  /* Unclipped, the arrival sweep (`.cta-shine`, lib/motion/cta.ts) would come
-     to rest beside the button as a light box. */
-  .hero-split > :global(.cta-shine) {
+  /* The arrival sweep (`.cta-shine`, lib/motion/cta.ts) would cross both
+     halves as one light box. */
+  .hero-split > :global(.cta-shine-track) {
     display: none;
   }
   @media (min-width: 640px) {

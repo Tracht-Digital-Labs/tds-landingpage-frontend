@@ -15,18 +15,13 @@
    reason is structural rather than a choice. A hard shadow you can see through
    has to be a plate — a copy of the shape offset behind the element — because a
    `box-shadow` paints a colour and cannot filter what is behind it. A plate has
-   to be a child. And every CTA is `:where([data-cta])`, which sets
-   `overflow: hidden` so its arrival sweep (`.cta-shine`, a real element that
-   travels across the button on `translateX`) stays inside the pill. A clip that
-   holds the sweep in holds an `::after` in as well, so the plate would be
-   invisible.
+   to be a child, and every CTA's `::after` is its hover hold (tds-shared
+   `base/hover-hold.css`), which keeps the pointer on a lifted button.
 
    So a button's shadow stays a `box-shadow` and becomes TRANSLUCENT ink: the
    page is visible through it, just not blurred. The elements that do not clip
    their own children — the header, the contact cards, the bookmarks — take a
-   real blurred plate. Moving the sweep off a child element (onto an animated
-   `background-position`, say) would remove the restriction; that is a change to
-   `lib/motion/cta.ts` and a separate decision.
+   real blurred plate.
 
    `--tds-shadow-ink` is opaque `#050f68` on the marketing surface. Overriding
    it here reaches every hard shadow on the page — cards included — which is the

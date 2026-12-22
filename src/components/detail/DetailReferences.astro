@@ -85,6 +85,7 @@ const referenceCta = (reference: {
       {/* `relative` on the card is not decoration: the footer bar's call to
           action stretches a `::after` over the whole card. */}
       {references.map((reference) => (
+        <div class="reference-card-slot">
         <article class="reference-card relative bg-[color-mix(in_srgb,var(--color-accent-pink)_12%,var(--color-paper))] rounded-[6px] overflow-hidden flex flex-col">
           {/* A committed screenshot, never an iframe. */}
           {reference.siteUrl && previews.get(reference.siteUrl) && (
@@ -126,6 +127,7 @@ const referenceCta = (reference: {
               the card already sits on the page it would point to. */}
           <CardActions lang={lang} cta={referenceCta(reference)} />
         </article>
+        </div>
       ))}
     </div>
   </div>
