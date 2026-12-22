@@ -14,9 +14,6 @@
  * Phones show the first three tiles, and the tab under the card leads to the
  * rest.
  *
- * Above the grid runs the client band (2026-12-21, asked for,
- * `ui/ClientBand.astro`): the customers who approved being named, in a loop.
- *
  * The id stays `cases`: the navigation and the trust facts link to it.
  */
 import MoreLink from "~/components/ui/MoreLink.astro";
@@ -27,7 +24,6 @@ import { designStudies } from "~/lib/designStudies";
 import { heroExamples } from "~/lib/heroExamples";
 import { ownProjects } from "~/lib/ownProjects";
 import { HOME_PROJECT_LIMIT, projectsCopy, projectsHref, selectHomeProjects } from "~/lib/projects";
-import ClientBand from "~/components/ui/ClientBand.astro";
 import ProjectThumb from "~/components/ui/ProjectThumb.astro";
 import SectionHeader from "~/components/ui/SectionHeader.astro";
 
@@ -53,8 +49,6 @@ const tiles = selectHomeProjects(pool, HOME_PROJECT_LIMIT + pool.cases.length)
         headingClass="mb-0"
       />
     </div>
-
-    <ClientBand />
 
     <ul class="projects-grid" data-reveal>
       {

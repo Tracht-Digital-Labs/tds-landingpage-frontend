@@ -80,11 +80,11 @@ Every section, the header and footer sit in `.lp-container`: full width, gutter
 - Projects (`ui/ProjectCard.astro`): 16:9 shot, text clamped to two lines, `labels` as chips at the foot of the
   body. Labels are code-owned: `DemoDefinition.labels`, `OwnProject.labels`, a study's sector split at " · ", the
   business card's two. Demos no longer show their host as a caption.
-- Client band (2026-12-21, `ui/ClientBand.astro`): between the projects masthead and the grid, a joined card
-  (same hairline, radius and hard shadow as the grid) of 14rem wordmark banners: name in the display face over the
-  address in mono. No screenshots, the grid under it already shows them; no fade at the edges (no gradients).
-  Hover like a project tile: bordeaux name and inner frame, no zoom. Logos would replace the wordmark once a
-  customer supplies one and approves its use.
+- Logo band (2026-12-22, `ui/LogoBand.astro`, replaces the wordmark client band): between the hero and the
+  services, image logos only, each on its own light field (`data-theme="light"`, paper ground, hairline, radius
+  6px) in both themes, so a mark drawn for a light ground stays visible in dark mode. Fields are 6.75rem × 4rem on
+  phones and 10rem × 5.5rem from `md`, logos `object-fit: contain`. Nothing to click: no link, no hover effect.
+  No fade at the edges (no gradients); the label sits centred on phones, left from `md`.
 
 ## Mastheads (2026-11-03)
 

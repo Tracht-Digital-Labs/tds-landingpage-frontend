@@ -39,6 +39,12 @@ complete valid shape; a malformed list falls back as a unit. **Preserve this fai
   whose default is empty, so `[]` makes the panel field inert. Exceptions validate the raw block field outside
   `cmsFor`: service references (`validateServiceReferences` in `lib/services.ts`, default empty) and price
   packages (`validatePricePackages` in `lib/pricing.ts`, replaced as a whole). Contact `reasons` ship committed.
+- **Customer logos** (`client_logos`, 2026-12-22): `label` plus `items: [{name, image}]`, where `image` is the
+  media key of a logo uploaded in the Website-CMS. Validated in `lib/clientLogos.ts` outside `cmsFor`: an entry
+  needs a name and an image the media index (`/content/media`) lists; a bad entry drops alone. Nothing is baked
+  in, so no block means no band. Upload a logo only with the customer's approval. The images are served by this
+  site under `/media/{key}` (`src/pages/media/[key].ts`, outside the page cache) with `nosniff` and a sandboxing
+  CSP; the `media` cache event (an image deleted) re-renders both home pages.
 - **Every block this site renders has a panel schema** in `tds-ext-website-cms-pkg/islands/sections.ts`. Check
   that repo before claiming otherwise. Change fallbacks, the structured schema, validation tests and renderers
   together.

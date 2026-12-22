@@ -1,7 +1,10 @@
 import { defineMiddleware, sequence } from "astro:middleware";
 
 import { siteCache } from "./lib/pageCache";
-import { guardSiteKey, withUtf8Charset } from "@tracht-digital-labs/tds-shared/site";
+import {
+  guardSiteKey,
+  withUtf8Charset,
+} from "@tracht-digital-labs/tds-shared/site";
 
 /**
  * Serve cached pages and store rendered ones.
@@ -33,7 +36,9 @@ import { guardSiteKey, withUtf8Charset } from "@tracht-digital-labs/tds-shared/s
  * racing can only make this refuse to store a page that was fine; it can never
  * make it store one that was not, and a needless miss costs one render.
  */
-const refuseStaleKey = defineMiddleware((_context, next) => guardSiteKey(next as () => Promise<Response>));
+const refuseStaleKey = defineMiddleware((_context, next) =>
+  guardSiteKey(next as () => Promise<Response>),
+);
 
 /**
  * `sequence` runs these outside-in, so the cache wraps the guard: the guard's
@@ -47,19 +52,30 @@ const refuseStaleKey = defineMiddleware((_context, next) => guardSiteKey(next as
  * alone only counts once the parser has reached it. Apache adds the same for
  * cache hits it serves itself (`AddDefaultCharset` in `public/.htaccess`).
  */
-const utf8Charset = defineMiddleware(async (_context, next) => withUtf8Charset(await next()));
+const utf8Charset = defineMiddleware(async (_context, next) =>
+  withUtf8Charset(await next()),
+);
+
+/**
+ * CMS images (`/media/{key}`, 2026-12-22) bypass the page cache. They carry
+ * their own security and browser-cache headers, which a stored copy would
+ * replace, and a deleted logo must stop being served at once.
+ */
+const PAGE_CACHE_BYPASS = /^\/media\//;
 
 export const onRequest = sequence(
   utf8Charset,
   defineMiddleware((context, next) =>
-    siteCache.middleware(
-      {
-        request: context.request,
-        url: context.url,
-        isPrerendered: context.isPrerendered,
-      },
-      next as () => Promise<Response>,
-    ),
+    PAGE_CACHE_BYPASS.test(context.url.pathname)
+      ? next()
+      : siteCache.middleware(
+          {
+            request: context.request,
+            url: context.url,
+            isPrerendered: context.isPrerendered,
+          },
+          next as () => Promise<Response>,
+        ),
   ),
   refuseStaleKey,
 );
