@@ -27,6 +27,13 @@ describe("holiday seasons (tds-shared seasons, the figures local)", () => {
     expect(h1).toContain("seasonGreetingMarkup(lang)");
   });
 
+  it("has the logo wish the season beside it, on the logo's plate", () => {
+    const header = read("components", "Header.astro");
+    const island = header.slice(header.indexOf('<div class="site-island site-island--brand">'));
+    expect(island.indexOf("seasonWishMarkup(lang)")).toBeGreaterThan(island.indexOf("</a>"));
+    expect(island.indexOf("seasonWishMarkup(lang)")).toBeLessThan(island.indexOf("</div>"));
+  });
+
   it("puts the hat on the logo and the season on the footer's edge", () => {
     expect(read("components", "Header.astro")).toMatch(/id="logo-link"[\s\S]*tds-season-hat-host[\s\S]*seasonHatMarkup\(\)/);
     expect(read("components", "Footer.astro")).toMatch(/tds-season-edge-host[\s\S]*seasonEdgeMarkup\(\)/);

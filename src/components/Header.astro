@@ -5,7 +5,7 @@ import { themeToggleMarkup } from "@tracht-digital-labs/tds-shared/dom";
 import { resolveLang, localizePath } from "~/lib/i18n";
 import { propertyLinks, sectionLinks } from "~/lib/navigation";
 import { LOGO, logoSrc, logoSrcset } from "~/lib/imageVariants";
-import { seasonHatMarkup } from "@tracht-digital-labs/tds-shared/seasons";
+import { seasonHatMarkup, seasonWishMarkup } from "@tracht-digital-labs/tds-shared/seasons";
 
 const lang = resolveLang(Astro.currentLocale);
 
@@ -42,7 +42,7 @@ const sectionHref = (id: string) => `${homeHref}#${id}`;
       with the controls on the right. The header itself is an invisible,
       click-through frame; each island carries its own glass and plate. */}
   <nav aria-label={navLabel} class="flex items-center justify-between gap-2 text-sm lg:gap-5">
-    <div class="site-island">
+    <div class="site-island site-island--brand">
     <a
       id="logo-link"
       href={homeHref}
@@ -73,6 +73,9 @@ const sectionHref = (id: string) => `${homeHref}#${id}`;
       {/* A hat for the season, only while one is set (tds-shared seasons). */}
       <Fragment set:html={seasonHatMarkup()} />
     </a>
+    {/* In a season the logo wishes: "Tracht Digital Solutions wünscht Ihnen
+        frohe Weihnachten" (tds-shared seasons; asked for 2026-12-22). */}
+    <Fragment set:html={seasonWishMarkup(lang)} />
     </div>
 
     {/* Links + controls live in one connected cluster so the nav reads

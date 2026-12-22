@@ -212,6 +212,8 @@ the greeting and the hat sit on this site.
 - **A press in the season** (`mountSeasonPress`, asked for: themed animations on a press): a click on a button or on
   `.hero-cta`, `.process-cta__link`, `.faq-cta`, `.floating-cta` fills it briefly with the season's particles,
   behind its label and clipped to its shape. The Christmas sky's reindeer gallops.
+- **The logo wishes** (`seasonWishMarkup(lang)`, asked for 2026-12-22): on the logo's plate right of it, „Tracht Digital
+  Solutions wünscht Ihnen frohe Weihnachten“ (Sie form), in the bar's ink in both themes; hidden below 40rem.
 - Bare pages (embeds, the business card) get none of it.
 
 ## Hero background
