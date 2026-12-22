@@ -53,6 +53,9 @@ Distinct, truthful and within the limits enforced by `src/lib/seo.test.ts`, `ser
 - Subpages emit one `@graph` (`lib/jsonld.ts`): `WebPage` (author, publisher, visible date as `dateModified`),
   `Service` (an `Offer` only where the page states it), `BreadcrumbList`, `FAQPage` where questions show.
   Organization, Person and WebSite live on the home page; subpages reference them by `@id`.
+- The home page's main entity is the service overview (2026-12-22): an `ItemList` (`serviceListNode`,
+  `#services-de` / `#services-en`) whose entries carry each service page's own `Service` `@id` (`<url>#service`),
+  with the CMS-resolved title and summary the overview shows. No price (`jsonld.test.ts`).
 - No opening hours (`jsonld.test.ts`).
 
 ## AI search
@@ -83,8 +86,10 @@ permissive `*` group.
 - **The geo audit ships in tds-shared** (`tds-geo-audit`, since 0.59; its check list is pinned there). This repo
   keeps only `scripts/geo-audit.profile.mjs`; `src/lib/geoAudit.test.ts` reads it as text. The profile carries
   refused types: `SearchAction`, `HowTo`, `Review`, `AggregateRating`, `openingHoursSpecification`.
-- **IndexNow** (`npm run indexnow`) tells IndexNow engines which URLs changed. Key: `public/<key>.txt`. Manual,
-  after a deploy, never from the build; `-- --dry-run` lists without sending.
+- **IndexNow** (`npm run indexnow`) tells IndexNow engines (Bing, Yandex, Seznam, Naver; Bing feeds ChatGPT and
+  Copilot search) which URLs changed. Key: `public/<key>.txt`. Manual, after a deploy that changes indexable
+  content, never from the build; `-- --dry-run` lists without sending. Google reads the sitemap from
+  `robots.txt` and Search Console; it has no ping.
 
 ## Accessibility
 

@@ -47,6 +47,7 @@ import {
   organizationSchema,
   PERSON_ID,
   personSchema,
+  serviceListNode,
   speakableSchema,
   websiteSchema,
 } from "~/lib/jsonld";
@@ -55,6 +56,7 @@ import type { Lang } from "~/lib/i18n";
 import { getFaqContent, homeFaqItems } from "~/lib/faq";
 import { cmsFor } from "~/lib/cms";
 import { getHomeContent } from "~/lib/homeContent";
+import { resolveServiceContent, serviceDefinitions, serviceHref } from "~/lib/services";
 import { tFor } from "~/lib/i18n";
 
 interface Props {
@@ -77,6 +79,15 @@ const faq = await cmsFor("faq_v2", lang, getFaqContent(lang));
 // guidance rules out. The other six are marked up on `/fragen`, where they are
 // visible.
 const shownFaq = homeFaqItems(faq);
+// The service overview's entries, resolved like `sections/Services.astro`
+// resolves them, so the markup names what the page shows.
+const listedServices = await Promise.all(
+  serviceDefinitions.map(async (service) => {
+    const content = await resolveServiceContent(service, lang);
+    return { name: content.title, description: content.summary, url: `${siteConfig.url}${serviceHref(service, lang)}` };
+  }),
+);
+const servicesListId = `${siteConfig.url}/#services-${lang}`;
 
 // The search term first, then the brand. At most 60 characters; the local
 // qualifier lives in the description, the schema's address and the footer.
@@ -99,6 +110,12 @@ const jsonLd = asGraph(
   personSchema(),
   websiteSchema(lang),
   faqPageSchema(shownFaq),
+  serviceListNode({
+    id: servicesListId,
+    name: lang === "de" ? "Leistungen" : "Services",
+    lang,
+    services: listedServices,
+  }),
   {
     "@type": "WebPage",
     "@id": `${siteConfig.url}/#webpage-${lang}`,
@@ -112,6 +129,8 @@ const jsonLd = asGraph(
     publisher: { "@id": `${siteConfig.url}/#organization` },
     author: { "@id": PERSON_ID },
     primaryImageOfPage: `${siteConfig.url}/og/default.png`,
+    // The services the page lists (2026-12-22): its main subject.
+    mainEntity: { "@id": servicesListId },
     // The slogan and the FAQ — what a voice assistant should read if it
     // reads anything. (`#hero-sub` went with the hero's reduction to the
     // slogan.)
