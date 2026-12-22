@@ -273,13 +273,16 @@ const showCookieNotice = !bare;
         under every section (tds-shared seasons); bare pages keep the paper. */}
     {!bare && <Fragment set:html={seasonSceneMarkup()} />}
     {/* The magic word and the console note, only in a season and never while
-        a form field has the keys (tds-shared mountSeasonEggs). */}
+        a form field has the keys, and the season's burst on a button press
+        (tds-shared mountSeasonEggs, mountSeasonPress). */}
     {
       !bare && (
         <script>
-          import { mountSeasonEggs } from "@tracht-digital-labs/tds-shared/seasons";
+          import { mountSeasonEggs, mountSeasonPress } from "@tracht-digital-labs/tds-shared/seasons";
 
           mountSeasonEggs();
+          // The site's own call-to-action links press like buttons.
+          mountSeasonPress({ also: ".hero-cta, .process-cta__link, .faq-cta, .floating-cta" });
         </script>
       )
     }

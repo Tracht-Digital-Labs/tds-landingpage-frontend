@@ -207,6 +207,11 @@ the greeting and the hat sit on this site.
   - the magic word (`mountSeasonEggs()` in `Layout.astro`): typing "schnee"/"snow", "prost"/"cheers", "hase"/"bunny" or "buh"/"boo"
     outside form fields sets `html[data-season-flurry]` for 6 s: the particles grow, the figures (`tds-season-hops`) and the logo's
     hat hop. The browser console names the word in the page's language.
+- **Text stays in front** (asked for): the hero's scene and figures come first in the hero, so the carousel and every
+  word paint over them; the hat and the footer edge lie behind their host's letters (tds-shared).
+- **A press in the season** (`mountSeasonPress`, asked for: themed animations on a press): a click on a button or on
+  `.hero-cta`, `.process-cta__link`, `.faq-cta`, `.floating-cta` fills it briefly with the season's particles,
+  behind its label and clipped to its shape. The Christmas sky's reindeer gallops.
 - Bare pages (embeds, the business card) get none of it.
 
 ## Hero background

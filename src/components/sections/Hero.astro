@@ -88,14 +88,17 @@ const proof = heroProof(lang);
   style={heroToneStyle(tone)}
   data-hero-ink={tone.ink}
 >
+  {/* The hero paints its own ground, so it carries its own season: the
+      particles and the sky visitor (tds-shared), the figures at its foot.
+      First in the hero, so the carousel and every word paint over it: text
+      stays in front. */}
+  <Fragment set:html={seasonSceneMarkup({ local: true, sky: true })} />
+  <SeasonGround />
+
   {/* A random handful of our own examples on a turning wheel, right of the
       slogan from 64rem. Plain Astro: it paints in its resting pose. */}
   <HeroCarousel lang={lang} examples={examples} />
 
-  {/* The hero paints its own ground, so it carries its own season: the
-      particles and the sky visitor (tds-shared), the figures at its foot. */}
-  <Fragment set:html={seasonSceneMarkup({ local: true, sky: true })} />
-  <SeasonGround />
   <div class="hero-body lp-container relative">
     <div class="hero-copy">
       {/* One text block, and the LCP element. It rises as ONE block: a

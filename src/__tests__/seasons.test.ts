@@ -15,12 +15,14 @@ describe("holiday seasons (tds-shared seasons, the figures local)", () => {
     expect(layout).toContain("{!bare && <script is:inline set:html={seasonBootScript()} />}");
     expect(layout.indexOf("seasonBootScript()")).toBeLessThan(layout.indexOf("</head>"));
     expect(layout).toContain("{!bare && <Fragment set:html={seasonSceneMarkup()} />}");
-    expect(layout).toMatch(/!bare && \(\s*<script>[\s\S]*?mountSeasonEggs\(\);/);
+    expect(layout).toMatch(/!bare && \(\s*<script>[\s\S]*?mountSeasonEggs\(\);[\s\S]*?mountSeasonPress\(\{ also: "\.hero-cta[^"]*" \}\);/);
   });
 
   it("gives the hero its own scene with the sky visitor, the figures and the greeting in the H1", () => {
     expect(hero).toContain("seasonSceneMarkup({ local: true, sky: true })");
-    expect(hero.indexOf("<SeasonGround />")).toBeLessThan(hero.indexOf('<div class="hero-body'));
+    // First in the hero: the carousel and every word paint over it.
+    expect(hero.indexOf("seasonSceneMarkup(")).toBeLessThan(hero.indexOf("<HeroCarousel"));
+    expect(hero.indexOf("<SeasonGround />")).toBeLessThan(hero.indexOf("<HeroCarousel"));
     const h1 = hero.slice(hero.indexOf("<h1"), hero.indexOf("</h1>"));
     expect(h1).toContain("seasonGreetingMarkup(lang)");
   });
