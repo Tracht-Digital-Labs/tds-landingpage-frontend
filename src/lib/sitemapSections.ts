@@ -8,7 +8,7 @@
  */
 import { defineSitemapSections } from "@tracht-digital-labs/tds-shared/site";
 
-const sections = defineSitemapSections(["pages", "services", "platforms"] as const);
+const sections = defineSitemapSections(["pages", "services", "platforms", "cases"] as const);
 
 export const SITEMAP_SECTIONS = sections.sections;
 export type SitemapSection = (typeof SITEMAP_SECTIONS)[number];

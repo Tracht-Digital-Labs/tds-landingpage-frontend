@@ -18,6 +18,8 @@ interface Props {
   platforms: readonly RelatedLink[];
   articlesTitle: string;
   articles: readonly RelatedLink[];
+  /** A further group after the articles, e.g. the other use cases. */
+  more?: { title: string; links: readonly RelatedLink[] };
 }
 
 const {
@@ -28,6 +30,7 @@ const {
   platforms,
   articlesTitle,
   articles,
+  more,
 } = Astro.props;
 // A card's fill has to differ from the ground it sits on, and the ground is
 // paper everywhere now.
@@ -36,6 +39,7 @@ const groups = [
   { title: parentTitle, links: [parent] },
   { title: platformsTitle, links: platforms },
   { title: articlesTitle, links: articles },
+  ...(more ? [more] : []),
 ].filter((group) => group.links.length > 0);
 import Arrow from "~/components/ui/Arrow.astro";
 ---
@@ -48,7 +52,7 @@ import Arrow from "~/components/ui/Arrow.astro";
     >
       {title}
     </h2>
-    <div class="grid gap-5 md:gap-6 md:grid-cols-3">
+    <div class:list={["grid gap-5 md:gap-6", groups.length > 3 ? "md:grid-cols-2 xl:grid-cols-4" : "md:grid-cols-3"]}>
       {groups.map((group) => (
         <div class:list={["rounded-[6px] p-7", fill]}>
           <h3 class="font-[var(--font-display)] text-xl text-[var(--color-black)] mb-4">{group.title}</h3>

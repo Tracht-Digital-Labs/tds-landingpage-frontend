@@ -30,6 +30,8 @@
 `/region` and `/en/region` (`lib/region.ts`, `components/RegionPage.astro`): ONE page for the businesses served on
 site (Kreis Herzogtum Lauenburg, Hamburg-Ost, Lüneburg). Never one page per town: near-identical town pages are doorway
 pages (`region.test.ts`). It restates only facts the site already makes; no travel costs, no response times.
+Since 2026-12-22 (asked for: build it out) it links the use case pages ("Typische Vorhaben") and answers six
+questions (fixed contact, what happens on site, taking over another agency's site).
 
 ## Freelance requests (2026-12-03)
 

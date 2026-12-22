@@ -1,0 +1,193 @@
+---
+/**
+ * The page of one use case (`lib/useCases.ts`, 2026-12-22, asked for),
+ * composed from the same detail bands as a platform page, without the vendor
+ * comparison: answer first, "is this my situation?", what is done about it,
+ * what the reader ends up with and what is not included, how it runs and what
+ * it costs, a named case where one fits, the questions, where to go next, the
+ * call to action.
+ *
+ * No amount anywhere: the process band explains how a price comes about and
+ * links to the published rates.
+ */
+import Layout from "~/layouts/Layout.astro";
+import Header from "~/components/Header.astro";
+import Footer from "~/components/Footer.astro";
+import DetailHero from "~/components/detail/DetailHero.astro";
+import DetailMeta from "~/components/detail/DetailMeta.astro";
+import DetailIntro from "~/components/detail/DetailIntro.astro";
+import DetailLists from "~/components/detail/DetailLists.astro";
+import DetailOffers from "~/components/detail/DetailOffers.astro";
+import DetailOutcomes from "~/components/detail/DetailOutcomes.astro";
+import DetailProcess from "~/components/detail/DetailProcess.astro";
+import DetailReferences from "~/components/detail/DetailReferences.astro";
+import DetailFaq from "~/components/detail/DetailFaq.astro";
+import DetailRelated from "~/components/detail/DetailRelated.astro";
+import DetailCta from "~/components/detail/DetailCta.astro";
+import { asGraph, breadcrumbNode, faqPageSchema, serviceNode, webPageNode } from "~/lib/jsonld";
+import { localizePath, type Lang } from "~/lib/i18n";
+import { stripEmphasis } from "~/lib/emphasis";
+import { siteConfig } from "~/lib/seo";
+import { shopServicesHref } from "~/lib/serviceProducts";
+import { getServiceById, serviceHref } from "~/lib/services";
+import { articleUrl, referencesByIds } from "~/lib/references";
+import { JOURNAL_ARTICLES, getPlatformById, platformHref } from "~/lib/platforms";
+import { useCaseDefinitions, useCaseHref, type UseCaseDefinition } from "~/lib/useCases";
+import { REFERENCES } from "~/lib/platforms/shared";
+
+interface Props {
+  useCase: UseCaseDefinition;
+  lang: Lang;
+}
+
+const { useCase, lang } = Astro.props;
+const content = useCase.content[lang];
+const path = useCaseHref(useCase, lang);
+const canonical = `${siteConfig.url}${path}`;
+const homeHref = localizePath("/", lang);
+const contactHref = `${homeHref}#contact`;
+
+const service = getServiceById(useCase.service);
+const parentHref = serviceHref(service, lang);
+const parentTitle = service.fallback[lang].title;
+const references = referencesByIds(useCase.references, lang);
+
+const ui =
+  lang === "de"
+    ? {
+        breadcrumb: "Brotkrümelnavigation",
+        home: "Startseite",
+        prices: "Preise im Shop",
+        relatedTitle: "Wie geht es weiter?",
+        parentTitle: "Die Leistung dahinter",
+        platformsTitle: "Passende Systeme",
+        articlesTitle: "Aus dem Ratgeber",
+        moreTitle: "Weitere Anwendungsfälle",
+      }
+    : {
+        breadcrumb: "Breadcrumb",
+        home: "Home",
+        prices: "See fixed prices",
+        relatedTitle: "Where to next?",
+        parentTitle: "The service behind it",
+        platformsTitle: "Matching systems",
+        articlesTitle: "From the journal",
+        moreTitle: "More use cases",
+      };
+
+const platforms = useCase.platforms.map((id) => {
+  const platform = getPlatformById(id);
+  return { href: platformHref(platform, lang), label: platform.name };
+});
+const articles = useCase.articleSlugs.map((slug) => ({
+  href: articleUrl(slug, lang),
+  label: JOURNAL_ARTICLES[slug][lang],
+}));
+const siblings = useCaseDefinitions
+  .filter((candidate) => candidate.id !== useCase.id)
+  .map((candidate) => ({ href: useCaseHref(candidate, lang), label: candidate.content[lang].title }));
+
+const breadcrumbId = `${canonical}#breadcrumb`;
+const jsonLd = asGraph(
+  webPageNode({
+    url: canonical,
+    name: useCase.seoTitle[lang],
+    description: content.summary,
+    lang,
+    dateModified: useCase.updatedAt,
+    breadcrumbId,
+  }),
+  serviceNode({
+    url: canonical,
+    name: content.title,
+    description: stripEmphasis(content.answer),
+    lang,
+    serviceType: parentTitle,
+    outputs: content.outcomes,
+  }),
+  breadcrumbNode(breadcrumbId, [
+    { name: ui.home, url: `${siteConfig.url}${homeHref}` },
+    { name: parentTitle, url: `${siteConfig.url}${parentHref}` },
+    { name: content.title, url: canonical },
+  ]),
+  faqPageSchema(content.faq),
+);
+---
+
+<Layout
+  title={useCase.seoTitle[lang]}
+  description={content.summary}
+  lang={lang}
+  canonical={canonical}
+  alternates={{ de: useCaseHref(useCase, "de"), en: useCaseHref(useCase, "en") }}
+  ogImage={`/og/${lang}/${useCase.slug[lang]}.png`}
+  jsonLd={jsonLd}
+>
+  <Header />
+
+  <main id="main" class="bg-[var(--color-paper)]">
+    <DetailHero
+      backHref={parentHref}
+      backLabel={parentTitle}
+      navLabel={ui.breadcrumb}
+      title={content.title}
+      lead={content.summary}
+      ctaHref={contactHref}
+      ctaLabel={content.ctaButton}
+    >
+      <DetailMeta lang={lang} updatedAt={useCase.updatedAt} />
+    </DetailHero>
+
+    <DetailIntro text={content.answer} />
+
+    <DetailLists
+      situationsTitle={content.situationsTitle}
+      situations={content.situations}
+      responsibilitiesTitle={content.offersTitle}
+      responsibilities={content.offers.map((offer) => ({ text: offer.title, href: `#${offer.id}` }))}
+    />
+
+    <DetailOffers offers={content.offers} />
+
+    <DetailOutcomes
+      outcomesTitle={content.outcomesTitle}
+      outcomes={content.outcomes}
+      boundariesTitle={content.boundariesTitle}
+      boundaries={content.boundaries}
+    />
+
+    <DetailProcess
+      processTitle={content.processTitle}
+      process={content.process}
+      priceLabel={content.costTitle}
+      priceText={content.costText}
+      priceLink={{ href: shopServicesHref(lang), label: ui.prices }}
+    />
+
+    {references.length > 0 && (
+      <DetailReferences
+        headline={REFERENCES[lang].headline}
+        label={REFERENCES[lang].label}
+        references={references}
+        lang={lang}
+      />
+    )}
+
+    <DetailFaq title={content.faqTitle} items={content.faq} />
+
+    <DetailRelated
+      title={ui.relatedTitle}
+      parentTitle={ui.parentTitle}
+      parent={{ href: parentHref, label: parentTitle }}
+      platformsTitle={ui.platformsTitle}
+      platforms={platforms}
+      articlesTitle={ui.articlesTitle}
+      articles={articles}
+      more={{ title: ui.moreTitle, links: siblings }}
+    />
+
+    <DetailCta title={content.ctaTitle} text={content.ctaText} buttonLabel={content.ctaButton} href={contactHref} />
+  </main>
+
+  <Footer />
+</Layout>

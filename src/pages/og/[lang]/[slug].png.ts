@@ -2,9 +2,10 @@ import type { APIRoute, GetStaticPaths } from "astro";
 import { renderPageOgPng } from "~/og/render";
 import { platformDefinitions } from "~/lib/platforms";
 import { serviceDefinitions } from "~/lib/services";
+import { useCaseDefinitions } from "~/lib/useCases";
 
 /**
- * One social card per service and platform page, per language:
+ * One social card per service, platform and use case page, per language:
  * `/og/de/woocommerce.png`, `/og/en/web-presence.png`, …
  *
  * Prerendered for the same two reasons as `/og/default.png` (see that route):
@@ -25,6 +26,10 @@ export const getStaticPaths = (() =>
     ...platformDefinitions.map((platform) => ({
       params: { lang, slug: platform.slug },
       props: { eyebrow: platform.name, title: platform.content[lang].title } satisfies Props,
+    })),
+    ...useCaseDefinitions.map((useCase) => ({
+      params: { lang, slug: useCase.slug[lang] },
+      props: { eyebrow: "Tracht Digital Solutions", title: useCase.content[lang].title } satisfies Props,
     })),
   ])) satisfies GetStaticPaths;
 
