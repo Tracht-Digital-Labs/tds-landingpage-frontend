@@ -194,6 +194,14 @@ Asked for: clearly visible, never in the way.
   - the hero's figures answer the pointer: the snowman lifts his hat, the small one and the rabbit hop, the glasses
     clink quickly, the ghost fades and the pumpkins glow. Only their drawn shapes take the pointer
     (`visiblePainted`); the hero's words and carousel stay clickable around them.
+- **Small easter eggs** (2026-12-22, asked for: more of them):
+  - a visitor crosses the hero's sky about every 40 seconds (`ui/SeasonSky.astro`: sleigh with reindeer, shooting
+    star, butterfly, witch on a broom), only where motion is welcome;
+  - the greeting's mark turns when pointed at;
+  - the Easter egg in the footer opens for a chick when pointed at; at Halloween a pair of eyes blinks in the footer;
+  - the magic word (`lib/seasonEggs.ts`): typing "schnee"/"snow", "prost"/"cheers", "hase"/"bunny" or "buh"/"boo"
+    outside form fields sets `html[data-season-flurry]` for 6 s: the particles grow, the figures and the logo's hat
+    hop. The browser console names the word in the page's language.
 - Bare pages (embeds, the business card) get none of it.
 
 ## Hero background
