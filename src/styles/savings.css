@@ -1,0 +1,14 @@
+/* The time-savings card (`sections/TimeSavings.astro`, script in
+   `lib/timeSavings.ts`). Global, like `contact.css` and `process.css`: the
+   selectors start at the section's own classes, and the script's state hooks
+   at the element that carries them (`.savings-layout[data-flow]`,
+   `.savings-form[data-glide]`). Partials in source order; the order is the
+   cascade, so a new rule goes into the partial it belongs to rather than
+   into a new file at the end. */
+@import "./savings/surface.css";
+@import "./savings/flow.css";
+@import "./savings/questions.css";
+@import "./savings/result.css";
+@import "./savings/chart.css";
+@import "./savings/reveal.css";
+@import "./savings/actions.css";
