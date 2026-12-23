@@ -279,9 +279,12 @@ const placeCaption =
       right: 1.5rem;
     }
   }
-  /* The live map lies exactly over the drawn one (same 4:3 box). */
+  /* The live map lies exactly over the drawn one (same 4:3 box). Isolated:
+     Leaflet stacks its panes and controls at z-index 400 to 1000, which
+     otherwise compete with the page and lie over the bookmarks. */
   .place__map {
     position: relative;
+    isolation: isolate;
     display: block;
     border-radius: 6px;
     overflow: hidden;
