@@ -1,0 +1,385 @@
+/* === Seasonal game (components/SeasonGame.astro, lib/seasonEvent) ====== */
+/* The block ships `hidden`; the script shows it only in a season. Every
+   season's words are rendered and the current season's are shown. */
+.season-game [data-season-only] {
+  display: none;
+}
+html[data-season="christmas"] .season-game [data-season-only="christmas"],
+html[data-season="newyear"] .season-game [data-season-only="newyear"],
+html[data-season="easter"] .season-game [data-season-only="easter"],
+html[data-season="halloween"] .season-game [data-season-only="halloween"] {
+  display: var(--season-game-show, inline);
+}
+
+/* --- The rules (modal) --------------------------------------------- */
+.season-game__dialog {
+  /* Centred in components/SeasonGame.astro, next to the <dialog>. */
+  width: min(92vw, 34rem);
+  max-width: none;
+  max-height: 92vh;
+  padding: 0;
+  border: none;
+  border-radius: 1.5rem;
+  background: var(--color-paper, #fff);
+  color: var(--color-black, #111);
+  box-shadow: 8px 8px 0 0 rgb(0 0 0 / 0.55);
+  overflow: auto;
+}
+.season-game__dialog::backdrop {
+  background: rgb(11 18 54 / 0.62);
+}
+.season-game__card {
+  position: relative;
+}
+.season-game__close {
+  position: absolute;
+  top: 0.875rem;
+  right: 0.875rem;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--color-black, #111);
+  cursor: pointer;
+}
+.season-game__close svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+.season-game__close:focus-visible,
+.season-game__open:focus-visible,
+.season-game__claim:focus-visible,
+.season-myth:focus-visible {
+  outline: 3px solid var(--color-accent-pink);
+  outline-offset: 3px;
+}
+
+/* The picture: a ball on its way to a wrong statement, on the season's sky. */
+.season-game__art {
+  position: relative;
+  height: 9.5rem;
+  border-radius: 1.5rem 1.5rem 0 0;
+  background: var(--season-game-sky, #0b1a4a);
+  overflow: hidden;
+}
+html[data-season="newyear"] .season-game { --season-game-sky: #0d1650; }
+html[data-season="easter"] .season-game { --season-game-sky: #cfe8f7; }
+html[data-season="halloween"] .season-game { --season-game-sky: #24173a; }
+.season-game__ball {
+  --season-game-show: block;
+  position: absolute;
+  left: 14%;
+  bottom: 1.25rem;
+  width: 3.5rem;
+  height: 3.5rem;
+}
+.season-game__ball svg,
+.season-game__icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.season-game__trail {
+  position: absolute;
+  left: 22%;
+  right: 30%;
+  top: 2.25rem;
+  height: 5rem;
+  border: 2px dashed rgb(255 255 255 / 0.55);
+  border-bottom: 0;
+  border-left: 0;
+  border-radius: 0 100% 0 0;
+}
+html[data-season="easter"] .season-game__trail {
+  border-color: rgb(29 42 82 / 0.35);
+}
+.season-game__note {
+  position: absolute;
+  right: 9%;
+  top: 2.75rem;
+  display: grid;
+  justify-items: start;
+  gap: 0.375rem;
+  width: 8.5rem;
+  padding: 0.5rem 0.625rem 0.625rem;
+  border-radius: 0.375rem;
+  background: #fffbe8;
+  box-shadow: 4px 4px 0 0 rgb(0 0 0 / 0.45);
+  rotate: 4deg;
+}
+.season-game__lines {
+  display: grid;
+  width: 100%;
+  gap: 0.3rem;
+}
+.season-game__lines span {
+  display: block;
+  height: 0.4rem;
+  border-radius: 999px;
+  background: rgb(17 17 17 / 0.22);
+}
+.season-game__lines span + span {
+  width: 65%;
+}
+
+.season-game__body {
+  display: grid;
+  gap: 0.875rem;
+  padding: 1.5rem 1.75rem 1.75rem;
+}
+.season-game__title {
+  margin: 0;
+  font-family: var(--font-display, inherit);
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+.season-game__rules {
+  --season-game-show: block;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+.season-game__steps {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: season-step;
+}
+.season-game__steps li {
+  display: grid;
+  grid-template-columns: 1.75rem 1fr;
+  align-items: start;
+  gap: 0.625rem;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  counter-increment: season-step;
+}
+.season-game__steps li::before {
+  content: counter(season-step);
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--color-surface-navy, #0b1a4a);
+  color: #fff;
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+.season-game__fine {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--color-muted, #555);
+}
+.season-game__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.375rem;
+}
+
+/* --- A wrong statement, stuck beside a section heading -------------- */
+[data-season-game] {
+  position: relative;
+}
+.season-myth {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: start;
+  gap: 0.3rem;
+  width: min(100%, 17rem);
+  /* Under the heading, clear of it even tilted. */
+  margin: 1rem 0 2rem;
+  padding: 0.625rem 0.875rem 0.75rem;
+  border: 0;
+  border-radius: 0.375rem;
+  background: #fffbe8;
+  color: #111;
+  box-shadow: 4px 4px 0 0 rgb(0 0 0 / 0.5);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: left;
+  cursor: crosshair;
+  rotate: var(--tilt, -3deg);
+}
+.text-center > .season-myth {
+  margin-inline: auto;
+}
+@media (min-width: 768px) {
+  .md\:text-left > .season-myth {
+    margin-inline: 0;
+  }
+}
+.season-myth__tag {
+  display: inline-block;
+  padding: 0.125rem 0.5rem;
+  border-radius: 999px;
+  background: #c8102e;
+  color: #fff;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.season-myth[disabled] {
+  cursor: default;
+}
+/* Beside the heading, on its right, where the script measured room for it
+   (`data-beside`); otherwise under the heading, in its bottom margin. */
+.season-myth[data-beside] {
+  position: absolute;
+  top: 0.25rem;
+  right: 0;
+  margin: 0;
+}
+
+/* The projectile in flight (positioned by the script). */
+.season-shot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  width: 2.5rem;
+  height: 2.5rem;
+  pointer-events: none;
+}
+.season-shot svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* The impact: a ring of the season's colour where the projectile lands. */
+.season-splat {
+  position: fixed;
+  z-index: 60;
+  width: 4.5rem;
+  height: 4.5rem;
+  margin: -2.25rem 0 0 -2.25rem;
+  border: 0.375rem dotted var(--season-game-splat, #fff);
+  border-radius: 50%;
+  pointer-events: none;
+  scale: 0.2;
+}
+html[data-season="christmas"] .season-splat { --season-game-splat: #dfe9f7; }
+html[data-season="newyear"] .season-splat { --season-game-splat: #f2c230; }
+html[data-season="easter"] .season-splat { --season-game-splat: #f7a8c4; }
+html[data-season="halloween"] .season-splat { --season-game-splat: #f08a24; }
+
+/* --- The chip: opens the rules, counts, leads to the form ----------- */
+.season-game__chip {
+  position: fixed;
+  left: 1rem;
+  bottom: 1rem;
+  z-index: 35;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--color-black, #111);
+  box-shadow: 4px 4px 0 0 rgb(0 0 0 / 0.5);
+}
+/* Over a notification (shared toast, bottom left too), the chip moves up. */
+body:has(.tds-toast-region .tds-toast) .season-game__chip {
+  translate: 0 calc(-1 * var(--season-game-toast-lift, 5rem));
+}
+.season-game__open {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0.375rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--season-game-sky, #0b1a4a);
+  cursor: pointer;
+}
+.season-game__icon {
+  --season-game-show: block;
+  width: 100%;
+  height: 100%;
+}
+.season-game__count {
+  padding-right: 0.75rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.season-game__count[hidden],
+.season-game__claim[hidden],
+.season-game__open[hidden] {
+  display: none;
+}
+.season-game__claim {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border-radius: 999px;
+  background: var(--color-accent-pink);
+  color: var(--color-black, #111);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.season-game__claim svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+@media print {
+  .season-game,
+  .season-myth {
+    display: none;
+  }
+}
+
+/* --- Motion: only with motion allowed ------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-a11y-motion]) .season-game__chip {
+    transition: translate var(--tds-dur-base, 250ms) var(--tds-ease-out, ease-out);
+  }
+  html:not([data-a11y-motion]) .season-game__ball {
+    animation: season-game-bob var(--tds-season-hop, 600ms) var(--tds-ease-in-out, ease-in-out) infinite alternate;
+  }
+  html:not([data-a11y-motion]) .season-myth:not([disabled]):hover {
+    animation: season-game-wiggle var(--tds-season-hop, 600ms) var(--tds-ease-in-out, ease-in-out) 1;
+  }
+  html:not([data-a11y-motion]) .season-myth[data-hit] {
+    animation: season-game-knock 650ms cubic-bezier(0.4, 0, 1, 1) forwards;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-a11y-motion]) .season-splat {
+    animation: season-game-splat 420ms cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+  }
+}
+@keyframes season-game-splat {
+  to { scale: 1.5; rotate: 40deg; border-width: 0.0625rem; }
+}
+@keyframes season-game-bob {
+  to { translate: 0 -0.5rem; }
+}
+@keyframes season-game-wiggle {
+  0%, 100% { rotate: var(--tilt, -3deg); }
+  35% { rotate: calc(var(--tilt, -3deg) + 4deg); }
+  70% { rotate: calc(var(--tilt, -3deg) - 3deg); }
+}
+@keyframes season-game-knock {
+  0% { translate: 0 0; rotate: var(--tilt, -3deg); scale: 1; }
+  25% { translate: 0.75rem -0.5rem; rotate: 14deg; scale: 1.04; }
+  100% { translate: 4rem 18rem; rotate: 70deg; scale: 0.25; }
+}

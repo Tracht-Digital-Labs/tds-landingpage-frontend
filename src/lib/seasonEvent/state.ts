@@ -1,5 +1,5 @@
 /**
- * The seasonal event's win (2026-12-22, asked for: mini-games on the home
+ * The seasonal game's win (2026-12-22, asked for: a game on the home
  * page; a win goes along with the contact form and the discount is granted
  * in the quote). Stored like the splash: for the tab session, and across
  * visits only with "Komfort" consent (`functional`). Never sent anywhere on

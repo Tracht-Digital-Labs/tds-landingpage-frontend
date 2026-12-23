@@ -11,8 +11,8 @@
  * cost → objections → action:
  *
  * Hero → Leistungen (products, the assistant's button, the systems) →
- * Projekte und Referenzen → Zeitersparnis (calculator) → Vorgehen → Journal → Wieso ich? → (in a season:
- * the event and its seam) → FAQ → Kontakt.
+ * Projekte und Referenzen → Zeitersparnis (calculator) → Vorgehen → Journal → Wieso ich? →
+ * FAQ → Kontakt. In a season the game (`SeasonGame`) plays across the mastheads.
  *
  * Every masthead is left-aligned from `md` (2026-11-03, asked for; an
  * alternating left/right order was tried the same day and dropped).
@@ -39,7 +39,7 @@ import Process from "~/components/sections/Process.astro";
 import TimeSavings from "~/components/sections/TimeSavings.astro";
 import Journal from "~/components/sections/Journal.astro";
 import FAQ from "~/components/sections/FAQ.astro";
-import SeasonEvent from "~/components/sections/SeasonEvent.astro";
+import SeasonGame from "~/components/SeasonGame.astro";
 import Contact from "~/components/sections/Contact.astro";
 import ServiceAssistant from "~/components/ServiceAssistant.astro";
 import SectionSeam from "~/components/ui/SectionSeam.astro";
@@ -169,10 +169,10 @@ const jsonLd = asGraph(
     <SectionSeam />
     <About />
     <SectionSeam />
-    <SeasonEvent />
     <FAQ />
     <Contact />
     <ServiceAssistant />
+    <SeasonGame lang={lang} />
   </main>
   <Footer />
 </Layout>
