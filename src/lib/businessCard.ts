@@ -93,13 +93,14 @@ export const businessCardCopy: Record<Lang, BusinessCardCopy> = {
    =================================================================== */
 
 /**
- * Which block of the card a tile belongs to.
- *
- * Two, and deliberately not more: the card answers "how do I reach this
- * person" first and "where else does he exist" second. A third group would
- * turn a card into a menu, which is the failure mode of every link hub.
+ * The categories the card shows, in the order it shows them: how to reach
+ * the person, what the business offers, where the person has a profile.
+ * The page renders one headed block per entry, so a new category is added
+ * here and nowhere else.
  */
-export type BusinessCardLinkGroup = "contact" | "more";
+export const BUSINESS_CARD_GROUPS = ["contact", "company", "profiles"] as const;
+
+export type BusinessCardLinkGroup = (typeof BUSINESS_CARD_GROUPS)[number];
 
 export interface BusinessCardLink {
   /**
@@ -146,15 +147,15 @@ const SITE_LINKS: Record<Lang, { home: string; services: string; projects: strin
  *
  * The order is the point of the list: dial, message, write — the three things
  * someone who just scanned a code off a screen actually wants — before
- * anything that leads back into the site. The reference shelf below it is
- * where a link hub is allowed to be a link hub.
+ * anything that leads back into the site, then the business's own pages, then
+ * the outside profiles. Each group's tiles stand together, in group order.
  *
  * Contact values come from `siteConfig`, like the vCard and the JSON-LD, so
  * the card cannot drift from the Impressum. The postal address stays out, as
  * it does in `kontakt.vcf.ts`: it is a private home address.
  */
 export function businessCardLinks(lang: Lang): BusinessCardLink[] {
-  const { email, telephone, mobile, socials, blogUrl, name } = siteConfig;
+  const { email, telephone, mobile, socials, blogUrl } = siteConfig;
   // → E.164 for `tel:` and `wa.me`, exactly as the contact aside derives it.
   const phoneHref = telephone.replace(/\s/g, "");
   const mobileHref = mobile.replace(/\s/g, "");
@@ -189,40 +190,40 @@ export function businessCardLinks(lang: Lang): BusinessCardLink[] {
     },
     {
       id: "website",
-      group: "more",
+      group: "company",
       label: de ? "Website" : "Website",
       href: site.home,
     },
     {
       id: "services",
-      group: "more",
+      group: "company",
       label: de ? "Leistungen" : "Services",
       href: site.services,
     },
     {
       id: "projects",
-      group: "more",
+      group: "company",
       label: de ? "Projekte" : "Projects",
       href: site.projects,
     },
     {
       id: "shop",
-      group: "more",
+      group: "company",
       label: "Shop",
       href: site.shop,
     },
     {
-      id: "freelance",
-      group: "more",
-      label: de ? "Freelancer-Profil" : "Freelance profile",
-      href: site.freelance,
+      id: "journal",
+      group: "company",
+      label: "Ratgeber",
+      href: blogUrl,
       external: true,
     },
     {
-      id: "journal",
-      group: "more",
-      label: "Ratgeber",
-      href: blogUrl,
+      id: "freelance",
+      group: "profiles",
+      label: de ? "Freelancer-Profil" : "Freelance profile",
+      href: site.freelance,
       external: true,
     },
   ];
@@ -232,7 +233,7 @@ export function businessCardLinks(lang: Lang): BusinessCardLink[] {
   if (socials.linkedin) {
     links.push({
       id: "linkedin",
-      group: "more",
+      group: "profiles",
       label: "LinkedIn",
       href: socials.linkedin,
       external: true,
@@ -241,7 +242,7 @@ export function businessCardLinks(lang: Lang): BusinessCardLink[] {
   if (socials.xing) {
     links.push({
       id: "xing",
-      group: "more",
+      group: "profiles",
       label: "Xing",
       href: socials.xing,
       external: true,
@@ -250,7 +251,7 @@ export function businessCardLinks(lang: Lang): BusinessCardLink[] {
   if (socials.github) {
     links.push({
       id: "github",
-      group: "more",
+      group: "profiles",
       label: "GitHub",
       href: socials.github,
       external: true,
@@ -259,7 +260,7 @@ export function businessCardLinks(lang: Lang): BusinessCardLink[] {
   if (socials.freelancermap) {
     links.push({
       id: "freelancermap",
-      group: "more",
+      group: "profiles",
       label: "Freelancermap",
       href: socials.freelancermap,
       external: true,
@@ -268,7 +269,7 @@ export function businessCardLinks(lang: Lang): BusinessCardLink[] {
   if (socials.google) {
     links.push({
       id: "google",
-      group: "more",
+      group: "profiles",
       label: "Google",
       href: socials.google,
       external: true,
