@@ -1,19 +1,19 @@
 {
-  "generatedAt": "2026-12-22T11:37:20.461Z",
+  "generatedAt": "2026-12-23T11:29:31.839Z",
   "previews": {
     "hof-meerheck": {
       "status": "ok",
       "preview": "/references/hof-meerheck.webp",
       "width": 1440,
       "height": 900,
-      "capturedAt": "2026-12-22T11:37:15.739Z"
+      "capturedAt": "2026-12-23T11:29:27.440Z"
     },
     "astera": {
       "status": "ok",
       "preview": "/references/astera.webp",
       "width": 1440,
       "height": 900,
-      "capturedAt": "2026-12-22T11:37:20.434Z"
+      "capturedAt": "2026-12-23T11:29:31.815Z"
     }
   }
 }
