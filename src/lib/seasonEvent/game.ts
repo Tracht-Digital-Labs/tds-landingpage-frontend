@@ -1,44 +1,36 @@
 /**
- * The seasonal game on the home page (2026-12-23, asked for: in the page
- * itself, wrong text knocked off with snowballs, the rules in a modal, a
- * notification on a win). Only in a season, only in the browser:
+ * The seasonal games on the home page (2026-12-23, asked for: a game of its
+ * own per season, hidden in the page itself, the rules in a modal, a
+ * notification on a win). Only in a season, only in the browser. This is
+ * the part every season shares; what is hidden and how a hit looks is the
+ * season's game (`games/*`), loaded only once a visitor plays.
  *
  * - The rules open once per tab session, when the visitor has scrolled past
- *   the hero and no cookie notice is open; the game chip opens them again.
- * - Nothing is put into the page before "Mitspielen": then a wrong statement
- *   sticks beside each section heading (`GAME_PLACES`). A crawler or a
- *   visitor who does not play never sees one.
- * - A click (or Enter) throws the season's projectile from the chip; the
- *   statement is knocked off. Only these buttons count: no other click is
- *   touched.
- * - All hit: the win is stored (`state.ts`), the chip links to the contact
- *   form, and the shared toast says so. The contact form sends the win along.
- * - Calm (reduced motion or the motion switch): nothing flies, a hit just
- *   counts.
+ *   the hero and no cookie notice is open; the chip opens them again.
+ * - "Mitspielen" draws the hiding places at random from the game's pool
+ *   (`spots.ts`), keeps them for the tab session and puts the targets in.
+ *   Nothing is in the page before: a crawler or a visitor who does not play
+ *   never sees a target, nor the game's words.
+ * - A hit counts once its motion is over; all found: the win is stored
+ *   (`state.ts`), the chip links to the contact form and the shared toast
+ *   says so. The contact form sends the win along.
  */
 import { isSeason, type Season } from "@tracht-digital-labs/tds-shared/seasons";
 import { toast } from "@tracht-digital-labs/tds-shared/toast";
-import { lessMotion } from "~/lib/a11yPrefs";
+import type { Lang } from "~/lib/i18n";
 import { animatedDialog } from "~/lib/motion/dialog";
-import { GAME_PLACES } from "./places";
-import { PROJECTILES } from "./projectiles";
+import { GAMES } from "./games";
+import type { GameEnv, Pick, SeasonGame } from "./games/types";
+import { GAME_SIZE } from "./meta";
+import { releaseSpots, spotHost, spotOpen } from "./spots";
 import { eventRun, storeWin, storedWin, type EventRun } from "./state";
 
-/** The run in play and the places already hit, for the tab session. */
+/** The play in progress: its hiding places and what was found, for the tab session. */
 export const PLAY_KEY = "tds-season-game";
-/** Set once the rules have opened on their own in this tab. */
+/** Set once the rules have been open in this tab. */
 export const INTRO_KEY = "tds-season-game-intro";
-/** How long a throw flies. */
-export const FLIGHT_MS = 520;
-/** How long the impact ring shows. */
-export const SPLAT_MS = 420;
-/** How long a hit statement takes to fall off. */
-export const FALL_MS = 650;
 
 export interface GameLabels {
-  myths: string[];
-  hits: string[];
-  mythTag: string;
   /** "{found} von {total}" */
   progress: string;
   won: string;
@@ -47,7 +39,9 @@ export interface GameLabels {
 interface Play {
   season: Season;
   year: number;
-  hit: string[];
+  picks: Pick[];
+  /** Spots already opened, decoys included. */
+  done: string[];
 }
 
 const session = {
@@ -74,67 +68,37 @@ const session = {
   },
 };
 
+/** The stored play of this run; anything else (an older shape too) is dropped. */
 function readPlay(run: EventRun): Play | null {
   try {
     const play = JSON.parse(session.get(PLAY_KEY) ?? "null") as Play | null;
-    return play && play.season === run.season && play.year === run.year && Array.isArray(play.hit) ? play : null;
+    const fits =
+      play?.season === run.season && play.year === run.year && Array.isArray(play.picks) && Array.isArray(play.done);
+    return fits ? play : null;
   } catch {
     return null;
   }
 }
 
-/** Reduced motion or the site's motion switch: nothing flies. */
-const calm = lessMotion;
-
-const centre = (el: Element) => {
-  const r = el.getBoundingClientRect();
-  return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
-};
-
-/** The room a statement needs beside a heading: its width and a gap. */
-const BESIDE_PX = 17 * 16 + 48;
-
-/** Whether the host has room right of its heading's text for a statement. */
-function roomBeside(host: HTMLElement): boolean {
-  const heading = host.querySelector("h2") ?? host;
-  const range = document.createRange();
-  range.selectNodeContents(heading);
-  // No layout to measure (a test DOM): under the heading.
-  if (typeof range.getClientRects !== "function") return false;
-  const textRight = Math.max(...[...range.getClientRects()].map((rect) => rect.right), 0);
-  return host.getBoundingClientRect().right - textRight >= BESIDE_PX;
+function shuffle<T>(list: readonly T[]): T[] {
+  const out = [...list];
+  for (let i = out.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
 }
 
-/** Flies the projectile from `from` to `to` on an arc; resolves on impact. */
-function fly(season: Season, from: Element, to: Element): Promise<void> {
-  const shot = document.createElement("span");
-  shot.className = "season-shot";
-  shot.setAttribute("aria-hidden", "true");
-  shot.innerHTML = PROJECTILES[season];
-  document.body.append(shot);
-  const a = centre(from);
-  const b = centre(to);
-  const lift = Math.min(260, Math.abs(b.x - a.x) * 0.25 + 120);
-  const peak = { x: (a.x + b.x) / 2, y: Math.min(a.y, b.y) - lift };
-  const at = (p: { x: number; y: number }, turn: number, scale: number) => ({
-    transform: `translate(${p.x}px, ${p.y}px) translate(-50%, -50%) rotate(${turn}deg) scale(${scale})`,
-  });
-  const flight = shot.animate([at(a, 0, 0.6), at(peak, 220, 1.1), at(b, 440, 1)], {
-    duration: FLIGHT_MS,
-    easing: "cubic-bezier(0.3, 0.1, 0.6, 1)",
-  });
-  const land = () => {
-    shot.remove();
-    const splat = document.createElement("span");
-    splat.className = "season-splat";
-    splat.setAttribute("aria-hidden", "true");
-    splat.style.left = `${b.x}px`;
-    splat.style.top = `${b.y}px`;
-    document.body.append(splat);
-    window.setTimeout(() => splat.remove(), SPLAT_MS);
-  };
-  return flight.finished.then(land, land);
+/** Draws a play: random open spots, the targets first, then the decoys. */
+export function drawPlay(run: EventRun, game: SeasonGame): Play {
+  const { targets, decoys } = GAME_SIZE[run.season];
+  const spots = shuffle(game.pool.filter(spotOpen)).slice(0, targets + decoys);
+  const variants = shuffle(Array.from({ length: game.variants }, (_, i) => i));
+  const picks = spots.map((spot, i) => ({ spot: spot.id, item: i < targets ? variants[i % variants.length] : -1 }));
+  return { season: run.season, year: run.year, picks, done: [] };
 }
+
+const counts = (pick: Pick) => pick.item >= 0;
 
 /** Mounts the game on the home page. Returns the cleanup. */
 export function mountSeasonGame(root: HTMLElement): () => void {
@@ -148,12 +112,16 @@ export function mountSeasonGame(root: HTMLElement): () => void {
   const count = chip.querySelector<HTMLElement>("[data-game-count]")!;
   const claim = chip.querySelector<HTMLAnchorElement>("[data-game-claim]")!;
   const run = eventRun(season, new Date());
-  const total = GAME_PLACES.length;
-  const placed: HTMLButtonElement[] = [];
+  const lang: Lang = html.lang.startsWith("en") ? "en" : "de";
+  const env: GameEnv = { lang, chip: opener };
+  const placed: HTMLElement[] = [];
   const cleanups: Array<() => void> = [];
   let play = readPlay(run);
-  /** Throws that have landed, counting the ones from before a reload. */
-  let landed = play?.hit.length ?? 0;
+  let total = 0;
+  /** Finds whose motion is over, counting the ones from before a reload. */
+  let found = 0;
+  let started: Promise<void> | null = null;
+  let won = false;
 
   root.hidden = false;
   const show = (state: "idle" | "playing" | "won") => {
@@ -162,69 +130,72 @@ export function mountSeasonGame(root: HTMLElement): () => void {
     claim.hidden = state !== "won";
     count.hidden = state !== "playing";
   };
-  const showCount = (found: number) => {
+  const showCount = () => {
     count.textContent = labels.progress.replace("{found}", String(found)).replace("{total}", String(total));
   };
+  const save = () => {
+    if (play) session.set(PLAY_KEY, JSON.stringify(play));
+  };
 
-  let won = false;
   const win = () => {
-    // Every throw lands on its own: only the last one to land wins.
     if (won) return;
     won = true;
     storeWin(run);
     session.remove(PLAY_KEY);
     show("won");
+    // Won: what is still hidden (a sour pumpkin) has nothing more to give.
+    for (const target of placed) if (!target.hasAttribute("aria-disabled")) target.remove();
     toast.success(labels.won, { href: `${location.pathname}#contact`, duration: 0, key: "season-game-won" });
   };
 
-  const hit = (button: HTMLButtonElement, place: string) => {
-    if (!play || play.hit.includes(place)) return;
-    play.hit.push(place);
-    session.set(PLAY_KEY, JSON.stringify(play));
-    button.disabled = true;
-    const knock = () => {
-      button.setAttribute("data-hit", "");
-      landed += 1;
-      showCount(Math.min(landed, total));
-      window.setTimeout(() => button.remove(), calm() ? 0 : FALL_MS);
-      if (landed >= total) win();
-    };
-    if (calm()) knock();
-    else void fly(season, opener, button).then(knock);
+  const activate = (game: SeasonGame, target: HTMLElement, pick: Pick) => {
+    if (!play || play.done.includes(pick.spot)) return;
+    play.done.push(pick.spot);
+    save();
+    target.setAttribute("aria-disabled", "true");
+    void game.hit(target, pick, env).then(() => {
+      target.remove();
+      if (!counts(pick)) return;
+      found += 1;
+      showCount();
+      if (found >= total) win();
+    });
   };
 
-  const place = () => {
-    GAME_PLACES.forEach((id, index) => {
-      if (!play || play.hit.includes(id)) return;
-      const host = document.querySelector<HTMLElement>(`[data-season-game="${id}"]`);
-      if (!host) return;
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "season-myth";
-      button.style.setProperty("--tilt", `${index % 2 ? 3 : -3}deg`);
-      button.setAttribute("aria-label", labels.hits[index] ?? "");
-      const tag = document.createElement("span");
-      tag.className = "season-myth__tag";
-      tag.textContent = labels.mythTag;
-      const text = document.createElement("span");
-      text.className = "season-myth__text";
-      text.textContent = labels.myths[index] ?? "";
-      button.append(tag, text);
-      if (roomBeside(host)) button.setAttribute("data-beside", "");
-      button.addEventListener("click", () => hit(button, id));
-      host.append(button);
-      placed.push(button);
-    });
+  const place = (game: SeasonGame) => {
+    for (const pick of play?.picks ?? []) {
+      if (play?.done.includes(pick.spot)) continue;
+      const spot = game.pool.find((candidate) => candidate.id === pick.spot);
+      const host = spot && spotHost(spot);
+      if (!spot || !host) continue;
+      const target = game.build(host, spot, pick, env);
+      target.dataset.seasonTarget = pick.spot;
+      target.addEventListener("click", () => activate(game, target, pick));
+      if (target.tagName !== "BUTTON") {
+        target.addEventListener("keydown", (event) => {
+          if (event.key !== "Enter" && event.key !== " ") return;
+          event.preventDefault();
+          activate(game, target, pick);
+        });
+      }
+      placed.push(target);
+    }
   };
 
   const start = () => {
     session.set(INTRO_KEY, "1");
     stopIntro();
-    play = play ?? { season, year: run.year, hit: [] };
-    session.set(PLAY_KEY, JSON.stringify(play));
-    show("playing");
-    showCount(play.hit.length);
-    if (!placed.length) place();
+    started ??= GAMES[season]().then(({ game }) => {
+      play ??= drawPlay(run, game);
+      save();
+      const live = play.picks.filter(counts);
+      total = live.length;
+      found = live.filter((pick) => play!.done.includes(pick.spot)).length;
+      show("playing");
+      showCount();
+      place(game);
+    });
+    return started;
   };
 
   // The rules: opened by the chip, or once per tab past the hero. The site's
@@ -243,14 +214,14 @@ export function mountSeasonGame(root: HTMLElement): () => void {
     if (target === dialog || target.closest("[data-game-close]")) modal.close();
     if (target.closest("[data-game-start]")) {
       modal.close();
-      start();
+      void start();
     }
   });
 
   if (storedWin(run)) {
     show("won");
   } else if (play) {
-    start();
+    void start();
   } else {
     show("idle");
     const hero = document.getElementById("hero");
@@ -268,7 +239,8 @@ export function mountSeasonGame(root: HTMLElement): () => void {
 
   return () => {
     for (const cleanup of cleanups) cleanup();
-    for (const button of placed) button.remove();
+    for (const target of placed) target.remove();
+    releaseSpots();
     root.hidden = true;
   };
 }

@@ -53,12 +53,14 @@ html[data-season="halloween"] .season-game [data-season-only="halloween"] {
 .season-game__close:focus-visible,
 .season-game__open:focus-visible,
 .season-game__claim:focus-visible,
-.season-myth:focus-visible {
+.season-object:focus-visible,
+.season-lie:focus-visible {
   outline: 3px solid var(--color-accent-pink);
   outline-offset: 3px;
 }
 
-/* The picture: a ball on its way to a wrong statement, on the season's sky. */
+/* The picture, on the season's sky: at Christmas a snowball on its way to a
+   false sentence, else what to look for and where it goes. */
 .season-game__art {
   position: relative;
   height: 9.5rem;
@@ -69,8 +71,37 @@ html[data-season="halloween"] .season-game [data-season-only="halloween"] {
 html[data-season="newyear"] .season-game { --season-game-sky: #0d1650; }
 html[data-season="easter"] .season-game { --season-game-sky: #cfe8f7; }
 html[data-season="halloween"] .season-game { --season-game-sky: #24173a; }
-.season-game__ball {
+.season-game__scene {
   --season-game-show: block;
+  position: absolute;
+  inset: 0;
+}
+.season-game__scene--pair {
+  --season-game-show: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+}
+.season-game__target,
+.season-game__goal {
+  display: block;
+  width: 4.25rem;
+  height: 4.25rem;
+}
+.season-game__goal {
+  width: 3.25rem;
+  height: 3.25rem;
+}
+.season-game__target svg,
+.season-game__goal svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.season-game__target {
+  rotate: -12deg;
+}
+.season-game__ball {
   position: absolute;
   left: 14%;
   bottom: 1.25rem;
@@ -93,6 +124,12 @@ html[data-season="halloween"] .season-game { --season-game-sky: #24173a; }
   border-bottom: 0;
   border-left: 0;
   border-radius: 0 100% 0 0;
+}
+.season-game__trail--pair {
+  position: static;
+  width: 5rem;
+  height: 2.5rem;
+  margin-top: -1.5rem;
 }
 html[data-season="easter"] .season-game__trail {
   border-color: rgb(29 42 82 / 0.35);
@@ -145,6 +182,7 @@ html[data-season="easter"] .season-game__trail {
   line-height: 1.55;
 }
 .season-game__steps {
+  --season-game-show: grid;
   display: grid;
   gap: 0.5rem;
   margin: 0;
@@ -186,42 +224,8 @@ html[data-season="easter"] .season-game__trail {
   margin-top: 0.375rem;
 }
 
-/* --- A wrong statement, stuck beside a section heading -------------- */
-[data-season-game] {
-  position: relative;
-}
-.season-myth {
-  position: relative;
-  z-index: 2;
-  display: grid;
-  justify-items: start;
-  gap: 0.3rem;
-  width: min(100%, 17rem);
-  /* Under the heading, clear of it even tilted. */
-  margin: 1rem 0 2rem;
-  padding: 0.625rem 0.875rem 0.75rem;
-  border: 0;
-  border-radius: 0.375rem;
-  background: #fffbe8;
-  color: #111;
-  box-shadow: 4px 4px 0 0 rgb(0 0 0 / 0.5);
-  font: inherit;
-  font-size: 0.9375rem;
-  font-weight: 600;
-  line-height: 1.35;
-  text-align: left;
-  cursor: crosshair;
-  rotate: var(--tilt, -3deg);
-}
-.text-center > .season-myth {
-  margin-inline: auto;
-}
-@media (min-width: 768px) {
-  .md\:text-left > .season-myth {
-    margin-inline: 0;
-  }
-}
-.season-myth__tag {
+.season-game__tag,
+.season-lie[data-hit]::after {
   display: inline-block;
   padding: 0.125rem 0.5rem;
   border-radius: 999px;
@@ -230,18 +234,120 @@ html[data-season="easter"] .season-game__trail {
   font-size: 0.6875rem;
   font-weight: 700;
   letter-spacing: 0.08em;
+  line-height: 1.3;
+  text-decoration: none;
   text-transform: uppercase;
 }
-.season-myth[disabled] {
+
+/* --- Christmas: a false sentence in the running text ---------------- */
+/* Set exactly like the text around it: only what it says gives it away. */
+.season-lie {
+  margin-inline-start: 0.28em;
+  border-radius: 0.2em;
+}
+.season-lie[data-hit] {
+  color: var(--color-muted, #555);
+  text-decoration: line-through 0.12em #c8102e;
+}
+.season-lie[data-hit]::after {
+  content: attr(data-tag);
+  margin-inline-start: 0.4em;
+  vertical-align: 0.15em;
+}
+
+/* --- Eggs, rockets, pumpkins: small, tilted, in a corner of their host
+   or after its text (`data-edge`, lib/seasonEvent/spots.ts) ---------- */
+.season-object {
+  position: absolute;
+  z-index: 1;
+  display: block;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  cursor: pointer;
+  rotate: var(--tilt, 0deg);
+}
+.season-object svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.season-object[data-edge^="t"] { top: 0.25rem; }
+.season-object[data-edge^="b"] { bottom: 0.25rem; }
+.season-object[data-edge$="l"] { left: 0.25rem; }
+.season-object[data-edge$="r"] { right: 0.25rem; }
+.season-object[data-edge="end"] {
+  position: relative;
+  display: inline-block;
+  width: 1.2em;
+  height: 1.2em;
+  margin-inline-start: 0.35em;
+  vertical-align: -0.2em;
+}
+.season-object[aria-disabled="true"] {
   cursor: default;
 }
-/* Beside the heading, on its right, where the script measured room for it
-   (`data-beside`); otherwise under the heading, in its bottom margin. */
-.season-myth[data-beside] {
+/* Found: the egg is on its way to the basket, the rocket has burst. */
+.season-object[data-hit] {
+  visibility: hidden;
+}
+.season-pumpkin__lid {
+  transform-box: fill-box;
+  transform-origin: 0% 100%;
+}
+.season-object[data-open] .season-pumpkin__lid {
+  rotate: -38deg;
+  translate: -1px -4px;
+}
+/* Something sour: a spider on its thread under the pumpkin. */
+.season-spider {
   position: absolute;
-  top: 0.25rem;
-  right: 0;
-  margin: 0;
+  top: 70%;
+  left: 50%;
+  z-index: 2;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-left: -0.625rem;
+  translate: 0 1.5rem;
+  pointer-events: none;
+}
+.season-spider::before {
+  content: "";
+  position: absolute;
+  bottom: 70%;
+  left: 50%;
+  width: 1px;
+  height: 1.75rem;
+  background: #1b1b1b;
+}
+.season-spider svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* A rocket's burst: sparks around a point. */
+.season-burst {
+  position: fixed;
+  z-index: 60;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin: -0.25rem 0 0 -0.25rem;
+  border-radius: 50%;
+  background: #f2c230;
+  box-shadow:
+    0 -2.2rem 0 #f2c230,
+    1.6rem -1.6rem 0 #ff9ec4,
+    2.2rem 0 0 #8fd0f5,
+    1.6rem 1.6rem 0 #f2c230,
+    0 2.2rem 0 #ff9ec4,
+    -1.6rem 1.6rem 0 #8fd0f5,
+    -2.2rem 0 0 #f2c230,
+    -1.6rem -1.6rem 0 #ff9ec4;
+  pointer-events: none;
 }
 
 /* The projectile in flight (positioned by the script). */
@@ -342,7 +448,9 @@ body:has(.tds-toast-region .tds-toast) .season-game__chip {
 }
 @media print {
   .season-game,
-  .season-myth {
+  .season-object,
+  .season-lie,
+  .season-shot {
     display: none;
   }
 }
@@ -355,11 +463,17 @@ body:has(.tds-toast-region .tds-toast) .season-game__chip {
   html:not([data-a11y-motion]) .season-game__ball {
     animation: season-game-bob var(--tds-season-hop, 600ms) var(--tds-ease-in-out, ease-in-out) infinite alternate;
   }
-  html:not([data-a11y-motion]) .season-myth:not([disabled]):hover {
+  html:not([data-a11y-motion]) .season-object:not([aria-disabled]):hover {
     animation: season-game-wiggle var(--tds-season-hop, 600ms) var(--tds-ease-in-out, ease-in-out) 1;
   }
-  html:not([data-a11y-motion]) .season-myth[data-hit] {
-    animation: season-game-knock 650ms cubic-bezier(0.4, 0, 1, 1) forwards;
+  html:not([data-a11y-motion]) .season-pumpkin__lid {
+    transition: rotate 260ms var(--tds-ease-out, ease-out), translate 260ms var(--tds-ease-out, ease-out);
+  }
+  html:not([data-a11y-motion]) .season-spider {
+    animation: season-game-drop 1100ms cubic-bezier(0.3, 0.7, 0.4, 1) forwards;
+  }
+  html:not([data-a11y-motion]) .season-burst {
+    animation: season-game-burst 900ms cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -374,12 +488,16 @@ body:has(.tds-toast-region .tds-toast) .season-game__chip {
   to { translate: 0 -0.5rem; }
 }
 @keyframes season-game-wiggle {
-  0%, 100% { rotate: var(--tilt, -3deg); }
-  35% { rotate: calc(var(--tilt, -3deg) + 4deg); }
-  70% { rotate: calc(var(--tilt, -3deg) - 3deg); }
+  0%, 100% { rotate: var(--tilt, 0deg); }
+  35% { rotate: calc(var(--tilt, 0deg) + 12deg); }
+  70% { rotate: calc(var(--tilt, 0deg) - 9deg); }
 }
-@keyframes season-game-knock {
-  0% { translate: 0 0; rotate: var(--tilt, -3deg); scale: 1; }
-  25% { translate: 0.75rem -0.5rem; rotate: 14deg; scale: 1.04; }
-  100% { translate: 4rem 18rem; rotate: 70deg; scale: 0.25; }
+@keyframes season-game-drop {
+  from { translate: 0 -0.5rem; }
+  60% { translate: 0 1.75rem; }
+  to { translate: 0 1.5rem; }
+}
+@keyframes season-game-burst {
+  from { scale: 0.2; }
+  to { scale: 1.3; rotate: 25deg; }
 }

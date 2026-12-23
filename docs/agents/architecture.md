@@ -25,15 +25,16 @@ Hero → logo band → Leistungen (the service overview, the Leistungsfinder cen
 (`sections/ProjectReferences.astro`) → Zeitersparnis (`sections/TimeSavings.astro`) → Vorgehen (with the first-conversation card) → compact Journal → Wieso ich? (with the qualifications teaser) →
 Preise (`sections/Pricing.astro`, with the assistant's second button) → FAQ → Kontakt.
 
-**Seasonal game** (`components/SeasonGame.astro`, `lib/seasonEvent/`; 2026-12-22, rebuilt 2026-12-23 as asked: in the page
-itself, no section). In a season the rules open as a modal once per tab session, after the hero and never over the cookie
-notice; the chip at the bottom left opens them again. Only after "Mitspielen" does a wrong statement (a digital myth,
-`copy.ts`) stick beside each section masthead (`SectionHeader` `gamePlace`, `places.ts`); a crawler or a visitor who
-does not play never gets one. A click or Enter throws the season's projectile; all hit stores the win like the splash
-(tab session; across visits only with Komfort consent), raises the shared toast (`ToastHost`, which is why
-`tds-toast-host` and `tds-toast-region` are off the drop list) and turns the chip into a link to the form. The contact
-form puts the win behind the subject (`withEventMark`) and shows it in the summary step. No amount anywhere: the
-discount is granted in the quote. `seasonEvent.test.ts` holds the rules.
+**Seasonal games** (`components/SeasonGame.astro`, `lib/seasonEvent/`; 2026-12-22, rebuilt 2026-12-23 as asked: a game
+of its own per season, hidden in the page). Christmas: false sentences in the running text, hit with snowballs; New Year:
+small rockets to light; Easter: painted eggs into the basket; Halloween: pumpkins, most with sweets, some with a spider
+(does not count). In a season the rules open as a modal once per tab session, after the hero and never over the cookie
+notice; the chip at the bottom left opens them again. "Mitspielen" loads the season's game (`games/*`) and draws its
+hiding places at random from a pool (`spots.ts`: `#section .class`, never in a link, a summary, a reference's text or
+behind a hover); nothing of a game, its sentences included, is in the HTML. All found: the win is stored like the splash
+(tab session; across visits only with Komfort consent), the shared toast says so (`ToastHost`, which is why
+`tds-toast-host` and `tds-toast-region` are off the drop list) and the chip links to the form, which puts the win behind
+the subject (`withEventMark`). No amount anywhere. `seasonEvent.test.ts` holds the rules.
 
 - The FAQ stays directly above the navy contact block.
 - Removed for good (don't bring back): positioning band, pricing teaser with drawer, hero slider,
