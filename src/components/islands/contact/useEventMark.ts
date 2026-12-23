@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { eventCopy } from "~/lib/seasonEvent/copy";
+import { gameCopy } from "~/lib/seasonEvent/copy";
 import { WIN_EVENT, currentWin, type EventRun } from "~/lib/seasonEvent/state";
 import type { Lang } from "~/lib/i18n";
 
@@ -17,5 +17,5 @@ export function useEventMark(lang: Lang): string | null {
     window.addEventListener(WIN_EVENT, onWin);
     return () => window.removeEventListener(WIN_EVENT, onWin);
   }, []);
-  return run ? eventCopy(lang).mark(run.season, run.year) : null;
+  return run ? gameCopy(lang).mark(run.season, run.year) : null;
 }

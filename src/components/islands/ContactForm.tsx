@@ -6,7 +6,7 @@ import { runtimeSetting } from "@tracht-digital-labs/tds-shared/api";
 import { Collapse, Presence } from "@tracht-digital-labs/tds-shared/motion/react";
 import { contactFormCopy } from "~/lib/contactCopy";
 import { LAST_STEP, STEP_FIELDS, fieldValid, firstInvalidStep, subjectFor, withEventMark } from "~/lib/contactSteps";
-import { eventCopy } from "~/lib/seasonEvent/copy";
+import { gameCopy } from "~/lib/seasonEvent/copy";
 import ContactProgress from "./contact/ContactProgress";
 import ContactSuccess, { type NextSteps } from "./contact/ContactSuccess";
 import ConsentField from "./contact/ConsentField";
@@ -285,7 +285,7 @@ export default function ContactForm({
               { step: steps[1], values: [subjectValue, urgent ? copy.urgentLabel : ""] },
             ]}
             onGo={goTo}
-            note={eventMark ? eventCopy(lang).attached(eventMark) : undefined}
+            note={eventMark ? gameCopy(lang).attached(eventMark) : undefined}
           />
           <div className={`${rowClass(Boolean(errors.message))} contact-field-row--message`} data-filled={filled(messageOk)}>
             <label htmlFor="message" className="contact-field-label">

@@ -25,13 +25,15 @@ Hero → logo band → Leistungen (the service overview, the Leistungsfinder cen
 (`sections/ProjectReferences.astro`) → Zeitersparnis (`sections/TimeSavings.astro`) → Vorgehen (with the first-conversation card) → compact Journal → Wieso ich? (with the qualifications teaser) →
 Preise (`sections/Pricing.astro`, with the assistant's second button) → FAQ → Kontakt.
 
-**Seasonal event** (`sections/SeasonEvent.astro`, 2026-12-22, asked for): between "Wieso ich?" and the FAQ, with its
-own seam, a mini-game per season (Christmas snowballs, New Year rockets, Easter eggs, Halloween sweets; `lib/seasonEvent/`).
-No words on it, only accessible names (`lib/seasonEvent/copy.ts`). Rendered for everyone, shown only while
-`html[data-season]` is set (`display`, cache-safe); the game loads when the section comes into view. A win is stored like
-the splash (tab session; across visits only with Komfort consent) and goes along with the contact form in the subject,
-behind it like the emergency mark (`withEventMark`), shown in the summary step. No amount anywhere: the discount is granted
-in the quote. `seasonEvent.test.ts` holds the rules.
+**Seasonal game** (`components/SeasonGame.astro`, `lib/seasonEvent/`; 2026-12-22, rebuilt 2026-12-23 as asked: in the page
+itself, no section). In a season the rules open as a modal once per tab session, after the hero and never over the cookie
+notice; the chip at the bottom left opens them again. Only after "Mitspielen" does a wrong statement (a digital myth,
+`copy.ts`) stick beside each section masthead (`SectionHeader` `gamePlace`, `places.ts`); a crawler or a visitor who
+does not play never gets one. A click or Enter throws the season's projectile; all hit stores the win like the splash
+(tab session; across visits only with Komfort consent), raises the shared toast (`ToastHost`, which is why
+`tds-toast-host` and `tds-toast-region` are off the drop list) and turns the chip into a link to the form. The contact
+form puts the win behind the subject (`withEventMark`) and shows it in the summary step. No amount anywhere: the
+discount is granted in the quote. `seasonEvent.test.ts` holds the rules.
 
 - The FAQ stays directly above the navy contact block.
 - Removed for good (don't bring back): positioning band, pricing teaser with drawer, hero slider,

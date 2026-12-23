@@ -19,6 +19,9 @@
  * `tds-reveal`, skeletons) stay, because content can bring them in without
  * code changing. `src/lib/unusedSharedCss.test.ts` fails if the site's source
  * starts using a dropped block — take it off this list in the same change.
+ * The toast host and region (2026-12-23) left the list with the seasonal
+ * game's win notification: shared `ToastHost` renders them, so the source
+ * never spells them out and the test above cannot see them.
  */
 export const DROPPED_BLOCKS = [
   "tds-dropzone",
@@ -37,8 +40,6 @@ export const DROPPED_BLOCKS = [
   "tds-widget",
   "tds-nav-progress",
   "tds-skip-link",
-  "tds-toast-host",
-  "tds-toast-region",
   "tds-settings-section",
   "tds-toggle-row",
   "tds-compose",
