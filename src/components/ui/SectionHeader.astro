@@ -14,7 +14,6 @@
  * (Contact).
  */
 import { headingText } from "~/lib/heading";
-import type { GamePlace } from "~/lib/seasonEvent/places";
 
 interface Props {
   headline: string;
@@ -33,11 +32,6 @@ interface Props {
    * carry it today (About, Process, Contact).
    */
   bar?: boolean;
-  /**
-   * The seasonal game's place on this masthead (`lib/seasonEvent/places.ts`):
-   * a wrong statement sticks here once a visitor plays. Home page only.
-   */
-  gamePlace?: GamePlace;
 }
 
 const {
@@ -47,7 +41,6 @@ const {
   dark = false,
   headingClass = "mb-16",
   bar = false,
-  gamePlace,
 } = Astro.props;
 
 // With the bar showing, the headline's own bottom margin moves to the
@@ -66,7 +59,7 @@ const headingSpacing = bar ? "mb-5" : headingClass;
     `h1#hero-heading`), and `tds-reveal`'s own contract in tds-shared forbids it
     there. The hidden state sits behind `html[data-reveal-active]`, which only
     `lib/reveal.ts` sets, so with no JavaScript this renders fully visible. */}
-<div class="text-center md:text-left" data-reveal data-season-game={gamePlace}>
+<div class="text-center md:text-left" data-reveal>
   <h2
     id={id}
     class:list={[

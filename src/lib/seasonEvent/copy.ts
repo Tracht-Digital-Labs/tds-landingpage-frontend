@@ -1,34 +1,28 @@
 /**
- * The seasonal game's words (2026-12-23, asked for: the game lives in the
- * page itself, wrong statements are knocked off with the season's
- * projectile, the rules come up in a modal and a win brings a notification).
- * Sie, no amount: the discount is granted in the quote. The wrong statements
- * are digital myths, plainly wrong, and only ever shown once a visitor has
- * started the game.
+ * The seasonal games' words (2026-12-23, asked for: a game of its own per
+ * season, hidden in the page itself, the rules in a modal and a notification
+ * on a win). Sie, no amount: the discount is granted in the quote. What a
+ * game hides (its sentences too) is in `games/*`, loaded only once a
+ * visitor plays, never here: this is rendered into every page.
  */
 import type { Season } from "@tracht-digital-labs/tds-shared/seasons";
 import type { Lang } from "~/lib/i18n";
+import { GAME_SIZE } from "./meta";
 
 export interface SeasonGameCopy {
   /** The game's name, per season. */
   name: Record<Season, string>;
-  /** The projectile, per season, for the rules. */
-  projectile: Record<Season, string>;
-  /** The rules, in the modal. */
-  rules: (season: Season, total: number) => string;
-  /** The modal's short steps. */
-  steps: readonly [string, string, string];
+  /** The rules, in the modal, per season. */
+  rules: Record<Season, string>;
+  /** The modal's short steps, per season. */
+  steps: Record<Season, readonly [string, string, string]>;
   /** Under the steps: where the win goes. */
   fine: string;
   start: string;
   later: string;
   close: string;
-  /** The wrong statements, one per place. */
-  myths: readonly string[];
-  /** The small tag on every wrong statement. */
-  mythTag: string;
-  /** A wrong statement's accessible name. */
-  hit: (myth: string) => string;
+  /** The small tag on the Christmas picture's false sentence. */
+  wrongTag: string;
   /** The count, "{found}" and "{total}" filled in by the game. */
   progress: string;
   /** The game chip's accessible name while it waits to be started. */
@@ -43,39 +37,49 @@ export interface SeasonGameCopy {
   attached: (mark: string) => string;
 }
 
+const n = (season: Season) => GAME_SIZE[season].targets;
+const all = (season: Season) => GAME_SIZE[season].targets + GAME_SIZE[season].decoys;
+
 const DE: SeasonGameCopy = {
   name: {
     christmas: "Schneeballschlacht",
-    newyear: "Korkenknallen",
-    easter: "Eierwurf",
-    halloween: "Kürbiswurf",
+    newyear: "Feuerwerk",
+    easter: "Ostereiersuche",
+    halloween: "Süßes oder Saures",
   },
-  projectile: {
-    christmas: "Schneebällen",
-    newyear: "Sektkorken",
-    easter: "Ostereiern",
-    halloween: "kleinen Kürbissen",
+  rules: {
+    christmas: `In den Texten dieser Seite haben sich ${n("christmas")} falsche Aussagen über Digitalisierung versteckt. Jede liest sich wie ein ganz normaler Satz. Lesen Sie genau, werfen Sie jede mit einem Schneeball ab und gewinnen Sie einen Rabatt auf Ihr Angebot.`,
+    newyear: `Auf dieser Seite stecken ${n("newyear")} kleine Raketen. Finden und zünden Sie alle und gewinnen Sie einen Rabatt auf Ihr Angebot.`,
+    easter: `Auf dieser Seite sind ${n("easter")} bemalte Ostereier versteckt. Sammeln Sie alle ein und gewinnen Sie einen Rabatt auf Ihr Angebot.`,
+    halloween: `Auf dieser Seite stehen ${all("halloween")} kleine Kürbisse. In ${n("halloween")} davon liegen Süßigkeiten, in den anderen etwas Saures. Finden Sie alle Süßigkeiten und gewinnen Sie einen Rabatt auf Ihr Angebot.`,
   },
-  rules: (season, total) =>
-    `Auf dieser Seite haben sich ${total} falsche Aussagen über Digitalisierung versteckt. Werfen Sie alle mit ${DE.projectile[season]} ab und gewinnen Sie einen Rabatt auf Ihr Angebot.`,
-  steps: [
-    "Die falschen Aussagen kleben neben den Überschriften.",
-    "Ein Klick oder die Eingabetaste wirft.",
-    "Sind alle getroffen, ist der Rabatt gewonnen.",
-  ],
+  steps: {
+    christmas: [
+      "Die falschen Sätze stehen mitten im Text, auch in zugeklappten Antworten.",
+      "Ein Klick auf den Satz oder die Eingabetaste wirft.",
+      `Sind alle ${n("christmas")} getroffen, ist der Rabatt gewonnen.`,
+    ],
+    newyear: [
+      "Die Raketen stecken in Ecken, hinter Texten und in zugeklappten Antworten.",
+      "Ein Klick oder die Eingabetaste zündet.",
+      `Sind alle ${n("newyear")} gestartet, ist der Rabatt gewonnen.`,
+    ],
+    easter: [
+      "Die Eier liegen in Ecken, hinter Texten und in zugeklappten Antworten.",
+      "Ein Klick oder die Eingabetaste legt ein Ei in den Korb unten links.",
+      `Sind alle ${n("easter")} im Korb, ist der Rabatt gewonnen.`,
+    ],
+    halloween: [
+      "Die Kürbisse stehen in Ecken, hinter Texten und in zugeklappten Antworten.",
+      "Ein Klick oder die Eingabetaste öffnet den Deckel.",
+      `Sind alle ${n("halloween")} Süßigkeiten gefunden, ist der Rabatt gewonnen.`,
+    ],
+  },
   fine: "Der Gewinn geht mit Ihrer Anfrage über das Kontaktformular mit und wird im Angebot verrechnet.",
   start: "Mitspielen",
   later: "Nicht jetzt",
   close: "Schließen",
-  myths: [
-    "Ein Faxgerät ersetzt jede Website.",
-    "Kunden suchen nur im Telefonbuch.",
-    "Backups braucht nur, wer Pech hat.",
-    "Das beste Passwort lautet 123456.",
-    "Updates installiert man am besten nie.",
-  ],
-  mythTag: "Falsch",
-  hit: (myth) => `Falsche Aussage abwerfen: ${myth}`,
+  wrongTag: "Falsch",
   progress: "{found} von {total}",
   open: "Spielregeln öffnen",
   wonChip: "Rabatt gewonnen: zur Anfrage",
@@ -88,36 +92,43 @@ const DE: SeasonGameCopy = {
 const EN: SeasonGameCopy = {
   name: {
     christmas: "Snowball fight",
-    newyear: "Popping corks",
-    easter: "Egg toss",
-    halloween: "Pumpkin toss",
+    newyear: "Fireworks",
+    easter: "Easter egg hunt",
+    halloween: "Trick or treat",
   },
-  projectile: {
-    christmas: "snowballs",
-    newyear: "champagne corks",
-    easter: "Easter eggs",
-    halloween: "small pumpkins",
+  rules: {
+    christmas: `${n("christmas")} wrong statements about going digital are hidden in the texts on this page. They look like any other sentence. Read closely, hit each one with a snowball and win a discount on your quote.`,
+    newyear: `${n("newyear")} small rockets are tucked away on this page. Find and light them all and win a discount on your quote.`,
+    easter: `${n("easter")} painted Easter eggs are hidden on this page. Collect them all and win a discount on your quote.`,
+    halloween: `${all("halloween")} small pumpkins stand on this page. ${n("halloween")} of them hold sweets, the others a trick. Find all the sweets and win a discount on your quote.`,
   },
-  rules: (season, total) =>
-    `${total} wrong statements about going digital are hidden on this page. Knock them all off with ${EN.projectile[season]} and win a discount on your quote.`,
-  steps: [
-    "The wrong statements stick beside the headings.",
-    "A click or the Enter key throws.",
-    "Once all are hit, the discount is won.",
-  ],
+  steps: {
+    christmas: [
+      "The wrong sentences sit in the running text, in folded answers too.",
+      "A click on the sentence or the Enter key throws.",
+      `Once all ${n("christmas")} are hit, the discount is won.`,
+    ],
+    newyear: [
+      "The rockets sit in corners, after texts and in folded answers.",
+      "A click or the Enter key lights one.",
+      `Once all ${n("newyear")} are up, the discount is won.`,
+    ],
+    easter: [
+      "The eggs lie in corners, after texts and in folded answers.",
+      "A click or the Enter key puts an egg into the basket at the bottom left.",
+      `Once all ${n("easter")} are in the basket, the discount is won.`,
+    ],
+    halloween: [
+      "The pumpkins stand in corners, after texts and in folded answers.",
+      "A click or the Enter key lifts the lid.",
+      `Once all ${n("halloween")} sweets are found, the discount is won.`,
+    ],
+  },
   fine: "The win goes along with your request through the contact form and is taken off the quote.",
   start: "Play",
   later: "Not now",
   close: "Close",
-  myths: [
-    "A fax machine replaces any website.",
-    "Customers only look in the phone book.",
-    "Backups are only for the unlucky.",
-    "The best password is 123456.",
-    "Updates are best never installed.",
-  ],
-  mythTag: "Wrong",
-  hit: (myth) => `Knock off the wrong statement: ${myth}`,
+  wrongTag: "Wrong",
   progress: "{found} of {total}",
   open: "Open the rules",
   wonChip: "Discount won: to the request",
