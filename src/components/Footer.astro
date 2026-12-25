@@ -72,7 +72,7 @@ const systemsTitle = lang === "de" ? "Shopsysteme & CMS" : "Shop systems & CMS";
   {/* The season along the top edge, only while one is set (tds-shared seasons). */}
   <Fragment set:html={seasonEdgeMarkup()} />
   <div class="lp-container">
-    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-9 md:gap-12 mb-9 md:mb-12">
       <div>
         <p class="brand-wordmark text-2xl mb-3">
           Tracht <span class="italic text-[var(--color-accent-pink)]">Digital</span> Solutions
@@ -91,7 +91,7 @@ const systemsTitle = lang === "de" ? "Shopsysteme & CMS" : "Shop systems & CMS";
         <p id="footer-nav-title" class="eyebrow text-white/60 mb-4">
           {footer.nav}
         </p>
-        <ul class="space-y-2 text-sm">
+        <ul class="footer-list text-sm">
           {navItems.map((item) => (
             <li>
               <a href={item.href} class="footer-link text-white/80 hover:text-white">
@@ -124,7 +124,7 @@ const systemsTitle = lang === "de" ? "Shopsysteme & CMS" : "Shop systems & CMS";
         <p id="footer-systems-title" class="eyebrow text-white/60 mb-4">
           {systemsTitle}
         </p>
-        <ul class="space-y-2 text-sm">
+        <ul class="footer-list text-sm">
           {platformDefinitions.map((platform) => (
             <li>
               <a href={platformHref(platform, lang)} class="footer-link text-white/80 hover:text-white">
@@ -136,7 +136,7 @@ const systemsTitle = lang === "de" ? "Shopsysteme & CMS" : "Shop systems & CMS";
         <p id="footer-projects-title" class="eyebrow text-white/60 mt-8 mb-4">
           {lang === "de" ? "Weitere Projekte" : "More projects"}
         </p>
-        <ul class="space-y-2 text-sm" aria-labelledby="footer-projects-title">
+        <ul class="footer-list text-sm" aria-labelledby="footer-projects-title">
           <li>
             <a
               href={`https://wparted.tracht-digital.de${lang === "en" ? "/en/" : "/"}`}
@@ -250,6 +250,18 @@ const systemsTitle = lang === "de" ? "Shopsysteme & CMS" : "Shop systems & CMS";
 </footer>
 
 <style>
+  .footer-list {
+    display: grid;
+    gap: 0.5rem;
+  }
+  /* A phone sets the links in two columns; their 44px rows need no gap. */
+  @media (max-width: 47.99rem) {
+    .footer-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 1rem;
+    }
+  }
+
   /* --- Contact column: icon, label, value ------------------------------ */
   .footer-contact {
     display: grid;
@@ -318,6 +330,19 @@ const systemsTitle = lang === "de" ? "Shopsysteme & CMS" : "Shop systems & CMS";
   /* The profiles wrap (`ui/SocialLinks.astro`); centred like the rest of the row. */
   :global(.footer-bottom__social) {
     justify-content: center;
+  }
+  /* All profiles on one line, still clear of the floating control. */
+  @media (max-width: 47.99rem) {
+    .footer-contact {
+      gap: 0.25rem;
+    }
+    .footer-bottom__legal {
+      row-gap: 0;
+    }
+    :global(.footer-bottom__social.footer-bottom__social) {
+      gap: 0.25rem;
+      margin-inline: -0.75rem;
+    }
   }
   @media (min-width: 768px) {
     .footer-bottom {

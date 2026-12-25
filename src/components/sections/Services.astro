@@ -35,7 +35,7 @@ const spanOf = (index: number, count: number, perRow: number, grid: number) => {
 };
 /** The picture's width at each layout, from the columns its tile spans. */
 const sizesOf = (index: number) =>
-  `(min-width: 72rem) ${Math.round(92 / services.length)}vw, (min-width: 40rem) ${Math.round((spanOf(index, services.length, 2, 2) / 2) * 92)}vw, 92vw`;
+  `(min-width: 72rem) ${Math.round(92 / services.length)}vw, (min-width: 40rem) ${Math.round((spanOf(index, services.length, 2, 2) / 2) * 92)}vw, 20rem`;
 // Code-owned, whatever a stored block still says: the masthead names the
 // section ("Leistungen", 2026-11-13) and the link reads "Mehr Leistungen" (2026-11-03).
 const ui =
@@ -209,6 +209,8 @@ const ui =
   .service-tile__summary {
     font-size: 0.875rem;
     line-height: 1.5;
+    overflow-wrap: anywhere;
+    hyphens: auto;
     color: rgb(255 255 255 / 0.88);
   }
   /* The button rides the seam between picture and words, with the site's hard
@@ -239,6 +241,41 @@ const ui =
     box-shadow: 3px 3px 0 0 #fff;
   }
 
+  /* A phone lists the services as rows (2026-12-25, asked for: mobile view):
+     the picture a strip at the left as tall as the words, the button on the
+     seam between them. Stacked pictures made the section 2.5 screens long. */
+  @media (max-width: 39.99rem) {
+    .service-tile__link {
+      display: grid;
+      grid-template-columns: 28% minmax(0, 1fr);
+    }
+    .service-tile__media {
+      position: relative;
+      aspect-ratio: auto;
+    }
+    .service-tile__img {
+      position: absolute;
+      inset: 0;
+    }
+    .service-tile__body {
+      gap: 0.375rem;
+      padding: 1rem 1rem 1.125rem 1.625rem;
+    }
+    .service-tile__title {
+      padding-right: 0;
+      font-size: 1.125rem;
+    }
+    .service-tile__go {
+      top: 50%;
+      right: auto;
+      left: 0;
+      translate: -50% -50%;
+    }
+    .service-tile__link:is(:hover, :focus-visible) .service-tile__go {
+      translate: calc(-50% - 1px) calc(-50% - 1px);
+    }
+  }
+
   /* The Leistungsfinder (2026-12-22, asked for: centred under the overview):
      a card of its own, narrower than the services, on the periwinkle ground
      that sets the tool apart from them (`ui/AssistantCard.astro`). */
@@ -267,6 +304,11 @@ const ui =
     }
     .service-tile__link:is(:hover, :focus-visible) .service-tile__go {
       translate: 0 -50%;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) and (max-width: 39.99rem) {
+    .service-tile__link:is(:hover, :focus-visible) .service-tile__go {
+      translate: -50% -50%;
     }
   }
 </style>
