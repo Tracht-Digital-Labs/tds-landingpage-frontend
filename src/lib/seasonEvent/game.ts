@@ -1,46 +1,47 @@
 /**
  * The seasonal games on the home page (2026-12-23, asked for: a game of its
- * own per season, hidden in the page itself, the rules in a modal, a
- * notification on a win). Only in a season, only in the browser. This is
- * the part every season shares; what is hidden and how a hit looks is the
- * season's game (`games/*`), loaded only once a visitor plays.
+ * own per season, the rules in a modal, a notification on a win). Only in a
+ * season, only in the browser. This is the part every season shares; the
+ * season's game (`games/*`) is loaded only once a visitor plays.
  *
- * - The rules open once per tab session, when the visitor has scrolled past
- *   the hero and no cookie notice is open; the chip opens them again.
- * - "Mitspielen" draws the hiding places at random from the game's pool
+ * - The modal opens only from the chip (2026-12-26, asked for), never by itself.
+ * - A hunt draws its hiding places at random from the game's pool
  *   (`spots.ts`), keeps them for the tab session and puts the targets in.
  *   Nothing is in the page before: a crawler or a visitor who does not play
- *   never sees a target, nor the game's words.
- * - A hit counts once its motion is over; all found: the win is stored
- *   (`state.ts`), the chip links to the contact form and the shared toast
- *   says so. The contact form sends the win along.
+ *   never sees a target, nor the game's words. The chip helps (`hints.ts`).
+ * - A stage (New Year) is played in the modal, in place of the rules.
+ * - A hit counts once its motion is over; at the last one the win is stored
+ *   (`state.ts`) and the chip links to the contact form, which sends the win
+ *   along. After a hunt the shared toast says so; a stage says it itself.
  */
 import { isSeason, type Season } from "@tracht-digital-labs/tds-shared/seasons";
 import { toast } from "@tracht-digital-labs/tds-shared/toast";
 import type { Lang } from "~/lib/i18n";
 import { animatedDialog } from "~/lib/motion/dialog";
 import { GAMES } from "./games";
-import type { GameEnv, Pick, SeasonGame } from "./games/types";
+import type { GameEnv, HuntGame, Pick, StageGame } from "./games/types";
+import { hinter, watchNearby, type HintLabels } from "./hints";
+import { settle } from "./fx";
 import { GAME_SIZE } from "./meta";
 import { releaseSpots, spotHost, spotOpen } from "./spots";
 import { eventRun, storeWin, storedWin, type EventRun } from "./state";
 
-/** The play in progress: its hiding places and what was found, for the tab session. */
+/** The play in progress: a hunt's hiding places and what was found or hit, for the tab session. */
 export const PLAY_KEY = "tds-season-game";
-/** Set once the rules have been open in this tab. */
-export const INTRO_KEY = "tds-season-game-intro";
 
 export interface GameLabels {
   /** "{found} von {total}" */
   progress: string;
   won: string;
+  hint: HintLabels;
 }
 
 interface Play {
   season: Season;
   year: number;
+  /** A hunt's hiding places; a stage has none. */
   picks: Pick[];
-  /** Spots already opened, decoys included. */
+  /** Spots already opened, decoys included; for a stage one entry per hit. */
   done: string[];
 }
 
@@ -74,7 +75,9 @@ function readPlay(run: EventRun): Play | null {
     const play = JSON.parse(session.get(PLAY_KEY) ?? "null") as Play | null;
     const fits =
       play?.season === run.season && play.year === run.year && Array.isArray(play.picks) && Array.isArray(play.done);
-    return fits ? play : null;
+    if (!fits) return null;
+    const hunted = play.picks.length > 0;
+    return hunted === (GAME_SIZE[run.season].kind === "hunt") ? play : null;
   } catch {
     return null;
   }
@@ -90,7 +93,7 @@ function shuffle<T>(list: readonly T[]): T[] {
 }
 
 /** Draws a play: random open spots, the targets first, then the decoys. */
-export function drawPlay(run: EventRun, game: SeasonGame): Play {
+export function drawPlay(run: EventRun, game: HuntGame): Play {
   const { targets, decoys } = GAME_SIZE[run.season];
   const spots = shuffle(game.pool.filter(spotOpen)).slice(0, targets + decoys);
   const variants = shuffle(Array.from({ length: game.variants }, (_, i) => i));
@@ -107,21 +110,27 @@ export function mountSeasonGame(root: HTMLElement): () => void {
   if (!isSeason(season)) return () => {};
   const labels = JSON.parse(root.dataset.labels ?? "{}") as GameLabels;
   const dialog = root.querySelector<HTMLDialogElement>("[data-game-dialog]")!;
+  const rules = dialog.querySelector<HTMLElement>("[data-game-rules]")!;
+  const stage = dialog.querySelector<HTMLElement>("[data-game-stage]")!;
   const chip = root.querySelector<HTMLElement>("[data-game-chip]")!;
   const opener = chip.querySelector<HTMLButtonElement>("[data-game-open]")!;
   const count = chip.querySelector<HTMLElement>("[data-game-count]")!;
+  const hintButton = chip.querySelector<HTMLButtonElement>("[data-game-hint]")!;
+  const hintText = chip.querySelector<HTMLElement>("[data-game-hint-text]")!;
   const claim = chip.querySelector<HTMLAnchorElement>("[data-game-claim]")!;
   const run = eventRun(season, new Date());
+  const { kind } = GAME_SIZE[season];
   const lang: Lang = html.lang.startsWith("en") ? "en" : "de";
   const env: GameEnv = { lang, chip: opener };
   const placed: HTMLElement[] = [];
-  const cleanups: Array<() => void> = [];
   let play = readPlay(run);
-  let total = 0;
+  let total: number = GAME_SIZE[season].targets;
   /** Finds whose motion is over, counting the ones from before a reload. */
   let found = 0;
   let started: Promise<void> | null = null;
   let won = false;
+  let stopWatching = () => {};
+  let leaveStage = () => {};
 
   root.hidden = false;
   const show = (state: "idle" | "playing" | "won") => {
@@ -129,6 +138,7 @@ export function mountSeasonGame(root: HTMLElement): () => void {
     opener.hidden = state === "won";
     claim.hidden = state !== "won";
     count.hidden = state !== "playing";
+    hintButton.hidden = state !== "playing" || kind !== "hunt";
   };
   const showCount = () => {
     count.textContent = labels.progress.replace("{found}", String(found)).replace("{total}", String(total));
@@ -136,33 +146,52 @@ export function mountSeasonGame(root: HTMLElement): () => void {
   const save = () => {
     if (play) session.set(PLAY_KEY, JSON.stringify(play));
   };
+  const sayHint = (text: string) => {
+    hintText.textContent = text;
+  };
 
   const win = () => {
     if (won) return;
     won = true;
     storeWin(run);
     session.remove(PLAY_KEY);
+    stopWatching();
+    sayHint("");
     show("won");
     // Won: what is still hidden (a sour pumpkin) has nothing more to give.
     for (const target of placed) if (!target.hasAttribute("aria-disabled")) target.remove();
-    toast.success(labels.won, { href: `${location.pathname}#contact`, duration: 0, key: "season-game-won" });
   };
 
-  const activate = (game: SeasonGame, target: HTMLElement, pick: Pick) => {
+  /** What still counts and has not been touched. */
+  const hidden = () => {
+    const sweet = new Set(play?.picks.filter(counts).map((pick) => pick.spot));
+    return placed.filter(
+      (target) => target.isConnected && !target.hasAttribute("aria-disabled") && sweet.has(target.dataset.seasonTarget!),
+    );
+  };
+  const giveHint = hinter(labels.hint, hidden, sayHint);
+  hintButton.addEventListener("click", giveHint);
+
+  const activate = (game: HuntGame, target: HTMLElement, pick: Pick) => {
     if (!play || play.done.includes(pick.spot)) return;
     play.done.push(pick.spot);
     save();
     target.setAttribute("aria-disabled", "true");
+    sayHint("");
     void game.hit(target, pick, env).then(() => {
-      target.remove();
-      if (!counts(pick)) return;
+      if (target.dataset.edge === "end") settle(target);
+      else target.remove();
+      // Something sour gives a hint in return.
+      if (!counts(pick)) return won ? undefined : giveHint();
       found += 1;
       showCount();
-      if (found >= total) win();
+      if (found < total) return;
+      win();
+      toast.success(labels.won, { href: `${location.pathname}#contact`, duration: 0, key: "season-game-won" });
     });
   };
 
-  const place = (game: SeasonGame) => {
+  const place = (game: HuntGame) => {
     for (const pick of play?.picks ?? []) {
       if (play?.done.includes(pick.spot)) continue;
       const spot = game.pool.find((candidate) => candidate.id === pick.spot);
@@ -180,65 +209,88 @@ export function mountSeasonGame(root: HTMLElement): () => void {
       }
       placed.push(target);
     }
+    // Hints go down the page, whatever order the spots were drawn in.
+    placed.sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
+  };
+
+  const startHunt = (game: HuntGame) => {
+    play ??= drawPlay(run, game);
+    save();
+    const live = play.picks.filter(counts);
+    total = live.length;
+    found = live.filter((pick) => play!.done.includes(pick.spot)).length;
+    show("playing");
+    showCount();
+    place(game);
+    stopWatching = watchNearby(chip, hidden);
+  };
+
+  const showStageProgress = () => {
+    found = play?.done.length ?? 0;
+    show("playing");
+    showCount();
+  };
+  const enterStage = (game: StageGame) => {
+    // Escape while the game was loading: it waits for the next click.
+    if (!dialog.open || rules.hidden) return;
+    play ??= { ...run, picks: [], done: [] };
+    save();
+    showStageProgress();
+    rules.hidden = true;
+    stage.hidden = false;
+    dialog.setAttribute("aria-labelledby", "season-stage-title");
+    const unmount = game.mount(stage, {
+      lang,
+      year: run.year,
+      hits: found,
+      onHit() {
+        play!.done.push(String(play!.done.length));
+        save();
+        showStageProgress();
+        if (found >= total) win();
+      },
+    });
+    leaveStage = () => {
+      leaveStage = () => {};
+      unmount();
+      stage.hidden = true;
+      rules.hidden = false;
+      dialog.setAttribute("aria-labelledby", "season-game-title");
+    };
   };
 
   const start = () => {
-    session.set(INTRO_KEY, "1");
-    stopIntro();
+    if (kind === "stage") return void GAMES[season]().then(({ game }) => game.kind === "stage" && enterStage(game));
     started ??= GAMES[season]().then(({ game }) => {
-      play ??= drawPlay(run, game);
-      save();
-      const live = play.picks.filter(counts);
-      total = live.length;
-      found = live.filter((pick) => play!.done.includes(pick.spot)).length;
-      show("playing");
-      showCount();
-      place(game);
+      if (game.kind === "hunt") startHunt(game);
     });
-    return started;
   };
 
-  // The rules: opened by the chip, or once per tab past the hero. The site's
-  // modal motion (bounce, Escape, scroll lock) comes with `animatedDialog`.
+  // The site's modal motion (bounce, Escape, scroll lock) comes with `animatedDialog`.
   const modal = animatedDialog(dialog);
-  /** Ends the automatic opening: once the rules were open, they never pop up again. */
-  let stopIntro = () => {};
-  const open = () => {
-    session.set(INTRO_KEY, "1");
-    stopIntro();
+  opener.addEventListener("click", () => {
     modal.open();
-  };
-  opener.addEventListener("click", open);
+    // A firework in progress goes on where it was; its rules are known.
+    if (kind === "stage" && play) start();
+  });
+  dialog.addEventListener("close", () => leaveStage());
   dialog.addEventListener("click", (event) => {
     const target = event.target as HTMLElement;
     if (target === dialog || target.closest("[data-game-close]")) modal.close();
     if (target.closest("[data-game-start]")) {
-      modal.close();
-      void start();
+      if (kind === "hunt") modal.close();
+      start();
     }
   });
 
-  if (storedWin(run)) {
-    show("won");
-  } else if (play) {
-    void start();
-  } else {
-    show("idle");
-    const hero = document.getElementById("hero");
-    const onScroll = () => {
-      if (session.get(INTRO_KEY)) return stopIntro();
-      const past = hero ? hero.getBoundingClientRect().bottom < 0 : window.scrollY > window.innerHeight;
-      const notice = document.querySelector(".cookie-notice");
-      if (!past || notice || document.querySelector("dialog[open]")) return;
-      open();
-    };
-    stopIntro = () => window.removeEventListener("scroll", onScroll);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    cleanups.push(() => stopIntro());
-  }
+  if (storedWin(run)) show("won");
+  else if (!play) show("idle");
+  else if (kind === "stage") showStageProgress();
+  else start();
 
   return () => {
-    for (const cleanup of cleanups) cleanup();
+    stopWatching();
+    leaveStage();
     for (const target of placed) target.remove();
     releaseSpots();
     root.hidden = true;
