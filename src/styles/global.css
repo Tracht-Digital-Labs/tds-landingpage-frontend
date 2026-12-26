@@ -57,6 +57,7 @@
 @import "./global/shadow-colour.css";
 @import "./global/brandbar.css";
 @import "./global/arrow.css";
+@import "./global/season-header.css";
 
 /* Tailwind ignores node_modules by default, and the shared React islands
    (`ThemeToggle`, `CookieNotice`, `LiveChatCta`) are built out of utility

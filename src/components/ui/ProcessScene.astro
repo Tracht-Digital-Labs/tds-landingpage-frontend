@@ -106,6 +106,15 @@ const { number } = Astro.props;
     margin-inline: auto;
     overflow: visible;
   }
+  /* The lower stage of a phone (`process/card.css`). */
+  @media (max-width: 39.99rem) {
+    .ps {
+      padding: 0;
+    }
+    .ps svg {
+      max-width: 11.5rem;
+    }
+  }
   .ps :is(path, rect, circle, g) {
     transform-box: fill-box;
     transform-origin: center;

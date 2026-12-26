@@ -102,7 +102,7 @@ const graph = asGraph(
   <Header />
 
   <main id="main">
-    <section class="relative pt-36 pb-12 md:pt-44 md:pb-16" aria-labelledby="questions-title">
+    <section class="relative pt-28 pb-12 md:pt-44 md:pb-16" aria-labelledby="questions-title">
       {/* The page has ONE ground (`.page-ground` in `Layout.astro`); this is
           only the constructed geometry every detail page opens with. */}
       <div class="tds-decor" aria-hidden="true">
@@ -201,10 +201,12 @@ const graph = asGraph(
      so the three group headings form a readable spine down the left. */
   .questions-group {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem;
   }
   .questions-list {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     /* Room for each row's hard shadow and its hover lift (6 + 2 px). */
     gap: 0.875rem;
   }

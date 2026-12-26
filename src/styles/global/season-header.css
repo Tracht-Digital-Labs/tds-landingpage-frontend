@@ -1,0 +1,30 @@
+/* === The season in the header ======================================= */
+/* Global because the header is on every page: beside the home page's figures
+   these rules were missing on every subpage, and the wish pushed the menu
+   button out of a phone's screen (2026-12-25). */
+/* The wish reads on from the logo, on the logo's plate, in the bar's ink
+   (both themes). Narrow phones have no room for it beside the logo. */
+.site-island--brand {
+  display: flex;
+  align-items: center;
+}
+.site-island--brand .tds-season-wish {
+  padding-inline: 0.125rem 0.5rem;
+  --tds-season-wish-color: var(--lp-nav-ink, var(--color-ink));
+}
+@media (max-width: 39.99rem) {
+  html[data-season] .site-island--brand .tds-season-wish {
+    display: none;
+  }
+}
+@media (min-width: 1024px) {
+  .site-island--brand .tds-season-wish {
+    --tds-season-wish-size: 0.875rem;
+  }
+}
+@media (min-width: 1024px) {
+  #logo-link .tds-season-hat {
+    --tds-season-hat-size: 1.75rem;
+    --tds-season-hat-y: -0.8rem;
+  }
+}

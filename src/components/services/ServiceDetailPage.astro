@@ -184,7 +184,7 @@ const jsonLd = asGraph(
           <h2 id="service-cases-title" class="display text-4xl md:text-5xl text-[var(--color-black)] mb-12">
             {casesTitle}
           </h2>
-          <div class="-mx-6 md:mx-0 overflow-hidden rounded-none md:rounded-[6px] bg-[var(--color-line)] grid gap-px sm:grid-cols-2 lg:grid-cols-3">
+          <div class="overflow-hidden rounded-[6px] bg-[var(--color-line)] grid gap-px sm:grid-cols-2 lg:grid-cols-3">
             {useCases.map((useCase) => (
               <ServiceCard
                 href={useCaseHref(useCase, lang)}
@@ -210,7 +210,7 @@ const jsonLd = asGraph(
             {platformHub.title}
           </h2>
           <p class="text-[var(--color-muted)] max-w-2xl mb-12">{platformHub.intro}</p>
-          <div class="-mx-6 md:mx-0 overflow-hidden rounded-none md:rounded-[6px] bg-[var(--color-line)] grid gap-px sm:grid-cols-2 lg:grid-cols-3">
+          <div class="overflow-hidden rounded-[6px] bg-[var(--color-line)] grid gap-px sm:grid-cols-2 lg:grid-cols-3">
             {platformDefinitions.map((platform) => (
               <ServiceCard
                 href={platformHref(platform, lang)}

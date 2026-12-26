@@ -11,6 +11,12 @@
   background: var(--color-soft);
   box-shadow: var(--tds-shadow-hard);
 }
+/* Stacked on a phone, four full scenes were a screen of drawings. */
+@media (max-width: 39.99rem) {
+  .process-card {
+    --process-stage: 7.5rem;
+  }
+}
 .process-steps {
   display: grid;
   margin: 0;

@@ -2,8 +2,9 @@
    Everything shared (calendar, particles, sky visitor, greeting, hat,
    footer edge, magic word) comes from tds-shared (`./seasons`,
    `styles/seasons.css`, imported in global.css). What stays here is the
-   hero's: the figures at its foot (`ui/SeasonGround.astro`), their pointer
-   reactions, and where the greeting and the hat sit on this site. */
+   hero's: the figures at its foot (`ui/SeasonGround.astro`) and their pointer
+   reactions. Only the home page loads this file; where the greeting and the
+   hat sit in the header is `global/season-header.css`. */
 
 /* The figures stand beside the hero's local scene, in the same layer:
    behind the words, and only the still hit boxes take the pointer. */
@@ -320,33 +321,5 @@ html[data-season="halloween"] .season-ground__art--halloween {
   }
   html:not([data-a11y-motion]) .sg-spot:hover .sg-bubbles circle {
     animation-duration: 0.9s;
-  }
-}
-
-/* === Placement on this site ========================================== */
-/* The wish reads on from the logo, on the logo's plate, in the bar's ink
-   (both themes). Narrow phones have no room for it beside the logo. */
-.site-island--brand {
-  display: flex;
-  align-items: center;
-}
-.site-island--brand .tds-season-wish {
-  padding-inline: 0.125rem 0.5rem;
-  --tds-season-wish-color: var(--lp-nav-ink, var(--color-ink));
-}
-@media (max-width: 39.99rem) {
-  html[data-season] .site-island--brand .tds-season-wish {
-    display: none;
-  }
-}
-@media (min-width: 1024px) {
-  .site-island--brand .tds-season-wish {
-    --tds-season-wish-size: 0.875rem;
-  }
-}
-@media (min-width: 1024px) {
-  #logo-link .tds-season-hat {
-    --tds-season-hat-size: 1.75rem;
-    --tds-season-hat-y: -0.8rem;
   }
 }

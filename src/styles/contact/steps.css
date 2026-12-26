@@ -119,6 +119,16 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+/* A phone has no room for number and title: "Kontaktdaten" was cut to
+   "Kontaktd…". The bar above already shows the order. */
+@media (max-width: 30rem) {
+  .contact-progress__button {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .contact-progress__num {
+    display: none;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .contact-progress__bar::before {
     transition: none;

@@ -48,7 +48,7 @@ const imageLang = resolveLang(Astro.currentLocale);
             src={cover}
             alt={imageHints(cover, imageLang)?.alt ?? title}
             srcset={imageHints(cover, imageLang)?.srcSet}
-            sizes="(min-width: 64rem) 33vw, 100vw"
+            sizes="(min-width: 40rem) 33vw, 16rem"
             width={imageHints(cover, imageLang)?.width ?? 1200}
             height={imageHints(cover, imageLang)?.height ?? 900}
             loading="lazy"
@@ -265,6 +265,35 @@ const imageLang = resolveLang(Astro.currentLocale);
     }
     .post-card .card-title {
       font-size: 1.75rem;
+    }
+  }
+
+  /* A phone lists the articles as rows (2026-12-25): a cover strip at the
+     left, category, date and title beside it. The teaser stays for wider
+     cards; the whole row is the link, so "Weiterlesen" goes too. */
+  @media (max-width: 39.99rem) {
+    .post-card {
+      display: grid;
+      grid-template-columns: 30% minmax(0, 1fr);
+    }
+    .post-card__cover {
+      aspect-ratio: auto;
+      min-height: 7.5rem;
+    }
+    .post-card__meta {
+      flex-wrap: wrap;
+      gap: 0.125rem 0.75rem;
+    }
+    .post-card__body {
+      justify-content: center;
+    }
+    .post-card .card-title {
+      font-size: 1.125rem;
+      line-height: 1.2;
+    }
+    .post-card__excerpt,
+    .post-card__foot {
+      display: none;
     }
   }
 
