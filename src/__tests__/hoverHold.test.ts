@@ -18,7 +18,7 @@ describe("hover hold", () => {
       ["components/ui/FaqAccordion.astro", 'class="faq-summary tds-hover-hold"'],
       ["components/ui/FirstCall.astro", 'class="first-call__cta tds-hover-hold"'],
       ["components/ui/SocialLinks.astro", 'class="social-link tds-hover-hold"'],
-      ["components/BusinessCardPage.astro", 'class="card__save tds-hover-hold"'],
+      ["components/BusinessCardPage.astro", 'class="bento__tile bento__tile--save tds-hover-hold"'],
       ["components/islands/finder/FinderOption.tsx", "finder__option tds-hover-hold"],
       ["components/islands/contact/StepperActions.tsx", "tds-hover-hold submit-button"],
     ];
