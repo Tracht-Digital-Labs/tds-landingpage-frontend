@@ -116,7 +116,7 @@ export const referenceCases: readonly ReferenceCase[] = [
     previewAllowed: false,
     content: {
       de: {
-        title: "Produktdaten, die sich selbst pflegen",
+        title: "Automatische Pflege von Produktdaten",
         context: "Onlinehandel mit großem, wachsendem Sortiment",
         challenge:
           "Daten aus vielen Quellen und Formaten, Regeln, die sich häufig ändern, und mehrere Zielsysteme mit eigenen Anforderungen: Von Hand ließ sich das Sortiment nicht mehr zuverlässig pflegen.",
@@ -127,7 +127,7 @@ export const referenceCases: readonly ReferenceCase[] = [
         metric: "",
       },
       en: {
-        title: "Product data that maintains itself",
+        title: "Automated maintenance of product data",
         context: "Online retail with a large, growing catalogue",
         challenge:
           "Data from many sources and formats, rules that change often and several target systems with their own requirements: the catalogue could no longer be maintained reliably by hand.",
@@ -172,7 +172,7 @@ export const referenceCases: readonly ReferenceCase[] = [
         solution:
           "Übernahme der bestehenden Seite und Überarbeitung: aktueller Stand, ausgebessertes Design, behobene Fehler, eine Darstellung, die auf dem Telefon funktioniert, und die Grundlagen für die Auffindbarkeit. Seither läuft die Wartung über mich, zusammen mit den E-Mail-Postfächern.",
         result:
-          "Die Seite bleibt aktuell, ohne dass der Betrieb sich darum kümmern muss. Bei technischen Fragen gibt es einen Ansprechpartner statt einer Suche nach Zuständigkeiten.",
+          "Die Seite bleibt aktuell, ohne dass der Betrieb sich darum kümmern muss. Bei technischen Fragen zu Website und E-Mail wendet er sich direkt an mich.",
         metric: "",
       },
       en: {
@@ -183,7 +183,7 @@ export const referenceCases: readonly ReferenceCase[] = [
         solution:
           "Taking the existing site over and reworking it: current again, the design repaired, the faults fixed, a layout that works on a phone, and the groundwork for being found. The upkeep has run through me since, along with the email accounts.",
         result:
-          "The site stays current without the business having to attend to it. For technical questions there is one point of contact instead of a hunt for who is responsible.",
+          "The site stays current without the business having to attend to it. For technical questions about the website and email it contacts me directly.",
         metric: "",
       },
     },

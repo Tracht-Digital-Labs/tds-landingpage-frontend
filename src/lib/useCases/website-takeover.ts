@@ -10,7 +10,7 @@ export const websiteTakeover: UseCaseDefinition = {
     de: "Bestehende Website übernehmen lassen | Tracht Digital",
     en: "Website Takeover and Modernisation | Tracht Digital",
   },
-  updatedAt: "2026-12-22",
+  updatedAt: "2026-12-26",
   platforms: ["wordpress", "typo3"],
   references: ["hof-meerheck"],
   articleSlugs: ["website-fuenf-dinge-die-fehlen", "konzept-vor-umsetzung"],
@@ -52,7 +52,7 @@ export const websiteTakeover: UseCaseDefinition = {
         {
           id: "betreuung",
           title: "Weitere Betreuung",
-          text: "Nach der Übernahme bleibt die Seite in einer Hand.",
+          text: "Nach der Übernahme betreue ich die Seite weiter.",
           points: ["Updates mit Sicherung vorher", "Änderungen an Texten und Seiten", "Eine feste Ansprechperson"],
         },
       ],
@@ -131,7 +131,7 @@ export const websiteTakeover: UseCaseDefinition = {
         {
           id: "care",
           title: "Ongoing care",
-          text: "After the takeover the site stays in one pair of hands.",
+          text: "After the takeover I keep looking after the site.",
           points: ["Updates with a backup first", "Changes to texts and pages", "One fixed contact"],
         },
       ],

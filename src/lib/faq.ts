@@ -64,7 +64,7 @@ export const FAQ_PAGE_SLUG = { de: "/fragen", en: "/en/questions" } as const;
  * has. Raise it only when an answer changes; a panel override does not move it,
  * because the panel cannot say when the copy it replaced was written.
  */
-export const FAQ_PAGE_UPDATED_AT = "2026-12-10";
+export const FAQ_PAGE_UPDATED_AT = "2026-12-26";
 
 /** The questions page, in one language. */
 export function faqPageHref(lang: "de" | "en"): string {
@@ -222,14 +222,14 @@ export function getFaqContent(lang: "de" | "en"): FaqContent {
             // Added 2026-10-19 with the SEO/GEO pass: the classic search
             // question next to the AI one, with the same boundary.
             q: "Wird die Website auch für Google optimiert?",
-            a: "Ja, von Anfang an. Dazu gehören schnelle Ladezeiten, saubere Technik, aussagekräftige Titel und Beschreibungen sowie Inhalte, die die Fragen Ihrer Kunden beantworten. Eine bestimmte Platzierung kann niemand seriös versprechen.",
+            a: "Ja, von Anfang an. Dazu gehören kurze Ladezeiten, aussagekräftige Titel und Beschreibungen sowie Inhalte, die die Fragen Ihrer Kunden beantworten. Eine bestimmte Platzierung kann niemand seriös versprechen.",
             group: "takeover",
           },
           {
             // Added 2026-10-12, with the Webauftritt page's new lead: the
             // question behind "nach Maß", answered without a slogan.
             q: "Baut Tracht Digital Solutions Websites aus Vorlagen?",
-            a: "Nein. Gestaltung, Aufbau und Texte entstehen für Ihren Betrieb neu: passend zu Ihrem Firmenbild und zu dem, was Ihre Kunden suchen. Eine Vorlage mit ausgetauschtem Logo gibt es nicht.",
+            a: "Nein. Gestaltung, Aufbau und Texte entstehen für Ihren Betrieb neu: passend zu Ihrem Firmenbild und zu dem, was Ihre Kunden suchen.",
             group: "takeover",
           },
           {
@@ -250,7 +250,7 @@ export function getFaqContent(lang: "de" | "en"): FaqContent {
             // an dazu"); the boundary is the same one the bookkeeping answer
             // draws — technology yes, legal advice no.
             q: "Kümmert sich Tracht Digital Solutions um Datenschutz und Barrierefreiheit?",
-            a: "Ja, bei der technischen Umsetzung, von Anfang an und nicht erst kurz vor dem Start. Dazu gehören ein datensparsamer Aufbau, eingebundene Pflichtseiten und eine Bedienung, die auch mit Tastatur und Screenreader funktioniert. Eine Rechtsberatung ersetzt das nicht.",
+            a: "Ja, bei der technischen Umsetzung und von Anfang an. Dazu gehören ein datensparsamer Aufbau, eingebundene Pflichtseiten und eine Bedienung, die auch mit Tastatur und Screenreader funktioniert. Eine Rechtsberatung ersetzt das nicht.",
             group: "takeover",
           },
           {
@@ -277,7 +277,7 @@ export function getFaqContent(lang: "de" | "en"): FaqContent {
           {
             // Added 2026-10-19, from the four process steps.
             q: "Wie läuft ein Projekt ab?",
-            a: "In vier Schritten: Erstgespräch, Konzept und Angebot, Umsetzung, Übergabe und Betreuung. Nach jedem Schritt liegt etwas Greifbares vor. Die Umsetzung läuft in kurzen Etappen mit einer eigenen Vorschau, in der Sie jeden Zwischenstand testen können.",
+            a: "In vier Schritten: Erstgespräch, Konzept und Angebot, Umsetzung, Übergabe und Betreuung. Nach dem Erstgespräch erhalten Sie eine schriftliche Zusammenfassung, danach das Angebot. Die Umsetzung läuft in kurzen Etappen mit einer eigenen Vorschau, in der Sie jeden Zwischenstand testen können.",
             group: "cooperation",
           },
           {
@@ -303,7 +303,7 @@ export function getFaqContent(lang: "de" | "en"): FaqContent {
           },
           {
             q: "Funktioniert die Zusammenarbeit mit bisherigen Anbietern weiter?",
-            a: "Wenn es sinnvoll ist, ja. Was gut läuft, bleibt: Ihre Programme, Dienstleister und Verträge werden eingebunden statt ersetzt. Einen Wechsel empfehle ich nur, wenn er Ihrem Betrieb einen spürbaren Vorteil bringt.",
+            a: "Wenn es sinnvoll ist, ja. Was gut läuft, bleibt: Ihre Programme, Dienstleister und Verträge werden eingebunden statt ersetzt. Einen Wechsel empfehle ich nur, wenn er Ihrem Betrieb Zeit oder Kosten spart.",
             group: "cooperation",
           },
           {
@@ -314,7 +314,7 @@ export function getFaqContent(lang: "de" | "en"): FaqContent {
           {
             // Added 2026-10-19, from the last process step ("Ohne Bindung").
             q: "Gibt es eine Vertragsbindung?",
-            a: "Nein. Betreuung ist ein Angebot, keine Pflicht, und lässt sich jederzeit beenden. Code, Daten und Zugänge bleiben in jedem Fall bei Ihnen.",
+            a: "Nein. Betreuung vereinbaren Sie nur, wenn Sie sie möchten, und können sie jederzeit beenden. Code, Daten und Zugänge bleiben in jedem Fall bei Ihnen.",
             group: "cooperation",
           },
         ],
@@ -369,12 +369,12 @@ export function getFaqContent(lang: "de" | "en"): FaqContent {
           },
           {
             q: "Is the website optimised for Google as well?",
-            a: "Yes, from the start. That means fast loading, clean technology, meaningful titles and descriptions, and content that answers what your customers ask. Nobody can seriously promise a particular ranking.",
+            a: "Yes, from the start. That means fast loading, meaningful titles and descriptions, and content that answers what your customers ask. Nobody can seriously promise a particular ranking.",
             group: "takeover",
           },
           {
             q: "Does Tracht Digital Solutions build websites from templates?",
-            a: "No. Design, structure and copy are made for your business: true to your brand and to what your customers look for. There is no template with a swapped-in logo.",
+            a: "No. Design, structure and copy are made for your business: true to your brand and to what your customers look for.",
             group: "takeover",
           },
           {
@@ -389,7 +389,7 @@ export function getFaqContent(lang: "de" | "en"): FaqContent {
           },
           {
             q: "Does Tracht Digital Solutions take care of data protection and accessibility?",
-            a: "Yes, in the technical implementation, from the start, not just before launch. That covers a data-sparing setup, the mandatory legal pages and controls that work with a keyboard and a screen reader. It does not replace legal advice.",
+            a: "Yes, in the technical implementation and from the start. That covers a data-sparing setup, the mandatory legal pages and controls that work with a keyboard and a screen reader. It does not replace legal advice.",
             group: "takeover",
           },
           {
@@ -409,7 +409,7 @@ export function getFaqContent(lang: "de" | "en"): FaqContent {
           },
           {
             q: "How does a project run?",
-            a: "In four steps: first conversation, concept and quote, build, handover and support. Each step ends with something tangible. The build runs in short stages with a preview of its own, where you can test every interim state.",
+            a: "In four steps: first conversation, concept and quote, build, handover and support. After the first conversation you receive a written summary, then the quote. The build runs in short stages with a preview of its own, where you can test every interim state.",
             group: "cooperation",
           },
           {
@@ -434,7 +434,7 @@ export function getFaqContent(lang: "de" | "en"): FaqContent {
           },
           {
             q: "Does the work continue alongside current suppliers?",
-            a: "Where it makes sense, yes. What works stays: your software, service providers and contracts are integrated rather than replaced. I only recommend a switch when it brings your business a noticeable benefit.",
+            a: "Where it makes sense, yes. What works stays: your software, service providers and contracts are integrated rather than replaced. I only recommend a switch when it saves your business time or money.",
             group: "cooperation",
           },
           {
@@ -444,7 +444,7 @@ export function getFaqContent(lang: "de" | "en"): FaqContent {
           },
           {
             q: "Is there a minimum contract term?",
-            a: "No. Support is an offer, not an obligation, and can be ended at any time. Code, data and logins stay with you in every case.",
+            a: "No. You only agree on support if you want it, and you can end it at any time. Code, data and logins stay with you in every case.",
             group: "cooperation",
           },
         ],

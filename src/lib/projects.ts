@@ -25,7 +25,7 @@ export function projectsHref(lang: Lang): string {
 }
 
 /** The "Stand" line, `dateModified` and the sitemap's `lastmod`. Raise it when the page's copy changes. */
-export const PROJECTS_UPDATED_AT = "2026-11-09";
+export const PROJECTS_UPDATED_AT = "2026-12-26";
 
 /** Six divides into the one, two and three columns the home grid uses, so no row is left half empty. */
 export const HOME_PROJECT_LIMIT = 4;
@@ -98,7 +98,7 @@ export const projectsCopy = {
       headline: "Projekte und",
       headlineAccent: "Referenzen.",
       answer:
-        "Tracht Digital Solutions mit Sitz nahe Hamburg zeigt hier Kundenprojekte, eigene Projekte, Beispielseiten und Designstudien. Jede Kachel nennt ihre Herkunft.",
+        "Tracht Digital Solutions mit Sitz nahe Hamburg zeigt hier Kundenprojekte, eigene Projekte, Beispielseiten und Designstudien. An jeder Kachel steht, zu welcher Gruppe sie gehört.",
       jump: "Zu den Gruppen springen",
       ctaLead: "Ein eigenes Projekt besprechen",
       cta: "Erstgespräch vereinbaren",
@@ -124,7 +124,7 @@ export const projectsCopy = {
       headline: "Projects and",
       headlineAccent: "references.",
       answer:
-        "Tracht Digital Solutions, based near Hamburg, shows client projects, own projects, example sites and design studies here. Every tile states its origin.",
+        "Tracht Digital Solutions, based near Hamburg, shows client projects, own projects, example sites and design studies here. Every tile says which group it belongs to.",
       jump: "Jump to a group",
       ctaLead: "Discuss a project of your own",
       cta: "Arrange an initial consultation",

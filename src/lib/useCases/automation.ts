@@ -10,7 +10,7 @@ export const automation: UseCaseDefinition = {
     de: "Wiederkehrende Büroarbeit automatisieren | Tracht Digital",
     en: "Automate Repetitive Office Work | Tracht Digital",
   },
-  updatedAt: "2026-12-22",
+  updatedAt: "2026-12-26",
   platforms: [],
   references: [],
   articleSlugs: [],
@@ -42,7 +42,7 @@ export const automation: UseCaseDefinition = {
         {
           id: "bauen",
           title: "Skript oder Tool bauen",
-          text: "Gebaut wird in klaren Etappen, jede davon getestet.",
+          text: "Gebaut wird in Etappen, jede davon getestet.",
           points: [
             "Datenübernahme zwischen Programmen",
             "Abgleich und Auswertung von Listen",
@@ -74,7 +74,7 @@ export const automation: UseCaseDefinition = {
       processTitle: "Wie entsteht die Lösung?",
       process: [
         "Ziele und vorhandene Technik erfassen",
-        "In klaren Etappen bauen und testen",
+        "In Etappen bauen und testen",
         "Einführen und weiter betreuen",
       ],
       costTitle: COST.de.title,
@@ -125,7 +125,7 @@ export const automation: UseCaseDefinition = {
         {
           id: "build",
           title: "Building the script or tool",
-          text: "It is built in clear stages, each one tested.",
+          text: "It is built in stages, each one tested.",
           points: ["Moving data between programs", "Matching and evaluating lists", "Spreadsheets whose calculations can be followed"],
         },
         {
@@ -143,7 +143,7 @@ export const automation: UseCaseDefinition = {
         "Interfaces go only as far as the providers allow.",
       ],
       processTitle: "How is the solution built?",
-      process: ["Record goals and existing technology", "Build and test in clear stages", "Introduce it and keep looking after it"],
+      process: ["Record goals and existing technology", "Build and test in stages", "Introduce it and keep looking after it"],
       costTitle: COST.en.title,
       costText: COST.en.text,
       faqTitle: "Common questions about automation",

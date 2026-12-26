@@ -11,7 +11,7 @@ export const strato: PlatformDefinition = {
     de: "STRATO-Website: Hilfe & Umzug zu WordPress | Tracht Digital",
     en: "STRATO Websites: Help and Moving to WordPress | Tracht Digital",
   },
-  updatedAt: "2026-12-02",
+  updatedAt: "2026-12-26",
   wikipedia: {
     de: "https://de.wikipedia.org/wiki/Strato_AG",
     en: "https://en.wikipedia.org/wiki/Strato_AG",
@@ -82,7 +82,7 @@ export const strato: PlatformDefinition = {
       comparison: {
         title: "STRATO Homepage-Baukasten oder WordPress?",
         intro:
-          "Kurz gesagt: Der Baukasten bringt Vorlagen und Technik fertig mit. WordPress bietet mehr Gestaltung und Funktionen, braucht aber Pflege.",
+          "Der Baukasten bringt Vorlagen und Technik fertig mit. WordPress bietet mehr Gestaltung und Funktionen, braucht aber Pflege.",
         columns: ["Kriterium", "Homepage-Baukasten", "WordPress, z. B. mit Hosting für WordPress"],
         rows: [
           ["Einstieg", "Vorlage wählen und Inhalte einfügen", "Theme, Plugins und Struktur einrichten"],
@@ -94,8 +94,8 @@ export const strato: PlatformDefinition = {
       },
       outcomesTitle: "Was haben Sie danach?",
       outcomes: [
-        "Ihre Seite sieht nach Ihrem Betrieb aus, nicht nach Vorlage",
-        "Fehler sind behoben, mit klarer Ursache",
+        "Farben, Schriften und Bilder passen zu Ihrem Betrieb",
+        "Fehler sind behoben, und Sie kennen die Ursache",
         "Ein Umzug zu WordPress, bei dem Domain und E-Mail mitkommen",
       ],
       boundariesTitle: "Was ist nicht enthalten?",
@@ -196,7 +196,7 @@ export const strato: PlatformDefinition = {
       comparison: {
         title: "STRATO website builder or WordPress?",
         intro:
-          "In short: the builder comes with templates and technology ready to go. WordPress offers more design and features but needs upkeep.",
+          "The builder comes with templates and technology ready to go. WordPress offers more design and features but needs upkeep.",
         columns: ["Criterion", "Homepage-Baukasten (website builder)", "WordPress, e.g. with WordPress hosting"],
         rows: [
           ["Getting started", "Pick a template and add content", "Set up theme, plugins and structure"],
@@ -208,8 +208,8 @@ export const strato: PlatformDefinition = {
       },
       outcomesTitle: "What do you have afterwards?",
       outcomes: [
-        "Your site looks like your business, not like a template",
-        "Errors are fixed, with a clear cause",
+        "Colours, fonts and images match your business",
+        "Errors are fixed, and you know the cause",
         "A move to WordPress in which domain and email come along",
       ],
       boundariesTitle: "What is not included?",

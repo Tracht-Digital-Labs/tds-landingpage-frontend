@@ -11,7 +11,7 @@ export const wordpress: PlatformDefinition = {
     de: "WordPress: Website, Wartung & Fehlerhilfe | Tracht Digital",
     en: "WordPress: Websites, Maintenance and Fixes | Tracht Digital",
   },
-  updatedAt: "2026-12-02",
+  updatedAt: "2026-12-26",
   wikipedia: {
     de: "https://de.wikipedia.org/wiki/WordPress",
     en: "https://en.wikipedia.org/wiki/WordPress",
@@ -51,7 +51,7 @@ export const wordpress: PlatformDefinition = {
         {
           id: "relaunch",
           title: "Neue Website oder Relaunch",
-          text: "Neubau oder Überarbeitung der Seite, mit klarer Struktur.",
+          text: "Die Seite wird neu gebaut oder überarbeitet.",
           points: [
             "Seiten und Inhalte ordnen",
             "Für Handy und Bildschirm",
@@ -82,7 +82,7 @@ export const wordpress: PlatformDefinition = {
       comparison: {
         title: "Block-Theme oder klassisches Theme?",
         intro:
-          "Kurz gesagt: Block-Themes werden direkt im Website-Editor bearbeitet, klassische Themes über PHP-Vorlagen und den Customizer.",
+          "Block-Themes werden direkt im Website-Editor bearbeitet, klassische Themes über PHP-Vorlagen und den Customizer.",
         columns: ["Kriterium", "Block-Theme", "Klassisches Theme"],
         rows: [
           ["Aufbau", "Vorlagen aus Blöcken, Einstellungen in der theme.json", "PHP-Vorlagen, Einstellungen im Customizer"],
@@ -164,7 +164,7 @@ export const wordpress: PlatformDefinition = {
         {
           id: "relaunch",
           title: "New website or relaunch",
-          text: "Rebuilding or reworking the site, with a clear structure.",
+          text: "The site is rebuilt or reworked.",
           points: [
             "Ordering pages and content",
             "Built for phones and screens",
@@ -195,7 +195,7 @@ export const wordpress: PlatformDefinition = {
       comparison: {
         title: "Block theme or classic theme?",
         intro:
-          "In short: block themes are edited right in the Site Editor, classic themes through PHP templates and the Customizer.",
+          "Block themes are edited right in the Site Editor, classic themes through PHP templates and the Customizer.",
         columns: ["Criterion", "Block theme", "Classic theme"],
         rows: [
           ["Structure", "Templates made of blocks, settings in theme.json", "PHP templates, settings in the Customizer"],

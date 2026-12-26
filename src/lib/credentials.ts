@@ -54,7 +54,7 @@ export function credentialsHref(lang: Lang): string {
  * line, the `dateModified` of its `WebPage`, and the entry's `lastmod` in the
  * sitemap. Raise it when a certificate or the surrounding copy changes.
  */
-export const CREDENTIALS_UPDATED_AT = "2026-10-02";
+export const CREDENTIALS_UPDATED_AT = "2026-12-26";
 
 export type CredentialGroupId = "web" | "projects" | "operations" | "data";
 
@@ -130,8 +130,8 @@ export const credentials: readonly Credential[] = [
     skills: ["AI for Marketing", "Search Engine Optimization (SEO)", "SEO Copywriting"],
     certificateId: "cae4d56b67d967880a57a63d13fea751f8eef40b2f29447f0f918a80347f511c",
     note: {
-      de: "Suchmaschinen, Inhalte und Technik, die Grundlage der Arbeit an Sichtbarkeit.",
-      en: "Search engines, content and the technical side, the groundwork for being found.",
+      de: "Suchmaschinenoptimierung, Texte für die Suche und KI im Marketing.",
+      en: "Search engine optimization, copywriting for search and AI in marketing.",
     },
   },
 
@@ -160,8 +160,8 @@ export const credentials: readonly Credential[] = [
     skills: ["Requirements Gathering", "Project Management", "Business Analysis"],
     certificateId: "f7757a4cdaf249fc4bde9f7b6f8d6b74f4c6d93d38af20132d107b717a8c8e19",
     note: {
-      de: "Anforderungen sauber aufnehmen, bevor irgendjemand etwas baut.",
-      en: "Getting the requirements straight before anybody builds anything.",
+      de: "Anforderungen erheben und Geschäftsabläufe analysieren.",
+      en: "Gathering requirements and analysing business processes.",
     },
   },
   {
@@ -174,8 +174,8 @@ export const credentials: readonly Credential[] = [
     skills: ["Jira", "Agile Methodologies", "Agile Project Management"],
     certificateId: "2c2909c060e7c4c8a019cfc5548bcb4b23a2ffeaef91b1cd72042f7148565c8a",
     note: {
-      de: "In kurzen Schritten liefern statt einmal am Ende.",
-      en: "Delivering in short steps instead of once at the end.",
+      de: "Projekte in kurzen Etappen planen und steuern, mit Jira.",
+      en: "Planning and running projects in short stages, with Jira.",
     },
   },
   {
@@ -188,8 +188,8 @@ export const credentials: readonly Credential[] = [
     skills: ["IT Service Management", "IT Management Monitoring", "Change Management"],
     certificateId: "4de1f4d0f9d06c7cf63acb4814ce796954c363f584e002e4914a4761634dd713",
     note: {
-      de: "Störungen, Änderungen und Zuständigkeiten in geordnete Bahnen bringen.",
-      en: "Putting faults, changes and responsibilities into an orderly track.",
+      de: "Störungen und Änderungen im IT-Betrieb erfassen und Zuständigkeiten regeln.",
+      en: "Recording faults and changes in IT operations and assigning responsibilities.",
     },
   },
   {
@@ -202,8 +202,8 @@ export const credentials: readonly Credential[] = [
     skills: ["Product Management", "Product Road Mapping", "Product Strategy"],
     certificateId: "25d633b13b4728fb458fed1edf67a1b4ebcc05ba3ce47cba9993160916067284",
     note: {
-      de: "Entscheiden, was zuerst gebaut wird und was gar nicht.",
-      en: "Deciding what gets built first, and what does not get built at all.",
+      de: "Produkte planen: Strategie, Prioritäten und Roadmap.",
+      en: "Planning products: strategy, priorities and roadmap.",
     },
   },
 
@@ -218,8 +218,8 @@ export const credentials: readonly Credential[] = [
     skills: ["Ethical Hacking", "Penetration Testing"],
     certificateId: "9a2b2e6c565cea7034b57f0f880598942e11ab0e1c0e1e47f7a83fd648ee421d",
     note: {
-      de: "Die Seite aus der Sicht eines Angreifers ansehen, bevor es jemand anders tut.",
-      en: "Looking at a site the way an attacker would, before somebody else does.",
+      de: "Sicherheitslücken mit den Methoden von Angreifern finden.",
+      en: "Finding security gaps with the methods attackers use.",
     },
   },
   {
@@ -232,8 +232,8 @@ export const credentials: readonly Credential[] = [
     skills: ["GitHub"],
     certificateId: "d1a879fb782c650064bc202b63def3ab42c6b1bd657f5f1e6d2c0d91b2a726be",
     note: {
-      de: "Jede Änderung ist nachvollziehbar und lässt sich zurücknehmen.",
-      en: "Every change is traceable, and every change can be taken back.",
+      de: "Versionsverwaltung: Änderungen am Code nachvollziehen und zurücknehmen.",
+      en: "Version control: tracing changes to the code and undoing them.",
     },
   },
   {
@@ -246,8 +246,8 @@ export const credentials: readonly Credential[] = [
     skills: ["Containerization", "Docker Products"],
     certificateId: "55ca84d7121bbebb26e2f14d8a157b17d9b857e1b8ee7d206653dd43622976c9",
     note: {
-      de: "Eine Anwendung läuft auf dem Server so wie auf meinem Rechner.",
-      en: "An application runs on the server the way it runs on my machine.",
+      de: "Anwendungen in Containern betreiben, lokal und auf dem Server.",
+      en: "Running applications in containers, locally and on the server.",
     },
   },
   {
@@ -260,8 +260,8 @@ export const credentials: readonly Credential[] = [
     skills: ["Microsoft Azure", "Cloud Computing"],
     certificateId: "076b9073ba155aead6499fb42bab73365bd905202fe346a29615ab5f2e748e1a",
     note: {
-      de: "Wann eine Cloud die passende Antwort ist und wann ein Server genügt.",
-      en: "When the cloud is the right answer, and when a server will do.",
+      de: "Grundlagen von Microsoft Azure und Cloud-Computing.",
+      en: "Fundamentals of Microsoft Azure and cloud computing.",
     },
   },
 
@@ -276,8 +276,8 @@ export const credentials: readonly Credential[] = [
     skills: ["Data Analysis", "Data Visualization", "Data Analytics"],
     certificateId: "2ca3cbf97b5820837b7bcea578e816274c3ca1bd70a5d5e8447b6c31b48790ef",
     note: {
-      de: "Aus Zahlen im Betrieb eine Auswertung machen, die jemand lesen kann.",
-      en: "Turning a company's numbers into a report somebody can read.",
+      de: "Zahlen aus dem Betrieb auswerten und in Diagrammen darstellen.",
+      en: "Analysing a company's figures and presenting them in charts.",
     },
   },
   {
@@ -290,8 +290,8 @@ export const credentials: readonly Credential[] = [
     skills: ["AI for Business", "Data Science", "Artificial Intelligence (AI)"],
     certificateId: "97a8d55346fc711c5b3c5888ad985b62a1081802ad0e11c8fdf517f61dd0e24d",
     note: {
-      de: "Größere Datenmengen aufbereiten, ohne dafür ein Programm zu schreiben.",
-      en: "Preparing larger sets of data without writing a program for it.",
+      de: "Größere Datenmengen mit KNIME aufbereiten, ohne zu programmieren.",
+      en: "Preparing larger sets of data with KNIME, without programming.",
     },
   },
   {
@@ -304,8 +304,8 @@ export const credentials: readonly Credential[] = [
     skills: ["AI for Business", "AI Productivity", "Generative AI"],
     certificateId: "b38e4a4843623e7474d286baf88563bf7711f8bac463d9ec7f2c3d98246e5130",
     note: {
-      de: "Wo KI im Alltag Zeit spart und wo sie nur Arbeit verlagert.",
-      en: "Where AI saves time day to day, and where it only moves the work.",
+      de: "Generative KI im Arbeitsalltag einsetzen.",
+      en: "Using generative AI in day-to-day work.",
     },
   },
 ];

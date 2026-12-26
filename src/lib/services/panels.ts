@@ -21,7 +21,7 @@ export const panels = {
   },
   // 2026-10-12: the point is structure — from project management to
   // automation, in one system the business runs on.
-  updatedAt: "2026-12-02",
+  updatedAt: "2026-12-26",
   keywords: {
     de: ["Kundenportal", "Projektmanagement", "Automatisierung", "Verwaltungspanel"],
     en: ["Customer portal", "Project management", "Automation", "Admin panel"],
@@ -38,7 +38,7 @@ export const panels = {
       summary:
         "Projekte, Kunden, Aufträge und Unterlagen in einer Weboberfläche, mit Zugängen für Ihr Team und Ihre Kunden und automatischen Erinnerungen.",
       intro:
-        "Laufen in Ihrem Betrieb Tabellen, Mails und Notizen nebeneinander? Ein Panel bringt *Struktur* hinein: Projekte, Aufgaben, Kunden und Unterlagen an einem Ort, wiederkehrende Schritte laufen automatisch. Ihr Team sieht, was zu tun ist, Ihre Kunden finden ihre Unterlagen selbst. Grundlage ist ein erprobtes System, das Tracht Digital Solutions selbst einsetzt, kein Neubau von null.",
+        "Ein Panel führt zusammen, was heute in Tabellen, Mails und Notizen steht: Projekte, Aufgaben, Kunden und Unterlagen liegen *in einem System*, wiederkehrende Schritte laufen automatisch. Ihr Team sieht, was zu tun ist, Ihre Kunden finden ihre Unterlagen selbst. Grundlage ist das System, mit dem Tracht Digital Solutions selbst arbeitet.",
       situationsTitle: "Wann lohnt sich ein Kundenportal?",
       situations: [
         "Ihre Aufträge und Kundendaten liegen verteilt in Tabellen, Mails und Ordnern.",
@@ -54,13 +54,13 @@ export const panels = {
       ],
       outcomesTitle: "Was ändert sich im Alltag?",
       outcomes: [
-        "Sie sehen den aktuellen Stand auf einen Blick",
+        "Sie sehen zu jedem Auftrag den aktuellen Stand",
         "Sie finden alle wichtigen Informationen an einem Ort, auch mobil",
         "Ihre Kunden erledigen Anfragen selbst im Portal",
       ],
       boundariesTitle: "Was ist nicht enthalten?",
       boundaries: [
-        "Buchhaltung und Lohn bleiben in Ihren bewährten Programmen.",
+        "Buchhaltung und Lohn bleiben in Ihren bisherigen Programmen.",
         "Was ein fertiges Programm gut kann, wird nicht nachgebaut.",
       ],
       processTitle: "Wie entsteht Ihr Panel?",
@@ -84,7 +84,7 @@ export const panels = {
       summary:
         "Projects, customers, orders and documents in one web interface, with logins for your team and your customers and automatic reminders.",
       intro:
-        "Does your business run spreadsheets, emails and notes side by side? A panel brings *structure*: projects, tasks, customers and documents in one place, recurring steps run automatically. Your team sees what needs doing, your customers find their documents themselves. It is built on a proven system that Tracht Digital Solutions runs itself, not from scratch.",
+        "A panel brings together what sits in spreadsheets, emails and notes today: projects, tasks, customers and documents are *in one system*, and recurring steps run automatically. Your team sees what needs doing, your customers find their documents themselves. It is built on the system Tracht Digital Solutions works with itself.",
       situationsTitle: "When is a customer portal worth it?",
       situations: [
         "Your orders and customer data are spread across spreadsheets, emails and folders.",
@@ -100,13 +100,13 @@ export const panels = {
       ],
       outcomesTitle: "What changes day to day?",
       outcomes: [
-        "You see where things stand at a glance",
+        "You see the current status of every order",
         "You find all important information in one place, on mobile too",
         "Your customers handle requests themselves in the portal",
       ],
       boundariesTitle: "What is not included?",
       boundaries: [
-        "Accounting and payroll stay in the programs you already trust.",
+        "Accounting and payroll stay in the programs you already use.",
         "What a ready-made program does well is not rebuilt.",
       ],
       processTitle: "How is your panel built?",
