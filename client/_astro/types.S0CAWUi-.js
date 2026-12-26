@@ -1,0 +1,1 @@
+function e(e,t,n){let r=document.createElement(`button`);return r.type=`button`,r.className=`season-object season-object--${n}`,r.setAttribute(`aria-label`,t),r.style.setProperty(`--tilt`,`${Math.round(Math.random()*40-20)}deg`),r.innerHTML=e,r}export{e as t};
