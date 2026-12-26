@@ -141,6 +141,13 @@ const groupHeadings: Record<BusinessCardLinkGroup, string> = {
   profiles: ui.groupProfiles,
 };
 
+/**
+ * The one large tile in the "company" block: the site itself, drawn navy
+ * like the plate so the eye goes from the person to the business. A layout
+ * decision, so it lives with the layout and not in `businessCard.ts`.
+ */
+const FEATURE_TILE = "website";
+
 const webPresencePath =
   lang === "de" ? "/leistungen/webauftritt" : "/en/services/web-presence";
 const agbPath = lang === "de" ? "/legal/agb" : "/en/legal/agb";
@@ -293,28 +300,6 @@ const profileSchema = {
           </header>
 
           <p class="card__bio">{ui.bio}</p>
-
-          {/* No `download` attribute, deliberately — the same call the contact
-              aside makes: with the `text/vcard` MIME (public/.htaccess in
-              production) a phone opens its "add contact" flow while a desktop
-              browser saves the file. `download` would force the save on both. */}
-          <a class="card__save tds-hover-hold" href="/kontakt.vcf">
-            <svg
-              class="card__save-icon"
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-              set:html={ICONS.save}
-            />
-            <span>{ui.save}</span>
-          </a>
-
         </div>
 
         <div class="card__main">
@@ -327,16 +312,41 @@ const profileSchema = {
                   reading it out — on a page that is nothing BUT links, that
                   count is the page's structure. No `data-reveal`: nothing a
                   visitor reads may wait on a scroll to appear. */}
-              <ul class="card__list">
+              <ul class={`bento bento--${group.id}`}>
+                {group.id === "contact" && (
+                  <li class="bento__cell bento__cell--save">
+                    {/* No `download` attribute, deliberately — the same call
+                        the contact aside makes: with the `text/vcard` MIME
+                        (public/.htaccess in production) a phone opens its "add
+                        contact" flow while a desktop browser saves the file.
+                        `download` would force the save on both. */}
+                    <a class="bento__tile bento__tile--save tds-hover-hold" href="/kontakt.vcf">
+                      <span class="bento__icon" aria-hidden="true">
+                        <svg
+                          width="24"
+                          height="24"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.8"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          set:html={ICONS.save}
+                        />
+                      </span>
+                      <span class="bento__label">{ui.save}</span>
+                    </a>
+                  </li>
+                )}
                 {group.items.map((link) => (
-                  <li>
+                  <li class={`bento__cell bento__cell--${link.id}`}>
                     <a
-                      class="card__tile tds-hover-hold"
+                      class={`bento__tile tds-hover-hold${link.id === FEATURE_TILE ? " bento__tile--feature" : ""}`}
                       href={link.href}
                       target={link.external ? "_blank" : undefined}
                       rel={link.external ? "noopener noreferrer" : undefined}
                     >
-                      <span class="card__tile-icon" aria-hidden="true">
+                      <span class="bento__icon" aria-hidden="true">
                         <svg
                           width="22"
                           height="22"
@@ -349,15 +359,20 @@ const profileSchema = {
                           set:html={ICONS[link.id]}
                         />
                       </span>
-                      <span class="card__tile-label">
+                      <span class="bento__label">
                         {link.label}
                         {link.external && <span class="sr-only"> ({ui.newTab})</span>}
                       </span>
                       {/* Decoration: the tile's accessible name is already the
-                          label plus, on an external tile, the spoken hint. */}
-                      <span class="card__tile-mark" aria-hidden="true">
-                        <Arrow dir={link.external ? "up-right" : "right"} />
-                      </span>
+                          label plus, on an external tile, the spoken hint. The
+                          four contact squares and the profile chips carry none:
+                          too small for a second mark, and on a profile the
+                          spoken hint already says it leaves the site. */}
+                      {group.id === "company" && (
+                        <span class="bento__mark" aria-hidden="true">
+                          <Arrow dir={link.external ? "up-right" : "right"} />
+                        </span>
+                      )}
                     </a>
                   </li>
                 ))}
@@ -568,7 +583,8 @@ const profileSchema = {
     background: color-mix(in srgb, var(--color-black) 5%, transparent);
   }
 
-  /* ---- The plate: a printed card, 85 × 55 mm, navy in both themes. */
+  /* ---- The plate: a printed card, 85 × 55 mm, navy in both themes. No hard
+     shadow since the bento (2026-12-26): it stands out by its fill alone. */
   .card__plate {
     container-type: inline-size;
     display: flex;
@@ -577,10 +593,9 @@ const profileSchema = {
     gap: 1rem;
     aspect-ratio: 85 / 55;
     padding: clamp(1rem, 5.5cqi, 1.5rem) clamp(1.125rem, 6cqi, 1.75rem);
-    border-radius: 10px;
+    border-radius: 20px;
     background: var(--color-surface-navy);
     color: #fff;
-    box-shadow: var(--tds-shadow-hard);
   }
   /* Too narrow for the proportion (a 320 px phone): the plate grows instead
      of squeezing the name. A media query: the plate is its own container,
@@ -656,13 +671,13 @@ const profileSchema = {
     line-height: 1.35;
     color: var(--color-accent-pink);
   }
-  /* A CARD, not a disc: a 6px box like every portrait on the site. */
+  /* A CARD, not a disc: a rounded box in the bento's radius family. */
   .card__portrait {
     flex: none;
     width: clamp(4.5rem, 24cqi, 6.5rem);
     aspect-ratio: 4 / 5;
     height: auto;
-    border-radius: 6px;
+    border-radius: 12px;
     object-fit: cover;
     object-position: top center;
     background: var(--color-soft);
@@ -689,43 +704,6 @@ const profileSchema = {
     line-height: 1.65;
   }
 
-  /* The one filled, full-width action. Everything else on the page is a tile
-     on the page ground; this is the thing the page is FOR. */
-  .card__save {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.75rem;
-    margin-top: 1.25rem;
-    padding: 1rem 1.5rem;
-    border-radius: var(--tds-radius-pill);
-    background: var(--color-accent);
-    color: var(--color-paper);
-    text-align: left;
-    text-decoration: none;
-    box-shadow: var(--tds-shadow-hard-sm);
-    transition:
-      translate 200ms var(--tds-ease-out),
-      background-color 200ms var(--tds-ease-out);
-  }
-  .card__save:hover {
-    translate: -2px -2px;
-    box-shadow: var(--tds-shadow-hard-sm-hover);
-    background: var(--color-surface-navy);
-    color: #fff;
-  }
-  .card__save:active {
-    translate: 2px 2px;
-    box-shadow: var(--tds-shadow-hard-press);
-  }
-  .card__save:focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 3px;
-  }
-  .card__save-icon {
-    flex: none;
-  }
-
   /* Code and share button only: the code itself says what it is for. */
   .card__qr {
     display: flex;
@@ -733,9 +711,8 @@ const profileSchema = {
     align-items: center;
     gap: 0.75rem;
     padding: 1rem;
-    border-radius: 6px;
+    border-radius: 16px;
     background: var(--color-soft);
-    box-shadow: var(--tds-shadow-hard-sm);
   }
   .card__qr-code {
     display: block;
@@ -743,7 +720,7 @@ const profileSchema = {
     width: 10rem;
     height: 10rem;
     padding: 0.625rem;
-    border-radius: 6px;
+    border-radius: 10px;
     /* White in BOTH themes, and hardcoded rather than a token: the generated
        code is pure black on a transparent ground, so it needs a light plate
        to stay scannable on a dark page. */
@@ -772,107 +749,232 @@ const profileSchema = {
     display: none;
   }
 
-  /* ---- The tiles: icon and label, nothing else. The number or address a
-     tile leads to is behind the link (and in the vCard), not printed on it. */
+  /* ---- The bento (2026-12-26). Tiles of different sizes instead of one
+     uniform grid, so the size says what matters: saving the contact is the
+     wide filled tile, the four ways to reach the person sit in one row of
+     squares, the website stands tall in navy beside the other pages, and
+     the profiles are the smallest. Told apart by fill, not by shadow; the
+     larger radius is this page's own and deliberately not the site's 6px. */
   .card__group + .card__group {
-    margin-top: 2.25rem;
+    margin-top: 1.75rem;
   }
   .card__group-title {
-    margin: 0 0 0.75rem;
+    margin: 0 0 0.625rem;
     color: var(--color-muted);
   }
-  .card__list {
+  .bento {
+    --bento-radius: 16px;
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.625rem;
+    gap: 0.5rem;
     margin: 0;
     padding: 0;
     list-style: none;
   }
-  .card__list > li {
+  .bento__cell {
     display: grid;
     min-width: 0;
   }
-  /* The four ways to reach a person stay a 2 × 2 block; the other
-     categories run three abreast once the wide layout gives them the room. */
-  @media (min-width: 60rem) {
-    .card__group:not(.card__group--contact) .card__list {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+  .bento--contact {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .bento__cell--save {
+    grid-column: 1 / -1;
+  }
+  .bento--company {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .bento__cell--website {
+    grid-row: span 2;
+  }
+  .bento--profiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @media (min-width: 40rem) {
+    .bento {
+      gap: 0.625rem;
     }
   }
 
-  /* Borderless, per the design invariants: the tile is told apart from the
-     page by its FILL, and the hover response is what confirms it is live. */
-  .card__tile {
+  .bento__tile {
     position: relative;
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
     justify-content: space-between;
-    gap: 1rem;
-    /* Well past the 44px touch floor: the tile a thumb aims at while its
-       owner is standing up. */
-    min-height: 6.5rem;
-    padding: 1rem;
-    border-radius: 6px;
+    gap: 0.75rem;
+    min-height: 5.5rem;
+    padding: 0.875rem;
+    border-radius: var(--bento-radius);
     background: var(--lp-surface-card);
     color: var(--color-black);
     text-decoration: none;
-    box-shadow: var(--tds-shadow-hard-sm);
     transition:
       background-color 200ms var(--tds-ease-out),
       translate 160ms var(--tds-ease-out);
   }
-  /* Up-LEFT into a growing offset, the site's one hover for a box that leads
-     somewhere. */
-  .card__tile:hover,
-  .card__tile:focus-visible {
-    background: color-mix(in srgb, var(--color-accent) 8%, var(--lp-surface-card));
-    translate: -2px -2px;
-    box-shadow: var(--tds-shadow-hard-sm-hover);
+  .bento__tile:hover,
+  .bento__tile:focus-visible {
+    translate: 0 -2px;
+    background: color-mix(in srgb, var(--color-accent) 9%, var(--lp-surface-card));
   }
-  .card__tile:focus-visible {
+  .bento__tile:focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 3px;
   }
-  .card__tile:active {
-    translate: 2px 2px;
-    box-shadow: var(--tds-shadow-hard-press);
+  .bento__tile:active {
+    translate: 0 1px;
   }
-  .card__tile-icon {
+  .bento__icon {
     display: grid;
     place-items: center;
     flex: none;
-    width: 2.75rem;
-    height: 2.75rem;
-    border-radius: 6px;
-    background: color-mix(in srgb, var(--color-accent) 10%, transparent);
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--color-accent) 11%, transparent);
     color: var(--color-accent);
   }
-  .card__tile-label {
+  .bento__label {
+    min-width: 0;
     max-width: 100%;
     font-weight: 600;
-    line-height: 1.3;
-    /* "Freelancer-Profil" in a 320px column: break at the hyphen, never
-       push the tile wider than its track. */
-    overflow-wrap: anywhere;
-    hyphens: auto;
+    line-height: 1.25;
+    overflow-wrap: break-word;
   }
-  .card__tile-mark {
+  .bento__mark {
     position: absolute;
-    top: 1rem;
-    right: 1rem;
+    top: 0.875rem;
+    right: 0.875rem;
     color: var(--color-muted);
     transition: transform 200ms var(--tds-ease-out);
   }
-  .card__tile:hover .card__tile-mark {
-    transform: translateX(2px);
+  .bento__tile:hover .bento__mark {
+    transform: translate(1px, -1px);
+  }
+
+  /* Saving the contact: the one filled action, a whole row wide. */
+  .bento__tile--save {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.875rem;
+    min-height: 4.5rem;
+    padding: 0.875rem 1.125rem;
+    background: var(--color-accent);
+    color: var(--color-paper);
+    font-size: 1.0625rem;
+  }
+  .bento__tile--save:hover,
+  .bento__tile--save:focus-visible {
+    background: var(--color-surface-navy);
+    color: #fff;
+  }
+  .bento__tile--save .bento__icon {
+    background: color-mix(in srgb, currentColor 16%, transparent);
+    color: inherit;
+  }
+
+  /* The four ways to reach the person: squares, icon over a short word. */
+  .bento--contact .bento__tile:not(.bento__tile--save) {
+    min-height: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.25rem;
+    text-align: center;
+  }
+  .bento--contact .bento__tile:not(.bento__tile--save) .bento__label {
+    font-size: 0.8125rem;
+  }
+  /* Square only where a quarter of the row is wider than the icon and the
+     word stacked: forced on a 320px phone, the square outgrows its column. */
+  @media (min-width: 24rem) {
+    .bento--contact .bento__tile:not(.bento__tile--save) {
+      aspect-ratio: 1;
+    }
+  }
+  /* A 320px phone: a quarter of the row is ~64px, and "WhatsApp" has to
+     fit in it without pushing into the next square. */
+  @media (max-width: 23.99rem) {
+    .bento--contact {
+      column-gap: 0.375rem;
+    }
+    .bento--contact .bento__tile:not(.bento__tile--save) {
+      padding-inline: 0.125rem;
+    }
+    .bento--contact .bento__tile:not(.bento__tile--save) .bento__label {
+      font-size: 0.6875rem;
+    }
+  }
+
+  /* The website: tall, navy, the same surface as the plate above. */
+  .bento__tile--feature {
+    min-height: 11.5rem;
+    padding: 1.125rem;
+    background: var(--color-surface-navy);
+    color: #fff;
+  }
+  .bento__tile--feature:hover,
+  .bento__tile--feature:focus-visible {
+    background: color-mix(in srgb, #fff 8%, var(--color-surface-navy));
+  }
+  .bento__tile--feature .bento__icon {
+    width: 3rem;
+    height: 3rem;
+    background: color-mix(in srgb, #fff 14%, transparent);
+    color: var(--color-accent-pink);
+  }
+  .bento__tile--feature .bento__label {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .bento__tile--feature .bento__mark {
+    color: color-mix(in srgb, #fff 70%, transparent);
+  }
+
+  /* The company's other pages sit on sand, a step apart from the contact
+     tiles' rosé, so the two blocks read as two blocks. */
+  .bento--company .bento__tile:not(.bento__tile--feature) {
+    background: var(--color-soft);
+  }
+  .bento--company .bento__tile:not(.bento__tile--feature):hover,
+  .bento--company .bento__tile:not(.bento__tile--feature):focus-visible {
+    background: color-mix(in srgb, var(--color-accent) 9%, var(--color-soft));
+  }
+
+  /* Profiles: the smallest tiles, icon beside the name, two abreast so
+     "Freelancer-Profil" keeps one line. */
+  .bento--profiles .bento__tile {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.625rem;
+    min-height: 3.5rem;
+    padding: 0.5rem 0.75rem 0.5rem 0.5rem;
+  }
+  .bento--profiles .bento__icon {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 10px;
+  }
+  .bento--profiles .bento__label {
+    font-size: 0.875rem;
+  }
+  /* A 320px phone leaves "Freelancermap" no room beside its icon. */
+  @media (max-width: 22rem) {
+    .bento--profiles .bento__tile {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.375rem;
+      padding: 0.625rem;
+    }
   }
 
   .card__pitch {
     margin-top: 2.25rem;
     padding: 1.25rem 1.25rem 1rem;
-    border-radius: 6px;
+    border-radius: 16px;
     background: var(--color-soft);
   }
   .card__pitch-title {
@@ -934,16 +1036,13 @@ const profileSchema = {
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .card__save,
-    .card__save:hover,
-    .card__save:active,
-    .card__tile,
-    .card__tile:hover,
-    .card__tile:focus-visible,
-    .card__tile:active {
+    .bento__tile,
+    .bento__tile:hover,
+    .bento__tile:focus-visible,
+    .bento__tile:active {
       translate: none;
     }
-    .card__tile:hover .card__tile-mark {
+    .bento__tile:hover .bento__mark {
       transform: none;
     }
   }
