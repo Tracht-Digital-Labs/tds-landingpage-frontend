@@ -17,7 +17,7 @@ import type { SitemapEntry } from "./sitemap";
 
 export const SITEMAP_PAGE_SLUG = { de: "/seitenuebersicht", en: "/en/sitemap" } as const;
 /** When the page's text last changed: the sitemap's `lastmod`. */
-export const SITEMAP_PAGE_UPDATED_AT = "2026-12-21";
+export const SITEMAP_PAGE_UPDATED_AT = "2026-12-26";
 
 export interface SiteMapLink {
   href: string;

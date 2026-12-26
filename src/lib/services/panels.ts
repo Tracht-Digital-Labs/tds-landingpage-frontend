@@ -60,7 +60,7 @@ export const panels = {
       ],
       boundariesTitle: "Was ist nicht enthalten?",
       boundaries: [
-        "Buchhaltung und Lohn bleiben in Ihren bewährten Programmen.",
+        "Buchhaltung und Lohn bleiben in Ihren bisherigen Programmen.",
         "Was ein fertiges Programm gut kann, wird nicht nachgebaut.",
       ],
       processTitle: "Wie entsteht Ihr Panel?",
@@ -106,7 +106,7 @@ export const panels = {
       ],
       boundariesTitle: "What is not included?",
       boundaries: [
-        "Accounting and payroll stay in the programs you already trust.",
+        "Accounting and payroll stay in the programs you already use.",
         "What a ready-made program does well is not rebuilt.",
       ],
       processTitle: "How is your panel built?",

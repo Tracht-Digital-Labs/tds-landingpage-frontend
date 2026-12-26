@@ -68,7 +68,7 @@ export const solutions = {
       processTitle: "Wie entsteht die Lösung?",
       process: [
         "Ziele und vorhandene Technik erfassen",
-        "In klaren Etappen bauen und testen",
+        "In Etappen bauen und testen",
         "Einführen und weiter betreuen",
       ],
       priceLabel: "Preis",
@@ -121,7 +121,7 @@ export const solutions = {
       processTitle: "How is the solution built?",
       process: [
         "Capture goals and existing technology",
-        "Build and test in clear stages",
+        "Build and test in stages",
         "Roll out and keep supporting",
       ],
       priceLabel: "Price",

@@ -64,7 +64,7 @@ export const customerPortal: UseCaseDefinition = {
       ],
       boundariesTitle: "Was ist nicht enthalten?",
       boundaries: [
-        "Buchhaltung und Lohn bleiben in Ihren bewährten Programmen.",
+        "Buchhaltung und Lohn bleiben in Ihren bisherigen Programmen.",
         "Was ein fertiges Programm gut kann, wird nicht nachgebaut.",
       ],
       processTitle: "Wie entsteht das Portal?",

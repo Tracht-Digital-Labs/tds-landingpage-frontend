@@ -30,7 +30,7 @@ const FAQ: Record<ServiceId, Record<Lang, ServiceFaqItem[]>> = {
       },
       {
         q: "Ersetzt das Panel die Buchhaltungssoftware?",
-        a: "Nein. Buchhaltung und Lohn bleiben in Ihren bewährten Programmen. Das Panel strukturiert Projekte, Kunden und Abläufe rund herum.",
+        a: "Nein. Buchhaltung und Lohn bleiben in Ihren bisherigen Programmen. Das Panel strukturiert Projekte, Kunden und Abläufe rund herum.",
       },
     ],
     en: [
@@ -44,7 +44,7 @@ const FAQ: Record<ServiceId, Record<Lang, ServiceFaqItem[]>> = {
       },
       {
         q: "Does the panel replace accounting software?",
-        a: "No. Accounting and payroll stay in the programs you already trust. The panel structures the projects, customers and workflows around them.",
+        a: "No. Accounting and payroll stay in the programs you already use. The panel structures the projects, customers and workflows around them.",
       },
     ],
   },

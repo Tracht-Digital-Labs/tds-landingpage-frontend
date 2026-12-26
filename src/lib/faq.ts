@@ -222,7 +222,7 @@ export function getFaqContent(lang: "de" | "en"): FaqContent {
             // Added 2026-10-19 with the SEO/GEO pass: the classic search
             // question next to the AI one, with the same boundary.
             q: "Wird die Website auch für Google optimiert?",
-            a: "Ja, von Anfang an. Dazu gehören schnelle Ladezeiten, saubere Technik, aussagekräftige Titel und Beschreibungen sowie Inhalte, die die Fragen Ihrer Kunden beantworten. Eine bestimmte Platzierung kann niemand seriös versprechen.",
+            a: "Ja, von Anfang an. Dazu gehören kurze Ladezeiten, aussagekräftige Titel und Beschreibungen sowie Inhalte, die die Fragen Ihrer Kunden beantworten. Eine bestimmte Platzierung kann niemand seriös versprechen.",
             group: "takeover",
           },
           {
@@ -250,7 +250,7 @@ export function getFaqContent(lang: "de" | "en"): FaqContent {
             // an dazu"); the boundary is the same one the bookkeeping answer
             // draws — technology yes, legal advice no.
             q: "Kümmert sich Tracht Digital Solutions um Datenschutz und Barrierefreiheit?",
-            a: "Ja, bei der technischen Umsetzung, von Anfang an und nicht erst kurz vor dem Start. Dazu gehören ein datensparsamer Aufbau, eingebundene Pflichtseiten und eine Bedienung, die auch mit Tastatur und Screenreader funktioniert. Eine Rechtsberatung ersetzt das nicht.",
+            a: "Ja, bei der technischen Umsetzung und von Anfang an. Dazu gehören ein datensparsamer Aufbau, eingebundene Pflichtseiten und eine Bedienung, die auch mit Tastatur und Screenreader funktioniert. Eine Rechtsberatung ersetzt das nicht.",
             group: "takeover",
           },
           {
@@ -369,7 +369,7 @@ export function getFaqContent(lang: "de" | "en"): FaqContent {
           },
           {
             q: "Is the website optimised for Google as well?",
-            a: "Yes, from the start. That means fast loading, clean technology, meaningful titles and descriptions, and content that answers what your customers ask. Nobody can seriously promise a particular ranking.",
+            a: "Yes, from the start. That means fast loading, meaningful titles and descriptions, and content that answers what your customers ask. Nobody can seriously promise a particular ranking.",
             group: "takeover",
           },
           {
@@ -389,7 +389,7 @@ export function getFaqContent(lang: "de" | "en"): FaqContent {
           },
           {
             q: "Does Tracht Digital Solutions take care of data protection and accessibility?",
-            a: "Yes, in the technical implementation, from the start, not just before launch. That covers a data-sparing setup, the mandatory legal pages and controls that work with a keyboard and a screen reader. It does not replace legal advice.",
+            a: "Yes, in the technical implementation and from the start. That covers a data-sparing setup, the mandatory legal pages and controls that work with a keyboard and a screen reader. It does not replace legal advice.",
             group: "takeover",
           },
           {

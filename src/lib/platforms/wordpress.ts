@@ -51,7 +51,7 @@ export const wordpress: PlatformDefinition = {
         {
           id: "relaunch",
           title: "Neue Website oder Relaunch",
-          text: "Neubau oder Überarbeitung der Seite, mit klarer Struktur.",
+          text: "Die Seite wird neu gebaut oder überarbeitet.",
           points: [
             "Seiten und Inhalte ordnen",
             "Für Handy und Bildschirm",
@@ -164,7 +164,7 @@ export const wordpress: PlatformDefinition = {
         {
           id: "relaunch",
           title: "New website or relaunch",
-          text: "Rebuilding or reworking the site, with a clear structure.",
+          text: "The site is rebuilt or reworked.",
           points: [
             "Ordering pages and content",
             "Built for phones and screens",
