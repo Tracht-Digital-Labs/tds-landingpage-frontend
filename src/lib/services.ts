@@ -251,7 +251,7 @@ export function serviceHref(service: ServiceDefinition, lang: Lang): string {
  * These slugs were indexed and linked, so answering them with the 404 the
  * route would otherwise produce throws that away — and for Marketing it would
  * be wrong as well as wasteful: the content did not disappear, it moved into
- * Web Presence. Contract development moved into Tailored Solutions the same
+ * Web Presence. Contract development moved into Custom Software the same
  * way. Complete IT has no successor, so it points at the overview rather than
  * at a service that would have to pretend to cover it.
  *
