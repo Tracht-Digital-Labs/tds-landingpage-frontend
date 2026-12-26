@@ -82,7 +82,7 @@ export const solutions = {
     },
     en: {
       label: "All services",
-      title: "Tailored Solutions",
+      title: "Custom Software",
       summary:
         "Contract programming for businesses: tools, scripts and Excel solutions take over data handling, reports and repetitive clicking.",
       intro:
