@@ -21,15 +21,16 @@ const isoDay = (date: Date) =>
 
 /**
  * The run a season belongs to on a day: the year its window ends in (the New
- * Year window of December 2026 is the 2027 event). A previewed season outside
- * its window takes the current year.
+ * Year window of December 2026 is the 2027 event). A season previewed outside
+ * its window belongs to its next one.
  */
 export function eventRun(season: Season, now: Date): EventRun {
   const day = isoDay(now);
   const year = now.getFullYear();
-  const window = [year - 1, year]
+  const window = [year - 1, year, year + 1]
     .flatMap(seasonWindows)
-    .find((w) => w.season === season && w.from <= day && day <= w.to);
+    .filter((w) => w.season === season && day <= w.to)
+    .sort((a, b) => a.to.localeCompare(b.to))[0];
   return { season, year: window ? Number(window.to.slice(0, 4)) : year };
 }
 

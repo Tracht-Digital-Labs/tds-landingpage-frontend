@@ -1,9 +1,10 @@
 ---
 /**
  * The seasonal games on the home page (2026-12-23, asked for; `lib/seasonEvent`).
- * No section of their own: the rules are a modal, what a game hides goes
- * into the page only once the visitor plays, and a small chip at the bottom
- * left counts and, once won, leads to the contact form. The whole block ships
+ * No section of their own: a small chip at the bottom left opens the modal
+ * with the rules (never by itself), counts, gives hints and, once won, leads
+ * to the contact form. What a hunt hides goes into the page only once the
+ * visitor plays; New Year is played in the modal's stage. The whole block ships
  * `hidden` and the script shows it only in a season, so the cached page is
  * the same for everyone. Every season's rules are rendered (never what a
  * game hides: that is loaded with the game); `html[data-season]` shows the
@@ -22,7 +23,7 @@ interface Props {
 }
 const { lang } = Astro.props;
 const copy = gameCopy(lang);
-const labels: GameLabels = { progress: copy.progress, won: copy.won };
+const labels: GameLabels = { progress: copy.progress, won: copy.won, hint: copy.hint };
 const pictured = ["newyear", "easter", "halloween"] as const;
 const gift =
   '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 11h16v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z" fill="currentColor" opacity=".35"/><path d="M3 7h18v4H3zM12 7v14" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7c-2-4-6-3-5 0M12 7c2-4 6-3 5 0" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
@@ -35,43 +36,47 @@ const gift =
         <span class="sr-only">{copy.close}</span>
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
       </button>
-      <div class="season-game__art" aria-hidden="true">
-        <span class="season-game__scene" data-season-only="christmas">
-          <span class="season-game__note">
-            <span class="season-game__tag">{copy.wrongTag}</span>
-            <span class="season-game__lines"><span></span><span></span></span>
-          </span>
-          <span class="season-game__ball" set:html={SNOWBALL} />
-          <span class="season-game__trail"></span>
-        </span>
-        {
-          pictured.map((season) => (
-            <span class="season-game__scene season-game__scene--pair" data-season-only={season}>
-              <span class="season-game__target" set:html={MODAL_ART[season].target} />
-              <span class="season-game__trail season-game__trail--pair"></span>
-              <span class="season-game__goal" set:html={MODAL_ART[season].goal} />
+      <div class="season-game__panel" data-game-rules>
+        <div class="season-game__art" aria-hidden="true">
+          <span class="season-game__scene" data-season-only="christmas">
+            <span class="season-game__note">
+              <span class="season-game__tag">{copy.wrongTag}</span>
+              <span class="season-game__lines"><span></span><span></span></span>
             </span>
-          ))
-        }
-      </div>
-      <div class="season-game__body">
-        <h2 id="season-game-title" class="season-game__title">
-          {SEASONS.map((season) => <span data-season-only={season}>{copy.name[season]}</span>)}
-        </h2>
-        {SEASONS.map((season) => <p class="season-game__rules" data-season-only={season}>{copy.rules[season]}</p>)}
-        {
-          SEASONS.map((season) => (
-            <ol class="season-game__steps" data-season-only={season}>
-              {copy.steps[season].map((step) => <li>{step}</li>)}
-            </ol>
-          ))
-        }
-        <p class="season-game__fine">{copy.fine}</p>
+            <span class="season-game__ball" set:html={SNOWBALL} />
+            <span class="season-game__trail"></span>
+          </span>
+          {
+            pictured.map((season) => (
+              <span class="season-game__scene season-game__scene--pair" data-season-only={season}>
+                <span class="season-game__target" set:html={MODAL_ART[season].target} />
+                <span class="season-game__trail season-game__trail--pair"></span>
+                <span class="season-game__goal" set:html={MODAL_ART[season].goal} />
+              </span>
+            ))
+          }
+        </div>
+        {/* Scrolls on a small phone, so the keyboard has to reach it. */}
+        <div class="season-game__body" tabindex="0" role="group" aria-labelledby="season-game-title">
+          <h2 id="season-game-title" class="season-game__title">
+            {SEASONS.map((season) => <span data-season-only={season}>{copy.name[season]}</span>)}
+          </h2>
+          {SEASONS.map((season) => <p class="season-game__rules" data-season-only={season}>{copy.rules[season]}</p>)}
+          {
+            SEASONS.map((season) => (
+              <ol class="season-game__steps" data-season-only={season}>
+                {copy.steps[season].map((step) => <li>{step}</li>)}
+              </ol>
+            ))
+          }
+          <p class="season-game__fine">{copy.fine}</p>
+        </div>
         <div class="season-game__actions">
           <button type="button" class="btn btn-primary" data-game-start>{copy.start}</button>
           <button type="button" class="btn btn-ghost" data-game-close>{copy.later}</button>
         </div>
       </div>
+      <div class="season-game__panel season-stage" data-game-stage hidden></div>
     </div>
   </dialog>
 
@@ -80,6 +85,8 @@ const gift =
       {SEASONS.map((season) => <span class="season-game__icon" data-season-only={season} set:html={CHIP_ICONS[season]} />)}
     </button>
     <span class="season-game__count" data-game-count aria-live="polite" hidden></span>
+    <button type="button" class="season-game__hint tds-hover-hold" data-game-hint hidden>{copy.hintButton}</button>
+    <span class="season-game__hint-text" data-game-hint-text role="status"></span>
     <a class="season-game__claim tds-hover-hold" href="#contact" data-game-claim hidden>
       <Fragment set:html={gift} />
       <span>{copy.wonChip}</span>
@@ -93,6 +100,12 @@ const gift =
      and without it the modal opens in the top left corner. */
   .season-game__dialog {
     margin: auto;
+  }
+  /* On a phone the modal is a sheet at the bottom edge, over the full width. */
+  @media (max-width: 40rem) {
+    .season-game__dialog {
+      margin: auto 0 0;
+    }
   }
 </style>
 

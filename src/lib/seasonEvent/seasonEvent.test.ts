@@ -6,8 +6,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { withEventMark } from "~/lib/contactSteps";
 import { DROPPED_BLOCKS } from "../../../scripts/postcss-drop-unused-shared.mjs";
 import { gameCopy } from "./copy";
-import { INTRO_KEY, PLAY_KEY, mountSeasonGame, type GameLabels } from "./game";
+import { PLAY_KEY, mountSeasonGame, type GameLabels } from "./game";
 import { WORDS } from "./games/christmas";
+import { digitDots, flightMs, heightAt, judge, ringAt, ringReach } from "./games/newyear/flight";
 import { GAME_SIZE } from "./meta";
 import { NOOK_SPOTS, TEXT_SPOTS, type Spot } from "./spots";
 import { EVENT_KEY, currentWin, eventRun, storeWin } from "./state";
@@ -17,7 +18,10 @@ vi.mock("@tracht-digital-labs/tds-shared/toast", () => ({ toast: { success: toas
 vi.mock("~/lib/motion/dialog", () => ({
   animatedDialog: (dialog: HTMLDialogElement) => ({
     open: () => dialog.setAttribute("open", ""),
-    close: () => dialog.removeAttribute("open"),
+    close: () => {
+      dialog.removeAttribute("open");
+      dialog.dispatchEvent(new Event("close"));
+    },
   }),
 }));
 
@@ -29,7 +33,12 @@ const files = (dir: string, ext: string): string[] =>
   });
 const components = files("src/components", ".astro").map((file) => readFileSync(file, "utf8")).join("\n");
 
-const labels: GameLabels = { progress: "{found} von {total}", won: "Rabatt gewonnen" };
+const labels: GameLabels = {
+  progress: "{found} von {total}",
+  won: "Rabatt gewonnen",
+  hint: { section: "Im Abschnitt {place}", spot: "Hier" },
+};
+const HUNTS = SEASONS.filter((season) => GAME_SIZE[season].kind === "hunt");
 const ALL_SPOTS = [...TEXT_SPOTS, ...NOOK_SPOTS];
 const parse = (spot: Spot) => {
   const [, section, cls] = /^#([\w-]+) \.([\w-]+)$/.exec(spot.selector) ?? [];
@@ -48,13 +57,16 @@ function page(): HTMLElement {
   const html = [...sections]
     .map(
       ([id, classes]) =>
-        `<section id="${id}">${[...classes].map(([cls, n]) => `<p class="${cls}">Echter Text.</p>`.repeat(n)).join("")}</section>`,
+        `<section id="${id}"><h2>${id}</h2>${[...classes].map(([cls, n]) => `<p class="${cls}">Echter Text.</p>`.repeat(n)).join("")}</section>`,
     )
     .join("");
   document.body.innerHTML = `${html}
     <div data-season-game-root hidden data-labels='${JSON.stringify(labels)}'>
-      <dialog data-game-dialog><button data-game-start>Mitspielen</button><button data-game-close>Nicht jetzt</button></dialog>
-      <div data-game-chip><button data-game-open></button><span data-game-count hidden></span><a data-game-claim hidden></a></div>
+      <dialog data-game-dialog>
+        <div data-game-rules><button data-game-start>Mitspielen</button><button data-game-close>Nicht jetzt</button></div>
+        <div data-game-stage hidden></div>
+      </dialog>
+      <div data-game-chip><button data-game-open></button><span data-game-count hidden></span><button data-game-hint hidden></button><span data-game-hint-text></span><a data-game-claim hidden></a></div>
     </div>`;
   return document.querySelector<HTMLElement>("[data-season-game-root]")!;
 }
@@ -80,6 +92,9 @@ describe("seasonal games", () => {
     // Calm: nothing flies, a hit only shows and counts.
     document.documentElement.setAttribute("data-a11y-motion", "");
     window.matchMedia ??= (() => ({ matches: false })) as never;
+    Element.prototype.scrollIntoView ??= () => {};
+    // jsdom has no canvas; the sky then draws nothing and the game still counts.
+    HTMLCanvasElement.prototype.getContext = (() => null) as never;
   });
   afterEach(() => {
     vi.useRealTimers();
@@ -91,6 +106,9 @@ describe("seasonal games", () => {
   it("names the run by the year its season window ends in", () => {
     expect(eventRun("newyear", new Date(2026, 11, 29))).toEqual({ season: "newyear", year: 2027 });
     expect(eventRun("christmas", new Date(2026, 11, 22))).toEqual({ season: "christmas", year: 2026 });
+    // Previewed before its window: the next one, not the year that is ending.
+    expect(eventRun("newyear", new Date(2026, 11, 20))).toEqual({ season: "newyear", year: 2027 });
+    expect(eventRun("easter", new Date(2026, 11, 20))).toEqual({ season: "easter", year: 2027 });
   });
 
   it("keeps a win for the tab session only, without Komfort consent", () => {
@@ -137,7 +155,7 @@ describe("seasonal games", () => {
   });
 
   it("has more hiding places than any game needs, so each play draws its own", () => {
-    for (const season of SEASONS) {
+    for (const season of HUNTS) {
       const { targets, decoys } = GAME_SIZE[season];
       const pool = season === "christmas" ? TEXT_SPOTS : NOOK_SPOTS;
       expect(pool.length, season).toBeGreaterThan(targets + decoys);
@@ -161,36 +179,16 @@ describe("seasonal games", () => {
     expect(root.hidden).toBe(true);
   });
 
-  it("opens the rules once per tab, past the hero, and never over the cookie notice", () => {
-    const root = page();
-    document.body.insertAdjacentHTML("afterbegin", '<section id="hero"></section><aside class="cookie-notice"></aside>');
-    const hero = document.getElementById("hero")!;
-    let bottom = 600;
-    hero.getBoundingClientRect = () => ({ bottom }) as DOMRect;
-    mountSeasonGame(root);
-    const dialog = root.querySelector("dialog")!;
-    window.dispatchEvent(new Event("scroll"));
-    expect(dialog.open).toBe(false);
-    bottom = -10;
-    window.dispatchEvent(new Event("scroll"));
-    expect(dialog.open).toBe(false);
-    document.querySelector(".cookie-notice")!.remove();
-    window.dispatchEvent(new Event("scroll"));
-    expect(dialog.open).toBe(true);
-    expect(sessionStorage.getItem(INTRO_KEY)).toBe("1");
-  });
-
-  it("never pops the rules up again once the visitor opened or started the game", () => {
+  it("opens the modal only from the chip, never by itself", () => {
     const root = page();
     document.body.insertAdjacentHTML("afterbegin", '<section id="hero"></section>');
     document.getElementById("hero")!.getBoundingClientRect = () => ({ bottom: -10 }) as DOMRect;
     mountSeasonGame(root);
     const dialog = root.querySelector("dialog")!;
-    root.querySelector<HTMLButtonElement>("[data-game-open]")!.click();
-    root.querySelector<HTMLButtonElement>("[data-game-start]")!.click();
-    expect(dialog.open).toBe(false);
     window.dispatchEvent(new Event("scroll"));
     expect(dialog.open).toBe(false);
+    root.querySelector<HTMLButtonElement>("[data-game-open]")!.click();
+    expect(dialog.open).toBe(true);
   });
 
   it("hides the Christmas sentences after the running text, readable and reachable by keyboard", async () => {
@@ -211,7 +209,7 @@ describe("seasonal games", () => {
     expect(counter(root)).toBe(`1 von ${GAME_SIZE.christmas.targets}`);
   });
 
-  it.each(SEASONS)("plays %s to the win: random places, every target found once, one notification", async (season: Season) => {
+  it.each(HUNTS)("plays %s to the win: random places, every target found once, one notification", async (season: Season) => {
     document.documentElement.dataset.season = season;
     const { targets, decoys } = GAME_SIZE[season];
     const root = page();
@@ -228,6 +226,34 @@ describe("seasonal games", () => {
     expect(toastSpy).toHaveBeenCalledTimes(1);
     expect(toastSpy).toHaveBeenCalledWith(labels.won, expect.objectContaining({ href: expect.stringMatching(/#contact$/) }));
     expect(document.querySelectorAll("[data-season-target]")).toHaveLength(0);
+  });
+
+  it("hints in two steps: first the section, then the spot", async () => {
+    document.documentElement.dataset.season = "easter";
+    const root = page();
+    mountSeasonGame(root);
+    const [first] = await play(root);
+    const hint = root.querySelector<HTMLButtonElement>("[data-game-hint]")!;
+    const said = () => root.querySelector("[data-game-hint-text]")!.textContent;
+    expect(hint.hidden).toBe(false);
+    hint.click();
+    expect(said()).toBe(`Im Abschnitt ${first!.closest("section")!.id}`);
+    hint.click();
+    expect(said()).toBe("Hier");
+    expect(first!.hasAttribute("data-season-hint")).toBe(true);
+    first!.click();
+    expect(said()).toBe("");
+  });
+
+  it("gives a hint for a sour pumpkin", async () => {
+    document.documentElement.dataset.season = "halloween";
+    const root = page();
+    mountSeasonGame(root);
+    await play(root);
+    const sour = stored().picks.find((pick) => pick.item < 0)!;
+    document.querySelector<HTMLElement>(`[data-season-target="${sour.spot}"]`)!.click();
+    await vi.runAllTimersAsync();
+    expect(root.querySelector("[data-game-hint-text]")!.textContent).toMatch(/^Im Abschnitt /);
   });
 
   it("counts no sour pumpkin at Halloween", async () => {
@@ -278,6 +304,103 @@ describe("seasonal games", () => {
     const root = page();
     mountSeasonGame(root);
     expect(root.querySelector<HTMLElement>("[data-game-chip]")!.dataset.state).toBe("idle");
+  });
+
+  describe("the New Year firework", () => {
+    beforeEach(() => {
+      document.documentElement.dataset.season = "newyear";
+    });
+    const enter = async (root: HTMLElement) => {
+      root.querySelector<HTMLButtonElement>("[data-game-open]")!.click();
+      root.querySelector<HTMLButtonElement>("[data-game-start]")!.click();
+      await vi.dynamicImportSettled();
+      await vi.runAllTimersAsync();
+    };
+    /** Without time pressure: slide until the rocket is in the ring, then light it. */
+    const lightInRing = (root: HTMLElement) => {
+      const slider = root.querySelector<HTMLInputElement>("input[type=range]")!;
+      for (let height = 0; height <= 100; height += 2) {
+        slider.value = String(height);
+        slider.dispatchEvent(new Event("input"));
+        if (/^in/.test(slider.getAttribute("aria-valuetext")!)) break;
+      }
+      root.querySelector<HTMLButtonElement>(".season-stage__fire")!.click();
+    };
+
+    it("is played in the modal without time pressure when motion is off, and hides nothing in the page", async () => {
+      const root = page();
+      mountSeasonGame(root);
+      await enter(root);
+      expect(document.querySelectorAll("[data-season-target]")).toHaveLength(0);
+      expect(root.querySelector<HTMLElement>("[data-game-hint]")!.hidden).toBe(true);
+      const { targets } = GAME_SIZE.newyear;
+      for (let hit = 1; hit <= targets; hit += 1) {
+        lightInRing(root);
+        expect(counter(root)).toBe(`${hit} von ${targets}`);
+      }
+      expect(currentWin()).toMatchObject({ season: "newyear" });
+      await vi.runAllTimersAsync();
+      expect(root.querySelector<HTMLElement>(".season-stage__claim")!.hidden).toBe(false);
+      // The toast would lie behind the modal; the stage says it.
+      expect(toastSpy).not.toHaveBeenCalled();
+    });
+
+    it("counts no miss and enlarges the ring", async () => {
+      const root = page();
+      mountSeasonGame(root);
+      await enter(root);
+      root.querySelector<HTMLButtonElement>(".season-stage__fire")!.click();
+      expect(counter(root)).toBe(`0 von ${GAME_SIZE.newyear.targets}`);
+      expect(ringReach(0, 1)).toBeGreaterThan(ringReach(0, 0));
+      expect(ringReach(0, 50)).toBeLessThan(0.25);
+    });
+
+    it("keeps its hits when the modal closes, and never opens it on a reload", async () => {
+      let root = page();
+      mountSeasonGame(root);
+      await enter(root);
+      lightInRing(root);
+      root.querySelector("dialog")!.dispatchEvent(new Event("close"));
+      expect(root.querySelector("[data-game-stage]")!.childElementCount).toBe(0);
+      root = page();
+      mountSeasonGame(root);
+      await vi.dynamicImportSettled();
+      expect(root.querySelector("dialog")!.open).toBe(false);
+      expect(counter(root)).toBe(`1 von ${GAME_SIZE.newyear.targets}`);
+      root.querySelector<HTMLButtonElement>("[data-game-open]")!.click();
+      await vi.dynamicImportSettled();
+      expect(root.querySelector<HTMLElement>("[data-game-stage]")!.hidden).toBe(false);
+    });
+
+    it("drops a stored play from when New Year was a hunt", () => {
+      const run = eventRun("newyear", new Date());
+      sessionStorage.setItem(PLAY_KEY, JSON.stringify({ ...run, picks: [{ spot: "faq-3", item: 0 }], done: [] }));
+      const root = page();
+      mountSeasonGame(root);
+      expect(root.querySelector<HTMLElement>("[data-game-chip]")!.dataset.state).toBe("idle");
+    });
+
+    it("lets every rocket pass its ring twice, long enough to react", () => {
+      for (let round = 0; round < GAME_SIZE.newyear.targets; round += 1) {
+        for (const seed of [0, 0.5, 1]) {
+          const ring = { at: ringAt(seed), reach: ringReach(round, 0) };
+          const passes: number[] = [];
+          let inside = false;
+          for (let ms = 0; ms <= flightMs(round); ms += 5) {
+            const now = /centre|hit/.test(judge(heightAt(ms, round), ring));
+            if (now && !inside) passes.push(0);
+            if (now) passes[passes.length - 1]! += 5;
+            inside = now;
+          }
+          expect(passes.length, `${round}/${seed}`).toBe(2);
+          for (const pass of passes) expect(pass).toBeGreaterThan(180);
+        }
+      }
+    });
+
+    it("can write every year", () => {
+      for (const digit of "0123456789") expect(digitDots(digit).length, digit).toBeGreaterThan(6);
+    });
   });
 
   it("keeps the shared toast's styles, which the win notification needs", () => {

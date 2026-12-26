@@ -13,8 +13,9 @@ export interface GameEnv {
   chip: HTMLElement;
 }
 
-/** One season's game; the core (`../game.ts`) runs the rules, count and win. */
-export interface SeasonGame {
+/** A game that hides things in the page; the core (`../game.ts`) runs the count, the hints and the win. */
+export interface HuntGame {
+  kind: "hunt";
   /** Where it may hide things. */
   pool: readonly Spot[];
   /** How many different targets it has (sentences, egg patterns …). */
@@ -24,6 +25,25 @@ export interface SeasonGame {
   /** Plays a hit; resolves when it is over and the target can go. */
   hit(target: HTMLElement, pick: Pick, env: GameEnv): Promise<void>;
 }
+
+export interface StageEnv {
+  lang: Lang;
+  /** The year the run is named after (New Year's Eve 2026 plays 2027). */
+  year: number;
+  /** Hits from before (a closed modal, a reload). */
+  hits: number;
+  /** Called once per hit; the core counts, stores and, at the last one, wins. */
+  onHit(): void;
+}
+
+/** A game played inside the modal. */
+export interface StageGame {
+  kind: "stage";
+  /** Builds the game into `stage`; returns the cleanup for when the modal closes. */
+  mount(stage: HTMLElement, env: StageEnv): () => void;
+}
+
+export type SeasonGame = HuntGame | StageGame;
 
 /** A small hidden thing, a button so a keyboard finds it too. */
 export function smallTarget(art: string, label: string, kind: string): HTMLButtonElement {

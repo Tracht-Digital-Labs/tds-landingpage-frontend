@@ -70,6 +70,17 @@ export function spotOpen(spot: Spot): boolean {
   return typeof host.checkVisibility === "function" ? host.checkVisibility() : true;
 }
 
+/** What shows of a hidden thing before it is found: itself, or the closed answer it lies in. */
+export function visiblePart(target: HTMLElement): HTMLElement {
+  return target.closest("details:not([open])")?.querySelector<HTMLElement>("summary") ?? target;
+}
+
+/** The heading of the section a hidden thing lies in, for a hint. */
+export function sectionName(target: HTMLElement): string {
+  const heading = target.closest("section")?.querySelector("h2");
+  return heading?.textContent?.replace(/\s+/g, " ").trim() ?? "";
+}
+
 /** Hosts whose position the games changed, to put back on cleanup. */
 const positioned = new Set<HTMLElement>();
 

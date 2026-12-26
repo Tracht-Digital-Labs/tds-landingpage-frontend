@@ -74,10 +74,11 @@ export const CANDIES: readonly string[] = ["#e0407a", "#2b8fd6", "#f2a92a", "#7a
   ),
 );
 
+/** Drawn in the colour of the text around it, so it shows on the dark ground too. */
 export const SPIDER = svg(
-  '<g stroke="#1b1b1b" stroke-width="1.6" fill="none" stroke-linecap="round">' +
+  '<g stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round">' +
     '<path d="M12 15l-6-4-2 3M12 18l-7 0-2 3M20 15l6-4 2 3M20 18l7 0 2 3M13 21l-4 4M19 21l4 4"/></g>' +
-    '<ellipse cx="16" cy="18" rx="5" ry="6" fill="#1b1b1b"/><circle cx="14" cy="16" r="1.2" fill="#fff"/><circle cx="18" cy="16" r="1.2" fill="#fff"/>',
+    '<ellipse cx="16" cy="18" rx="5" ry="6" fill="currentColor"/><circle cx="14" cy="16" r="1.3" fill="#e9781c"/><circle cx="18" cy="16" r="1.3" fill="#e9781c"/>',
 );
 
 /** What the chip at the bottom left shows per season. */

@@ -1,12 +1,12 @@
 /**
  * The seasonal games' words (2026-12-23, asked for: a game of its own per
- * season, hidden in the page itself, the rules in a modal and a notification
- * on a win). Sie, no amount: the discount is granted in the quote. What a
+ * season, the rules in a modal and a notification on a win). Sie, no amount: the discount is granted in the quote. What a
  * game hides (its sentences too) is in `games/*`, loaded only once a
  * visitor plays, never here: this is rendered into every page.
  */
 import type { Season } from "@tracht-digital-labs/tds-shared/seasons";
 import type { Lang } from "~/lib/i18n";
+import type { HintLabels } from "./hints";
 import { GAME_SIZE } from "./meta";
 
 export interface SeasonGameCopy {
@@ -27,6 +27,9 @@ export interface SeasonGameCopy {
   progress: string;
   /** The game chip's accessible name while it waits to be started. */
   open: string;
+  /** The chip's hint button, and what a hint says; "{place}" is a section's heading. */
+  hintButton: string;
+  hint: HintLabels;
   /** The game chip once won, a link to the contact form. */
   wonChip: string;
   /** The win notification. */
@@ -40,6 +43,10 @@ export interface SeasonGameCopy {
 const n = (season: Season) => GAME_SIZE[season].targets;
 const all = (season: Season) => GAME_SIZE[season].targets + GAME_SIZE[season].decoys;
 
+/** The hunts' last step: how the chip helps (`hints.ts`). */
+const HELP_DE = "Das Symbol unten links leuchtet, wenn etwas in Sichtweite ist. Der Knopf „Tipp“ hilft weiter.";
+const HELP_EN = "The icon at the bottom left lights up when something is in view. The “Hint” button helps you on.";
+
 const DE: SeasonGameCopy = {
   name: {
     christmas: "Schneeballschlacht",
@@ -48,31 +55,31 @@ const DE: SeasonGameCopy = {
     halloween: "Süßes oder Saures",
   },
   rules: {
-    christmas: `In den Texten dieser Seite haben sich ${n("christmas")} falsche Aussagen über Digitalisierung versteckt. Jede liest sich wie ein ganz normaler Satz. Lesen Sie genau, werfen Sie jede mit einem Schneeball ab und gewinnen Sie einen Rabatt auf Ihr Angebot.`,
-    newyear: `Auf dieser Seite stecken ${n("newyear")} kleine Raketen. Finden und zünden Sie alle und gewinnen Sie einen Rabatt auf Ihr Angebot.`,
-    easter: `Auf dieser Seite sind ${n("easter")} bemalte Ostereier versteckt. Sammeln Sie alle ein und gewinnen Sie einen Rabatt auf Ihr Angebot.`,
-    halloween: `Auf dieser Seite stehen ${all("halloween")} kleine Kürbisse. In ${n("halloween")} davon liegen Süßigkeiten, in den anderen etwas Saures. Finden Sie alle Süßigkeiten und gewinnen Sie einen Rabatt auf Ihr Angebot.`,
+    christmas: `In die Texte dieser Seite haben sich ${n("christmas")} falsche Aussagen über Digitalisierung geschlichen. Treffen Sie alle mit einem Schneeball und gewinnen Sie einen Rabatt auf Ihr Angebot.`,
+    newyear: `Schreiben Sie mit ${n("newyear")} Raketen das neue Jahr in den Himmel und gewinnen Sie einen Rabatt auf Ihr Angebot.`,
+    easter: `Auf dieser Seite liegen ${n("easter")} bemalte Ostereier. Sammeln Sie alle ein und gewinnen Sie einen Rabatt auf Ihr Angebot.`,
+    halloween: `Auf dieser Seite stehen ${all("halloween")} kleine Kürbisse, in ${n("halloween")} davon liegen Süßigkeiten. Finden Sie diese und gewinnen Sie einen Rabatt auf Ihr Angebot.`,
   },
   steps: {
     christmas: [
-      "Die falschen Sätze stehen mitten im Text, auch in zugeklappten Antworten.",
-      "Ein Klick auf den Satz oder die Eingabetaste wirft.",
-      `Sind alle ${n("christmas")} getroffen, ist der Rabatt gewonnen.`,
+      "Lesen Sie genau, auch in zugeklappten Antworten.",
+      "Ein Klick auf den falschen Satz wirft den Schneeball.",
+      HELP_DE,
     ],
     newyear: [
-      "Die Raketen stecken in Ecken, hinter Texten und in zugeklappten Antworten.",
-      "Ein Klick oder die Eingabetaste zündet.",
-      `Sind alle ${n("newyear")} gestartet, ist der Rabatt gewonnen.`,
+      "Starten Sie die Rakete und zünden Sie sie, wenn sie im Ring ist.",
+      "Jeder Treffer schreibt eine Ziffer der Jahreszahl.",
+      "Daneben? Der Ring wird größer. Auf Wunsch spielen Sie ohne Zeitdruck.",
     ],
     easter: [
-      "Die Eier liegen in Ecken, hinter Texten und in zugeklappten Antworten.",
-      "Ein Klick oder die Eingabetaste legt ein Ei in den Korb unten links.",
-      `Sind alle ${n("easter")} im Korb, ist der Rabatt gewonnen.`,
+      "Schauen Sie in Ecken, hinter Texte und in zugeklappte Antworten.",
+      "Ein Klick legt das Ei in den Korb.",
+      HELP_DE,
     ],
     halloween: [
-      "Die Kürbisse stehen in Ecken, hinter Texten und in zugeklappten Antworten.",
-      "Ein Klick oder die Eingabetaste öffnet den Deckel.",
-      `Sind alle ${n("halloween")} Süßigkeiten gefunden, ist der Rabatt gewonnen.`,
+      "Schauen Sie in Ecken, hinter Texte und in zugeklappte Antworten.",
+      "Ein Klick öffnet den Kürbis. Sitzt eine Spinne darin, bekommen Sie einen Tipp.",
+      HELP_DE,
     ],
   },
   fine: "Der Gewinn geht mit Ihrer Anfrage über das Kontaktformular mit und wird im Angebot verrechnet.",
@@ -81,7 +88,9 @@ const DE: SeasonGameCopy = {
   close: "Schließen",
   wrongTag: "Falsch",
   progress: "{found} von {total}",
-  open: "Spielregeln öffnen",
+  open: "Minispiel öffnen",
+  hintButton: "Tipp",
+  hint: { section: "Suchen Sie im Abschnitt „{place}“.", spot: "Hier ist etwas versteckt." },
   wonChip: "Rabatt gewonnen: zur Anfrage",
   won: "Rabatt gewonnen. Er geht mit Ihrer Anfrage mit: zum Kontaktformular",
   mark: (season, year) =>
@@ -97,31 +106,31 @@ const EN: SeasonGameCopy = {
     halloween: "Trick or treat",
   },
   rules: {
-    christmas: `${n("christmas")} wrong statements about going digital are hidden in the texts on this page. They look like any other sentence. Read closely, hit each one with a snowball and win a discount on your quote.`,
-    newyear: `${n("newyear")} small rockets are tucked away on this page. Find and light them all and win a discount on your quote.`,
-    easter: `${n("easter")} painted Easter eggs are hidden on this page. Collect them all and win a discount on your quote.`,
-    halloween: `${all("halloween")} small pumpkins stand on this page. ${n("halloween")} of them hold sweets, the others a trick. Find all the sweets and win a discount on your quote.`,
+    christmas: `${n("christmas")} wrong statements about going digital have slipped into the texts on this page. Hit them all with a snowball and win a discount on your quote.`,
+    newyear: `Write the new year in the sky with ${n("newyear")} rockets and win a discount on your quote.`,
+    easter: `${n("easter")} painted Easter eggs lie on this page. Collect them all and win a discount on your quote.`,
+    halloween: `${all("halloween")} small pumpkins stand on this page, ${n("halloween")} of them hold sweets. Find those and win a discount on your quote.`,
   },
   steps: {
     christmas: [
-      "The wrong sentences sit in the running text, in folded answers too.",
-      "A click on the sentence or the Enter key throws.",
-      `Once all ${n("christmas")} are hit, the discount is won.`,
+      "Read closely, in folded answers too.",
+      "A click on the wrong sentence throws the snowball.",
+      HELP_EN,
     ],
     newyear: [
-      "The rockets sit in corners, after texts and in folded answers.",
-      "A click or the Enter key lights one.",
-      `Once all ${n("newyear")} are up, the discount is won.`,
+      "Launch the rocket and light it while it is inside the ring.",
+      "Each hit writes one digit of the year.",
+      "Missed? The ring grows. You can also play without time pressure.",
     ],
     easter: [
-      "The eggs lie in corners, after texts and in folded answers.",
-      "A click or the Enter key puts an egg into the basket at the bottom left.",
-      `Once all ${n("easter")} are in the basket, the discount is won.`,
+      "Look in corners, after texts and in folded answers.",
+      "A click puts the egg into the basket.",
+      HELP_EN,
     ],
     halloween: [
-      "The pumpkins stand in corners, after texts and in folded answers.",
-      "A click or the Enter key lifts the lid.",
-      `Once all ${n("halloween")} sweets are found, the discount is won.`,
+      "Look in corners, after texts and in folded answers.",
+      "A click opens the pumpkin. If a spider sits inside, you get a hint.",
+      HELP_EN,
     ],
   },
   fine: "The win goes along with your request through the contact form and is taken off the quote.",
@@ -130,7 +139,9 @@ const EN: SeasonGameCopy = {
   close: "Close",
   wrongTag: "Wrong",
   progress: "{found} of {total}",
-  open: "Open the rules",
+  open: "Open the mini game",
+  hintButton: "Hint",
+  hint: { section: "Look in the section “{place}”.", spot: "Something is hidden here." },
   wonChip: "Discount won: to the request",
   won: "Discount won. It goes along with your request: to the contact form",
   mark: (season, year) =>

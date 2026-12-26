@@ -25,16 +25,25 @@ Hero → logo band → Leistungen (the service overview, the Leistungsfinder cen
 (`sections/ProjectReferences.astro`) → Zeitersparnis (`sections/TimeSavings.astro`) → Vorgehen (with the first-conversation card) → compact Journal → Wieso ich? (with the qualifications teaser) →
 Preise (`sections/Pricing.astro`, with the assistant's second button) → FAQ → Kontakt.
 
-**Seasonal games** (`components/SeasonGame.astro`, `lib/seasonEvent/`; 2026-12-22, rebuilt 2026-12-23 as asked: a game
-of its own per season, hidden in the page). Christmas: false sentences in the running text, hit with snowballs; New Year:
-small rockets to light; Easter: painted eggs into the basket; Halloween: pumpkins, most with sweets, some with a spider
-(does not count). In a season the rules open as a modal once per tab session, after the hero and never over the cookie
-notice; the chip at the bottom left opens them again. "Mitspielen" loads the season's game (`games/*`) and draws its
-hiding places at random from a pool (`spots.ts`: `#section .class`, never in a link, a summary, a reference's text or
-behind a hover); nothing of a game, its sentences included, is in the HTML. All found: the win is stored like the splash
-(tab session; across visits only with Komfort consent), the shared toast says so (`ToastHost`, which is why
-`tds-toast-host` and `tds-toast-region` are off the drop list) and the chip links to the form, which puts the win behind
-the subject (`withEventMark`). No amount anywhere. `seasonEvent.test.ts` holds the rules.
+**Seasonal games** (`components/SeasonGame.astro`, `lib/seasonEvent/`; 2026-12-22, mechanics rebuilt 2026-12-26 as
+asked). The modal with the rules opens only from the chip at the bottom left, never by itself. "Mitspielen" loads the
+season's game (`games/*`); `GAME_SIZE` (`meta.ts`) names its kind:
+
+- **Hunts** hide things in the page. Christmas: false sentences in the running text, hit with snowballs; Easter: painted
+  eggs into the basket; Halloween: pumpkins, most with sweets, some with a spider (does not count, gives a hint). Places
+  are drawn at random from a pool (`spots.ts`: `#section .class`, never in a link, a summary, a reference's text or behind
+  a hover). `hints.ts` helps: the chip lights up while something hidden is on screen, "Tipp" first names the section, then
+  leads to the spot.
+- **A stage** is played inside the modal. New Year (`games/newyear/`): launch a rocket, light it inside its ring, and its
+  sparks write the next digit of the new year; four hits win. A miss costs nothing and enlarges the ring. "Ohne Zeitdruck"
+  (WCAG 2.2.1) replaces the flight by a height slider; with less motion it is the only way. `flight.ts` holds the rules
+  without a screen, `sky.ts` the canvas. A stage never opens on a reload and says the win itself (a toast would lie behind
+  the modal).
+
+Nothing of a game, its sentences included, is in the HTML. The win is stored like the splash (tab session; across visits
+only with Komfort consent), a hunt's win shows the shared toast (`ToastHost`, which is why `tds-toast-host` and
+`tds-toast-region` are off the drop list) and the chip links to the form, which puts the win behind the subject
+(`withEventMark`). No amount anywhere. `seasonEvent.test.ts` holds the rules.
 
 - The FAQ stays directly above the navy contact block.
 - Removed for good (don't bring back): positioning band, pricing teaser with drawer, hero slider,
