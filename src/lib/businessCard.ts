@@ -172,7 +172,7 @@ export function businessCardLinks(lang: Lang): BusinessCardLink[] {
     {
       id: "mobile",
       group: "contact",
-      label: de ? "Mobil anrufen" : "Call mobile",
+      label: de ? "Mobil" : "Mobile",
       href: `tel:${mobileHref}`,
     },
     {
