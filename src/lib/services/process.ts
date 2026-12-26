@@ -22,7 +22,7 @@ export const processService = {
   },
   // 2026-10-12: named by what gets brought in — digital bookkeeping and a
   // project management system — with the workflow around it.
-  updatedAt: "2026-12-02",
+  updatedAt: "2026-12-26",
   keywords: {
     de: ["Digitale Buchführung", "Projektmanagement", "Prozessoptimierung", "Automatisierung"],
     en: ["Digital bookkeeping", "Project management", "Process optimization", "Automation"],

@@ -11,7 +11,7 @@ export const typo3: PlatformDefinition = {
     de: "TYPO3: Update, Relaunch & Wartung | Tracht Digital",
     en: "TYPO3: Upgrades, Relaunches and Maintenance | Tracht Digital",
   },
-  updatedAt: "2026-12-02",
+  updatedAt: "2026-12-26",
   wikipedia: {
     de: "https://de.wikipedia.org/wiki/TYPO3",
     en: "https://en.wikipedia.org/wiki/TYPO3",
@@ -82,7 +82,7 @@ export const typo3: PlatformDefinition = {
       comparison: {
         title: "TYPO3-Versionen und ihr Support",
         intro:
-          "Kurz gesagt: TYPO3 v12 bekommt seit Mai 2026 keine Community-Updates mehr. Unterstützt werden v13 LTS und v14 LTS.",
+          "TYPO3 v12 bekommt seit Mai 2026 keine Community-Updates mehr. Unterstützt werden v13 LTS und v14 LTS.",
         columns: ["Version", "Stand", "Was das bedeutet"],
         rows: [
           ["TYPO3 v11 LTS", "Community-Support endete im Oktober 2024", "Upgrade dringend einplanen"],
@@ -195,7 +195,7 @@ export const typo3: PlatformDefinition = {
       comparison: {
         title: "TYPO3 versions and their support",
         intro:
-          "In short: TYPO3 v12 has had no community updates since May 2026. v13 LTS and v14 LTS are supported.",
+          "TYPO3 v12 has had no community updates since May 2026. v13 LTS and v14 LTS are supported.",
         columns: ["Version", "Status", "What it means"],
         rows: [
           ["TYPO3 v11 LTS", "Community support ended in October 2024", "Plan the upgrade urgently"],

@@ -10,7 +10,7 @@ export const localShop: UseCaseDefinition = {
     de: "Onlineshop für Ihr Ladengeschäft | Tracht Digital",
     en: "Online Shop for a Local Store | Tracht Digital",
   },
-  updatedAt: "2026-12-22",
+  updatedAt: "2026-12-26",
   platforms: ["woocommerce", "shopware"],
   references: [],
   articleSlugs: ["lohnt-sich-ein-webshop", "produktpflege-per-handy"],
@@ -83,7 +83,7 @@ export const localShop: UseCaseDefinition = {
         },
         {
           q: "WooCommerce oder Shopware 6?",
-          a: "WooCommerce erweitert WordPress und passt, wenn Ihre Website schon damit läuft. Shopware 6 ist ein eigenständiges Shopsystem und passt, wenn der Shop das Herzstück ist, mit vielen Artikeln oder Kanälen.",
+          a: "WooCommerce erweitert WordPress und passt, wenn Ihre Website schon damit läuft. Shopware 6 ist ein eigenständiges Shopsystem und passt bei vielen Artikeln oder mehreren Verkaufskanälen.",
         },
         {
           q: "Können Kunden online bestellen und im Laden abholen?",
@@ -158,7 +158,7 @@ export const localShop: UseCaseDefinition = {
         },
         {
           q: "WooCommerce or Shopware 6?",
-          a: "WooCommerce extends WordPress and fits when your website already runs on it. Shopware 6 is a standalone shop system and fits when the shop is the core, with many products or channels.",
+          a: "WooCommerce extends WordPress and fits when your website already runs on it. Shopware 6 is a standalone shop system and fits when you have many products or several sales channels.",
         },
         {
           q: "Can customers order online and pick up in the store?",

@@ -121,8 +121,8 @@ export const designStudies: readonly DesignStudy[] = [
     title: "PRISMA COAT",
     sector: { de: "Industrie · Beschichtung", en: "Industry · coating" },
     description: {
-      de: "Ein Industriebetrieb mit sechs Leistungen und fünf Branchen. Das Anfrageformular steht neben der Vorstellung, nicht auf einer eigenen Seite.",
-      en: "An industrial supplier with six services and five sectors. The enquiry form sits beside the introduction rather than on a page of its own.",
+      de: "Ein Industriebetrieb mit sechs Leistungen und fünf Branchen. Das Anfrageformular steht direkt neben der Vorstellung.",
+      en: "An industrial supplier with six services and five sectors. The enquiry form sits right beside the introduction.",
     },
     views: [
       { id: "home", label: VIEW_LABELS.home, src: studyImageSrc("prisma-coat"), width: 1254, height: 1254 },
@@ -154,8 +154,8 @@ export const designStudies: readonly DesignStudy[] = [
     title: "Jurisblick.de",
     sector: { de: "Recht · Informationsportal", en: "Law · information portal" },
     description: {
-      de: "Ein Rechtsportal mit viel Inhalt und wenig Platz. Die Navigation trägt die Struktur, die Startseite nur den Einstieg.",
-      en: "A legal portal with a lot of content and little room. The navigation carries the structure, the home page only the way in.",
+      de: "Ein Rechtsportal mit Seitennavigation nach Rechtsgebieten, Suche im Kopf und einer Liste aktueller Veröffentlichungen.",
+      en: "A legal portal with a side navigation by area of law, a search in the header and a list of recent publications.",
     },
     views: [
       { id: "home", label: VIEW_LABELS.home, src: studyImageSrc("jurisblick"), width: 1024, height: 1536 },

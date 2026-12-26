@@ -24,7 +24,7 @@ export const webPresence = {
   // 2026-10-12: the page now leads with what sets the work apart — a site
   // made for this business and its customers, not a template and not
   // generated filler. Taking over existing sites is still offered, second.
-  updatedAt: "2026-12-02",
+  updatedAt: "2026-12-26",
   // "SEO & KI-Suche" rather than "Google Ads & SEO": being found now means
   // two different machines reading the same page, and the second one is the
   // search this site can speak to from its own work. Google Ads is still
@@ -56,14 +56,14 @@ export const webPresence = {
       responsibilitiesTitle: "Was gehört zu Website und Onlineshop?",
       responsibilities: [
         "Gestaltung passend zum Firmenbild, für Handy und Bildschirm",
-        "Aufbau und Texte aus Sicht der Kunden, nicht aus einer Vorlage",
+        "Aufbau und Texte aus Sicht Ihrer Kunden",
         "Onlineshops einrichten oder reparieren, z. B. WooCommerce oder Shopware 6",
         "Übernahme bestehender Seiten auf WordPress, TYPO3 oder bei STRATO",
         "Marketing: Auffindbarkeit bei Google und in KI-Antworten (SEO und GEO), Google Ads und Unternehmensprofil",
       ],
       outcomesTitle: "Was bringt Ihnen die neue Website?",
       outcomes: [
-        "Eine Website, die auf den ersten Blick zu Ihrem Betrieb gehört",
+        "Eine Website mit Ihrem Firmenbild und Texten über Ihren Betrieb",
         "Besucher sehen auf der Startseite, was Sie anbieten und wie sie Sie erreichen",
         "Ihre Seite ist für Google und KI-Antworten technisch und inhaltlich vorbereitet",
       ],
@@ -105,14 +105,14 @@ export const webPresence = {
       responsibilitiesTitle: "What does a website or shop project include?",
       responsibilities: [
         "Design true to the brand, for phones and screens",
-        "Structure and copy from the customers' point of view, not a template",
+        "Structure and copy from your customers' point of view",
         "Set up or repair online shops, e.g. WooCommerce or Shopware 6",
         "Take over existing sites on WordPress, TYPO3 or at STRATO",
         "Marketing: findability on Google and in AI answers (SEO and GEO), Google Ads and business profile",
       ],
       outcomesTitle: "What does the new website give you?",
       outcomes: [
-        "A website that recognisably belongs to your business",
+        "A website with your branding and copy about your business",
         "Visitors see on the home page what you offer and how to reach you",
         "Your site is prepared for Google and AI answers, technically and in its content",
       ],

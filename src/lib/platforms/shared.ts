@@ -30,27 +30,27 @@ export const SHOP_COMPARISON: Record<Lang, PlatformComparison> = {
   de: {
     title: "WooCommerce oder Shopware 6?",
     intro:
-      "Kurz gesagt: WooCommerce erweitert WordPress, Shopware 6 ist ein eigenständiges Shopsystem. Entscheidend sind die vorhandene Website und das Sortiment.",
+      "WooCommerce erweitert WordPress, Shopware 6 ist ein eigenständiges Shopsystem. Entscheidend sind die vorhandene Website und das Sortiment.",
     columns: ["Kriterium", "WooCommerce", "Shopware 6"],
     rows: [
       ["Grundlage", "Plugin für WordPress", "Eigenständiges Shopsystem"],
       ["Website und Shop", "Ein System mit der WordPress-Seite", "Inhalte über Erlebniswelten im Shop"],
       ["Gestaltung", "WordPress-Themes, anpassbar per Child-Theme", "Themes auf Basis von Storefront"],
       ["Lizenz", "Open Source", "Community Edition als Open Source, dazu kostenpflichtige Pläne"],
-      ["Passt, wenn", "WordPress schon im Einsatz ist", "der Shop das Herzstück ist, mit vielen Artikeln oder Kanälen"],
+      ["Passt, wenn", "WordPress schon im Einsatz ist", "viele Artikel oder mehrere Verkaufskanäle geplant sind"],
     ],
   },
   en: {
     title: "WooCommerce or Shopware 6?",
     intro:
-      "In short: WooCommerce extends WordPress, Shopware 6 is a standalone shop system. What matters most is the existing website and the catalogue.",
+      "WooCommerce extends WordPress, Shopware 6 is a standalone shop system. What matters most is the existing website and the catalogue.",
     columns: ["Criterion", "WooCommerce", "Shopware 6"],
     rows: [
       ["Basis", "WordPress plugin", "Standalone shop system"],
       ["Website and shop", "One system with the WordPress site", "Content via Shopping Experiences in the shop"],
       ["Design", "WordPress themes, customisable with a child theme", "Themes based on Storefront"],
       ["Licence", "Open source", "Community Edition as open source, plus paid plans"],
-      ["Fits if", "WordPress is already in use", "the shop is the core, with many products or channels"],
+      ["Fits if", "WordPress is already in use", "many products or several sales channels are planned"],
     ],
   },
 };

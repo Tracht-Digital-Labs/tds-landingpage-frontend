@@ -16,7 +16,7 @@ export const consulting = {
   },
   // 2026-10-12: consulting and concept work on what is needed, with the
   // whole of the know-how behind every other service.
-  updatedAt: "2026-12-02",
+  updatedAt: "2026-12-26",
   keywords: {
     de: ["Bedarf klären", "Fachwissen", "Konzeption", "Fahrplan"],
     en: ["Needs assessment", "Expertise", "Concept", "Roadmap"],
@@ -33,7 +33,7 @@ export const consulting = {
       summary:
         "Was Ihr Betrieb digital braucht, was es kostet und womit Sie anfangen: geklärt, bevor Sie etwas kaufen oder bauen lassen.",
       intro:
-        "Bevor etwas gekauft oder gebaut wird, steht eine Frage: *Was wird gebraucht?* Die Beratung geht von Ihren Abläufen und Ihrer vorhandenen Technik aus, nicht von einem Produkt. Am Ende wissen Sie, was sich lohnt, was es kostet und was zuerst kommt. Manchmal lautet die Antwort: noch nicht.",
+        "Die Beratung beginnt bei *Ihren Abläufen und Ihrer vorhandenen Technik*, unabhängig von einem bestimmten Produkt. Am Ende wissen Sie, was sich lohnt, was es kostet und was zuerst kommt. Lohnt sich eine Anschaffung noch nicht, erfahren Sie auch das.",
       situationsTitle: "Wann hilft eine IT-Beratung?",
       situations: [
         "Sie haben viele Ideen, aber keine Reihenfolge.",
@@ -79,7 +79,7 @@ export const consulting = {
       summary:
         "What your business needs digitally, what it costs and where to start: settled before you buy anything or have it built.",
       intro:
-        "Before anything is bought or built, there is one question: *what is needed?* The consulting starts from your workflows and the technology you already have, not from a product. At the end you know what pays off, what it costs and what comes first. Sometimes the answer is: not yet.",
+        "The consulting starts from *your workflows and the technology you already have*, independent of any particular product. At the end you know what pays off, what it costs and what comes first. If a purchase is not worth it yet, you learn that too.",
       situationsTitle: "When does IT consulting help?",
       situations: [
         "You have plenty of ideas, but no order to them.",

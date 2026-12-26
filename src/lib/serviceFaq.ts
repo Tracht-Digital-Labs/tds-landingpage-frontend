@@ -86,7 +86,7 @@ const FAQ: Record<ServiceId, Record<Lang, ServiceFaqItem[]>> = {
       },
       {
         q: "Für wen lohnt sich eine Beratung?",
-        a: "Für Betriebe vor einer größeren Anschaffung, mit vielen Ideen ohne Reihenfolge oder mit mehreren Systemen, die zusammenarbeiten müssen. Auch ein „noch nicht“ ist ein Ergebnis.",
+        a: "Für Betriebe vor einer größeren Anschaffung, mit vielen Ideen ohne Reihenfolge oder mit mehreren Systemen, die zusammenarbeiten müssen.",
       },
       {
         q: "Muss die Umsetzung danach bei Tracht Digital Solutions liegen?",
@@ -100,7 +100,7 @@ const FAQ: Record<ServiceId, Record<Lang, ServiceFaqItem[]>> = {
       },
       {
         q: "Who benefits from consulting?",
-        a: "Businesses before a larger investment, with many ideas but no order, or with several systems that have to work together. A “not yet” is a result too.",
+        a: "Businesses before a larger investment, with many ideas but no order, or with several systems that have to work together.",
       },
       {
         q: "Does the implementation have to stay with Tracht Digital Solutions?",

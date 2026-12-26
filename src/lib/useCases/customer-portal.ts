@@ -10,7 +10,7 @@ export const customerPortal: UseCaseDefinition = {
     de: "Kundenportal statt Excel-Listen | Tracht Digital",
     en: "Customer Portal Instead of Spreadsheets | Tracht Digital",
   },
-  updatedAt: "2026-12-22",
+  updatedAt: "2026-12-26",
   platforms: [],
   references: [],
   articleSlugs: ["konzept-vor-umsetzung"],
@@ -58,7 +58,7 @@ export const customerPortal: UseCaseDefinition = {
       ],
       outcomesTitle: "Was ändert sich im Alltag?",
       outcomes: [
-        "Sie sehen den aktuellen Stand auf einen Blick",
+        "Sie sehen zu jedem Auftrag den aktuellen Stand",
         "Alle wichtigen Informationen liegen an einem Ort, auch mobil",
         "Ihre Kunden erledigen Anfragen selbst im Portal",
       ],
@@ -137,7 +137,7 @@ export const customerPortal: UseCaseDefinition = {
       ],
       outcomesTitle: "What changes day to day?",
       outcomes: [
-        "You see the current status at a glance",
+        "You see the current status of every order",
         "All important information is in one place, on mobile too",
         "Your customers handle requests themselves in the portal",
       ],

@@ -11,7 +11,7 @@ export const shopware: PlatformDefinition = {
     de: "Shopware 6: Shop, Theme & Fehlerbehebung | Tracht Digital",
     en: "Shopware 6: Shops, Themes and Fixes | Tracht Digital",
   },
-  updatedAt: "2026-12-02",
+  updatedAt: "2026-12-26",
   wikipedia: {
     de: "https://de.wikipedia.org/wiki/Shopware",
     en: "https://en.wikipedia.org/wiki/Shopware",
@@ -108,7 +108,7 @@ export const shopware: PlatformDefinition = {
         },
         {
           q: "Ist Shopware 6 besser als WooCommerce?",
-          a: "Nicht besser, sondern anders: Shopware 6 ist ein eigenständiges Shopsystem, WooCommerce erweitert WordPress.",
+          a: "Das hängt von Website und Sortiment ab. WooCommerce passt, wenn Ihre Website schon mit WordPress läuft. Shopware 6 ist ein eigenständiges Shopsystem und passt bei vielen Artikeln oder mehreren Verkaufskanälen.",
         },
       ],
       ctaTitle: "Hilfe für Ihren Shopware-Shop anfragen",
@@ -200,7 +200,7 @@ export const shopware: PlatformDefinition = {
         },
         {
           q: "Is Shopware 6 better than WooCommerce?",
-          a: "Not better, different: Shopware 6 is a standalone shop system, WooCommerce extends WordPress.",
+          a: "That depends on your website and your catalogue. WooCommerce fits when your website already runs on WordPress. Shopware 6 is a standalone shop system and fits when you have many products or several sales channels.",
         },
       ],
       ctaTitle: "Ask for help with your Shopware shop",

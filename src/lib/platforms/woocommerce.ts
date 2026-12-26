@@ -11,7 +11,7 @@ export const woocommerce: PlatformDefinition = {
     de: "WooCommerce: Shop erstellen & Fehler beheben | Tracht Digital",
     en: "WooCommerce: Shop Builds, Themes and Fixes | Tracht Digital",
   },
-  updatedAt: "2026-12-02",
+  updatedAt: "2026-12-26",
   wikipedia: {
     de: "https://de.wikipedia.org/wiki/WooCommerce",
     en: "https://en.wikipedia.org/wiki/WooCommerce",
@@ -41,7 +41,7 @@ export const woocommerce: PlatformDefinition = {
         {
           id: "fehler-beheben",
           title: "WooCommerce-Fehler beheben",
-          text: "Gesucht wird die Ursache, statt nur das Symptom zu überdecken.",
+          text: "Zuerst suche ich die Ursache, dann behebe ich den Fehler.",
           points: [
             "Weiße Seite oder kritischer Fehler nach Updates",
             "Probleme in Warenkorb, Checkout oder Zahlung",
@@ -72,8 +72,8 @@ export const woocommerce: PlatformDefinition = {
       comparison: SHOP_COMPARISON.de,
       outcomesTitle: "Was haben Sie danach?",
       outcomes: [
-        "Ihr Shop läuft wieder, mit klarer Ursache",
-        "Ihre Kunden kommen ohne Hürden durch den Checkout",
+        "Ihr Shop läuft wieder, und Sie kennen die Ursache",
+        "Ihre Kunden können wieder bestellen und bezahlen",
         "Das Design übersteht das nächste Update",
       ],
       boundariesTitle: "Was ist nicht enthalten?",
@@ -133,7 +133,7 @@ export const woocommerce: PlatformDefinition = {
         {
           id: "fix-errors",
           title: "Fixing WooCommerce errors",
-          text: "The cause is tracked down instead of covering up the symptom.",
+          text: "I trace the cause first, then fix the error.",
           points: [
             "White page or critical error after updates",
             "Problems in cart, checkout or payment",
@@ -164,8 +164,8 @@ export const woocommerce: PlatformDefinition = {
       comparison: SHOP_COMPARISON.en,
       outcomesTitle: "What do you have afterwards?",
       outcomes: [
-        "Your shop works again, with a clear cause",
-        "Your customers get through checkout without obstacles",
+        "Your shop works again, and you know the cause",
+        "Your customers can order and pay again",
         "The design survives the next update",
       ],
       boundariesTitle: "What is not included?",

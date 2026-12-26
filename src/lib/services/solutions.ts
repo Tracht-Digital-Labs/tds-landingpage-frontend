@@ -16,7 +16,7 @@ export const solutions = {
   },
   // 2026-10-12: leads with contract programming — small tools and scripts
   // that take over dull data handling and repetitive clicking.
-  updatedAt: "2026-12-07",
+  updatedAt: "2026-12-26",
   keywords: {
     de: ["Auftragsprogrammierung", "Automatisierung", "Excel-Tools", "Datenanalyse"],
     en: ["Contract programming", "Automation", "Excel tools", "Data analysis"],
