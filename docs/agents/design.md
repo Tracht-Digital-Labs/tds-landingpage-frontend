@@ -28,8 +28,8 @@ or photo ground; the navy contact block (`.tds-tone-navy`) paints over it.
   home page's projects and the journal articles are each ONE card: one frame, 6 px corners, one `--tds-shadow-hard`, `overflow: clip`,
   hairlines between the segments (a 1px grid gap over the card's fill, or a 1px border), one `data-reveal` on the
   card. Segments never lift or tilt on their own; they answer in place (fill turns bordeaux, picture leans in).
-  Services: every service in one row from 72rem (pictures 16:10), two columns from 40rem and one below with the
-  pictures cut to 2:1 (2026-12-22, asked for: smaller); a short last row widens (spans from the markup); each segment shows the service's picture, title and summary (2026-12-22,
+  Services: every service in one row from 72rem (pictures 16:10), two columns from 40rem (pictures cut to 2:1,
+  2026-12-22, asked for: smaller), rows below ([Phones](#phones-2026-12-25-asked-for-mobile-view)); a short last row widens (spans from the markup); each segment shows the service's picture, title and summary (2026-12-22,
   the service overview). The Leistungsfinder is a card of its own centred under the services, at most 48rem wide,
   on a periwinkle tint (a tool, not a service: compass, label, one line on what it does, "Finder starten").
   Projects (2026-12-22): rows with picture and text alternating sides (`ui/ProjectRow.astro`, `styles/projects.css`): the picture
@@ -67,6 +67,15 @@ or photo ground; the navy contact block (`.tds-tone-navy`) paints over it.
 Every section, the header and footer sit in `.lp-container`: full width, gutter
 `clamp(1.5rem, 1rem + 3vw, 5rem)`, no max-width. Text blocks keep their own `max-w-*`. Check 375, 1920 and
 2560 px for overflow.
+
+## Phones (2026-12-25, asked for: mobile view)
+
+- Below 40rem the services and the journal articles are rows: a picture strip at the left (28 % / 30 %), the words beside
+  it; an article drops its teaser and "Weiterlesen" (the row is the link). Stacked pictures cost two and a half screens.
+- Section headings stay centred, running text is left-aligned ("Über Julian Tracht"). The portrait stands beside its caption.
+- The process scenes are 7.5rem high, the footer's links stand in two columns with 44px rows, subpage heads start at `pt-28`.
+- Under 30rem the contact stepper shows titles without numbers, and the two freelance buttons stack.
+- The header's season rules live in `styles/global/season-header.css`: they are needed on every page, not only the home page.
 
 ## Arrows and seams (0.101.0)
 

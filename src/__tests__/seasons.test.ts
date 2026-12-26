@@ -37,6 +37,13 @@ describe("holiday seasons (tds-shared seasons, the figures local)", () => {
     expect(island.indexOf("seasonWishMarkup(lang)")).toBeLessThan(island.indexOf("</div>"));
   });
 
+  it("hides the wish on phones on every page, not only where the figures are", () => {
+    const placement = read("styles", "global", "season-header.css");
+    expect(placement).toMatch(/@media \(max-width: 39\.99rem\) \{\s*html\[data-season\] \.site-island--brand \.tds-season-wish \{\s*display: none;/);
+    expect(read("styles", "global.css")).toContain('@import "./global/season-header.css";');
+    expect(read("styles", "seasons.css")).not.toContain("tds-season-wish");
+  });
+
   it("puts the hat on the logo and the season on the footer's edge", () => {
     expect(read("components", "Header.astro")).toMatch(/id="logo-link"[\s\S]*tds-season-hat-host[\s\S]*seasonHatMarkup\(\)/);
     expect(read("components", "Footer.astro")).toMatch(/tds-season-edge-host[\s\S]*seasonEdgeMarkup\(\)/);
