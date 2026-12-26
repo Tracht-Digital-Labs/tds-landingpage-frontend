@@ -56,7 +56,8 @@ const gift =
             ))
           }
         </div>
-        <div class="season-game__body">
+        {/* Scrolls on a small phone, so the keyboard has to reach it. */}
+        <div class="season-game__body" tabindex="0" role="group" aria-labelledby="season-game-title">
           <h2 id="season-game-title" class="season-game__title">
             {SEASONS.map((season) => <span data-season-only={season}>{copy.name[season]}</span>)}
           </h2>

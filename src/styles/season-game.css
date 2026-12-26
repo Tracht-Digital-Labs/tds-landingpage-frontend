@@ -74,6 +74,7 @@ html[data-season="halloween"] .season-game [data-season-only="halloween"] {
   height: 1.125rem;
 }
 .season-game__close:focus-visible,
+.season-game__body:focus-visible,
 .season-game__open:focus-visible,
 .season-game__hint:focus-visible,
 .season-stage__untimed:focus-visible,
@@ -440,6 +441,10 @@ html[data-season="easter"] .season-game:is([data-theme="dark"] *):not(:where([da
   color: var(--color-black, #111);
   box-shadow: 4px 4px 0 0 var(--season-game-shadow);
 }
+/* Under the cookie notice nobody could reach it: it waits, like the floating pill. */
+:root:has(.cookie-notice) .season-game__chip {
+  visibility: hidden;
+}
 /* Over a notification (shared toast, bottom left too), the chip moves up. */
 body:has(.tds-toast-region .tds-toast) .season-game__chip {
   translate: 0 calc(-1 * var(--season-game-toast-lift, 5rem));
@@ -541,7 +546,7 @@ body:has(.tds-toast-region .tds-toast) .season-game__chip {
 .season-sky {
   position: relative;
   flex: none;
-  height: clamp(13rem, 46dvh, 22rem);
+  height: clamp(10rem, 42dvh, 22rem);
   border-radius: 1rem;
   background: var(--season-game-sky);
   overflow: hidden;
