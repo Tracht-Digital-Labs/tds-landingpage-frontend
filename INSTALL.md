@@ -211,7 +211,7 @@ branches:
 
 - A push to `main` triggers `dev.yml`, builds with `PUBLIC_DEMO_MODE=true` and
   force-publishes the non-deployed `dev` branch.
-- The manual **Actions → Release → Run workflow** action runs `release.yml`
+- The same push (or **Actions → Release → Run workflow**) runs `release.yml`
   with production content, publishes `release`, then POSTs the deploy webhook.
 
 Repository secrets:

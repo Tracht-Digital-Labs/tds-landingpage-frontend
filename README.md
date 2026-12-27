@@ -205,7 +205,7 @@ tokens are server-only and must keep their unprefixed names.
 The repository publishes two generated branches:
 
 - Pushes to `main` build a demo-configured, non-deployed `dev` artifact.
-- The manual Release workflow builds the production `release` tree and pings
+- The Release workflow runs on the same push and builds the production `release` tree and pings
   the deployment webhook.
 
 The published artifact is `release/`, not raw `dist/`: it contains the Node SSR

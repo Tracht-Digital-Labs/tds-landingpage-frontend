@@ -3,7 +3,7 @@ name: Dev build → dev branch
 # Developer version: on every push to main, build with the Staging/Demo config
 # (PUBLIC_DEMO_MODE=true) and force-publish dist/ to the orphan `dev` branch.
 # NOT deployed - this is the continuously-built developer artifact + push-to-main
-# build gate. Production goes out via release.yml (manual button). Pipeline body
+# build gate. Production goes out via release.yml (same push). Pipeline body
 # in _build.yml.
 
 on:
