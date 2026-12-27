@@ -254,7 +254,8 @@ const systemsTitle = lang === "de" ? "Shopsysteme & CMS" : "Shop systems & CMS";
     display: grid;
     gap: 0.5rem;
   }
-  /* A phone sets the links in two columns; their 44px rows need no gap. */
+  /* A phone sets the links in two columns; their rows (24px, 44px
+     under a finger, see `.footer-link`) need no gap. */
   @media (max-width: 47.99rem) {
     .footer-list {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -363,10 +364,13 @@ const systemsTitle = lang === "de" ? "Shopsysteme & CMS" : "Shop systems & CMS";
   /* Finger-sized links. The footer's rows were 20px tall on a phone, and
      "AGB"/"Terms" are narrower than a fingertip. Global, because `ConsentLink`
      is a React island and never receives this component's scoping attribute. */
+  :global(.footer-link) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.5rem;
+  }
   @media (pointer: coarse) {
     :global(.footer-link) {
-      display: inline-flex;
-      align-items: center;
       min-height: 2.75rem;
       min-width: 2.75rem;
     }

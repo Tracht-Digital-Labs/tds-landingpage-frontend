@@ -13,17 +13,17 @@
 }
 
 /* === The figures at the hero's foot =============================== */
-/* On a phone small in the left corner, clear of the centred words, the
-   dock and the accessibility button. */
+/* On a phone small in front of the project card, between the two fixed
+   buttons in the corners (`order`: the card is ordered after the copy). */
 .season-ground {
   position: absolute;
-  left: 0.5rem;
+  order: 2;
+  right: 6rem;
   bottom: calc(var(--hero-sheet, 2rem) - 0.125rem);
-  width: 6.5rem;
+  width: 5rem;
 }
 @media (min-width: 48rem) {
   .season-ground {
-    left: auto;
     right: max(5.5rem, 9vw);
     width: clamp(9.5rem, 19vw, 18rem);
   }

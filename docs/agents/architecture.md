@@ -107,7 +107,7 @@ only with Komfort consent), a hunt's win shows the shared toast (`ToastHost`, wh
 - **Slogan, H1, lead and two buttons.** The slogan is `footer.slogan`, read from the `footer` block (one
   source). The H1 is "<Leistung> für Ihren Betrieb" (2026-12-02): the topic is the service of the project in
   front of the carousel (`heroTopics` in `lib/heroExamples.ts`); the server renders the first card's, and
-  `lib/heroCarousel.ts` swaps it as the wheel turns. Without the carousel (below 64rem) the first topic stays.
+  `lib/heroCarousel.ts` swaps it as the wheel turns. Without the carousel (48–64rem) the first topic stays; on a phone only a swipe swaps it.
 - **The carousel shows every project** the overview shows (cases with an approved screenshot, own projects,
   the business card, demos, studies), in the overview's order, not a random sample. Every card links to the
   project's detail page on the freelance profile.

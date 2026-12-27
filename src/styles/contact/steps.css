@@ -129,6 +129,15 @@
     display: none;
   }
 }
+/* At 320px the three titles only fit side by side in their own widths. */
+@media (max-width: 22rem) {
+  .contact-progress {
+    grid-template-columns: auto auto auto;
+  }
+  .contact-progress__button {
+    font-size: 0.75rem;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .contact-progress__bar::before {
     transition: none;

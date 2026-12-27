@@ -27,6 +27,14 @@ describe("motion on the landing page", () => {
    * `hidden xl:block` — absent entirely on the device the incident was
    * measured on.
    */
+  it("turns the hero's cards on a phone by hand only", () => {
+    const script = src("lib/heroCarousel.ts");
+    const query = /max-width: 47\.99rem/;
+    expect(script).toMatch(query);
+    expect(src("components/ui/HeroCarousel.astro")).toMatch(query);
+    expect(script).toMatch(/const running = \(\) => !inFlow\.matches &&/);
+  });
+
   it("keeps the hero's copy out of any animation runtime", () => {
     const hero = src("components/sections/Hero.astro");
     expect(hero).not.toMatch(/motion\/react|from ["']motion/);

@@ -10,6 +10,10 @@
  * the project in front of the carousel, swapped as the wheel turns. The slogan
  * above it is read from the `footer` block the footer prints, one source.
  *
+ * On a phone (2026-12-27, asked for) the copy is left-aligned like everywhere
+ * else, and the project in front stands under it as a card to swipe: the
+ * ground's colour comes from that picture, so the picture is there to see.
+ *
  * ### What must not come back
  *
  * - **No React island for the copy.** The old island server-rendered Motion's
@@ -61,8 +65,8 @@ const { lang, lead, slogan, cta1, cta2 } = Astro.props;
 
 // The H1 names the service of the project in front of the carousel
 // (2026-12-02, asked for); the server renders the first one's, the carousel's
-// script swaps the topic as the wheel turns. Below 64rem there is no carousel
-// and the first topic stays.
+// script swaps the topic as the wheel turns. Between 48rem and 64rem there is
+// no carousel and the first topic stays.
 const examples = heroExamples(
   { cases: await getCaseCards(lang), projects: ownProjects, demos: await getDemos(), studies: designStudies },
   lang,
@@ -94,7 +98,8 @@ const proof = heroProof(lang);
   <Fragment set:html={seasonSceneMarkup({ local: true, sky: true })} />
 
   {/* A random handful of our own examples on a turning wheel, right of the
-      slogan from 64rem. Plain Astro: it paints in its resting pose. */}
+      slogan from 64rem, under the copy on a phone. Plain Astro: it paints in
+      its resting pose. */}
   <HeroCarousel lang={lang} examples={examples} />
 
   {/* The figures at the hero's foot stand in front of the carousel, as they
@@ -187,6 +192,12 @@ const proof = heroProof(lang);
       padding-top: calc(var(--lp-header-clearance) + 3.5rem);
     }
   }
+  /* A phone: copy, then the card (`order` in `ui/HeroCarousel.astro`). */
+  @media (max-width: 47.99rem) {
+    .hero {
+      padding-block: calc(var(--lp-header-clearance) + 0.5rem) calc(var(--hero-sheet) + 1.25rem);
+    }
+  }
   /* Dark theme: the same picture's colour at night (`darkGround` in
      lib/heroGround.ts): its hue at a dark lightness, always under light ink.
      The theme is set in the browser and the page is cached, so the server
@@ -248,12 +259,7 @@ const proof = heroProof(lang);
   .hero-copy {
     min-width: 0;
     max-width: 72rem;
-    text-align: center;
-  }
-  @media (min-width: 768px) {
-    .hero-copy {
-      text-align: left;
-    }
+    text-align: left;
   }
   /* Beside the large carousel card, the copy keeps to its column and the
      H1 scales so its longest line fits it. */
@@ -269,21 +275,28 @@ const proof = heroProof(lang);
   /* The slogan is the only text on the screen, so it carries the size the
      eyebrow, sub and card used to share. */
   .hero-slogan {
-    margin: 0 auto 1rem;
+    margin: 0 0 0.75rem;
     font-family: var(--font-display);
-    font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+    font-size: 1rem;
     font-weight: 600;
+    line-height: 1.35;
   }
   .hero-lead {
     max-width: 40rem;
-    margin: 0 auto 2rem;
-    font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
-    line-height: 1.55;
+    margin: 0 0 1.25rem;
+    font-size: 1rem;
+    line-height: 1.5;
   }
   @media (min-width: 768px) {
-    .hero-slogan,
+    .hero-slogan {
+      margin-bottom: 1rem;
+      font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+      line-height: inherit;
+    }
     .hero-lead {
-      margin-inline: 0;
+      margin-bottom: 2rem;
+      font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+      line-height: 1.55;
     }
   }
   /* Beside the carousel (from 64rem) the lead stays left of its faded
@@ -296,12 +309,12 @@ const proof = heroProof(lang);
 
   .hero-title {
     max-width: 17ch;
-    margin: 0 auto 1.5rem;
+    margin: 0 0 1.25rem;
     font-family: var(--font-display);
     font-weight: 500;
-    /* 3rem floor since 2026-09-22: at 2.5rem the slogan was a small island in
-       the middle of an empty phone screen. */
-    font-size: clamp(2.375rem, 1rem + 3.6vw, 4.5rem);
+    /* A phone's size follows its width, so the longest topic of the cards
+       ("Digital workflows") and "für Ihren Betrieb" each keep one line. */
+    font-size: clamp(2rem, 11.5vw, 3rem);
     line-height: 1.04;
     letter-spacing: -0.03em;
     font-variation-settings: "opsz" 144;
@@ -317,7 +330,8 @@ const proof = heroProof(lang);
   }
   @media (min-width: 768px) {
     .hero-title {
-      margin-inline: 0;
+      margin-bottom: 1.5rem;
+      font-size: clamp(2.375rem, 1rem + 3.6vw, 4.5rem);
     }
   }
 
@@ -341,11 +355,11 @@ const proof = heroProof(lang);
 
   .hero-brandbar {
     --tds-brandbar-height: 0.3rem;
-    margin: 0 auto 2.25rem;
+    margin: 0 0 1.25rem;
   }
   @media (min-width: 768px) {
     .hero-brandbar {
-      margin-inline: 0;
+      margin-bottom: 2.25rem;
       --tds-brandbar-1: 4rem;
       --tds-brandbar-2: 1.75rem;
       --tds-brandbar-3: 0.875rem;
@@ -362,13 +376,7 @@ const proof = heroProof(lang);
     .hero-actions {
       flex-direction: row;
       align-items: center;
-      justify-content: center;
       gap: 1rem;
-    }
-  }
-  @media (min-width: 768px) {
-    .hero-actions {
-      justify-content: flex-start;
     }
   }
 
@@ -494,9 +502,8 @@ const proof = heroProof(lang);
   .hero-proof {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
     gap: 0.25rem 0;
-    margin: 1.25rem 0 0;
+    margin: 1rem 0 0;
     padding: 0;
     list-style: none;
     font-size: 0.875rem;
@@ -505,7 +512,7 @@ const proof = heroProof(lang);
   }
   @media (min-width: 768px) {
     .hero-proof {
-      justify-content: flex-start;
+      margin-top: 1.25rem;
     }
   }
   .hero-proof li:not(:last-child)::after {

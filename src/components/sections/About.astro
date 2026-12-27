@@ -329,6 +329,16 @@ const credentialsUi =
     font-size: 0.875rem;
     color: var(--color-muted);
   }
+  /* "Programmiererfahrung" is wider than half a 360px phone. */
+  @media (max-width: 24rem) {
+    .about-facts {
+      grid-template-columns: auto auto;
+      gap: 1rem;
+    }
+    .about-fact__label {
+      font-size: 0.8125rem;
+    }
+  }
   .about-fact__value {
     margin: 0;
     font-family: var(--font-display);
