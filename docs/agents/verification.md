@@ -36,7 +36,7 @@ a Windows path.
 ## `audit:perf` is the performance gate
 
 Performance numbers used to be hand-taken Lighthouse readings nothing could reproduce. The most load-bearing check
-is not a number: it **pins the LCP element to `h1#hero-heading`**. A per-word headline entrance once fragmented
+is not a number: it **pins the LCP element**: the hero's front picture (`img`) since 2026-12-27, `h1#hero-heading` before. A per-word headline entrance once fragmented
 the H1 so a paragraph became the largest paint, with no timing worse.
 
 - The hero pin applies to `lcpElementPaths` (the two home pages); a subpage may name its own under

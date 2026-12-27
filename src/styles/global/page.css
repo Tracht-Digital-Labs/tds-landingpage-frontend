@@ -12,6 +12,20 @@ h3,
   text-wrap: balance;
 }
 
+/* At 320px a long word ("Bestandsaufnahme") is wider than its card, and a
+   grid cell grows with it: it breaks at a syllable instead. */
+@media (max-width: 22rem) {
+  h1,
+  h2,
+  h3,
+  .display,
+  main :is(p, li, .faq-q) {
+    hyphens: auto;
+    hyphenate-limit-chars: 12 5 5;
+    overflow-wrap: anywhere;
+  }
+}
+
 p,
 li,
 figcaption {

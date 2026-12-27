@@ -73,6 +73,14 @@ Every section, the header and footer sit in `.lp-container`: full width, gutter
 - Below 40rem the services and the journal articles are rows: a picture strip at the left (28 % / 30 %), the words beside
   it; an article drops its teaser and "Weiterlesen" (the row is the link). Stacked pictures cost two and a half screens.
 - Section headings stay centred, running text is left-aligned ("Über Julian Tracht"). The portrait stands beside its caption.
+- The hero (2026-12-27, asked for): copy left-aligned, the H1 sized by the width (`11.5vw`, 2–3rem) so every topic keeps one
+  line, and under the actions the carousel's front project as a card in the flow. It turns by hand only (a turn changes the
+  headline and the ground's colour), shows the title up to its colon, and has it at the picture's upper edge, clear of the
+  two fixed buttons. Cards out of sight are `display: none`
+  there, or the browser fetches all their pictures. No carousel between 48rem and 64rem.
+- New Year's bursts never stand behind phone text: none in the hero, three on the page, none anywhere when motion is off.
+- Under 22rem long words in headings and running text break at a syllable (`global/page.css`); without it a word such as
+  "Projektmanagementsystem" widens its card past a 320px screen.
 - The process scenes are 7.5rem high, the footer's links stand in two columns with 44px rows, subpage heads start at `pt-28`.
 - Under 30rem the contact stepper shows titles without numbers, and the two freelance buttons stack.
 - The header's season rules live in `styles/global/season-header.css`: they are needed on every page, not only the home page.
@@ -198,7 +206,7 @@ the greeting and the hat sit on this site.
 - **The figures** (`ui/SeasonGround.astro`, 2026-12-22, asked for: snowmen "oder sonst etwas"): drawn SVG at the
   hero's foot on the paper sheet, in front of the carousel (as at first, asked for again 2026-12-22), under the words. Christmas two snowmen on a drift, New Year two glasses of
   sparkling wine, Easter a rabbit with three eggs in the grass, Halloween two pumpkins and a ghost. On a phone small
-  in the left corner, from 48rem at the right beside the carousel.
+  under the project card, from 48rem at the right beside the carousel.
 - **No greeting in a heading** (2026-12-22, asked for): the season's words stand only beside the logo (below).
 - **Details and easter eggs** (2026-12-22, asked for: more of them):
   - the logo wears the season's hat (`seasonHatMarkup()` on `#logo-link.tds-season-hat-host`: Santa hat, party hat, rabbit ears, witch's hat);

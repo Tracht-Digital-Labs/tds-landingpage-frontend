@@ -177,6 +177,24 @@
     background-color 200ms var(--tds-ease-out),
     color 200ms var(--tds-ease-out);
 }
+.contact-place .contact-action svg {
+  flex: none;
+}
+/* Phones: the icon stays beside "Kontakt speichern"; below 22rem the halves
+   have no room for both and stand on top of each other. */
+@media (max-width: 26rem) {
+  .contact-place .contact-action {
+    gap: 0.375rem;
+    padding-inline: 0.375rem;
+    font-size: 0.8125rem;
+  }
+}
+@media (max-width: 22rem) {
+  .contact-place .contact-foot__actions {
+    grid-template-columns: minmax(0, 1fr);
+    border-radius: 1.5rem;
+  }
+}
 .contact-place .contact-action:hover {
   background: #ffd3df;
 }

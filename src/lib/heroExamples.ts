@@ -87,6 +87,7 @@ export function heroExamples(pool: HeroPool, lang: Lang): HeroExample[] {
             href: href(`case:${entry.id}`),
             src: mediaSrc(entry.preview.src),
             ground: mediaColour(entry.preview.src),
+            srcset: srcsetFor(entry.preview.src, PREVIEW_VARIANT_WIDTHS, entry.preview.width, mediaSrc),
             width: entry.preview.width,
             height: entry.preview.height,
           },

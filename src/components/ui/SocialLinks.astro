@@ -151,6 +151,17 @@ const inkOn = (brand: string) => (contrast(brand, "#000000") >= contrast(brand, 
     line-height: 1.2;
     overflow-wrap: anywhere;
   }
+  /* Two tiles beside each other on a 360px phone: "Freelancermap" keeps one line. */
+  @media (max-width: 24rem) {
+    .social-links--tiles .social-link,
+    .social-links--tiles .social-link:is(:hover, :focus-visible) {
+      gap: 0.5rem;
+      padding-inline: 0.625rem;
+    }
+    .social-link__name {
+      font-size: 0.8125rem;
+    }
+  }
   @media (prefers-reduced-motion: reduce) {
     .social-links--tiles .social-link,
     .social-links--tiles .social-link:hover {

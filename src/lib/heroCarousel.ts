@@ -16,6 +16,9 @@ export function mountHeroCarousel(): void {
   /** Pixels over which a card fades out toward an edge: narrow, so the front
       card (about 3.5rem from the window at 1024 px) never dims. */
   const FADE_PX = 48;
+  /** A phone (`ui/HeroCarousel.astro`): the cards lie in the flow, clear of
+      the hero's edges, and only the hand turns them. */
+  const inFlow = window.matchMedia("(max-width: 47.99rem)");
 
   document.querySelectorAll<HTMLElement>("[data-hero-carousel]").forEach((root) => {
     const cards = [...root.querySelectorAll<HTMLElement>("[data-hero-card]")];
@@ -63,6 +66,10 @@ export function mountHeroCarousel(): void {
         either and is gone by the time it would touch it. All writes first,
         then all reads: one layout per frame, not one per card. */
     const fadeAtEdges = () => {
+      if (inFlow.matches) {
+        links.forEach((link) => link?.style.removeProperty("--hc-fade"));
+        return;
+      }
       const box = hero.getBoundingClientRect();
       const right = Math.min(box.right, document.documentElement.clientWidth);
       const left = Math.max(box.left, 0);
@@ -138,7 +145,7 @@ export function mountHeroCarousel(): void {
       velocity = 0;
     };
 
-    const running = () => onScreen && !hovered && !focused && !dragging && !document.hidden && !lessMotion();
+    const running = () => !inFlow.matches && onScreen && !hovered && !focused && !dragging && !document.hidden && !lessMotion();
     const schedule = () => {
       window.clearTimeout(timer);
       if (!running()) return;
@@ -245,6 +252,7 @@ export function mountHeroCarousel(): void {
       schedule();
     });
     document.addEventListener("visibilitychange", schedule);
+    inFlow.addEventListener("change", schedule);
     new MutationObserver(schedule).observe(document.documentElement, {
       attributes: true,
       attributeFilter: ["data-a11y-motion"],

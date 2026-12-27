@@ -34,11 +34,15 @@
     "by accident; budgets sit ~15 % above again. jsDecodedKb is TIGHTENED to 300:",
     "React coming back on a first visit is exactly what it should catch.",
     "",
+    "Since 2026-12-27 the pinned element is the front card's picture (`img`): it",
+    "had already overtaken the H1 on the desktop, and a phone shows the card too.",
+    "It loads eager with fetchpriority=high; anything else in its place still fails.",
+    "",
     "lcpElement applies to lcpElementPaths only (the home pages). A subpage may",
     "name its own under pages.<path>.lcpElement; on every page an LCP inside the",
     "cookie notice fails (perf-audit.mjs)."
   ],
-  "lcpElement": "h1#hero-heading",
+  "lcpElement": "img",
   "default": {
     "lcpMedian": 2200,
     "cls": 0.05,
@@ -50,10 +54,10 @@
   "pages": {},
   "devices": {
     "mobile": {
-      "lcpElement": "h1#hero-heading"
+      "lcpElement": "img"
     },
     "desktop": {
-      "lcpElement": "h1#hero-heading",
+      "lcpElement": "img",
       "budget": {
         "lcpMedian": 1800,
         "totalKb": 1550

@@ -28,3 +28,22 @@
     --tds-season-hat-y: -0.8rem;
   }
 }
+
+/* === New year's bursts and the words =============================== */
+/* A phone's text runs across the whole width, so every burst goes off behind
+   a line of it. The hero keeps only the confetti, the page three bursts. */
+@media (max-width: 47.99rem) {
+  html[data-season="newyear"] .tds-season-scene--local .tds-season-scene__p:nth-child(-n + 7),
+  html[data-season="newyear"] .tds-season-scene .tds-season-scene__p:nth-child(n + 4):nth-child(-n + 7) {
+    display: none;
+  }
+}
+/* Standing still, all seven would hang open behind the text for good. */
+html[data-season="newyear"][data-a11y-motion] .tds-season-scene .tds-season-scene__p:nth-child(-n + 7) {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-season="newyear"] .tds-season-scene .tds-season-scene__p:nth-child(-n + 7) {
+    display: none;
+  }
+}

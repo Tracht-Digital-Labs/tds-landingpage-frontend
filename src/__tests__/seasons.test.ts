@@ -18,6 +18,13 @@ describe("holiday seasons (tds-shared seasons, the figures local)", () => {
     expect(layout).toMatch(/!bare && \(\s*<script>[\s\S]*?mountSeasonEggs\(\);[\s\S]*?mountSeasonPress\(\{ also: "\.hero-cta[^"]*" \}\);/);
   });
 
+  it("keeps the fireworks from behind a phone's text, and from standing still behind any", () => {
+    const css = read("styles", "global", "season-header.css");
+    expect(css).toMatch(/max-width: 47\.99rem\)[\s\S]*?--local \.tds-season-scene__p:nth-child\(-n \+ 7\)[\s\S]*?display: none/);
+    expect(css).toMatch(/\[data-a11y-motion\] \.tds-season-scene \.tds-season-scene__p:nth-child\(-n \+ 7\) \{\s*display: none/);
+    expect(css).toMatch(/prefers-reduced-motion: reduce\)[\s\S]*?:nth-child\(-n \+ 7\) \{\s*display: none/);
+  });
+
   it("gives the hero its own scene with the sky visitor, the figures, and no greeting in the H1", () => {
     expect(hero).toContain("seasonSceneMarkup({ local: true, sky: true })");
     // First in the hero: the carousel and every word paint over it.
