@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T11:10:39.001Z",
+  "generatedAt": "2026-12-28T13:06:05.435Z",
   "demos": {
     "demo1": {
       "status": "ok",
@@ -10,25 +10,25 @@
       "preview": "/demos/demo1.webp",
       "previewWidth": 1440,
       "previewHeight": 900,
-      "checkedAt": "2026-12-27T11:10:13.880Z"
+      "checkedAt": "2026-12-28T13:05:39.596Z"
     },
     "demo2": {
       "status": "ok",
-      "title": "Dein Rhythmus. Deine Regeln. — BLOCK/01",
-      "description": "Streetwear für deinen eigenen Rhythmus. Entdecke BLOCK/01, die interaktive Shop-Arbeitsprobe von Tracht Digital Solutions.",
+      "title": "Streetwear-Shop (Demo) — BLOCK/01",
+      "description": "Demo-Shop der fiktiven Streetwear-Marke BLOCK/01 mit Produktfiltern, Warenkorb und simuliertem Checkout, eine Arbeitsprobe von Tracht Digital Solutions.",
       "siteLang": "de",
       "alternates": {
         "en": {
           "url": "https://demo2.tracht-digital.de/en/",
-          "title": "Your rhythm. Your rules. — BLOCK/01",
-          "description": "Streetwear for your own rhythm. Discover BLOCK/01, an interactive store demo by Tracht Digital Solutions."
+          "title": "Streetwear shop (demo) — BLOCK/01",
+          "description": "Demo shop for the fictional streetwear brand BLOCK/01 with product filters, cart and simulated checkout, a work sample by Tracht Digital Solutions."
         }
       },
       "favicon": "/demos/demo2-favicon.svg",
       "preview": "/demos/demo2.webp",
       "previewWidth": 1440,
       "previewHeight": 900,
-      "checkedAt": "2026-12-27T11:10:15.009Z"
+      "checkedAt": "2026-12-28T13:05:40.782Z"
     },
     "demo3": {
       "status": "ok",
@@ -39,7 +39,7 @@
       "preview": "/demos/demo3.webp",
       "previewWidth": 1440,
       "previewHeight": 900,
-      "checkedAt": "2026-12-27T11:10:16.291Z"
+      "checkedAt": "2026-12-28T13:05:42.149Z"
     },
     "demo4": {
       "status": "ok",
@@ -50,7 +50,7 @@
       "preview": "/demos/demo4.webp",
       "previewWidth": 1440,
       "previewHeight": 900,
-      "checkedAt": "2026-12-27T11:10:17.407Z"
+      "checkedAt": "2026-12-28T13:05:43.168Z"
     },
     "demo5": {
       "status": "tls-invalid",
@@ -61,7 +61,7 @@
       "preview": null,
       "previewWidth": null,
       "previewHeight": null,
-      "checkedAt": "2026-12-27T11:10:18.270Z"
+      "checkedAt": "2026-12-28T13:05:43.610Z"
     },
     "shop": {
       "status": "ok",
@@ -79,7 +79,7 @@
       "preview": "/demos/shop.webp",
       "previewWidth": 1440,
       "previewHeight": 900,
-      "checkedAt": "2026-12-27T11:10:19.963Z"
+      "checkedAt": "2026-12-28T13:05:47.802Z"
     }
   }
 }
