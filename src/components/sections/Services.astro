@@ -102,7 +102,7 @@ const ui =
     <MoreLink href={shopServicesHref(lang)} label={ui.more} track="services-more" />
 
     {/* The dialog is `components/ServiceAssistant.astro`, which also reveals
-        the card once it can open anything. Without it nothing stands here. */}
+        the finder once it can open anything. Without it nothing stands here. */}
     <div class="service-finder">
       <AssistantCard lang={lang} />
     </div>
@@ -276,26 +276,14 @@ const ui =
     }
   }
 
-  /* The Leistungsfinder (2026-12-22, asked for: centred under the overview):
-     a card of its own, narrower than the services, on the periwinkle ground
-     that sets the tool apart from them (`ui/AssistantCard.astro`). */
+  /* The Leistungsfinder, centred under the overview: no card, no ground of
+     its own (2026-12-29, asked for); it is drawn in `ui/AssistantCard.astro`. */
   .service-finder {
-    width: min(100%, 48rem);
-    margin: 2.5rem auto 0;
-    padding: clamp(1rem, 2.4vw, 1.5rem) clamp(1rem, 3vw, 2rem);
-    border-radius: 6px;
-    background: color-mix(in srgb, #b9c3ff 42%, var(--lp-surface-card));
-    box-shadow: var(--tds-shadow-hard);
+    width: min(100%, 64rem);
+    margin: clamp(3rem, 6vw, 5rem) auto 0;
   }
   .service-finder:has(> [hidden]) {
     display: none;
-  }
-  /* Dark: a light tint, so the coral label keeps 4.5:1 on it. */
-  :is(:root, .tds-theme-preview__page)[data-theme="dark"] .service-finder:not(:where([data-theme="dark"] [data-theme="light"] *)) {
-    background: color-mix(in srgb, #b9c3ff 12%, var(--lp-surface-card));
-  }
-  .service-finder .assistant-tile:focus-visible {
-    outline-offset: 4px;
   }
   @media (prefers-reduced-motion: reduce) {
     .service-tile__link,

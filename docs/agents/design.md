@@ -30,8 +30,8 @@ or photo ground; the navy contact block (`.tds-tone-navy`) paints over it.
   card. Segments never lift or tilt on their own; they answer in place (fill turns bordeaux, picture leans in).
   Services: every service in one row from 72rem (pictures 16:10), two columns from 40rem (pictures cut to 2:1,
   2026-12-22, asked for: smaller), rows below ([Phones](#phones-2026-12-25-asked-for-mobile-view)); a short last row widens (spans from the markup); each segment shows the service's picture, title and summary (2026-12-22,
-  the service overview). The Leistungsfinder is a card of its own centred under the services, at most 48rem wide,
-  on a periwinkle tint (a tool, not a service: compass, label, one line on what it does, "Finder starten").
+  the service overview). The Leistungsfinder under the services is no card (2026-12-29, asked for): the compass stands
+  on the page ground, a route in the brand bar's colours runs from it over three stops (its three questions) into "Finder starten".
   Projects (2026-12-22): rows with picture and text alternating sides (`ui/ProjectRow.astro`, `styles/projects.css`): the picture
   framed over a coloured plate shifted to the row's outer side (pink, periwinkle, bordeaux in turn), title, one sentence (samples add their origin as a plain line; no pill since 2026-12-22),
   "Zum Projekt"; the title's link covers the row; phones show three. On hover the plate reaches further out, nothing zooms.
@@ -98,8 +98,6 @@ Every section, the header and footer sit in `.lp-container`: full width, gutter
 - Services: masthead "Leistungen" (code-owned in `Services.astro`), link "Mehr Leistungen" centred like "Mehr
   Projekte" (`ui/MoreLink.astro`), tiles 4:5 from `md`. The tile body is exactly eyebrow plus two title lines, the words at its bottom, so a one-line title leaves
   no padding under the text.
-- The assistant at the end of that row is **not a card** (2026-12-08): the compass (`ui/CompassDial.astro`) stands
-  on the page ground with its name underneath, a tile's height from `md` so the words line up.
 - Projects (`ui/ProjectCard.astro`): 16:9 shot, text clamped to two lines, `labels` as chips at the foot of the
   body. Labels are code-owned: `DemoDefinition.labels`, `OwnProject.labels`, a study's sector split at " · ", the
   business card's two. Demos no longer show their host as a caption.
