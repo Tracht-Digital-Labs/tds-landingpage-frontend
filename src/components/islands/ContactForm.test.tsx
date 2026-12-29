@@ -99,7 +99,7 @@ describe("ContactForm: the steps", () => {
     expect([step(1).hidden, step(2).hidden, step(3).hidden]).toEqual([false, true, true]);
     expect(progress().getAttribute("aria-label")).toBe("Schritt 1 von 3");
     const buttons = within(progress()).getAllByRole("button") as HTMLButtonElement[];
-    expect(buttons.map((b) => b.textContent)).toEqual(["1Kontaktdaten", "2Anliegen", "3Nachricht"]);
+    expect(buttons.map((b) => b.textContent)).toEqual(["Kontaktdaten", "Anliegen", "Nachricht"]);
     expect(buttons.map((b) => b.disabled)).toEqual([false, true, true]);
     expect(buttons[0]!.getAttribute("aria-current")).toBe("step");
   });
@@ -144,12 +144,12 @@ describe("ContactForm: the steps", () => {
     await clickNext(2);
     const items = within(progress()).getAllByRole("listitem");
     expect(items.map((li) => li.getAttribute("data-state"))).toEqual(["done", "current", null]);
-    expect(items[0]!.textContent).toBe("✓Kontaktdaten");
+    expect(items[0]!.textContent).toBe("Kontaktdaten");
     expect(step(1).hasAttribute("data-done")).toBe(true);
     expect((progressButton(3) as HTMLButtonElement).disabled).toBe(true);
   });
 
-  it("offers Back from the second step on, and shows a current step by its number", async () => {
+  it("offers Back from the second step on, and marks the step it returns to as current", async () => {
     endpoint();
     renderForm();
     expect(screen.queryByRole("button", { name: /Zurück/ })).toBeNull();
@@ -157,8 +157,8 @@ describe("ContactForm: the steps", () => {
     await clickNext(2);
     fireEvent.click(screen.getByRole("button", { name: /Zurück/ }));
     await waitFor(() => expect(step(1).hidden).toBe(false));
-    // Done and current: the number, not the tick.
-    expect(within(progress()).getAllByRole("listitem")[0]!.textContent).toBe("1Kontaktdaten");
+    // Done and current: current wins.
+    expect(within(progress()).getAllByRole("listitem")[0]!.getAttribute("data-state")).toBe("current");
   });
 
   it("counts the reason step as done when only the emergency box is ticked", async () => {

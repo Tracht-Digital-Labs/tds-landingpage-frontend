@@ -137,7 +137,6 @@ export function Step({
     >
       {/* Visually hidden: the progress row above already shows the title. */}
       <legend className="contact-step__head sr-only" id={`contact-step-${number}`} tabIndex={-1}>
-        <span className="contact-step__num" aria-hidden="true">{done ? "✓" : number}</span>
         {title}
       </legend>
       {children}

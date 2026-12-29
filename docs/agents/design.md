@@ -80,7 +80,7 @@ Every section, the header and footer sit in `.lp-container`: full width, gutter
 - Under 22rem long words in headings and running text break at a syllable (`global/page.css`); without it a word such as
   "Projektmanagementsystem" widens its card past a 320px screen.
 - A process step is a 7rem disc with its words beside it, the footer's links stand in two columns with 44px rows, subpage heads start at `pt-28`.
-- Under 30rem the contact stepper shows titles without numbers, and the two freelance buttons stack.
+- The contact stepper shows centred titles without numbers on every width (2026-12-29, asked for); under 30rem the two freelance buttons stack.
 - The header's season rules live in `styles/global/season-header.css`: they are needed on every page, not only the home page.
 
 ## Arrows and seams (0.101.0)

@@ -29,26 +29,6 @@
   font-weight: 600;
   color: #fff;
 }
-.contact-step__num {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  width: 1.75rem;
-  height: 1.75rem;
-  border-radius: 9999px;
-  background: rgb(255 255 255 / 0.12);
-  color: #fff;
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  transition:
-    background-color 200ms ease,
-    color 200ms ease;
-}
-.contact-step[data-done] .contact-step__num {
-  background: var(--color-accent-pink);
-  color: var(--color-surface-navy);
-}
 /* A field with its icon. */
 .contact-input {
   position: relative;

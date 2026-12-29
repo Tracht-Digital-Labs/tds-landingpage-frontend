@@ -1,7 +1,6 @@
 /* === Contact form: the three steps ================================
-   Numbered groups instead of one column of fields: what is asked, in what
-   order, and how far along it is. The number turns into a tick once a step
-   has what it needs. */
+   Groups instead of one column of fields: what is asked, in what order, and
+   how far along it is. */
 .contact-step {
   display: flex;
   flex-direction: column;
@@ -25,8 +24,8 @@
 /* The stepper's progress row (redesigned 2026-11-03; since 2026-12-21,
    asked for, like the savings tool): a bar of three parts in the steps'
    colours, pink, gold and periwinkle, each a pale track that fills on the
-   site's spring once its step is reached; under it the number (a tick once
-   done) and the title. Stops not reached yet are disabled. */
+   site's spring once its step is reached; under it the title, centred
+   and without a number (2026-12-29, asked for). Stops not reached yet are disabled. */
 .contact-progress {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -48,9 +47,9 @@
 }
 .contact-progress__button {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: 0.625rem 0.5rem;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 0.625rem;
   width: 100%;
   min-width: 0;
   padding: 0 0 0.25rem;
@@ -58,9 +57,9 @@
   background: none;
   color: rgb(255 255 255 / 0.7);
   font: inherit;
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   font-weight: 600;
-  text-align: left;
+  text-align: center;
   cursor: pointer;
   transition: color 200ms ease;
 }
@@ -74,7 +73,6 @@
 }
 .contact-progress__bar {
   position: relative;
-  grid-column: 1 / -1;
   height: 0.5rem;
   overflow: clip;
   border-radius: 9999px;
@@ -92,26 +90,8 @@
 .contact-progress__item[data-filled] .contact-progress__bar::before {
   scale: 1 1;
 }
-.contact-progress__num {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.5rem;
-  height: 1.5rem;
-  border-radius: 9999px;
-  background: rgb(255 255 255 / 0.1);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  transition:
-    background-color 200ms ease,
-    color 200ms ease;
-}
-.contact-progress__item:is([data-state="done"], [data-state="current"]) .contact-progress__button {
+.contact-progress__item[data-state="current"] .contact-progress__button {
   color: #fff;
-}
-.contact-progress__item:is([data-state="done"], [data-state="current"]) .contact-progress__num {
-  background: var(--tone);
-  color: var(--color-surface-navy);
 }
 .contact-progress__title {
   min-width: 0;
@@ -119,14 +99,9 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-/* A phone has no room for number and title: "Kontaktdaten" was cut to
-   "Kontaktd…". The bar above already shows the order. */
 @media (max-width: 30rem) {
   .contact-progress__button {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .contact-progress__num {
-    display: none;
+    font-size: 0.8125rem;
   }
 }
 /* At 320px the three titles only fit side by side in their own widths. */
