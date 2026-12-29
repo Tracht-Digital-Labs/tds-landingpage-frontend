@@ -59,7 +59,6 @@ import { getFaqContent, homeFaqItems } from "~/lib/faq";
 import { cmsFor } from "~/lib/cms";
 import { getHomeContent } from "~/lib/homeContent";
 import { resolveServiceContent, serviceDefinitions, serviceHref } from "~/lib/services";
-import { tFor } from "~/lib/i18n";
 
 interface Props {
   lang: Lang;
@@ -68,11 +67,8 @@ interface Props {
 const { lang } = Astro.props;
 const home = getHomeContent(lang);
 
-// The hero is the brand slogan and two buttons. The slogan comes from the
-// `footer` block — the same field the footer prints — so it has one source;
-// the button labels stay in `home_hero`.
+// The hero's button labels come from the `home_hero` block.
 const hero = await cmsFor("home_hero", lang, home.hero);
-const footer = await cmsFor("footer", lang, tFor(lang).footer);
 // Resolved here too so the FAQPage JSON-LD stays 1:1 with the (possibly
 // admin-edited) answers FAQ.astro renders. cms.ts memoises the fetch.
 const faq = await cmsFor("faq_v2", lang, getFaqContent(lang));
@@ -133,9 +129,8 @@ const jsonLd = asGraph(
     primaryImageOfPage: `${siteConfig.url}/og/default.png`,
     // The services the page lists (2026-12-22): its main subject.
     mainEntity: { "@id": servicesListId },
-    // The slogan and the FAQ — what a voice assistant should read if it
-    // reads anything. (`#hero-sub` went with the hero's reduction to the
-    // slogan.)
+    // The headline, who stands behind it and the FAQ: what a voice assistant
+    // should read if it reads anything.
     speakable: speakableSchema(["#hero-heading", "#hero-lead", "#faq"]),
   },
 );
@@ -152,7 +147,6 @@ const jsonLd = asGraph(
     <Hero
       lang={lang}
       lead={home.hero.lead}
-      slogan={footer.slogan}
       cta1={hero.cta1}
       cta2={hero.cta2}
     />

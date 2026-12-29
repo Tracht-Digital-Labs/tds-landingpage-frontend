@@ -104,8 +104,8 @@ only with Komfort consent), a hunt's win shows the shared toast (`ToastHost`, wh
 
 ## Hero (`sections/Hero.astro`)
 
-- **Slogan, H1, lead and two buttons.** The slogan is `footer.slogan`, read from the `footer` block (one
-  source). The H1 is "<Leistung> für Ihren Betrieb" (2026-12-02): the topic is the service of the project in
+- **H1, one line and two buttons** (2026-12-29, asked for: less text). The line says who and where; the slogan
+  stands in the footer, the region link in the contact block. The H1 is "<Leistung> für Ihren Betrieb" (2026-12-02): the topic is the service of the project in
   front of the carousel (`heroTopics` in `lib/heroExamples.ts`); the server renders the first card's, and
   `lib/heroCarousel.ts` swaps it as the wheel turns. Without the carousel (48–64rem) the first topic stays; on a phone only a swipe swaps it.
 - **The carousel shows every project** the overview shows (cases with an approved screenshot, own projects,

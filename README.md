@@ -22,8 +22,8 @@ The home page keeps the existing Tracht Digital Solutions visual system. Since
 as digitalization, and addresses the visitor with "du" (the legal texts stay
 formal). The sections follow the questions a visitor has:
 
-1. Hero: the brand slogan ("Digitale Lösungen, die passen.") and two buttons —
-   nothing else
+1. Hero: the service as the headline, one line on who offers it, two buttons and
+   the project carousel
 2. Four service areas — Webauftritt first — each with a typical starting point,
    result and scope, plus links to the shop system and CMS pages
 3. Client projects (approved reference cases only)

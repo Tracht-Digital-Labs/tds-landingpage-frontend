@@ -42,7 +42,7 @@ export interface HomeHeroContent {
    * group belongs in the first line it reads.
    */
   eyebrow: string;
-  /** One short sentence under the H1: who, where, what. Aftercare is said in "Über Julian Tracht". */
+  /** One line under the H1: who and where. What follows is said in "Über Julian Tracht". */
   lead: string;
   headline: string;
   headlineAccent: string;
@@ -265,7 +265,7 @@ const content: Record<Lang, HomeContent> = {
       // Seit 2026-12-02 spricht die Seite ihre Kunden mit "Sie" an. Die H1
       // nennt die Leistung des Projekts vorn im Karussell (lib/heroExamples.ts).
       eyebrow: "Digitale Lösungen für kleine und mittlere Betriebe",
-      lead: "Als selbstständiger Webentwickler nahe Hamburg entwickle ich, Julian Tracht, Ihre neue Website oder übernehme die bestehende.",
+      lead: "Julian Tracht, Webentwickler nahe Hamburg",
       // Der Umbruch ist gewollt: Zeile eins benennt das Ziel, der Akzentteil
       // beginnt Zeile zwei. `text-wrap: balance` zöge das Akzentwort sonst
       // nach oben.
@@ -284,7 +284,7 @@ const content: Record<Lang, HomeContent> = {
       headlineAccent: "",
       lead: "*Ein Ansprechpartner* statt fünf Anbieter.",
       p1: "Statt alles neu zu machen, baue ich auf dem auf, was schon da ist.",
-      p2: "Hinter Tracht Digital Solutions mit Sitz nahe Hamburg stehe ich, Julian Tracht. Vom ersten Gespräch bis zur Betreuung nach dem Start sprechen Sie mit mir, in ganz Deutschland.",
+      p2: "Hinter Tracht Digital Solutions mit Sitz nahe Hamburg stehe ich, Julian Tracht, selbstständiger Webentwickler. Ihre Website entwickle ich neu oder übernehme die bestehende. Vom ersten Gespräch bis zur Betreuung nach dem Start sprechen Sie mit mir, in ganz Deutschland.",
       portfolioLink: "Freelancer-Profil ansehen",
       portfolioContact: "Als Freelancer anfragen",
       motivation: {
@@ -425,7 +425,7 @@ const content: Record<Lang, HomeContent> = {
   en: {
     hero: {
       eyebrow: "Digital solutions for small and mid-sized businesses",
-      lead: "Julian Tracht, self-employed web developer near Hamburg: I build your new website or take over the one you have.",
+      lead: "Julian Tracht, web developer near Hamburg",
       headline: "Everything in one place.",
       headlineAccent: "A panel of",
       headlineSuffix: "its own.",
@@ -442,7 +442,7 @@ const content: Record<Lang, HomeContent> = {
       portfolioContact: "Hire me as a freelancer",
       lead: "*One point of contact* instead of five suppliers.",
       p1: "I build on what already exists instead of starting from scratch.",
-      p2: "I am Julian Tracht, and I run Tracht Digital Solutions, based near Hamburg. From the first conversation to support after the launch you deal with me, anywhere in Germany.",
+      p2: "I am Julian Tracht, a self-employed web developer, and I run Tracht Digital Solutions, based near Hamburg. I build your new website or take over the one you have. From the first conversation to support after the launch you deal with me, anywhere in Germany.",
       motivation: {
         title: "Why I do this",
         body: [
