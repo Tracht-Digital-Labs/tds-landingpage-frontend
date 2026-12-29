@@ -65,11 +65,8 @@ only with Komfort consent), a hunt's win shows the shared toast (`ToastHost`, wh
 - **Own projects** (`lib/ownProjects.ts`, `ui/OwnProjectCard.astro`) carry the badge "Eigenes Projekt" and never go
   into `references.ts`.
 - `references_home` no longer renders on the home page; the block stays in the content shape so it keeps loading.
-- **Vorgehen is a horizontal stepper** (`sections/Process.astro`, 2026-10-11): only the step titles, side by side
-  on one rail from 48rem, each a `<button aria-expanded aria-controls>`; the open step's card shows under the row
-  with a notch at its step (hover with 140 ms intent, focus, tap, arrow keys). Without JavaScript every panel
-  shows; on a phone it is an accordion. No lead sentence and no `FirstCall` card any more: step 01's card carries
-  "Erstgespräch vereinbaren" to `#contact`.
+- **Vorgehen is four round elements** (`sections/Process.astro`, 2026-12-29, asked for): title under each disc, the step's two
+  lines in the disc on hover, beside it where nothing hovers. The steps are no focus stops.
 - **One primary CTA per section**, "Erstgespräch vereinbaren" (hero, in the first process step, the contact
   form); under the prices "Individuelle Lösungen – auf Anfrage" with the price calculator's button beside it.
 - **Not rendered, fields kept** (2026-10-11) so stored blocks load: `pricing.sub`, package `description` (still in

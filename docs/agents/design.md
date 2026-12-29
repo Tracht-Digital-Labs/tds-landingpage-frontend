@@ -24,7 +24,7 @@ This site uses tds-shared's `marketing` surface. Preserve its language rather th
 plus fine conduit lines in the right page gutter (2026-12-29, asked for: a more professional background; they replaced the 3D shapes of 2026-11-03). `body` is `--color-paper`. No section paints its own tone, `.tds-wash`
 or photo ground; the navy contact block (`.tds-tone-navy`) paints over it.
 
-- **Joined cards** (2026-12-21, asked for): the services row, the four process steps, the
+- **Joined cards** (2026-12-21, asked for): the services row, the
   home page's projects and the journal articles are each ONE card: one frame, 6 px corners, one `--tds-shadow-hard`, `overflow: clip`,
   hairlines between the segments (a 1px grid gap over the card's fill, or a 1px border), one `data-reveal` on the
   card. Segments never lift or tilt on their own; they answer in place (fill turns bordeaux, picture leans in).
@@ -41,8 +41,8 @@ or photo ground; the navy contact block (`.tds-tone-navy`) paints over it.
   section on the page ground, no card (2026-12-29, asked for), under a colour strip in the questions' colours (filling as they are answered) and a large title; the estimate takes the questions' place after the third answer, in rows: three figures
   under a rule (hours per year in bordeaux, working days, share of the task), a bar of the task's year with its legend at
   both ends (a ring with the share below 40rem), a foot with the note and "Nochmal ausfüllen" / the CTA. "Mehr …" under a card is a pink bar as wide as the card with a plus in a navy disc, the card's
-  lower corners squared (`ui/MoreLink.astro`). The process card ends in a large bordeaux "Erstgespräch vereinbaren"
-  bar the same way. Contact: the ways to reach a person and the profiles are white tiles with the hard shadow, lifted on hover, where a profile takes its brand colour with black or white type by contrast (`SocialLinks` `tiles`); the mobile number's tile carries a bordeaux "Auch für Notfälle" band across its foot; the form's stepper is a bar of three parts in the savings tool's colours; the service area is a list of towns plus "Remote"; About's two buttons are a split like the hero's; business card and .vcf are one split button of two equal halves. The business card page itself (`BusinessCardPage`) is a bento of its own (2026-12-26) and deliberately leaves the site idiom: 16px radius, fills instead of hard shadows, lift without offset. Three headed blocks: "Kontakt speichern" as the wide accent tile over four contact squares; the website as a tall navy tile beside the other pages on sand; profiles as small two-column chips. Tiles show icon and label only; numbers and addresses live behind the link and in the vCard. The QR code stands without a caption. The finder's compass needle points at the header logo. The FAQ's way out is one rosé card whose end is the accent action, flush to the edge. Process: scene + title band only, the two short
+  lower corners squared (`ui/MoreLink.astro`). The process is four single discs in a navy ring like the finder's compass
+  (2026-12-29, asked for), a bordeaux "Erstgespräch vereinbaren" pill under them. Contact: the ways to reach a person and the profiles are white tiles with the hard shadow, lifted on hover, where a profile takes its brand colour with black or white type by contrast (`SocialLinks` `tiles`); the mobile number's tile carries a bordeaux "Auch für Notfälle" band across its foot; the form's stepper is a bar of three parts in the savings tool's colours; the service area is a list of towns plus "Remote"; About's two buttons are a split like the hero's; business card and .vcf are one split button of two equal halves. The business card page itself (`BusinessCardPage`) is a bento of its own (2026-12-26) and deliberately leaves the site idiom: 16px radius, fills instead of hard shadows, lift without offset. Three headed blocks: "Kontakt speichern" as the wide accent tile over four contact squares; the website as a tall navy tile beside the other pages on sand; profiles as small two-column chips. Tiles show icon and label only; numbers and addresses live behind the link and in the vCard. The QR code stands without a caption. The finder's compass needle points at the header logo. The FAQ's way out is one rosé card whose end is the accent action, flush to the edge. Process: scene + title band only, the two short
   lines wipe over the scene on hover (stand under the title where nothing hovers). A
   tinted panel BEHIND a section was tried the same day and rejected: it only changed the background.
 
@@ -79,7 +79,7 @@ Every section, the header and footer sit in `.lp-container`: full width, gutter
 - New Year's bursts never stand behind phone text: none in the hero, three on the page, none anywhere when motion is off.
 - Under 22rem long words in headings and running text break at a syllable (`global/page.css`); without it a word such as
   "Projektmanagementsystem" widens its card past a 320px screen.
-- The process scenes are 7.5rem high, the footer's links stand in two columns with 44px rows, subpage heads start at `pt-28`.
+- A process step is a 7rem disc with its words beside it, the footer's links stand in two columns with 44px rows, subpage heads start at `pt-28`.
 - Under 30rem the contact stepper shows titles without numbers, and the two freelance buttons stack.
 - The header's season rules live in `styles/global/season-header.css`: they are needed on every page, not only the home page.
 
