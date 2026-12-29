@@ -13,7 +13,6 @@ describe("hover hold", () => {
       ["components/sections/Hero.astro", "hero-cta--primary tds-hover-hold"],
       ["components/sections/Hero.astro", "hero-cta--wide tds-hover-hold"],
       ["components/sections/Hero.astro", "hero-cta--phone tds-hover-hold"],
-      ["components/sections/Contact.astro", 'class="contact-way tds-hover-hold"'],
       ["components/sections/FAQ.astro", 'class="faq-cta tds-hover-hold"'],
       ["components/ui/FaqAccordion.astro", 'class="faq-summary tds-hover-hold"'],
       ["components/ui/FirstCall.astro", 'class="first-call__cta tds-hover-hold"'],

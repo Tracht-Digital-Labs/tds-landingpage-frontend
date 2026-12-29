@@ -16,7 +16,6 @@ import { getHomeContent } from "~/lib/homeContent";
 import ContactForm from "~/components/islands/ContactForm.tsx";
 import { headingText } from "~/lib/heading";
 import PlaceBubble from "~/components/ui/PlaceBubble.astro";
-import PhoneIcon from "~/components/ui/PhoneIcon.astro";
 import { socialLinks } from "~/lib/socials";
 import SocialLinks from "~/components/ui/SocialLinks.astro";
 import { siteConfig } from "~/lib/seo";
@@ -245,56 +244,23 @@ const ui =
       <aside class="contact-card" aria-labelledby="contact-card-title" data-season-find="contact" data-season-find-edge="br">
         <p id="contact-card-title" class="eyebrow contact-card__title">{ui.reachTitle}</p>
 
+        {/* Plain lines since 2026-12-29 (asked for: no tiles): the label, then the
+            address or number as a mail or phone link. */}
         <ul class="contact-ways">
           <li>
-            <a class="contact-way tds-hover-hold" href={`mailto:${contact.email}`}>
-              <span class="contact-disc" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="2" y="4" width="20" height="16" rx="2" />
-                  <path d="m2 7 10 6 10-6" />
-                </svg>
-              </span>
-              <span class="contact-way__text">
-                <span class="contact-way__label">{t.contact.info.emailLabel}</span>
-                <span class="contact-way__value">{contact.email}</span>
-              </span>
-              <span aria-hidden="true" class="contact-way__go"><Arrow dir="right" /></span>
-            </a>
+            <span class="contact-way__label">{t.contact.info.emailLabel}</span>
+            <a class="contact-way" href={`mailto:${contact.email}`}>{contact.email}</a>
           </li>
-
-          {/* The landline is a desk telephone, the mobile a handset
-              (2026-11-03, asked for; `ui/PhoneIcon.astro`, same in the footer). */}
           <li>
-            <a class="contact-way tds-hover-hold" href={`tel:${landlineHref}`}>
-              <span class="contact-disc" aria-hidden="true">
-                <PhoneIcon kind="landline" />
-              </span>
-              <span class="contact-way__text">
-                <span class="contact-way__label">{ui.landlineLabel}</span>
-                <span class="contact-way__value">{siteConfig.telephone}</span>
-              </span>
-              <span aria-hidden="true" class="contact-way__go"><Arrow dir="right" /></span>
-            </a>
+            <span class="contact-way__label">{ui.landlineLabel}</span>
+            <a class="contact-way" href={`tel:${landlineHref}`}>{siteConfig.telephone}</a>
           </li>
-
           <li>
-            <a class="contact-way contact-way--urgent tds-hover-hold" href={`tel:${phoneHref}`}>
-              <span class="contact-disc" aria-hidden="true">
-                <PhoneIcon kind="mobile" />
-              </span>
-              <span class="contact-way__text">
-                <span class="contact-way__label">{t.contact.info.phoneLabel}</span>
-                <span class="contact-way__value">{phoneDisplay}</span>
-                {/* "Auch für Notfälle" on the number's own tile (2026-10-12), since
-                    2026-12-21 (asked for: shown differently) a bordeaux band
-                    across its foot with a warning sign. */}
-                <span class="contact-way__urgent">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
-                  {ui.urgentBadge}
-                </span>
-              </span>
-              <span aria-hidden="true" class="contact-way__go"><Arrow dir="right" /></span>
-            </a>
+            <span class="contact-way__label">{t.contact.info.phoneLabel}</span>
+            <span class="contact-way__line">
+              <a class="contact-way" href={`tel:${phoneHref}`}>{phoneDisplay}</a>
+              <span class="contact-way__urgent">{ui.urgentBadge}</span>
+            </span>
           </li>
         </ul>
 
