@@ -1,3 +1,12 @@
+/* The answer to the headline's question. */
+.process-lead {
+  max-width: 56rem;
+  margin: 0 0 clamp(2rem, 4vw, 3rem);
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  line-height: 1.55;
+  color: var(--color-black);
+}
+
 /* Four round elements on the page ground (2026-12-29, asked for), built like
    the service finder's compass: a light disc in a navy ring with the hard
    offset shadow, the step's scene inside.

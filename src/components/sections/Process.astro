@@ -1,6 +1,6 @@
 ---
 /**
- * Ablauf eines Projekts: four round elements (2026-12-29, asked for).
+ * Wie läuft ein Webprojekt ab? A two-sentence answer, then four round elements (2026-12-29, asked for).
  *
  * A step is a disc with a small drawn scene (`ui/ProcessScene.astro`) and its
  * title. Its two short lines (what happens, what you get) fill the disc on
@@ -33,7 +33,7 @@ const firstCall = await cmsFor("first_call", lang, getHomeContent(lang).firstCal
 // "/#contact" beside the hero's "#contact" read as two targets for one
 // anchor text (SEO check, 2026-11-13).
 const contactHref = "#contact";
-const resultLabel = lang === "en" ? "Result" : "Ergebnis";
+const resultLabel = lang === "en" ? "Your result" : "Ihr Ergebnis";
 ---
 
 <section id="process" class="section-spacing" aria-labelledby="process-heading" data-process>
@@ -43,9 +43,10 @@ const resultLabel = lang === "en" ? "Result" : "Ergebnis";
         headline={process.headline}
         headlineAccent={process.headlineAccent}
         id="process-heading"
-        headingClass="mb-10 md:mb-14"
+        headingClass="mb-6"
         bar
       />
+      <p id="process-lead" class="process-lead" data-reveal>{process.lead}</p>
 
       <ol class="process-steps" data-reveal>
         {
