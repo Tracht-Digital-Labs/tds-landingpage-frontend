@@ -24,7 +24,7 @@ export const webPresence = {
   // 2026-10-12: the page now leads with what sets the work apart — a site
   // made for this business and its customers, not a template and not
   // generated filler. Taking over existing sites is still offered, second.
-  updatedAt: "2026-12-26",
+  updatedAt: "2026-12-29",
   // "SEO & KI-Suche" rather than "Google Ads & SEO": being found now means
   // two different machines reading the same page, and the second one is the
   // search this site can speak to from its own work. Google Ads is still
@@ -44,7 +44,7 @@ export const webPresence = {
       label: "Alle Leistungen",
       title: "Webauftritt",
       summary:
-        "Websites und Onlineshops, entworfen für Ihre Kunden und Ihr Firmenbild, mit eigenen Texten statt Baukasten-Vorlage.",
+        "Websites und Onlineshops, entworfen für Ihre Kunden. Mit eigenen Texten statt Baukasten-Vorlage.",
       intro:
         "Am Anfang steht die Frage, *wer Ihre Kunden sind* und was sie auf Ihrer Seite suchen. Daraus folgen Aufbau, Texte und Gestaltung, passend zu Ihrem Firmenbild. Eine bestehende Seite kann übernommen werden; ersetzt wird nur, was nicht funktioniert.",
       situationsTitle: "Wann lohnt sich eine neue Website?",
@@ -93,7 +93,7 @@ export const webPresence = {
       label: "All services",
       title: "Web Presence",
       summary:
-        "Websites and online shops designed for your customers and your brand, with copy of their own instead of a site-builder template.",
+        "Websites and online shops designed for your customers. With copy of their own instead of a site-builder template.",
       intro:
         "It starts with *who your customers are* and what they look for on your site. Structure, copy and design follow from that, in line with your brand. An existing site can be taken over; only what does not work is replaced.",
       situationsTitle: "When is a new website worth it?",

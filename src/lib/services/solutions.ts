@@ -16,7 +16,7 @@ export const solutions = {
   },
   // 2026-10-12: leads with contract programming — small tools and scripts
   // that take over dull data handling and repetitive clicking.
-  updatedAt: "2026-12-26",
+  updatedAt: "2026-12-29",
   keywords: {
     de: ["Auftragsprogrammierung", "Automatisierung", "Excel-Tools", "Datenanalyse"],
     en: ["Contract programming", "Automation", "Excel tools", "Data analysis"],
@@ -31,7 +31,7 @@ export const solutions = {
       label: "Alle Leistungen",
       title: "Individuelle Lösungen",
       summary:
-        "Auftragsprogrammierung für Betriebe: Tools, Skripte und Excel-Lösungen übernehmen Datenverarbeitung, Auswertungen und Klickarbeit.",
+        "Auftragsprogrammierung für Betriebe. Tools, Skripte und Excel-Lösungen übernehmen Auswertungen und Klickarbeit.",
       intro:
         "Daten abtippen, Listen abgleichen, jeden Tag dieselben Klicks: Solche Arbeit kann ein Tool oder Skript übernehmen. Es wird in Ihrem Auftrag entwickelt, passend zu Ihrem Ablauf. Soll Ihr Team weiter mit Excel arbeiten, werden bestehende Excel-Tools modernisiert oder neue Tabellen und Tools in Excel gebaut. Ihre vorhandene Technik bleibt, ergänzt wird *nur, was fehlt*.",
       situationsTitle: "Wann lohnt sich eine eigene Lösung?",
@@ -84,7 +84,7 @@ export const solutions = {
       label: "All services",
       title: "Custom Software",
       summary:
-        "Contract programming for businesses: tools, scripts and Excel solutions take over data handling, reports and repetitive clicking.",
+        "Contract programming for businesses. Tools, scripts and Excel solutions take over reports and repetitive clicking.",
       intro:
         "Typing data over, matching lists, the same clicks every day: a tool or script can take over that work. It is developed to your order, fitted to your workflow. If your team should keep working in Excel, existing Excel tools are modernised or new spreadsheets and tools are built in Excel. Your existing technology stays; only *what is missing* is added.",
       situationsTitle: "When is a custom solution worth it?",

@@ -21,7 +21,7 @@ export const panels = {
   },
   // 2026-10-12: the point is structure — from project management to
   // automation, in one system the business runs on.
-  updatedAt: "2026-12-26",
+  updatedAt: "2026-12-29",
   keywords: {
     de: ["Kundenportal", "Projektmanagement", "Automatisierung", "Verwaltungspanel"],
     en: ["Customer portal", "Project management", "Automation", "Admin panel"],
@@ -36,7 +36,7 @@ export const panels = {
       label: "Alle Leistungen",
       title: "Kundenportale & Verwaltungspanels",
       summary:
-        "Projekte, Kunden, Aufträge und Unterlagen in einer Weboberfläche, mit Zugängen für Ihr Team und Ihre Kunden und automatischen Erinnerungen.",
+        "Projekte, Kunden, Aufträge und Unterlagen in einer Weboberfläche. Ihr Team und Ihre Kunden haben eigene Zugänge.",
       intro:
         "Ein Panel führt zusammen, was heute in Tabellen, Mails und Notizen steht: Projekte, Aufgaben, Kunden und Unterlagen liegen *in einem System*, wiederkehrende Schritte laufen automatisch. Ihr Team sieht, was zu tun ist, Ihre Kunden finden ihre Unterlagen selbst. Grundlage ist das System, mit dem Tracht Digital Solutions selbst arbeitet.",
       situationsTitle: "Wann lohnt sich ein Kundenportal?",
@@ -82,7 +82,7 @@ export const panels = {
       label: "All services",
       title: "Customer Portals & Admin Panels",
       summary:
-        "Projects, customers, orders and documents in one web interface, with logins for your team and your customers and automatic reminders.",
+        "Projects, customers, orders and documents in one web interface. Your team and your customers have their own logins.",
       intro:
         "A panel brings together what sits in spreadsheets, emails and notes today: projects, tasks, customers and documents are *in one system*, and recurring steps run automatically. Your team sees what needs doing, your customers find their documents themselves. It is built on the system Tracht Digital Solutions works with itself.",
       situationsTitle: "When is a customer portal worth it?",

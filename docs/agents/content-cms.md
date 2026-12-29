@@ -68,6 +68,7 @@ complete valid shape; a malformed list falls back as a unit. **Preserve this fai
 - A service `summary` is the detail page's lead, its meta description and the price card's text: keep overrides
   80–160 characters. The home explorer panel leads with it, then `situations[0]`, `outcomes[0]`, keywords, a
   next step.
+- A summary is at most two sentences (2026-12-29, asked for; `services.test.ts`).
 - Home cards, pricing and detail pages resolve from one catalog; DE and EN are edited separately.
 
 ## References (`src/lib/references.ts`)

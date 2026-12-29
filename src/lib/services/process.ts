@@ -22,7 +22,7 @@ export const processService = {
   },
   // 2026-10-12: named by what gets brought in — digital bookkeeping and a
   // project management system — with the workflow around it.
-  updatedAt: "2026-12-26",
+  updatedAt: "2026-12-29",
   keywords: {
     de: ["Digitale Buchführung", "Projektmanagement", "Prozessoptimierung", "Automatisierung"],
     en: ["Digital bookkeeping", "Project management", "Process optimization", "Automation"],
@@ -37,7 +37,7 @@ export const processService = {
       label: "Alle Leistungen",
       title: "Abläufe digitalisieren",
       summary:
-        "Digitale Werkzeuge in Ihrem Betrieb einbinden, zum Beispiel digitale Buchführung oder ein Projektmanagementsystem, samt passender Abläufe.",
+        "Digitale Buchführung, Projektmanagementsystem oder andere Werkzeuge für Ihren Betrieb. Passende Abläufe gehören dazu.",
       intro:
         "Meist reicht ein passendes Werkzeug, *richtig eingebunden*: Belege und Rechnungen laufen digital in die Buchführung, Projekte und Aufgaben stehen in einem System statt in Mails. Auswahl, Einrichtung und die Einführung in Ihrem Team gehören dazu.",
       situationsTitle: "Welche Abläufe lohnen sich zu digitalisieren?",
@@ -83,7 +83,7 @@ export const processService = {
       label: "All services",
       title: "Digitalizing Workflows",
       summary:
-        "Bringing digital tools into your business, for example digital bookkeeping or a project management system, with the workflows to match.",
+        "Digital bookkeeping, a project management system or other tools for your business. The workflows to match are included.",
       intro:
         "Usually one fitting tool is enough, *properly integrated*: receipts and invoices flow digitally into the bookkeeping, projects and tasks live in one system instead of in emails. Selection, setup and onboarding your team are part of it.",
       situationsTitle: "Which workflows are worth digitalizing?",
