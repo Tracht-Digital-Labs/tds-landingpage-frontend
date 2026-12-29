@@ -29,7 +29,6 @@ const copy = FINDER_SECTION[lang];
   <CompassDial class="assistant-tile__compass" />
   <span class="assistant-tile__title">{copy.tileTitle}</span>
   <span class="assistant-tile__route" aria-hidden="true"><span></span><span></span><span></span></span>
-  <span class="assistant-tile__lead">{copy.tileLead}</span>
   <span class="assistant-tile__action">
     {copy.tileAction}
     <span aria-hidden="true"><Arrow dir="right" /></span>
@@ -37,8 +36,8 @@ const copy = FINDER_SECTION[lang];
 </button>
 
 <style>
-  /* A phone: compass and title, below them the route down the compass' axis
-     beside the lead, into the pill. */
+  /* A phone: the route runs down the compass' axis into the pill, the title
+     stands beside both. */
   .assistant-tile {
     --compass: 6rem;
     --line: 0.5rem;
@@ -47,7 +46,7 @@ const copy = FINDER_SECTION[lang];
     grid-template-columns: var(--compass) minmax(0, 1fr);
     grid-template-areas:
       "compass title"
-      "route lead"
+      "route title"
       "action action";
     column-gap: 1.25rem;
     align-items: center;
@@ -87,12 +86,6 @@ const copy = FINDER_SECTION[lang];
     line-height: 1.08;
     letter-spacing: -0.02em;
   }
-  .assistant-tile__lead {
-    grid-area: lead;
-    padding-block: 0.5rem 1.5rem;
-    font-size: 1rem;
-    line-height: 1.5;
-  }
 
   /* The route: the brand bar's three colours as one line, a stop at the end
      of each. */
@@ -103,7 +96,7 @@ const copy = FINDER_SECTION[lang];
     display: flex;
     flex-direction: column;
     width: var(--line);
-    min-height: 7.5rem;
+    min-height: 6rem;
     margin-top: -0.75rem;
   }
   .assistant-tile__route > span {
@@ -169,8 +162,7 @@ const copy = FINDER_SECTION[lang];
     background: var(--color-surface-accent);
   }
 
-  /* Across: the route runs through the compass' middle, title above it,
-     lead below. */
+  /* Across: the route runs through the compass' middle, title above it. */
   @media (min-width: 48rem) {
     .assistant-tile {
       --compass: clamp(9rem, 14vw, 12rem);
@@ -181,20 +173,12 @@ const copy = FINDER_SECTION[lang];
       grid-template-areas:
         "compass title ."
         "compass route action"
-        "compass lead .";
+        "compass . .";
       column-gap: 0;
-    }
-    .assistant-tile__title,
-    .assistant-tile__lead {
-      padding-inline: 1.75rem 1rem;
     }
     .assistant-tile__title {
       align-self: end;
-      padding-bottom: 0.5rem;
-    }
-    .assistant-tile__lead {
-      align-self: start;
-      padding-block: 0.5rem 0;
+      padding: 0 1rem 0.5rem 1.75rem;
     }
     .assistant-tile__route {
       justify-self: stretch;
