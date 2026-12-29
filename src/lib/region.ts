@@ -35,7 +35,7 @@ export const REGION_PLACES = [
   "Lüneburg",
 ] as const;
 
-/** The three areas the region page names, short enough for the hero's proof line. */
+/** The three areas the region page names, the words of the contact block's link to it. */
 export const REGION_AREAS: Record<Lang, readonly string[]> = {
   de: ["Kreis Herzogtum Lauenburg", "Hamburg-Ost", "Lüneburg"],
   en: ["Kreis Herzogtum Lauenburg", "east Hamburg", "Lüneburg"],

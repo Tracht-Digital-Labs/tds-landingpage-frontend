@@ -5,15 +5,15 @@
  *
  * - Google reviews from `MIN_REVIEWS_SHOWN` reviews on (until then a rating
  *   says more about the sample than about the work),
- * - client names only once each client approved being named (tds-ops#76),
- * - the region served, from the region page's own areas.
+ * - client names only once each client approved being named (tds-ops#76).
  *
  * Both lists start empty on purpose: fill them when the reviews and approvals
- * exist, never with invented values.
+ * exist, never with invented values. Until then the hero shows no line. The
+ * region served left the hero on 2026-12-29 (asked for: less text there); its
+ * link stands with the service area in `sections/Contact.astro`.
  */
 import type { Lang } from "./i18n";
 import { siteConfig } from "./seo";
-import { REGION_AREAS, regionHref } from "./region";
 
 export const MIN_REVIEWS_SHOWN = 5;
 
@@ -24,10 +24,10 @@ export const GOOGLE_REVIEWS: { count: number; rating: number } = { count: 0, rat
 export const APPROVED_CLIENT_NAMES: readonly string[] = [];
 
 export interface ProofItem {
-  id: "reviews" | "clients" | "region";
-  /** "Vor Ort", "Kunden"; none for the rating, which names itself. */
+  id: "reviews" | "clients";
+  /** "Kunden"; none for the rating, which names itself. */
   label?: string;
-  /** Each one is set unbroken, so "Hamburg-Ost" never splits at its hyphen. */
+  /** Each one is set unbroken, so a name never splits at its hyphen. */
   values: string[];
   href?: string;
 }
@@ -59,11 +59,5 @@ export function heroProof(
   if (data.clients.length > 0) {
     items.push({ id: "clients", label: lang === "de" ? "Kunden" : "Clients", values: [...data.clients] });
   }
-  items.push({
-    id: "region",
-    label: lang === "de" ? "Vor Ort" : "On site",
-    values: [...REGION_AREAS[lang]],
-    href: regionHref(lang),
-  });
   return items;
 }

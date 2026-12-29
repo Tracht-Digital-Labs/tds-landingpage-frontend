@@ -140,23 +140,25 @@ const proof = heroProof(lang);
         </div>
       </div>
       {/* The proof line (#8): only items whose data exists, see lib/heroProof.ts. */}
-      <ul class="hero-proof hero-rise">
-        {proof.map((item) => {
-          const Tag = item.href ? "a" : "span";
-          return (
-            <li data-proof={item.id}>
-              <Tag href={item.href}>
-                {item.label && `${item.label}: `}
-                {item.values.map((value, i) => (
-                  <>
-                    <span class="hero-proof__value">{value}{i < item.values.length - 1 && ","}</span>{i < item.values.length - 1 && " "}
-                  </>
-                ))}
-              </Tag>
-            </li>
-          );
-        })}
-      </ul>
+      {proof.length > 0 && (
+        <ul class="hero-proof hero-rise">
+          {proof.map((item) => {
+            const Tag = item.href ? "a" : "span";
+            return (
+              <li data-proof={item.id}>
+                <Tag href={item.href}>
+                  {item.label && `${item.label}: `}
+                  {item.values.map((value, i) => (
+                    <>
+                      <span class="hero-proof__value">{value}{i < item.values.length - 1 && ","}</span>{i < item.values.length - 1 && " "}
+                    </>
+                  ))}
+                </Tag>
+              </li>
+            );
+          })}
+        </ul>
+      )}
     </div>
   </div>
 </section>

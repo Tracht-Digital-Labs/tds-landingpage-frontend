@@ -1,21 +1,21 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { APPROVED_CLIENT_NAMES, GOOGLE_REVIEWS, MIN_REVIEWS_SHOWN, heroProof, proofText } from "./heroProof";
-import { REGION_AREAS, regionHref } from "./region";
 import { telHref } from "./phone";
 import { siteConfig } from "./seo";
 
 describe("the hero's proof line (#8)", () => {
-  it("shows only the region while no reviews and no approved client names exist", () => {
+  it("shows nothing while no reviews and no approved client names exist", () => {
     expect(GOOGLE_REVIEWS.count).toBeLessThan(MIN_REVIEWS_SHOWN);
     expect(APPROVED_CLIENT_NAMES).toEqual([]);
     for (const lang of ["de", "en"] as const) {
-      const items = heroProof(lang);
-      expect(items.map((i) => i.id)).toEqual(["region"]);
-      expect(items[0].href).toBe(regionHref(lang));
-      expect(items[0].values).toEqual(REGION_AREAS[lang]);
-      expect(proofText(items[0])).toBe(`${lang === "de" ? "Vor Ort" : "On site"}: ${REGION_AREAS[lang].join(", ")}`);
+      expect(heroProof(lang)).toEqual([]);
     }
+  });
+
+  it("keeps the region page linked from the home page, beside the service area", () => {
+    const contact = readFileSync("src/components/sections/Contact.astro", "utf8");
+    expect(contact).toContain("href={regionHref(lang)}>{REGION_AREAS[lang].join(\", \")}</a>");
   });
 
   it("shows reviews only from five on, with the rating as given", () => {
@@ -28,7 +28,7 @@ describe("the hero's proof line (#8)", () => {
 
   it("names clients only from the approved list", () => {
     const items = heroProof("en", { reviews: { count: 0, rating: 0 }, clients: ["A GmbH", "B KG"] });
-    expect(items.map((i) => i.id)).toEqual(["clients", "region"]);
+    expect(items.map((i) => i.id)).toEqual(["clients"]);
     expect(proofText(items[0])).toBe("Clients: A GmbH, B KG");
   });
 });
@@ -54,5 +54,6 @@ describe("calling from the first screen (#8)", () => {
 
   it("renders the proof line from data", () => {
     expect(hero).toContain("heroProof(lang)");
+    expect(hero).toContain("proof.length > 0 &&");
   });
 });
