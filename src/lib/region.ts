@@ -42,15 +42,14 @@ export const REGION_AREAS: Record<Lang, readonly string[]> = {
 };
 
 /**
- * The service area under the contact map as readable text (2026-12-15; since
- * 2026-12-21, asked for: better structured, a list instead of a sentence):
- * "Vor Ort" with the towns of `REGION_PLACES`, so the list, the region page
- * and the JSON-LD `areaServed` name the same towns, then "Remote" with the
- * rest of the country.
+ * The service area beside the contact map: one sentence, and the towns of
+ * `REGION_PLACES` folded away under it (2026-12-29, asked for: the open list
+ * was too cluttered). The list, the region page and the JSON-LD `areaServed`
+ * name the same towns.
  */
-export const AREA_UI: Record<Lang, { onSite: string; remote: string; remoteArea: string }> = {
-  de: { onSite: "Vor Ort", remote: "Remote", remoteArea: "In ganz Deutschland" },
-  en: { onSite: "On site", remote: "Remote", remoteArea: "Across Germany" },
+export const AREA_UI: Record<Lang, { summary: string; places: string }> = {
+  de: { summary: "Vor Ort in der Region, remote in ganz Deutschland.", places: "Orte in der Region" },
+  en: { summary: "On site in the region, remote across Germany.", places: "Towns in the region" },
 };
 
 export interface RegionCopy {

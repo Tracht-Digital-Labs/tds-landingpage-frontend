@@ -332,21 +332,14 @@ const ui =
           {siteConfig.address.addressLocality}
         </p>
         <p class="contact-foot__region">{ui.region}</p>
-        <dl class="contact-area">
-          <div>
-            <dt>{AREA_UI[lang].onSite}</dt>
-            <dd>
-              <ul class="contact-area__places">
-                {REGION_PLACES.map((place) => <li>{place}</li>)}
-              </ul>
-              <a class="contact-area__link" href={regionHref(lang)}>{REGION_AREAS[lang].join(", ")}</a>
-            </dd>
+        <p class="contact-area__summary">{AREA_UI[lang].summary}</p>
+        <details class="contact-area tds-disclosure">
+          <summary>{AREA_UI[lang].places} <Arrow dir="down" /></summary>
+          <div class="contact-area__body">
+            <p>{REGION_PLACES.join(", ")}</p>
+            <a class="contact-area__link" href={regionHref(lang)}>{REGION_AREAS[lang].join(", ")}</a>
           </div>
-          <div>
-            <dt>{AREA_UI[lang].remote}</dt>
-            <dd>{AREA_UI[lang].remoteArea}</dd>
-          </div>
-        </dl>
+        </details>
       </div>
       <div class="contact-foot__actions">
         <a class="contact-action" href={businessCardHref(lang)}>
