@@ -12,8 +12,9 @@
  * - As a visitor or a search asks them ("Was kostet eine Website?"), and
  *   answered in the first sentence — a question an answer engine lifts has to
  *   stand on its own.
- * - Each answered in two or three short sentences (2026-10-19: the one-liners
- *   were filled out to say how, not just whether).
+ * - Each answered in at most two sentences and 200 characters (2026-12-29,
+ *   asked for: shorter, clearer; `faq.test.ts`): the answer first, then the one
+ *   thing worth knowing about it.
  * - Questions as a search asks them ("Übernimmt Tracht Digital …?"); the
  *   answers speak to the reader with "Sie" (since 2026-12-02). No free and
  *   no timed first conversation, no price range — the one
@@ -64,7 +65,7 @@ export const FAQ_PAGE_SLUG = { de: "/fragen", en: "/en/questions" } as const;
  * has. Raise it only when an answer changes; a panel override does not move it,
  * because the panel cannot say when the copy it replaced was written.
  */
-export const FAQ_PAGE_UPDATED_AT = "2026-12-26";
+export const FAQ_PAGE_UPDATED_AT = "2026-12-29";
 
 /** The questions page, in one language. */
 export function faqPageHref(lang: "de" | "en"): string {
@@ -171,17 +172,17 @@ export function getFaqContent(lang: "de" | "en"): FaqContent {
           // hier ankommen, und sie steht damit über der Preisfrage.
           {
             q: "Übernimmt Tracht Digital Solutions bestehende Websites und Shops?",
-            a: "Ja, auch bei WordPress, WooCommerce, Shopware, TYPO3 oder STRATO. Zuerst verschaffe ich mir einen Überblick über Ihre Technik und Zugänge, dann behebe ich die dringenden Fehler und übernehme anschließend die laufende Pflege. Ihre Seite bleibt dabei die ganze Zeit nutzbar.",
+            a: "Ja, auch mit WordPress, WooCommerce, Shopware, TYPO3 oder STRATO. Dringende Fehler behebe ich zuerst, danach übernehme ich die Pflege, und Ihre Seite bleibt nutzbar.",
             group: "takeover",
           },
           {
             q: "Muss die Seite dafür neu gebaut werden?",
-            a: "Meistens nicht. Ihre Inhalte, Ihre Gestaltung und alles, was gut läuft, bleiben erhalten. Neu gebaut wird nur, was sich nicht mehr sinnvoll reparieren lässt, und das lesen Sie vorher im Angebot.",
+            a: "Meistens nicht, was gut läuft, bleibt erhalten. Neu gebaut wird nur, was sich nicht mehr sinnvoll reparieren lässt, und das steht vorher im Angebot.",
             group: "takeover",
           },
           {
             q: "Was kostet eine Website oder ein Onlineshop?",
-            a: "Das hängt vom Umfang ab. Jede Leistung steht mit ihrem Ab-Preis im Shop. Für Ihr Vorhaben erhalten Sie vor Arbeitsbeginn ein eigenes Angebot mit Festpreis oder Budgetobergrenze.",
+            a: "Das hängt vom Umfang ab, die Ab-Preise stehen im Shop. Vor Arbeitsbeginn erhalten Sie ein Angebot mit Festpreis oder Budgetobergrenze.",
             group: "pricing",
           },
           {
@@ -193,19 +194,19 @@ export function getFaqContent(lang: "de" | "en"): FaqContent {
           },
           {
             q: "Wie lange dauert ein Projekt?",
-            a: "Das hängt vom Umfang ab, eine pauschale Dauer gibt es deshalb nicht. Ihr Angebot nennt einen verbindlichen Termin, und zwar vor Ihrer Zusage. Größere Vorhaben laufen in Etappen, sodass Sie erste Teile früher nutzen können.",
+            a: "Das hängt vom Umfang ab. Einen verbindlichen Termin nennt Ihr Angebot, noch vor Ihrer Zusage.",
             group: "pricing",
           },
           {
             q: "Wem gehören Daten und Zugänge?",
-            a: "Ihnen. Bei der Übergabe erhalten Sie alle Zugänge, den Code und alles, was zum Projekt gehört. Wechseln Sie später zu einem anderen Anbieter, nehmen Sie alles mit.",
+            a: "Ihnen. Bei der Übergabe erhalten Sie alle Zugänge, den Code und Ihre Daten, auch für einen späteren Anbieterwechsel.",
             group: "cooperation",
           },
 
           // --- Only on /fragen ------------------------------------------
           {
             q: "Was heißt „Abläufe digitalisieren“ für einen kleinen Betrieb?",
-            a: "Arbeit, die bei Ihnen heute auf Papier, in Mails oder Tabellen läuft, wandert in ein passendes digitales Werkzeug. Den Anfang macht ein Ablauf, der Sie jede Woche Zeit kostet, etwa Angebote, Termine oder Belege. Manchmal lautet die Empfehlung auch, einen Ablauf so zu lassen, wie er ist.",
+            a: "Arbeit auf Papier, in Mails oder Tabellen wandert in ein passendes digitales Werkzeug. Den Anfang macht ein Ablauf, der Sie jede Woche Zeit kostet, etwa Angebote oder Belege.",
             group: "takeover",
           },
           {
@@ -215,33 +216,33 @@ export function getFaqContent(lang: "de" | "en"): FaqContent {
             // the boundary the Webauftritt page draws for Google and this one
             // draws for the same reason.
             q: "Findet ChatGPT meine Seite, und kann man das beeinflussen?",
-            a: "Ja, und Sie können es beeinflussen. KI-Suchen wie ChatGPT lesen Ihre Seite ähnlich wie Google, gewichten aber anders: eine klare Antwort im ersten Absatz, Fragen als Überschriften, prüfbare Angaben mit Quelle, Datum und Autor. Zudem dürfen die KI-Crawler nicht ausgesperrt sein. Diese Arbeit heißt GEO (Generative Engine Optimization); eine bestimmte Platzierung kann niemand versprechen.",
+            a: "Ja, mit klaren Antworten, prüfbaren Angaben und Zugang für KI-Crawler. Diese Arbeit heißt GEO (Generative Engine Optimization), eine bestimmte Platzierung kann niemand versprechen.",
             group: "takeover",
           },
           {
             // Added 2026-10-19 with the SEO/GEO pass: the classic search
             // question next to the AI one, with the same boundary.
             q: "Wird die Website auch für Google optimiert?",
-            a: "Ja, von Anfang an. Dazu gehören kurze Ladezeiten, aussagekräftige Titel und Beschreibungen sowie Inhalte, die die Fragen Ihrer Kunden beantworten. Eine bestimmte Platzierung kann niemand seriös versprechen.",
+            a: "Ja, von Anfang an: mit kurzen Ladezeiten, klaren Titeln und Inhalten, die Fragen Ihrer Kunden beantworten. Eine bestimmte Platzierung kann niemand seriös versprechen.",
             group: "takeover",
           },
           {
             // Added 2026-10-12, with the Webauftritt page's new lead: the
             // question behind "nach Maß", answered without a slogan.
             q: "Baut Tracht Digital Solutions Websites aus Vorlagen?",
-            a: "Nein. Gestaltung, Aufbau und Texte entstehen für Ihren Betrieb neu: passend zu Ihrem Firmenbild und zu dem, was Ihre Kunden suchen.",
+            a: "Nein. Gestaltung, Aufbau und Texte entstehen für Ihren Betrieb neu.",
             group: "takeover",
           },
           {
             // Added 2026-10-12 with the "Individuelle Lösungen" lead.
             q: "Bietet Tracht Digital Solutions Auftragsprogrammierung an?",
-            a: "Ja. Es entstehen Tools und Skripte für Arbeit, die Sie heute von Hand erledigen: Daten übertragen, Listen abgleichen, Berichte erstellen. Bestehende Excel-Tools werden modernisiert oder neu gebaut, und Daten werden ausgewertet. Bei festem Umfang gilt ein Festpreis pro Etappe, und der Code gehört danach Ihnen.",
+            a: "Ja, etwa Tools, Skripte und Excel-Lösungen für Arbeit, die Sie heute von Hand erledigen. Bei festem Umfang gilt ein Festpreis pro Etappe, und der Code gehört Ihnen.",
             group: "takeover",
           },
           {
             // Added 2026-10-12 with the "Abläufe digitalisieren" lead.
             q: "Hilft Tracht Digital Solutions bei der Umstellung auf digitale Buchführung?",
-            a: "Ja, bei der Technik. Ihr Buchhaltungsprogramm binde ich ein, richte den Weg von Belegen und Rechnungen bis zu Ihrer Kanzlei ein und erkläre ihn Ihrem Team. Die Buchführung selbst und die Steuerberatung bleiben bei Ihrer Kanzlei.",
+            a: "Ja, bei der Technik: vom Buchhaltungsprogramm bis zum Weg der Belege in Ihre Kanzlei. Buchführung und Steuerberatung bleiben bei Ihrer Kanzlei.",
             group: "takeover",
           },
           {
@@ -250,20 +251,20 @@ export function getFaqContent(lang: "de" | "en"): FaqContent {
             // an dazu"); the boundary is the same one the bookkeeping answer
             // draws — technology yes, legal advice no.
             q: "Kümmert sich Tracht Digital Solutions um Datenschutz und Barrierefreiheit?",
-            a: "Ja, bei der technischen Umsetzung und von Anfang an. Dazu gehören ein datensparsamer Aufbau, eingebundene Pflichtseiten und eine Bedienung, die auch mit Tastatur und Screenreader funktioniert. Eine Rechtsberatung ersetzt das nicht.",
+            a: "Ja, bei der technischen Umsetzung: datensparsamer Aufbau, Pflichtseiten, Bedienung mit Tastatur und Screenreader. Eine Rechtsberatung ersetzt das nicht.",
             group: "takeover",
           },
           {
             // Added 2026-10-19: the fixed-price package a takeover usually
             // starts with, described from its own `includes`.
             q: "Was prüft der Website-Check?",
-            a: "Der Website-Check prüft Technik, Sicherheit und Ladezeit Ihrer bestehenden Seite. Sie erhalten einen schriftlichen Bericht mit klaren Prioritäten, den wir anschließend gemeinsam besprechen. Er hat einen Festpreis und steht bei den Preisen.",
+            a: "Technik, Sicherheit und Ladezeit Ihrer bestehenden Seite, zum Festpreis. Sie erhalten einen schriftlichen Bericht mit klaren Prioritäten, den wir gemeinsam besprechen.",
             group: "pricing",
           },
           {
             // Added 2026-10-19, from the process step "Konzept & Angebot".
             q: "Gibt es einen Festpreis oder wird nach Aufwand abgerechnet?",
-            a: "Vor dem Start erhalten Sie ein schriftliches Angebot mit Festpreis oder Budgetobergrenze. Es beschreibt, was gebaut wird, was ausdrücklich nicht dazugehört und bis wann es fertig ist. Laufende Betreuung lässt sich nach Bedarf oder als festes Monatsmodell vereinbaren.",
+            a: "Vor dem Start erhalten Sie ein schriftliches Angebot mit Festpreis oder Budgetobergrenze. Darin steht, was gebaut wird, was nicht dazugehört und bis wann es fertig ist.",
             group: "pricing",
           },
           {
@@ -271,50 +272,50 @@ export function getFaqContent(lang: "de" | "en"): FaqContent {
             // one doing the job. Reworded 2026-12-16 with his workflow:
             // sensitive data stays local or is handled by hand, tests and PRs.
             q: "Wie nutzt Tracht Digital Solutions KI?",
-            a: "Als Werkzeug beim Programmieren und in der Organisation, nicht als Ersatz für die Arbeit. Sensible Daten wie Kundendaten oder Zugangsdaten gehen an keinen KI-Dienst im Internet: Dafür nutze ich eine lokale KI oder arbeite von Hand. Tests und Pull Requests prüfen jede Änderung, ungeprüfte KI-Texte gehen nicht online.",
+            a: "Als Werkzeug beim Programmieren und in der Organisation, und jede Änderung wird geprüft. Sensible Daten gehen an keinen KI-Dienst im Internet.",
             group: "cooperation",
           },
           {
             // Added 2026-10-19, from the four process steps.
             q: "Wie läuft ein Projekt ab?",
-            a: "In vier Schritten: Erstgespräch, Konzept und Angebot, Umsetzung, Übergabe und Betreuung. Nach dem Erstgespräch erhalten Sie eine schriftliche Zusammenfassung, danach das Angebot. Die Umsetzung läuft in kurzen Etappen mit einer eigenen Vorschau, in der Sie jeden Zwischenstand testen können.",
+            a: "In vier Schritten: Erstgespräch, Angebot, Umsetzung, Übergabe. Während der Umsetzung testen Sie jeden Zwischenstand in einer eigenen Vorschau.",
             group: "cooperation",
           },
           {
             // Added 2026-10-19, from the about copy and the first step.
             q: "Arbeitet Tracht Digital Solutions nur im Raum Hamburg?",
-            a: "Nein. Mein Sitz ist nahe Hamburg, und ich arbeite für Betriebe in ganz Deutschland. Gespräche laufen per Telefon oder Video, im Raum Hamburg auch vor Ort.",
+            a: "Nein, für Betriebe in ganz Deutschland. Gespräche laufen per Telefon oder Video, im Raum Hamburg auch vor Ort.",
             group: "cooperation",
           },
           {
             q: "Lassen sich Texte und Bilder selbst ändern?",
-            a: "Ja. Zur Übergabe erhalten Sie einen eigenen Zugang, eine verständliche Dokumentation und eine Einweisung. Alternativ schicken Sie Ihre Änderung als kurze Nachricht; das ist Teil der Pflege und kostet nichts extra.",
+            a: "Ja, zur Übergabe erhalten Sie einen Zugang, eine Dokumentation und eine Einweisung. Bei laufender Pflege genügt auch eine kurze Nachricht, ohne Mehrkosten.",
             group: "cooperation",
           },
           {
             q: "Was ist, wenn die Seite ausfällt?",
-            a: "Fällt Ihre Seite aus, kümmere ich mich sofort darum, auch am Wochenende. Alle anderen Anfragen beantworte ich werktags, in der Regel am selben Tag.",
+            a: "Dann kümmere ich mich sofort darum, auch am Wochenende. Alle anderen Anfragen beantworte ich werktags, in der Regel am selben Tag.",
             group: "cooperation",
           },
           {
             q: "Was wird für den Projektstart gebraucht?",
-            a: "Erst einmal nur, was Sie schon haben: Texte, Bilder, Zugänge. Fehlt etwas, erhalten Sie eine klare Liste mit dem, was noch gebraucht wird. Auf Wunsch schreibe ich die Texte auch selbst.",
+            a: "Nur, was Sie schon haben: Texte, Bilder, Zugänge. Fehlt etwas, erhalten Sie eine klare Liste, und auf Wunsch schreibe ich die Texte.",
             group: "cooperation",
           },
           {
             q: "Funktioniert die Zusammenarbeit mit bisherigen Anbietern weiter?",
-            a: "Wenn es sinnvoll ist, ja. Was gut läuft, bleibt: Ihre Programme, Dienstleister und Verträge werden eingebunden statt ersetzt. Einen Wechsel empfehle ich nur, wenn er Ihrem Betrieb Zeit oder Kosten spart.",
+            a: "Ja, Programme, Dienstleister und Verträge, die gut laufen, bleiben. Einen Wechsel empfehle ich nur, wenn er Ihrem Betrieb Zeit oder Kosten spart.",
             group: "cooperation",
           },
           {
             q: "Gibt es Betreuung nach dem Start?",
-            a: "Ja, auf Wunsch nach Bedarf oder als festes Monatsmodell mit Wartung, Updates und Weiterentwicklung. Ihr Ansprechpartner bleibt dabei dieselbe Person, die das Projekt gebaut hat.",
+            a: "Ja, nach Bedarf oder als festes Monatsmodell mit Wartung, Updates und Weiterentwicklung. Ihr Ansprechpartner bleibt derselbe.",
             group: "cooperation",
           },
           {
             // Added 2026-10-19, from the last process step ("Ohne Bindung").
             q: "Gibt es eine Vertragsbindung?",
-            a: "Nein. Betreuung vereinbaren Sie nur, wenn Sie sie möchten, und können sie jederzeit beenden. Code, Daten und Zugänge bleiben in jedem Fall bei Ihnen.",
+            a: "Nein. Betreuung ist freiwillig und jederzeit kündbar, Code, Daten und Zugänge bleiben bei Ihnen.",
             group: "cooperation",
           },
         ],
@@ -328,17 +329,17 @@ export function getFaqContent(lang: "de" | "en"): FaqContent {
         items: [
           {
             q: "Does Tracht Digital Solutions take over existing websites and shops?",
-            a: "Yes, including WordPress, WooCommerce, Shopware, TYPO3 or STRATO. I first get an overview of your technology and logins, then fix the urgent errors and take over ongoing maintenance. Your site stays usable throughout.",
+            a: "Yes, including WordPress, WooCommerce, Shopware, TYPO3 or STRATO. I fix urgent errors first, then take over maintenance, and your site stays usable.",
             group: "takeover",
           },
           {
             q: "Does the site have to be rebuilt for that?",
-            a: "Usually not. Your content, your design and everything that works are kept. Only what can no longer be sensibly repaired gets rebuilt, and you read that in the quote beforehand.",
+            a: "Usually not, what works is kept. Only what can no longer be sensibly repaired gets rebuilt, and the quote says so beforehand.",
             group: "takeover",
           },
           {
             q: "What does a website or an online shop cost?",
-            a: "That depends on the scope. Every service is listed in the shop with its starting price. For your project you receive a quote of its own before work begins, with a fixed price or a budget cap.",
+            a: "That depends on the scope; starting prices are listed in the shop. Before work begins you receive a quote with a fixed price or a budget cap.",
             group: "pricing",
           },
           {
@@ -348,103 +349,103 @@ export function getFaqContent(lang: "de" | "en"): FaqContent {
           },
           {
             q: "How long does a project take?",
-            a: "That depends on the scope, so there is no standard duration. Your quote names a binding date, before you commit. Larger projects run in stages, so you can use the first parts sooner.",
+            a: "That depends on the scope. Your quote names a binding date, before you commit.",
             group: "pricing",
           },
           {
             q: "Who owns the data and the logins?",
-            a: "You do. At handover you receive every login, the code and everything belonging to the project. If you later switch to another provider, you take all of it along.",
+            a: "You do. At handover you receive every login, the code and your data, also for a later change of provider.",
             group: "cooperation",
           },
 
           {
             q: "What does “digitalizing workflows” mean for a small business?",
-            a: "Work that runs on paper, in emails or spreadsheets in your business today moves into a suitable digital tool. It starts with one routine that costs you time every week: quotes, appointments or receipts, for example. Sometimes the recommendation is to leave a routine as it is.",
+            a: "Work on paper, in emails or spreadsheets moves into a suitable digital tool. It starts with one routine that costs you time every week, such as quotes or receipts.",
             group: "takeover",
           },
           {
             q: "Does ChatGPT find my site, and can that be influenced?",
-            a: "Yes, and you can influence it. AI search such as ChatGPT reads your page much like Google, but weighs different things: a clear answer in the first paragraph, questions as headings, checkable facts with sources, a date and an author. The AI crawlers must also not be shut out. This work is called GEO (generative engine optimization); nobody can promise a particular placement.",
+            a: "Yes, with clear answers, checkable facts and access for AI crawlers. This work is called GEO (generative engine optimization); nobody can promise a particular placement.",
             group: "takeover",
           },
           {
             q: "Is the website optimised for Google as well?",
-            a: "Yes, from the start. That means fast loading, meaningful titles and descriptions, and content that answers what your customers ask. Nobody can seriously promise a particular ranking.",
+            a: "Yes, from the start: with fast loading, clear titles and content that answers what your customers ask. Nobody can seriously promise a particular ranking.",
             group: "takeover",
           },
           {
             q: "Does Tracht Digital Solutions build websites from templates?",
-            a: "No. Design, structure and copy are made for your business: true to your brand and to what your customers look for.",
+            a: "No. Design, structure and copy are made new for your business.",
             group: "takeover",
           },
           {
             q: "Does Tracht Digital Solutions offer contract programming?",
-            a: "Yes. I build tools and scripts for work you do by hand today: moving data, matching lists, building reports. Existing Excel tools are modernised or rebuilt, and data is analysed. A fixed scope gets a fixed price per stage, and the code belongs to you afterwards.",
+            a: "Yes, such as tools, scripts and Excel solutions for work you do by hand today. A fixed scope gets a fixed price per stage, and the code belongs to you.",
             group: "takeover",
           },
           {
             q: "Does Tracht Digital Solutions help with the switch to digital bookkeeping?",
-            a: "Yes, with the technology. I integrate your accounting software, set up the path from receipts and invoices to your accountant and explain it to your team. The bookkeeping itself and tax advice stay with your accountant.",
+            a: "Yes, with the technology: from the accounting software to the path of receipts to your accountant. Bookkeeping and tax advice stay with your accountant.",
             group: "takeover",
           },
           {
             q: "Does Tracht Digital Solutions take care of data protection and accessibility?",
-            a: "Yes, in the technical implementation and from the start. That covers a data-sparing setup, the mandatory legal pages and controls that work with a keyboard and a screen reader. It does not replace legal advice.",
+            a: "Yes, in the technical implementation: a data-sparing setup, mandatory legal pages, use by keyboard and screen reader. It does not replace legal advice.",
             group: "takeover",
           },
           {
             q: "What does the website check cover?",
-            a: "The website check examines the technology, security and loading time of your existing site. You receive a written report with clear priorities, which we discuss together afterwards. It has a fixed price, listed under Pricing.",
+            a: "The technology, security and loading time of your existing site, at a fixed price. You receive a written report with clear priorities, which we discuss together.",
             group: "pricing",
           },
           {
             q: "Is there a fixed price, or is work billed by effort?",
-            a: "Before the start you receive a written quote with a fixed price or a budget cap. It describes what will be built, what is explicitly not included and when it will be done. Ongoing support can be agreed as needed or as a fixed monthly arrangement.",
+            a: "Before the start you receive a written quote with a fixed price or a budget cap. It says what will be built, what is not included and when it will be done.",
             group: "pricing",
           },
           {
             q: "How does Tracht Digital Solutions use AI?",
-            a: "As a tool for programming and organisation, not as a substitute for the work. Sensitive data such as customer data or credentials never goes to an AI service on the internet: for that I use a local AI or work by hand. Tests and pull requests check every change, and unchecked AI copy does not go online.",
+            a: "As a tool for programming and organisation, and every change is checked. Sensitive data never goes to an AI service on the internet.",
             group: "cooperation",
           },
           {
             q: "How does a project run?",
-            a: "In four steps: first conversation, concept and quote, build, handover and support. After the first conversation you receive a written summary, then the quote. The build runs in short stages with a preview of its own, where you can test every interim state.",
+            a: "In four steps: first conversation, quote, build, handover. During the build you test every interim version in a preview of your own.",
             group: "cooperation",
           },
           {
             q: "Does Tracht Digital Solutions only work in the Hamburg area?",
-            a: "No. I am based near Hamburg and work with businesses across Germany. Conversations take place by phone or video, and in person in the Hamburg area.",
+            a: "No, for businesses across Germany. Conversations take place by phone or video, and in person in the Hamburg area.",
             group: "cooperation",
           },
           {
             q: "Can text and images be changed in-house?",
-            a: "Yes. At handover you receive a login, clear documentation and a walkthrough. Alternatively, send your change as a short message; that is part of maintenance at no extra cost.",
+            a: "Yes, at handover you receive a login, documentation and a walkthrough. With ongoing maintenance a short message is enough too, at no extra cost.",
             group: "cooperation",
           },
           {
             q: "What happens if the site goes down?",
-            a: "If your site is down, I deal with it straight away, at the weekend too. I answer all other requests on weekdays, usually the same day.",
+            a: "Then I deal with it straight away, at the weekend too. I answer all other requests on weekdays, usually the same day.",
             group: "cooperation",
           },
           {
             q: "What is needed to start a project?",
-            a: "To begin with, only what you already have: text, images, logins. If something is missing, you receive a clear list of what is still needed. I can write the text as well.",
+            a: "Only what you already have: text, images, logins. If something is missing, you receive a clear list, and I can write the text on request.",
             group: "cooperation",
           },
           {
             q: "Does the work continue alongside current suppliers?",
-            a: "Where it makes sense, yes. What works stays: your software, service providers and contracts are integrated rather than replaced. I only recommend a switch when it saves your business time or money.",
+            a: "Yes, software, service providers and contracts that work well stay. I only recommend a switch when it saves your business time or money.",
             group: "cooperation",
           },
           {
             q: "Is there support after launch?",
-            a: "Yes, on request: as needed or as a fixed monthly arrangement covering maintenance, updates and further development. Your contact remains the same person who built the project.",
+            a: "Yes, as needed or as a fixed monthly arrangement with maintenance, updates and further development. Your contact stays the same.",
             group: "cooperation",
           },
           {
             q: "Is there a minimum contract term?",
-            a: "No. You only agree on support if you want it, and you can end it at any time. Code, data and logins stay with you in every case.",
+            a: "No. Support is optional and can be ended at any time; code, data and logins stay with you.",
             group: "cooperation",
           },
         ],

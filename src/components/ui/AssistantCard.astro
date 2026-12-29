@@ -1,14 +1,12 @@
 ---
 /**
  * The way into the Leistungsfinder, centred under the service overview.
- * Not a service but a tool (2026-12-21, asked for), so it is set apart from
- * the services above it: its own periwinkle ground, the compass
- * (`ui/CompassDial.astro`, shared with the dialog head), a line on what it does
- * (three questions, then the fitting services from the shop) and a visible
- * "start" action. Since 2026-12-22 (asked for: in the middle) its own card under the
- * overview, at most 48rem wide: compass, words and action in one centred row from `md`,
- * stacked and centred on a phone. The needle points at the logo in the
- * header (2026-12-21, asked for).
+ * A tool, not a service, and not a card (2026-12-29, asked for: an element of
+ * its own in the site's style): the compass (`ui/CompassDial.astro`, shared
+ * with the dialog head) stands free on the page ground, and a route in the
+ * brand bar's three colours runs from it over three stops, one per question,
+ * into the "start" pill. Across from 48rem, downwards on a phone. The needle
+ * points at the logo in the header (2026-12-21, asked for).
  *
  * It ships `hidden` and `ServiceAssistant.astro` reveals it once the dialog
  * can open — a button that cannot open anything is never shown (the rule in
@@ -29,11 +27,8 @@ const copy = FINDER_SECTION[lang];
 
 <button type="button" data-assistant-open hidden class="assistant-tile">
   <CompassDial class="assistant-tile__compass" />
-  <span class="assistant-tile__words">
-    <span class="assistant-tile__kind">{copy.tileKind}</span>
-    <span class="assistant-tile__title">{copy.tileTitle}</span>
-    <span class="assistant-tile__lead">{copy.tileLead}</span>
-  </span>
+  <span class="assistant-tile__title">{copy.tileTitle}</span>
+  <span class="assistant-tile__route" aria-hidden="true"><span></span><span></span><span></span></span>
   <span class="assistant-tile__action">
     {copy.tileAction}
     <span aria-hidden="true"><Arrow dir="right" /></span>
@@ -41,87 +36,163 @@ const copy = FINDER_SECTION[lang];
 </button>
 
 <style>
+  /* A phone: the route runs down the compass' axis into the pill, the title
+     stands beside both. */
   .assistant-tile {
-    display: flex;
-    flex-direction: column;
+    --compass: 6rem;
+    --line: 0.5rem;
+    --stop: 1.125rem;
+    display: grid;
+    grid-template-columns: var(--compass) minmax(0, 1fr);
+    grid-template-areas:
+      "compass title"
+      "route title"
+      "action action";
+    column-gap: 1.25rem;
     align-items: center;
-    justify-content: center;
-    gap: 1rem;
     width: 100%;
     padding: 0;
     border: 0;
     background: none;
     color: var(--color-black);
     font: inherit;
-    text-align: center;
+    text-align: left;
     cursor: pointer;
   }
   .assistant-tile[hidden] {
     display: none;
   }
-  @media (min-width: 48rem) {
-    .assistant-tile {
-      flex-direction: row;
-      gap: clamp(1.5rem, 3vw, 2.75rem);
-      padding-block: 0.5rem;
-      text-align: left;
-    }
-  }
   .assistant-tile:focus-visible {
     outline: 2px solid var(--color-accent);
-    outline-offset: 3px;
+    outline-offset: 0.75rem;
+    border-radius: 6px;
   }
 
   /* `:global` because the SVG is rendered by CompassDial and carries its scope,
-     not this one. */
+     not this one. Above the route, which starts behind it. */
   .assistant-tile > :global(.assistant-tile__compass) {
-    flex: none;
-    width: clamp(5.5rem, 9vw, 7.5rem);
+    grid-area: compass;
+    position: relative;
+    z-index: 1;
+    width: var(--compass);
     height: auto;
     aspect-ratio: 1;
   }
-
-  .assistant-tile__words {
-    display: grid;
-    gap: 0.375rem;
-    min-width: 0;
-    max-width: 36rem;
-  }
-  .assistant-tile__kind {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--color-accent);
-  }
   .assistant-tile__title {
+    grid-area: title;
     font-family: var(--font-display);
     font-weight: 700;
-    font-size: clamp(1.125rem, 1rem + 0.6vw, 1.5rem);
-    line-height: 1.12;
-    letter-spacing: -0.015em;
+    font-size: clamp(1.625rem, 1.2rem + 1.7vw, 2.5rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
   }
-  .assistant-tile__lead {
-    font-size: 0.875rem;
-    line-height: 1.45;
-    color: color-mix(in srgb, var(--color-black) 82%, transparent);
+
+  /* The route: the brand bar's three colours as one line, a stop at the end
+     of each. */
+  .assistant-tile__route {
+    grid-area: route;
+    justify-self: center;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    width: var(--line);
+    min-height: 6rem;
+    margin-top: -0.75rem;
   }
+  .assistant-tile__route > span {
+    position: relative;
+    flex: 1;
+    background: var(--route);
+  }
+  .assistant-tile__route > span:nth-child(1) {
+    --route: var(--color-accent);
+  }
+  .assistant-tile__route > span:nth-child(2) {
+    --route: var(--color-accent-pink);
+  }
+  .assistant-tile__route > span:nth-child(3) {
+    --route: var(--color-gold);
+  }
+  .assistant-tile__route > span::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    left: 50%;
+    top: 62%;
+    width: var(--stop);
+    height: var(--stop);
+    box-sizing: border-box;
+    border: 3px solid var(--color-black);
+    border-radius: 50%;
+    background: var(--color-paper);
+    translate: -50% -50%;
+    transition: background-color 160ms var(--tds-ease-out);
+  }
+  /* Pointed at, the stops fill one after the other, towards the pill. */
+  .assistant-tile:is(:hover, :focus-visible) .assistant-tile__route > span::after {
+    background: var(--route);
+  }
+  .assistant-tile:is(:hover, :focus-visible) .assistant-tile__route > span:nth-child(2)::after {
+    transition-delay: 90ms;
+  }
+  .assistant-tile:is(:hover, :focus-visible) .assistant-tile__route > span:nth-child(3)::after {
+    transition-delay: 180ms;
+  }
+
   .assistant-tile__action {
+    grid-area: action;
+    position: relative;
+    z-index: 1;
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 0.5rem;
-    flex: none;
-    padding: 0.75rem 1.5rem;
+    min-height: 3.25rem;
+    padding: 0.75rem 1.75rem;
     border-radius: var(--tds-radius-pill, 100px);
     background: var(--color-surface-navy);
     color: #fff;
-    font-size: 0.9375rem;
+    font-size: 1rem;
     font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 3px 3px 0 0 var(--color-accent-pink);
     transition: background-color 160ms var(--tds-ease-out);
   }
   .assistant-tile:is(:hover, :focus-visible) .assistant-tile__action {
     background: var(--color-surface-accent);
+  }
+
+  /* Across: the route runs through the compass' middle, title above it. */
+  @media (min-width: 48rem) {
+    .assistant-tile {
+      --compass: clamp(9rem, 14vw, 12rem);
+      --line: 0.625rem;
+      --stop: 1.375rem;
+      grid-template-columns: var(--compass) minmax(0, 1fr) auto;
+      grid-template-rows: 1fr auto 1fr;
+      grid-template-areas:
+        "compass title ."
+        "compass route action"
+        "compass . .";
+      column-gap: 0;
+    }
+    .assistant-tile__title {
+      align-self: end;
+      padding: 0 1rem 0.5rem 1.75rem;
+    }
+    .assistant-tile__route {
+      justify-self: stretch;
+      align-self: center;
+      flex-direction: row;
+      width: auto;
+      height: var(--line);
+      min-height: 0;
+      margin: 0 -0.75rem 0 -1.25rem;
+    }
+    .assistant-tile__route > span::after {
+      left: 62%;
+      top: 50%;
+    }
   }
 
   /* The compass lifts off its shadow on hover. Its needle points at the
@@ -141,6 +212,7 @@ const copy = FINDER_SECTION[lang];
   }
   @media (prefers-reduced-motion: reduce) {
     .assistant-tile :global(:is(.compass__body, .compass__needle)),
+    .assistant-tile__route > span::after,
     .assistant-tile__action {
       transition: none;
     }

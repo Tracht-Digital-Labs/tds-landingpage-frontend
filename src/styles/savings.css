@@ -1,4 +1,4 @@
-/* The time-savings card (`sections/TimeSavings.astro`, script in
+/* The time-savings section (`sections/TimeSavings.astro`, script in
    `lib/timeSavings.ts`). Global, like `contact.css` and `process.css`: the
    selectors start at the section's own classes, and the script's state hooks
    at the element that carries them (`.savings-layout[data-flow]`,

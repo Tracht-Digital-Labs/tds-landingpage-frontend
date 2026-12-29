@@ -77,7 +77,7 @@ const ui =
       <ul class="hero-carousel__wheel">
         {sample.map((example, index) => {
           const slot = slotOf(index);
-          // "Hof Meerheck: Website übernommen …": a phone shows the name only.
+          // "Hof Meerheck: Website übernommen …": the name shows, the rest is read out.
           const [name, ...rest] = example.title.split(/(?=: )/);
           return (
             <li
@@ -348,14 +348,15 @@ const ui =
       padding-block: 0.375rem;
       font-size: 0.875rem;
     }
-    /* Out of sight, still read out. */
-    .hero-carousel__rest {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-    }
+  }
+  /* The name only, on every width (2026-12-29, asked for: less text in the
+     hero); the rest of the title is read out. */
+  .hero-carousel__rest {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
   .hero-carousel__pill > span:first-child {
     overflow: hidden;

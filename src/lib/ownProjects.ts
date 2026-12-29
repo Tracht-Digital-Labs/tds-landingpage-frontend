@@ -82,14 +82,14 @@ export const ownProjects: readonly OwnProject[] = [
       de: {
         title: "Pi Imager für Android",
         kind: "App",
-        text: "Freie Android-App, die Raspberry-Pi-Images ohne PC und ohne Root über USB-OTG schreibt und jeden Sektor prüft. Unabhängiges Open-Source-Projekt, bisher auf Emulatoren geprüft.",
+        text: "Freie Android-App, mit der Sie einen Raspberry Pi schnell und mobil vom Handy aus flashen, ohne PC und ohne Root. Sie schreibt das Image über USB-OTG und prüft jeden Sektor. Unabhängiges Open-Source-Projekt, bisher auf Emulatoren geprüft.",
         cta: "Quellcode ansehen",
         alt: "Pi Imager für Android auf Tablet und Handy: Schrittliste mit vorbereitetem Image und die Betriebssystemwahl nach der Modellwahl",
       },
       en: {
         title: "Pi Imager for Android",
         kind: "App",
-        text: "Free Android app that writes Raspberry Pi images over USB OTG, with no PC and no root, and verifies every sector. Independent open-source project, tested on emulators so far.",
+        text: "Free Android app for flashing a Raspberry Pi quickly and on the go from your phone, with no PC and no root. It writes the image over USB OTG and verifies every sector. Independent open-source project, tested on emulators so far.",
         cta: "View the source",
         alt: "Pi Imager for Android on tablet and phone: step list with a prepared image and the operating system step after choosing the model (German interface)",
       },

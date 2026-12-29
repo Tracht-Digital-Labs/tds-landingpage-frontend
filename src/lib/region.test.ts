@@ -26,14 +26,15 @@ describe("the region page (2026-12-03)", () => {
   });
 });
 
-describe("the service area under the contact map (2026-12-15, a list since 2026-12-21)", () => {
+describe("the service area beside the contact map (2026-12-15, folded away since 2026-12-29)", () => {
   const contact = readFileSync("src/components/sections/Contact.astro", "utf8");
 
-  it("lists every town of the one place list in the contact card, then remote", () => {
-    expect(contact).toContain("{REGION_PLACES.map((place) => <li>{place}</li>)}");
-    expect(contact).toContain("{AREA_UI[lang].remoteArea}");
-    expect(AREA_UI.de.remoteArea).toBe("In ganz Deutschland");
-    expect(AREA_UI.en.remoteArea).toBe("Across Germany");
+  it("keeps every town of the one place list in a closed disclosure under one sentence", () => {
+    expect(contact).toContain('<details class="contact-area tds-disclosure">');
+    expect(contact).toContain('{REGION_PLACES.join(", ")}');
+    expect(contact).toContain("{AREA_UI[lang].summary}");
+    expect(AREA_UI.de.summary).toMatch(/in ganz Deutschland/);
+    expect(AREA_UI.en.summary).toMatch(/across Germany/);
   });
 
   it("feeds the JSON-LD areaServed from the same list, never a second one", () => {

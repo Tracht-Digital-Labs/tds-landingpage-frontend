@@ -1,31 +1,29 @@
-/* The call to action hangs from the card (2026-12-21, asked for: larger,
-   bound to the element): a bordeaux bar as wide as the card, the card's
-   lower corners squared above it. No magnetic pull: it is part of the
-   card, not a free button. */
-.process-card:has(+ .process-cta) {
-  border-bottom-left-radius: 0;
-  border-bottom-right-radius: 0;
-}
+/* The section's call to action: a bordeaux pill under the four steps. */
 .process-cta {
-  position: relative;
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(2.25rem, 4vw, 3.25rem);
 }
 .process-cta__link {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.75rem;
-  min-height: 4.5rem;
-  padding: 1rem 1.5rem;
-  border-radius: 0 0 6px 6px;
+  min-height: 3.5rem;
+  padding: 0.875rem 2rem;
+  border-radius: 100px;
   background: var(--color-surface-accent);
   color: #fff;
-  font-family: var(--font-display);
-  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  font-size: 1.0625rem;
   font-weight: 700;
-  letter-spacing: -0.01em;
   text-decoration: none;
   box-shadow: var(--tds-shadow-hard);
   transition: background-color 200ms var(--tds-ease-out);
+}
+@media (max-width: 39.99rem) {
+  .process-cta__link {
+    width: 100%;
+  }
 }
 .process-cta__link > span {
   display: inline-flex;

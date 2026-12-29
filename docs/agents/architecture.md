@@ -65,11 +65,8 @@ only with Komfort consent), a hunt's win shows the shared toast (`ToastHost`, wh
 - **Own projects** (`lib/ownProjects.ts`, `ui/OwnProjectCard.astro`) carry the badge "Eigenes Projekt" and never go
   into `references.ts`.
 - `references_home` no longer renders on the home page; the block stays in the content shape so it keeps loading.
-- **Vorgehen is a horizontal stepper** (`sections/Process.astro`, 2026-10-11): only the step titles, side by side
-  on one rail from 48rem, each a `<button aria-expanded aria-controls>`; the open step's card shows under the row
-  with a notch at its step (hover with 140 ms intent, focus, tap, arrow keys). Without JavaScript every panel
-  shows; on a phone it is an accordion. No lead sentence and no `FirstCall` card any more: step 01's card carries
-  "Erstgespräch vereinbaren" to `#contact`.
+- **Vorgehen is four round elements** (`sections/Process.astro`, 2026-12-29, asked for): title under each disc, the step's two
+  lines in the disc on hover, beside it where nothing hovers. The steps are no focus stops.
 - **One primary CTA per section**, "Erstgespräch vereinbaren" (hero, in the first process step, the contact
   form); under the prices "Individuelle Lösungen – auf Anfrage" with the price calculator's button beside it.
 - **Not rendered, fields kept** (2026-10-11) so stored blocks load: `pricing.sub`, package `description` (still in
@@ -82,7 +79,8 @@ only with Komfort consent), a hunt's win shows the shared toast (`ToastHost`, wh
   never a promise. "Erstgespräch vereinbaren" hands the chosen answers over as a `contactDraft`.
   Since 2026-11-03: no lead sentence and no question numbers; each question has an icon disc in a brand colour
   (coral, gold, periwinkle), an unchosen answer is a pressed-in well like the contact fields, the chosen one is
-  filled in its question's colour. Since 0.101.0 the card is light (`--lp-surface-card`), each question a row
+  filled in its question's colour. Since 2026-12-29 (asked for) an open section without a card, question left and
+  answers right from 56rem. From 0.101.0 until then the card was light (`--lp-surface-card`), each question a row
   tinted in its colour, and the result a rosé plate with a donut chart (SVG ring, `stroke-dasharray`, no
   gradient): the hours saved as a slice of one working year (`WORK_YEAR_HOURS`, 46 × 40 h), the working days
   saved in its middle, saved and remaining hours in a legend (0.101.1, asked for). `savings()` returns
@@ -104,8 +102,8 @@ only with Komfort consent), a hunt's win shows the shared toast (`ToastHost`, wh
 
 ## Hero (`sections/Hero.astro`)
 
-- **Slogan, H1, lead and two buttons.** The slogan is `footer.slogan`, read from the `footer` block (one
-  source). The H1 is "<Leistung> für Ihren Betrieb" (2026-12-02): the topic is the service of the project in
+- **H1, one line and two buttons** (2026-12-29, asked for: less text). The line says who and where; the slogan
+  stands in the footer, the region link in the contact block. The H1 is "<Leistung> für Ihren Betrieb" (2026-12-02): the topic is the service of the project in
   front of the carousel (`heroTopics` in `lib/heroExamples.ts`); the server renders the first card's, and
   `lib/heroCarousel.ts` swaps it as the wheel turns. Without the carousel (48–64rem) the first topic stays; on a phone only a swipe swaps it.
 - **The carousel shows every project** the overview shows (cases with an approved screenshot, own projects,
@@ -156,7 +154,7 @@ only with Komfort consent), a hunt's win shows the shared toast (`ToastHost`, wh
 `islands/ServiceFinder.tsx` (answer cards and the result in `islands/finder/`); catalogue, questions and weights
 live in `lib/serviceFinder.ts`, its words in `lib/serviceFinderCopy.ts`. `ServiceFinder.test.tsx` renders it.
 
-- Way in: the last tile of the services row (`ui/AssistantCard.astro`); its compass, and the one in the dialog head, is `ui/CompassDial.astro`. Questions and results follow the Shop's categories and
+- Way in: the free-standing compass under the services row (`ui/AssistantCard.astro`); its compass, and the one in the dialog head, is `ui/CompassDial.astro`. Questions and results follow the Shop's categories and
   products (`lib/serviceFinder.ts`); a new Shop product it should recommend is added there. Cards marked `[data-assistant-open]` ship `hidden` until `showModal` exists. `/#leistungsassistent`
   and the old `/#leistungsfinder` open it directly.
 - Focus returns to the opener, except after a same-page link or the hand-off to the contact form.

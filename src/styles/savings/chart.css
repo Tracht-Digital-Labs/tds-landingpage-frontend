@@ -21,7 +21,7 @@
   height: 1.5rem;
   padding: 0.25rem;
   border-radius: var(--tds-radius-pill, 100px);
-  background: var(--color-paper);
+  background: var(--color-soft);
   box-shadow: var(--tds-shadow-inset);
 }
 .savings-bar__fill {

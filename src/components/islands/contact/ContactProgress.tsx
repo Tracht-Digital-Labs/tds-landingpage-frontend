@@ -6,8 +6,8 @@ const TONES = ["pink", "gold", "periwinkle"] as const;
  * never asks everything at once. Earlier steps stay reachable; later ones only
  * once the visitor has been there. Since 2026-12-21 (asked for: like the
  * savings tool) a bar of three parts in the steps' own colours, each filling
- * once its step is reached, with the number (a tick when done) and the title
- * under it.
+ * once its step is reached. Since 2026-12-29 (asked for) no numbers: the title
+ * stands centred under its part of the bar.
  */
 export default function ContactProgress({
   titles,
@@ -43,9 +43,6 @@ export default function ContactProgress({
             onClick={() => onGo(index)}
           >
             <span className="contact-progress__bar" aria-hidden="true" />
-            <span className="contact-progress__num" aria-hidden="true">
-              {done[index] && index !== stage ? "✓" : index + 1}
-            </span>
             <span className="contact-progress__title">{title}</span>
           </button>
         </li>

@@ -138,24 +138,20 @@ export const FINDER_COPY: Record<Lang, FinderCopy> = {
 /** The dialog around the assistant, and the tile that opens it. */
 export const FINDER_SECTION: Record<
   Lang,
-  { title: string; intro: string; close: string; tileKind: string; tileTitle: string; tileLead: string; tileAction: string }
+  { title: string; intro: string; close: string; tileTitle: string; tileAction: string }
 > = {
   de: {
     title: "Welche Leistung passt?",
     intro: "Drei kurze Fragen. Danach ist klar, welche Leistungen aus dem Shop passen.",
     close: "Leistungsfinder schließen",
-    tileKind: "Leistungsfinder",
     tileTitle: "Welche Leistung passt?",
-    tileLead: "Drei kurze Fragen, danach zeigt der Finder die passenden Leistungen aus dem Shop.",
     tileAction: "Finder starten",
   },
   en: {
     title: "Which service fits?",
     intro: "Three short questions. Then it is clear which services from the shop fit.",
     close: "Close the service finder",
-    tileKind: "Service finder",
     tileTitle: "Which service fits?",
-    tileLead: "Three short questions, then the finder shows the services from the shop that fit.",
     tileAction: "Start the finder",
   },
 };

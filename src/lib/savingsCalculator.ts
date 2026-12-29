@@ -129,7 +129,7 @@ const copy: Record<Lang, SavingsCopy> = {
     headlineAccent: "an Zeit spart.",
     formTitle: "Ihr wiederkehrender Arbeitsschritt",
     formLead:
-      "Denken Sie an eine Aufgabe, die in Ihrem Betrieb immer wieder gleich abläuft: Rechnungen abtippen, Termine bestätigen, Bestellungen von Hand übertragen. Drei Antworten genügen für eine Schätzung.",
+      "Denken Sie an eine Aufgabe, die immer wieder gleich abläuft, etwa Rechnungen abtippen oder Termine bestätigen.",
     resultTitle: "Geschätzte Ersparnis",
     pending: "Nach drei Antworten erscheint die Schätzung.",
     pendingOne: "Noch eine Antwort bis zur Schätzung.",
@@ -157,7 +157,7 @@ const copy: Record<Lang, SavingsCopy> = {
     headlineAccent: "digitalization saves.",
     formTitle: "Your recurring task",
     formLead:
-      "Think of a task in your business that runs the same way again and again: typing up invoices, confirming appointments, copying orders by hand. Three answers are enough for an estimate.",
+      "Think of a task that runs the same way again and again, such as typing up invoices or confirming appointments.",
     resultTitle: "Estimated saving",
     pending: "The estimate appears after three answers.",
     pendingOne: "One more answer to the estimate.",

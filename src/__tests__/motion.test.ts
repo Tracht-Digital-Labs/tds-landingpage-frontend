@@ -51,8 +51,8 @@ describe("motion on the landing page", () => {
     expect(hero).toContain("<h1");
     // No photo ground since 2026-11-03: it covered the page ground's shapes.
     expect(hero).not.toContain("<picture>");
-    // Topic and title, lead, slogan and two buttons (2026-12-02), nothing else.
-    for (const field of ["{topic}", "{heroTitleSuffix[lang]}", "{lead}", "{slogan}", "{cta1}", "{cta2}"]) {
+    // Topic and title, one line and two buttons (2026-12-29), nothing else.
+    for (const field of ["{topic}", "{heroTitleSuffix[lang]}", "{lead}", "{cta1}", "{cta2}"]) {
       expect(hero, `${field} must render in Astro`).toContain(field);
     }
     expect(hero).not.toMatch(/hero-trust|hero-sub|hero-eyebrow|hero-note/);
@@ -80,7 +80,7 @@ describe("motion on the landing page", () => {
     expect(hero).toMatch(/hyphenate-limit-chars:\s*12/);
   });
 
-  it("moves the page ground's shapes with scroll and pointer, never from <html>", () => {
+  it("moves the page ground's lines with the scroll, never from <html>", () => {
     const ground = src("lib/motion/groundScroll.ts");
     expect(ground).not.toMatch(/from ["'](motion|framer-motion)["']/);
     expect(src("lib/motion/boot.ts")).toContain("groundScroll.mountGroundScroll(dom)");
@@ -88,9 +88,9 @@ describe("motion on the landing page", () => {
     // restyles the whole page (docs/agents/motion.md, jank rules).
     expect(ground).not.toMatch(/documentElement\.style\.setProperty/);
     expect(ground).toContain('ground.style.setProperty("--lp-ground-y"');
-    // The live motion switch stops it, and the frame loop parks when settled.
+    // The live motion switch stops it, and no frame loop runs.
     expect(ground).toContain("data-a11y-motion");
-    expect(ground).toMatch(/cancelAnimationFrame|settled/);
+    expect(ground).not.toContain("requestAnimationFrame");
     // Decoration only: the layer holds no readable content.
     const layer = src("components/PageGround.astro");
     expect(layer).toContain('aria-hidden="true"');

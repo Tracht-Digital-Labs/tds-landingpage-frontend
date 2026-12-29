@@ -21,39 +21,37 @@ This site uses tds-shared's `marketing` surface. Preserve its language rather th
 ## One ground
 
 `.page-ground` (`components/PageGround.astro`, mounted in `Layout.astro`) is one viewport-anchored layer: paper
-plus generated 3D brand shapes (2026-11-03). `body` is `--color-paper`. No section paints its own tone, `.tds-wash`
+plus fine conduit lines in the right page gutter (2026-12-29, asked for: a more professional background; they replaced the 3D shapes of 2026-11-03). `body` is `--color-paper`. No section paints its own tone, `.tds-wash`
 or photo ground; the navy contact block (`.tds-tone-navy`) paints over it.
 
-- **Joined cards** (2026-12-21, asked for): the services row, the savings card, the four process steps, the
+- **Joined cards** (2026-12-21, asked for): the services row, the
   home page's projects and the journal articles are each ONE card: one frame, 6 px corners, one `--tds-shadow-hard`, `overflow: clip`,
   hairlines between the segments (a 1px grid gap over the card's fill, or a 1px border), one `data-reveal` on the
   card. Segments never lift or tilt on their own; they answer in place (fill turns bordeaux, picture leans in).
   Services: every service in one row from 72rem (pictures 16:10), two columns from 40rem (pictures cut to 2:1,
   2026-12-22, asked for: smaller), rows below ([Phones](#phones-2026-12-25-asked-for-mobile-view)); a short last row widens (spans from the markup); each segment shows the service's picture, title and summary (2026-12-22,
-  the service overview). The Leistungsfinder is a card of its own centred under the services, at most 48rem wide,
-  on a periwinkle tint (a tool, not a service: compass, label, one line on what it does, "Finder starten").
+  the service overview). The Leistungsfinder under the services is no card (2026-12-29, asked for): the compass stands
+  on the page ground, a route in the brand bar's colours runs from it over three stops (its three questions) into "Finder starten".
   Projects (2026-12-22): rows with picture and text alternating sides (`ui/ProjectRow.astro`, `styles/projects.css`): the picture
   framed over a coloured plate shifted to the row's outer side (pink, periwinkle, bordeaux in turn), title, one sentence (samples add their origin as a plain line; no pill since 2026-12-22),
   "Zum Projekt"; the title's link covers the row; phones show three. On hover the plate reaches further out, nothing zooms.
   At most four rows: client cases first, then `HOME_PROJECT_PICKS` (`lib/projects.ts`, the best work); WParted, its
   website and Kanlo never stand here (`HOME_PROJECT_EXCLUDED`, 2026-12-22, asked for). "Mehr Projekte" is no bar here but a
-  navy pill over a pink plate shifted like the pictures' plates (2026-12-22, asked for: in the section's style). The hero carousel shows each title as a bookmark on its picture, flush with its left edge like the site's bookmarks (navy, square left and round right, pink hard shadow, bordeaux on hover; no bar under it), kind and origin read out only. Service tiles do not zoom on hover. Savings: one
-  surface under a colour strip in the questions' colours (filling as they are answered) and a large title; the estimate takes the questions' place after the third answer, in rows: three figure
-  tiles (hours per year in bordeaux, working days, share of the task), a bar of the task's year with its legend at
+  navy pill over a pink plate shifted like the pictures' plates (2026-12-22, asked for: in the section's style). The hero carousel shows each title as a bookmark on its picture, flush with its left edge like the site's bookmarks (navy, square left and round right, pink hard shadow, bordeaux on hover; no bar under it), kind and origin read out only. Service tiles do not zoom on hover. Savings: an open
+  section on the page ground, no card (2026-12-29, asked for), under a colour strip in the questions' colours (filling as they are answered) and a large title; the estimate takes the questions' place after the third answer, in rows: three figures
+  under a rule (hours per year in bordeaux, working days, share of the task), a bar of the task's year with its legend at
   both ends (a ring with the share below 40rem), a foot with the note and "Nochmal ausfüllen" / the CTA. "Mehr …" under a card is a pink bar as wide as the card with a plus in a navy disc, the card's
-  lower corners squared (`ui/MoreLink.astro`). The process card ends in a large bordeaux "Erstgespräch vereinbaren"
-  bar the same way. Contact: the ways to reach a person and the profiles are white tiles with the hard shadow, lifted on hover, where a profile takes its brand colour with black or white type by contrast (`SocialLinks` `tiles`); the mobile number's tile carries a bordeaux "Auch für Notfälle" band across its foot; the form's stepper is a bar of three parts in the savings tool's colours; the service area is a list of towns plus "Remote"; About's two buttons are a split like the hero's; business card and .vcf are one split button of two equal halves. The business card page itself (`BusinessCardPage`) is a bento of its own (2026-12-26) and deliberately leaves the site idiom: 16px radius, fills instead of hard shadows, lift without offset. Three headed blocks: "Kontakt speichern" as the wide accent tile over four contact squares; the website as a tall navy tile beside the other pages on sand; profiles as small two-column chips. Tiles show icon and label only; numbers and addresses live behind the link and in the vCard. The QR code stands without a caption. The finder's compass needle points at the header logo. The FAQ's way out is one rosé card whose end is the accent action, flush to the edge. Process: scene + title band only, the two short
+  lower corners squared (`ui/MoreLink.astro`). The process is four single discs in a navy ring like the finder's compass
+  (2026-12-29, asked for), a bordeaux "Erstgespräch vereinbaren" pill under them. Contact: the ways to reach a person and the profiles are white tiles with the hard shadow, lifted on hover, where a profile takes its brand colour with black or white type by contrast (`SocialLinks` `tiles`); the mobile number's tile carries a bordeaux "Auch für Notfälle" band across its foot; the form's stepper is a bar of three parts in the savings tool's colours; the service area is one sentence with the towns in a closed disclosure (2026-12-29, asked for); About's two buttons are a split like the hero's; business card and .vcf are one split button of two equal halves. The business card page itself (`BusinessCardPage`) is a bento of its own (2026-12-26) and deliberately leaves the site idiom: 16px radius, fills instead of hard shadows, lift without offset. Three headed blocks: "Kontakt speichern" as the wide accent tile over four contact squares; the website as a tall navy tile beside the other pages on sand; profiles as small two-column chips. Tiles show icon and label only; numbers and addresses live behind the link and in the vCard. The QR code stands without a caption. The finder's compass needle points at the header logo. The FAQ's way out is one rosé card whose end is the accent action, flush to the edge. Process: scene + title band only, the two short
   lines wipe over the scene on hover (stand under the title where nothing hovers). A
   tinted panel BEHIND a section was tried the same day and rejected: it only changed the background.
 
-- **The shapes are generated, not placed**: `lib/groundShapes.ts` seeds three depth planes (far/mid/near), each a
-  tile drawn three times so the loop has no seam. Same seed on every render (cache-safe). Few and large: five
-  bodies per tile (6–22 rem), all in the outer bands, three outline rings each. Below 48rem they shrink to 62 % and
-  the near plane is off; print and `bare` pages get plain paper.
-- **Quiet on purpose**: the layer sets its own `--tds-decor-shape-alpha` / `--tds-decor-line-opacity`. Raising them
-  needs `audit:contrast`.
+- **One drawing, one tile**: an SVG pattern (48 × 960 px) repeated downwards; every line leaves the tile at the x it
+  entered, so there is no seam. Hairlines in the primary colour, three stops in the brand bar's colours. From 64rem
+  only: below it the gutter is too narrow and the paper stays plain, as in print and on `bare` pages.
+- **Never under text**: the drawing stays inside the gutter. A wider one with loops ran into the project titles.
 - **No photo on the page ground**: hero, "about" and detail-head photo grounds were removed because they covered
-  the shapes.
+  the ground.
 
 - **Nothing between `body` and that layer may create a stacking context** (a `transform`, `filter` or `opacity`
   on `<body>` hides the ground silently).
@@ -81,8 +79,8 @@ Every section, the header and footer sit in `.lp-container`: full width, gutter
 - New Year's bursts never stand behind phone text: none in the hero, three on the page, none anywhere when motion is off.
 - Under 22rem long words in headings and running text break at a syllable (`global/page.css`); without it a word such as
   "Projektmanagementsystem" widens its card past a 320px screen.
-- The process scenes are 7.5rem high, the footer's links stand in two columns with 44px rows, subpage heads start at `pt-28`.
-- Under 30rem the contact stepper shows titles without numbers, and the two freelance buttons stack.
+- A process step is a 7rem disc with its words beside it, the footer's links stand in two columns with 44px rows, subpage heads start at `pt-28`.
+- The contact stepper shows centred titles without numbers on every width (2026-12-29, asked for); under 30rem the two freelance buttons stack.
 - The header's season rules live in `styles/global/season-header.css`: they are needed on every page, not only the home page.
 
 ## Arrows and seams (0.101.0)
@@ -98,8 +96,6 @@ Every section, the header and footer sit in `.lp-container`: full width, gutter
 - Services: masthead "Leistungen" (code-owned in `Services.astro`), link "Mehr Leistungen" centred like "Mehr
   Projekte" (`ui/MoreLink.astro`), tiles 4:5 from `md`. The tile body is exactly eyebrow plus two title lines, the words at its bottom, so a one-line title leaves
   no padding under the text.
-- The assistant at the end of that row is **not a card** (2026-12-08): the compass (`ui/CompassDial.astro`) stands
-  on the page ground with its name underneath, a tile's height from `md` so the words line up.
 - Projects (`ui/ProjectCard.astro`): 16:9 shot, text clamped to two lines, `labels` as chips at the foot of the
   body. Labels are code-owned: `DemoDefinition.labels`, `OwnProject.labels`, a study's sector split at " · ", the
   business card's two. Demos no longer show their host as a caption.
@@ -239,7 +235,7 @@ the greeting and the hat sit on this site.
 Since 2026-12-20 (asked for; full screen since 2026-12-21) the hero fills the window edge to edge, from behind the docked header to the fold, flat in the key colour of the carousel's front screenshot (`scripts/media-colours.mjs` measures it at build time, top 16:10 only: the strongest hue by chroma-weighted vote, held to OKLab L 0.6–0.92 and chroma ≤ 0.13; a nearly colourless picture keeps its linear average; `lib/heroGround.ts` chooses the dark or light side, then takes the type from the ground's own hue: the text at 7:1 where possible, else 92 % of black's or white's contrast (never under 4.5:1), the topic accent a stronger shade at 4.5:1; the dark theme gets its own pale type the same way). On a light-ink picture the docked header turns white with it (`--lp-nav-ink`, logo inverted). The two actions are one split button: "Erstgespräch vereinbaren" a whole round pill in a full-bodied shade of the picture's hue (`action`, label at 4.5:1, set 2.2:1 apart from the ground), overlapping the rounded end of the services (on a phone the call), an outline in the same shade. At its foot the paper rises over it as a sheet with rounded upper corners (`.hero::after`). In the dark theme the hero takes `darkGround()`: the same OKLab hue at lightness 0.27 (chroma ≤ 0.06) under pale type in the same hue, so it does not glare. The one exception to [One ground](#one-ground); no gradient. Before (2026-11-03): no background of its own; the photo, the capsule, the quarter and the conduit are gone. The hero lay on the
 page ground ([One ground](#one-ground)), whose bodies are built the same way — a filled face plus outline rings
 (`translateZ` steps in `transform-style: preserve-3d`); outline rings, not filled layers, because stacked
-translucent fills darken the face. Under the slogan a `.tds-brandbar` draws itself by a round `clip-path` (never a scale: every brand-bar segment stays a pill, tds-shared ≥ 0.54) and the copy drifts up on scroll-out. Motion
+translucent fills darken the face. Under the lead a `.tds-brandbar` draws itself by a round `clip-path` (never a scale: every brand-bar segment stays a pill, tds-shared ≥ 0.54) and the copy drifts up on scroll-out. Motion
 details: [motion.md](motion.md#hero).
 
 ## Header: two islands (2026-10-12)

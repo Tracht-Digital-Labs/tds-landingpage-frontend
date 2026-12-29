@@ -55,18 +55,10 @@ an internal navigation), and nothing under reduced motion. `src/__tests__/motion
 
 ## What moves
 
-- **The process section is held to scroll** (2026-12-21, asked for, `sections/Process.astro`, script `lib/processShow.ts`, styles `styles/process/`): from 72rem wide and
-  46rem tall under a mouse the section is 250svh tall and its content sticky under the header; the scroll fills
-  the time strip and starts each step's scene in turn, and the show starts from an empty card: held, each step wipes in with the scroll itself (`--wipe`, clip-path)
-  and the show stops on it with its two lines up before the next one; not held, each step wipes in as it scrolls
-  into view (`data-show`/`data-shown`); all set by the script only, the strip fills in step; the call-to-action bar unfolds from the card (clip-path
-  wipe) once the last has played (hidden until then, set by the script only). Elsewhere the scenes play in order on scroll-in. Without the
-  script, under reduced motion or the motion switch, it stands finished.
-  Motion graphics on top (2026-12-22, asked for: animated like a show, `styles/process/motion.css`), each played once off a hook
-  the script sets, none on words: a spark on the strip's fill head and a ring as each node comes on; a step's icon spins in
-  from nothing and a bordeaux sweep crosses its title band; the arrow on the hairline turns pink and nudges once the next step has arrived; the call to
-  action's arrow pushes once after the bar unfolds. Guarded by `prefers-reduced-motion: no-preference` and
-  `html:not([data-a11y-motion])`.
+- **The process steps** (2026-12-29, asked for: single round elements, text on hover; `sections/Process.astro`, `styles/process/steps.css`):
+  under a mouse from 40rem a step's disc fills with navy from its icon (`clip-path: circle`, never faded) and shows its two
+  lines; elsewhere the lines stand beside the disc. The scenes play once in order on scroll-in (`lib/processShow.ts`). The section
+  is no longer held to the scroll, and the time strip and its motion graphics are gone.
 - **The savings estimate replaces the questions** after the third answer (`lib/timeSavings.ts`): its parts rise
   one after another, the bar fills on `--lp-ease-spring` (transform only), focus moves to its heading; "Nochmal ausfüllen" resets the form and focuses the first answer.
 | Element | Module | Behaviour |
@@ -78,7 +70,7 @@ an internal navigation), and nothing under reduced motion. `src/__tests__/motion
 | Cards in depth (`[data-motion-tilt]`) | `tilt.ts` | Price packages and project tiles lean up to 3° toward a fine pointer (`rotateX`/`rotateY`, perspective 900 px; 6° until 2026-12-08) and spring back flat quickly (bounce 0.15, 0.35 s). Delegated from `document`. No glare, no shadow animation. Never on a seam mosaic cell (service tiles): the tilted cell tears the 1 px seams |
 | Page scroll bar | `pageScrollbar.ts`, `components/PageScrollbar.astro` | See below |
 | Generated photos (`[data-motion-image]`) | `images.ts` | Settle from a larger scale on scroll-in, then drift ±20 px; transform only |
-| Page ground shapes | `groundScroll.ts`, `components/PageGround.astro` | A passive scroll listener writes `--lp-ground-y` (px, unitless) onto `.page-ground`, never `<html>`. CSS slides each depth plane by `mod(y × speed, tile)` (speeds 0.14/0.3/0.5: parallax, seamless) and turns each body 2.5–7° per 100 px. In the hero the pointer adds a lean (see [Hero](#hero)). The motion switch removes the listeners and the bodies return to their resting pose |
+| Page ground lines | `groundScroll.ts`, `components/PageGround.astro` | A passive scroll listener writes `--lp-ground-y` (px, unitless) onto `.page-ground`, never `<html>`. CSS slides the drawing by `mod(y × 0.2, tile)` (seamless). The motion switch removes the listener and the lines return to rest |
 | Page transitions | `pageTransition.ts` | `<main>` animates out on a same-site click and the next `<main>` in. The header is fixed outside `<main>`. Hand-over via a sessionStorage flag read by an inline head script (`PAGE_ENTER_SCRIPT`), CSS failsafe after 1.5 s; a first visit never carries it. The native cross-document View Transition was removed |
 | Business card | `businessCard.ts` | Docked card spring |
 | UX cues | `ux.ts` | A pill glides behind the header link of the section on screen (`aria-current="location"`); price cards arrive staggered and never rise on hover (2026-10-12; they only lean, `tilt.ts`); contact form rows arrive as one staggered group (`[data-motion-stagger]`, honeypot skipped) |
@@ -136,10 +128,7 @@ within 72 px of the right edge.
 
 - The hero's **copy** stays plain Astro. The landing page loads React only for the consent banner, chat, the
   service finder (on intent) and the contact form (on view) — see architecture.md.
-- **No decoration of its own since 2026-11-03** (`heroDecor.ts` is gone). While `#hero` is on screen and the pointer
-  is fine, the page ground's bodies lean toward it (up to 16°/20°) and the planes shift by depth (14/30/52 px);
-  one smoothing loop (τ 0.45 s, never a spring per pointer event: a restarted spring loses its velocity) parks when
-  settled and eases back to the centre when the hero leaves. Reduced motion: the turned resting pose.
+- **No decoration of its own since 2026-11-03** (`heroDecor.ts` is gone); the hero paints over the page ground.
 - **The carousel** (`ui/HeroCarousel.astro`, from 64rem; on a phone a hand-turned card in the flow, [design.md](design.md#phones-2026-12-25-asked-for-mobile-view)): a stack since 2026-12-21 (asked for): the front card stands large on the right (width = the room right of `--hero-copy-max` with the next card's strip, or the hero's height, whichever is smaller), the next card waits behind it on the left at 0.6 opacity, 14 % of a card out and 12 % smaller; the stack moves left to right, and a drag to the right brings the next card. seven examples sampled per render. The wheel is one number, its position in cards (`lib/heroWheel.ts`); hand, spring and the own turn all move it and the script writes each card's `--slot`, so a press mid-turn holds the wheel. A swipe of 12 % of a card turns one card; a throw carries further. Only the fade is a CSS transition. No card is ever shown cut off (2026-11-04): the script fades each card to 0 over the last 48 px before the hero's box or the window edge, so cards fade out and in as they turn.
 - `npm run audit:perf` measures 390 px and 1440 px and pins the front card's picture (`img`) as the LCP element on both (the H1 until 2026-12-27).
 

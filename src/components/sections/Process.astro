@@ -1,34 +1,17 @@
 ---
 /**
- * Ablauf eines Projekts: four steps on one card (2026-12-21, asked for).
+ * Wie läuft ein Webprojekt ab? A two-sentence answer, then four round elements (2026-12-29, asked for).
  *
- * A step shows a small drawn scene (`ui/ProcessScene.astro`) with its title
- * underneath, on a navy band that runs across the card. Its two short lines
- * (what happens, what you get) come up over the scene on hover. Where nothing
- * hovers (touch, or a phone's single column) the lines simply stand under
- * the title. They are always in the document, so assistive technology reads
- * every step in full.
+ * A step is a disc with a small drawn scene (`ui/ProcessScene.astro`) and its
+ * title. Its two short lines (what happens, what you get) fill the disc on
+ * hover. Where nothing hovers (touch, a narrow screen) they stand beside the
+ * disc. They are always in the document, so assistive technology reads every
+ * step in full.
  *
- * A time strip runs across the card's top (2026-12-21, asked for): a line
- * with one node per step that fills as the steps play. On a wide, tall screen
- * under a mouse the section holds still while the page scrolls (sticky), and
- * the scroll drives the strip and starts each step's scene in turn; the call
- * to action comes up once the last one has played. Elsewhere the scenes play
- * as each step scrolls in. Either way it is a show from nothing (2026-12-21,
- * asked for), but never an empty card (2026-12-22, asked for): each step waits
- * at rest, grey and light, and takes its colours as the scroll reaches it;
- * held, the show stops at every step and shows its two lines before the next
- * one comes, and the lines stay readable on hover after.
- * Motion graphics run with it (2026-12-22, asked for: animated like a show,
- * `styles/process/motion.css`): a spark on the strip and a ring per node,
- * icons spinning in, a sweep across each title band and the arrow handing
- * over to the next.
- * Without the script, under reduced motion or the site's motion switch,
- * everything stands finished: the strip full, the scenes at rest, the call
- * to action in place.
- *
- * Styles in `styles/process.css` (global, partials by part), the show in
- * `lib/processShow.ts`.
+ * The scenes play once, in order, as the steps scroll in
+ * (`lib/processShow.ts`). Without the script, under reduced motion or the
+ * site's motion switch, they stand finished. Until 2026-12-29 the steps were
+ * one card held to the scroll. Styles in `styles/process.css`.
  *
  * The copy is code-owned (`lib/processContent.ts`). The `<ol>` carries the
  * order for assistive technology and reveals as one piece.
@@ -50,59 +33,53 @@ const firstCall = await cmsFor("first_call", lang, getHomeContent(lang).firstCal
 // "/#contact" beside the hero's "#contact" read as two targets for one
 // anchor text (SEO check, 2026-11-13).
 const contactHref = "#contact";
-const resultLabel = lang === "en" ? "Result" : "Ergebnis";
+const resultLabel = lang === "en" ? "Your result" : "Ihr Ergebnis";
 ---
 
 <section id="process" class="section-spacing" aria-labelledby="process-heading" data-process>
-  <div class="process-track lp-container" data-process-track style={`--process-steps: ${process.steps.length}`}>
-    <div class="process-pin" data-season-find="process" data-season-find-edge="br">
+  <div class="lp-container">
+    <div data-season-find="process" data-season-find-edge="br">
       <SectionHeader
         headline={process.headline}
         headlineAccent={process.headlineAccent}
         id="process-heading"
-        headingClass="mb-10 md:mb-14"
+        headingClass="mb-6"
         bar
       />
+      <p id="process-lead" class="process-lead" data-reveal>{process.lead}</p>
 
-      <div class="process-card" data-reveal>
-        <div class="process-strip" aria-hidden="true" data-process-strip>
-          <span class="process-strip__line"><span class="process-strip__fill"></span></span>
-          {process.steps.map(() => <span class="process-strip__node" data-on></span>)}
-        </div>
-        <ol class="process-steps">
-          {
-            process.steps.map((step, index) => (
-              <li class="process-step">
-                <div class="process-step__stage">
-                  <ProcessScene number={step.number} />
-                </div>
-                <h3 class="process-step__head">
-                  <span aria-hidden="true" class="process-step__icon">
-                    <ProcessIcon number={step.number} />
-                  </span>
-                  <span class="process-step__title">{step.title}</span>
-                </h3>
-                <div class="process-step__more">
-                  <p class="process-step__summary">{step.summary}</p>
-                  <p class="process-step__result">
-                    <span class="process-step__result-label">{resultLabel}:</span>{" "}
-                    {step.outcome}
-                  </p>
-                </div>
-                {/* From one step to the next, on the hairline between them:
-                    pointing right in a row, down when they stack. */}
-                {index < process.steps.length - 1 && (
-                  <span class="process-step__arrow" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="m9 6 6 6-6 6" />
-                    </svg>
-                  </span>
-                )}
-              </li>
-            ))
-          }
-        </ol>
-      </div>
+      <ol class="process-steps" data-reveal>
+        {
+          process.steps.map((step, index) => (
+            <li class="process-step">
+              <div class="process-step__stage">
+                <ProcessScene number={step.number} />
+              </div>
+              <h3 class="process-step__head">
+                <span aria-hidden="true" class="process-step__icon">
+                  <ProcessIcon number={step.number} />
+                </span>
+                <span class="process-step__title">{step.title}</span>
+              </h3>
+              <div class="process-step__more">
+                <p class="process-step__summary">{step.summary}</p>
+                <p class="process-step__result">
+                  <span class="process-step__result-label">{resultLabel}:</span>{" "}
+                  {step.outcome}
+                </p>
+              </div>
+              {/* From one disc to the next, only where all four stand in a row. */}
+              {index < process.steps.length - 1 && (
+                <span class="process-step__arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m9 6 6 6-6 6" />
+                  </svg>
+                </span>
+              )}
+            </li>
+          ))
+        }
+      </ol>
 
       <div class="process-cta">
         <a href={contactHref} class="process-cta__link" data-track="process-first-call">

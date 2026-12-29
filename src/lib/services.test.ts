@@ -176,6 +176,15 @@ describe("service summaries and meta descriptions", () => {
       expect(seen.size).toBe(serviceDefinitions.length);
     });
 
+    it(`keeps every ${lang} summary to two sentences`, () => {
+      // Asked for 2026-12-29: the service overview is scanned, not read.
+      for (const service of serviceDefinitions) {
+        const sentences = service.fallback[lang].summary.match(/[.!?](?=\s|$)/g) ?? [];
+        expect(sentences.length, `${service.id} (${lang})`).toBeGreaterThan(0);
+        expect(sentences.length, `${service.id} (${lang})`).toBeLessThanOrEqual(2);
+      }
+    });
+
     it(`gives each ${lang} service a distinct summary`, () => {
       // Duplicate descriptions across indexable pages are a self-inflicted
       // ranking problem; near-identical service pages would be exactly that.
