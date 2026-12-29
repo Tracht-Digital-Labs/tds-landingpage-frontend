@@ -21,7 +21,7 @@ This site uses tds-shared's `marketing` surface. Preserve its language rather th
 ## One ground
 
 `.page-ground` (`components/PageGround.astro`, mounted in `Layout.astro`) is one viewport-anchored layer: paper
-plus generated 3D brand shapes (2026-11-03). `body` is `--color-paper`. No section paints its own tone, `.tds-wash`
+plus fine conduit lines in the right page gutter (2026-12-29, asked for: a more professional background; they replaced the 3D shapes of 2026-11-03). `body` is `--color-paper`. No section paints its own tone, `.tds-wash`
 or photo ground; the navy contact block (`.tds-tone-navy`) paints over it.
 
 - **Joined cards** (2026-12-21, asked for): the services row, the savings card, the four process steps, the
@@ -46,14 +46,12 @@ or photo ground; the navy contact block (`.tds-tone-navy`) paints over it.
   lines wipe over the scene on hover (stand under the title where nothing hovers). A
   tinted panel BEHIND a section was tried the same day and rejected: it only changed the background.
 
-- **The shapes are generated, not placed**: `lib/groundShapes.ts` seeds three depth planes (far/mid/near), each a
-  tile drawn three times so the loop has no seam. Same seed on every render (cache-safe). Few and large: five
-  bodies per tile (6–22 rem), all in the outer bands, three outline rings each. Below 48rem they shrink to 62 % and
-  the near plane is off; print and `bare` pages get plain paper.
-- **Quiet on purpose**: the layer sets its own `--tds-decor-shape-alpha` / `--tds-decor-line-opacity`. Raising them
-  needs `audit:contrast`.
+- **One drawing, one tile**: an SVG pattern (48 × 960 px) repeated downwards; every line leaves the tile at the x it
+  entered, so there is no seam. Hairlines in the primary colour, three stops in the brand bar's colours. From 64rem
+  only: below it the gutter is too narrow and the paper stays plain, as in print and on `bare` pages.
+- **Never under text**: the drawing stays inside the gutter. A wider one with loops ran into the project titles.
 - **No photo on the page ground**: hero, "about" and detail-head photo grounds were removed because they covered
-  the shapes.
+  the ground.
 
 - **Nothing between `body` and that layer may create a stacking context** (a `transform`, `filter` or `opacity`
   on `<body>` hides the ground silently).
