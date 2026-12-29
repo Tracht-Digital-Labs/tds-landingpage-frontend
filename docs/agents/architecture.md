@@ -82,7 +82,8 @@ only with Komfort consent), a hunt's win shows the shared toast (`ToastHost`, wh
   never a promise. "Erstgespräch vereinbaren" hands the chosen answers over as a `contactDraft`.
   Since 2026-11-03: no lead sentence and no question numbers; each question has an icon disc in a brand colour
   (coral, gold, periwinkle), an unchosen answer is a pressed-in well like the contact fields, the chosen one is
-  filled in its question's colour. Since 0.101.0 the card is light (`--lp-surface-card`), each question a row
+  filled in its question's colour. Since 2026-12-29 (asked for) an open section without a card, question left and
+  answers right from 56rem. From 0.101.0 until then the card was light (`--lp-surface-card`), each question a row
   tinted in its colour, and the result a rosé plate with a donut chart (SVG ring, `stroke-dasharray`, no
   gradient): the hours saved as a slice of one working year (`WORK_YEAR_HOURS`, 46 × 40 h), the working days
   saved in its middle, saved and remaining hours in a legend (0.101.1, asked for). `savings()` returns
@@ -156,7 +157,7 @@ only with Komfort consent), a hunt's win shows the shared toast (`ToastHost`, wh
 `islands/ServiceFinder.tsx` (answer cards and the result in `islands/finder/`); catalogue, questions and weights
 live in `lib/serviceFinder.ts`, its words in `lib/serviceFinderCopy.ts`. `ServiceFinder.test.tsx` renders it.
 
-- Way in: the last tile of the services row (`ui/AssistantCard.astro`); its compass, and the one in the dialog head, is `ui/CompassDial.astro`. Questions and results follow the Shop's categories and
+- Way in: the free-standing compass under the services row (`ui/AssistantCard.astro`); its compass, and the one in the dialog head, is `ui/CompassDial.astro`. Questions and results follow the Shop's categories and
   products (`lib/serviceFinder.ts`); a new Shop product it should recommend is added there. Cards marked `[data-assistant-open]` ship `hidden` until `showModal` exists. `/#leistungsassistent`
   and the old `/#leistungsfinder` open it directly.
 - Focus returns to the opener, except after a same-page link or the hand-off to the contact form.
