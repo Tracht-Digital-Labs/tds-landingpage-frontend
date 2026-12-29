@@ -41,11 +41,12 @@ const square = async (size, inset) => sharp({
 const apple = await square(180, 10);
 await writeFile(resolve(output, 'apple-touch-icon.png'), apple);
 if (process.argv.includes('--pwa')) {
-  await mkdir(resolve(output, 'icons'), { recursive: true });
-  await writeFile(resolve(output, 'icons/apple-touch-icon.png'), apple);
-  await writeFile(resolve(output, 'icons/icon-192.png'), await icon(192));
-  await writeFile(resolve(output, 'icons/icon-512.png'), await icon(512));
+  // Not /icons/: Apache serves that path from its own folder.
+  await mkdir(resolve(output, 'app-icons'), { recursive: true });
+  await writeFile(resolve(output, 'app-icons/apple-touch-icon.png'), apple);
+  await writeFile(resolve(output, 'app-icons/icon-192.png'), await icon(192));
+  await writeFile(resolve(output, 'app-icons/icon-512.png'), await icon(512));
   // Maskable icons have an opaque full canvas and keep the mark in the safe circle.
-  await writeFile(resolve(output, 'icons/maskable-512.png'), await square(512, 96));
+  await writeFile(resolve(output, 'app-icons/maskable-512.png'), await square(512, 96));
 }
 console.log(`Exported approved TDS favicon and app icons to ${output}`);
