@@ -90,7 +90,10 @@ describe("llms.txt", () => {
   it("stays one small file", () => {
     // The budget the audit enforces against the live endpoint. AGENTS.md:
     // keep it true, do not grow it.
-    expect(Buffer.byteLength(llms, "utf8")).toBeLessThanOrEqual(8 * 1024);
+    // Measured with the FAQ, as the endpoint serves it: without it the file
+    // passed here at 1 KB less while the live one was over (2026-12-29).
+    const served = renderLlmsTxt({ entries: SITEMAP_ENTRIES, faq: getFaqContent("de").items });
+    expect(Buffer.byteLength(served, "utf8")).toBeLessThanOrEqual(8 * 1024);
     expect(llms).not.toMatch(/llms-full/);
   });
 

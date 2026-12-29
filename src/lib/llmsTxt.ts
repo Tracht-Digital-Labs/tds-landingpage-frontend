@@ -26,7 +26,6 @@
 
 import { PROPERTY_ORIGINS } from "@tracht-digital-labs/tds-shared/nav";
 import { HOME_FAQ_COUNT, type FaqItem } from "./faq";
-import { networkHref } from "./freelancerNetwork";
 import { platformDefinitions, platformHref } from "./platforms";
 import { useCaseDefinitions, useCaseHref } from "./useCases";
 import { siteConfig } from "./seo";
@@ -106,7 +105,8 @@ export function renderLlmsTxt(input: LlmsInput): string {
   const platformByPath = new Map(platformDefinitions.map((platform) => [platformHref(platform, "de"), platform]));
   const caseByPath = new Map(useCaseDefinitions.map((useCase) => [useCaseHref(useCase, "de"), useCase]));
 
-  const pair = (entry: SitemapEntry) => `  ${absolute(entry.de)}\n  (English: ${absolute(entry.en)})`;
+  // Short on purpose: it repeats for every page, and the file has a size budget.
+  const pair = (entry: SitemapEntry) => `  ${absolute(entry.de)}\n  EN: ${absolute(entry.en)}`;
 
   const lines: string[] = [];
   const out = (line = "") => lines.push(line);
@@ -133,7 +133,6 @@ export function renderLlmsTxt(input: LlmsInput): string {
   out(`- Einsatzgebiet: ${siteConfig.areaServed.join(", ")}`);
   out(`- Kontakt: ${siteConfig.email}, Telefon ${siteConfig.telephone}, Mobil ${siteConfig.mobile}`);
   out(`- Freelancer-Profil (Projekte, Werdegang): ${siteConfig.freelanceUrl}/`);
-  out(`- Freelancer-Netzwerk (Eintragung für Entwickler, die bei größeren Aufträgen mitarbeiten möchten): ${absolute(networkHref("de"))}`);
   // The same list as the JSON-LD `sameAs`: an answer engine that meets the
   // name on one of these profiles can tie it back to this site.
   out(`- Profile: ${siteConfig.founder.sameAs.join(", ")}`);
@@ -164,10 +163,7 @@ export function renderLlmsTxt(input: LlmsInput): string {
   if (platformEntries.length > 0) {
     out("## Shopsysteme und CMS");
     out();
-    out("Eine eigene Seite je System: typische Probleme, was übernommen wird,");
-    out("Entscheidungshilfen mit Quellen und häufige Fragen. Unabhängig, kein");
-    out("offizieller Partner der Hersteller. Abgerechnet wird zum Festpreis oder");
-    out("nach einem eigenen Angebot, bevor die Arbeit beginnt.");
+    out("Eine Seite je System, unabhängig: kein offizieller Partner der Hersteller.");
     out();
     for (const entry of platformEntries) {
       const platform = platformByPath.get(entry.de)!;
@@ -229,13 +225,9 @@ export function renderLlmsTxt(input: LlmsInput): string {
   out();
   out("- Alle Inhalte stammen vom Inhaber und dürfen mit Quellenangabe");
   out(`  (${siteConfig.name}, ${new URL(siteConfig.url).host}) zitiert werden.`);
-  out("- Die Seiten werden serverseitig gerendert; JSON-LD-Strukturdaten stehen im");
-  out("  `<head>` jeder Seite. Leistungs- und Systemseiten nennen ihr Stand-Datum");
-  out("  und ihren Autor.");
   out("- Preise nennt nur der Shop, als Ab-Preise. Ein Projekt bekommt ein");
   out("  schriftliches Angebot.");
-  out("- Diese Datei wird aus denselben Quellen erzeugt wie die Seiten. Es gibt");
-  out("  keine weitere Fassung, keine Markdown-Kopien und keine Stichwortlisten.");
+  out("- Leistungs- und Systemseiten nennen Stand-Datum und Autor.");
 
   return `${lines.join("\n")}\n`;
 }
