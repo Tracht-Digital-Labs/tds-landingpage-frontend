@@ -29,7 +29,9 @@ const gift =
   '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 11h16v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z" fill="currentColor" opacity=".35"/><path d="M3 7h18v4H3zM12 7v14" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7c-2-4-6-3-5 0M12 7c2-4 6-3 5 0" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
 ---
 
-<div class="season-game" data-season-game-root data-labels={JSON.stringify(labels)} hidden>
+{/* `data-nosnippet`: Google showed the game's rules as the home page's search
+    snippet (seen 2026-12-30). Valid on div, span and section only. */}
+<div class="season-game" data-nosnippet data-season-game-root data-labels={JSON.stringify(labels)} hidden>
   <dialog class="season-game__dialog" data-game-dialog aria-labelledby="season-game-title">
     <div class="season-game__card">
       <button type="button" class="season-game__close" data-game-close>

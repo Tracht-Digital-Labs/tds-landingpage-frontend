@@ -14,7 +14,7 @@ export const webPresence = {
   cmsKey: "service_web_presence",
   slug: { de: "webauftritt", en: "web-presence" },
   seoTitle: {
-    de: "Individuelle Website erstellen lassen | Tracht Digital",
+    de: "Website erstellen lassen nahe Hamburg | Tracht Digital",
     en: "Custom Websites Built Around Each Business | Tracht Digital",
   },
   seoDescription: {

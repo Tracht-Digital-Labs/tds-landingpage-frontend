@@ -8,7 +8,7 @@ export const wordpress: PlatformDefinition = {
   kind: "cms",
   slug: "wordpress",
   seoTitle: {
-    de: "WordPress: Website, Wartung & Fehlerhilfe | Tracht Digital",
+    de: "WordPress-Betreuung, Wartung & Fehlerhilfe | Tracht Digital",
     en: "WordPress: Websites, Maintenance and Fixes | Tracht Digital",
   },
   updatedAt: "2026-12-26",

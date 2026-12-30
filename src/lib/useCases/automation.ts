@@ -7,7 +7,7 @@ export const automation: UseCaseDefinition = {
   slug: { de: "bueroarbeit-automatisieren", en: "automate-office-work" },
   service: "solutions",
   seoTitle: {
-    de: "Wiederkehrende Büroarbeit automatisieren | Tracht Digital",
+    de: "Prozesse automatisieren: Büroarbeit | Tracht Digital",
     en: "Automate Repetitive Office Work | Tracht Digital",
   },
   updatedAt: "2026-12-26",
