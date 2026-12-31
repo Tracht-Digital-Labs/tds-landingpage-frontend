@@ -1,19 +1,17 @@
 {
-  "generatedAt": "2026-12-29T12:33:20.787Z",
+  "generatedAt": "2026-12-31T12:19:49.524Z",
   "previews": {
     "hof-meerheck": {
       "status": "ok",
       "preview": "/references/hof-meerheck.webp",
       "width": 1440,
       "height": 900,
-      "capturedAt": "2026-12-29T12:33:16.424Z"
+      "capturedAt": "2026-12-31T12:19:48.603Z"
     },
     "astera": {
-      "status": "ok",
-      "preview": "/references/astera.webp",
-      "width": 1440,
-      "height": 900,
-      "capturedAt": "2026-12-29T12:33:20.764Z"
+      "status": "unreachable",
+      "preview": null,
+      "note": "page.goto: net::ERR_CERT_DATE_INVALID at https://astera.one/\nCall log:\n  - navigating to \"https://astera.one/\", waiting until \"load\"\n"
     }
   }
 }
