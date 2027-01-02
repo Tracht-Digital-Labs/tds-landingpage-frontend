@@ -34,6 +34,7 @@ import { articleUrl, referencesByIds } from "~/lib/references";
 import { JOURNAL_ARTICLES, getPlatformById, platformHref } from "~/lib/platforms";
 import { useCaseDefinitions, useCaseHref, type UseCaseDefinition } from "~/lib/useCases";
 import { REFERENCES } from "~/lib/platforms/shared";
+import { getRegionCopy, regionHref } from "~/lib/region";
 
 interface Props {
   useCase: UseCaseDefinition;
@@ -83,9 +84,13 @@ const articles = useCase.articleSlugs.map((slug) => ({
   href: articleUrl(slug, lang),
   label: JOURNAL_ARTICLES[slug][lang],
 }));
-const siblings = useCaseDefinitions
-  .filter((candidate) => candidate.id !== useCase.id)
-  .map((candidate) => ({ href: useCaseHref(candidate, lang), label: candidate.content[lang].title }));
+const siblings = [
+  ...useCaseDefinitions
+    .filter((candidate) => candidate.id !== useCase.id)
+    .map((candidate) => ({ href: useCaseHref(candidate, lang), label: candidate.content[lang].title })),
+  // Back to the hub that lists every use case and the towns served on site.
+  { href: regionHref(lang), label: `${getRegionCopy(lang).headline} ${getRegionCopy(lang).headlineAccent}` },
+];
 
 const breadcrumbId = `${canonical}#breadcrumb`;
 const jsonLd = asGraph(

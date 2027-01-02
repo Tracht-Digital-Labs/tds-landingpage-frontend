@@ -13,7 +13,7 @@ export const processService = {
   // chip and inside the title, because it IS what people search for.
   slug: { de: "prozessoptimierung", en: "process-optimization" },
   seoTitle: {
-    de: "Digitale Buchführung & Projektmanagement | Tracht Digital",
+    de: "Prozesse digitalisieren im Betrieb | Tracht Digital",
     en: "Digital Bookkeeping & Project Management | Tracht Digital",
   },
   seoDescription: {

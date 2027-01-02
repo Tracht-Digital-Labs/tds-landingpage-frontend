@@ -32,6 +32,14 @@ site (Kreis Herzogtum Lauenburg, Hamburg-Ost, Lüneburg). Never one page per tow
 pages (`region.test.ts`). It restates only facts the site already makes; no travel costs, no response times.
 Since 2026-12-22 (asked for: build it out) it links the use case pages ("Typische Vorhaben") and answers six
 questions (fixed contact, what happens on site, taking over another agency's site).
+Since 2026-12-30 (asked for: local findability) three regional pages sit in the use case catalogue:
+`webdesign-schwarzenbek`, `lokale-seo`, `digitalisierung-herzogtum-lauenburg`. One page per SERVICE, each with its own
+text; a new town is added to `REGION_PLACES`, never as a copy of one of these pages.
+
+## Search snippets
+
+The season game's markup is on every home page render. It carries `data-nosnippet` since 2026-12-30: Google had shown the
+game's rules as the home page's description. Any other hidden helper text on an indexable page needs the same.
 
 ## Freelance requests (2026-12-03)
 

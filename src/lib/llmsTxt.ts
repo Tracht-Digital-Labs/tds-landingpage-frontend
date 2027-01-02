@@ -84,21 +84,21 @@ const PAGE_LABELS: Record<string, string> = {
   "/": "Startseite",
   // The count is the FAQ's own length (see `faqLabel`); it said "alle zwölf"
   // long after the page held seventeen.
-  "/fragen": "Häufige Fragen, nach Übernahme, Preisen und Zusammenarbeit gruppiert",
+  "/fragen": "Häufige Fragen, nach Themen gruppiert",
   "/visitenkarte": "Digitale Visitenkarte",
-  "/bildrechte": "Bildrechte: Herkunft der Bilder, Nutzung, Erlaubnis anfragen",
-  "/projekte": "Projekte und Referenzen: Kundenprojekte, eigene Projekte, Beispielseiten und Designstudien",
-  "/qualifikationen": "Qualifikationen, abgeschlossene Weiterbildungen, jedes Zertifikat im Original",
-  "/region": "Vor Ort: Betriebe im Kreis Herzogtum Lauenburg, in Hamburg-Ost und um Lüneburg",
-  "/freelancer-netzwerk": "Freelancer-Netzwerk: Eintragen für eine Zusammenarbeit an größeren Aufträgen",
-  "/seitenuebersicht": "Seitenübersicht: alle Seiten der Website nach Bereichen",
+  "/bildrechte": "Bildrechte",
+  "/projekte": "Projekte und Referenzen",
+  "/qualifikationen": "Qualifikationen und Zertifikate",
+  "/region": "Vor Ort: Herzogtum Lauenburg, Hamburg-Ost, Lüneburg",
+  "/freelancer-netzwerk": "Freelancer-Netzwerk",
+  "/seitenuebersicht": "Seitenübersicht",
 };
 
 export function renderLlmsTxt(input: LlmsInput): string {
   const { entries, serviceContent = {}, faq = [] } = input;
   const label = (path: string): string =>
     path === "/fragen" && faq.length > 0
-      ? `Häufige Fragen, alle ${faq.length}, nach Übernahme, Preisen und Zusammenarbeit gruppiert`
+      ? `Häufige Fragen, alle ${faq.length}, nach Themen gruppiert`
       : (PAGE_LABELS[path] ?? path);
 
   const serviceByPath = new Map(serviceDefinitions.map((service) => [serviceHref(service, "de"), service]));
@@ -132,7 +132,7 @@ export function renderLlmsTxt(input: LlmsInput): string {
   );
   out(`- Einsatzgebiet: ${siteConfig.areaServed.join(", ")}`);
   out(`- Kontakt: ${siteConfig.email}, Telefon ${siteConfig.telephone}, Mobil ${siteConfig.mobile}`);
-  out(`- Freelancer-Profil (Projekte, Werdegang): ${siteConfig.freelanceUrl}/`);
+  out(`- Freelancer-Profil: ${siteConfig.freelanceUrl}/`);
   // The same list as the JSON-LD `sameAs`: an answer engine that meets the
   // name on one of these profiles can tie it back to this site.
   out(`- Profile: ${siteConfig.founder.sameAs.join(", ")}`);
@@ -180,8 +180,7 @@ export function renderLlmsTxt(input: LlmsInput): string {
     out();
     // Title and addresses only: the file has a size budget.
     for (const entry of caseEntries) {
-      out(`- ${caseByPath.get(entry.de)!.content.de.title}:`);
-      out(pair(entry));
+      out(`- ${caseByPath.get(entry.de)!.content.de.title}: ${absolute(entry.de)} EN: ${absolute(entry.en)}`);
     }
     out();
   }
@@ -194,13 +193,12 @@ export function renderLlmsTxt(input: LlmsInput): string {
     out("## Weitere Seiten");
     out();
     for (const entry of otherEntries) {
-      out(`- ${label(entry.de)}:`);
-      out(pair(entry));
+      out(`- ${label(entry.de)}: ${absolute(entry.de)} EN: ${absolute(entry.en)}`);
     }
     out(`- Preise: ${PROPERTY_ORIGINS.shop}/?art=own`);
     out(`- Kontaktformular: ${siteConfig.url}/#contact`);
     out(`- Ratgeber: ${siteConfig.blogUrl}/ (English: ${siteConfig.blogUrl}/en/)`);
-    out(`- Online-Tools: ${PROPERTY_ORIGINS.tools}/ (English: ${PROPERTY_ORIGINS.tools}/en/)`);
+    out(`- Online-Tools: ${PROPERTY_ORIGINS.tools}/`);
     out(`- Shop: ${PROPERTY_ORIGINS.shop}/ (English: ${PROPERTY_ORIGINS.shop}/en/)`);
     out();
   }

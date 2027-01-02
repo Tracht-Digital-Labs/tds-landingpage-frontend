@@ -7,6 +7,10 @@
  * to Google and template filler to a reader (tds-ops quality standard). The
  * towns are named once, in the list where a reader looks for their own.
  *
+ * Since 2026-12-30 it is the hub of the regional service pages (asked for:
+ * local findability): web design, local search and digitalisation, one page
+ * per SERVICE in `lib/useCases.ts`, which this page links with the others.
+ *
  * Every statement restates a fact the site already makes: the address from
  * the Impressum (`siteConfig.address`), the services from `lib/services.ts`,
  * fixed prices from the FAQ. Nothing about travel costs or response times,
@@ -17,7 +21,7 @@ import type { FaqItem } from "./faq";
 
 export const REGION_SLUG = { de: "/region", en: "/en/region" } as const;
 /** When the page's text last changed: `dateModified`, the "Stand" line and the sitemap. */
-export const REGION_UPDATED_AT = "2026-12-22";
+export const REGION_UPDATED_AT = "2026-12-30";
 
 export function regionHref(lang: Lang): string {
   return REGION_SLUG[lang];

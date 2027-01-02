@@ -7,6 +7,9 @@ import { localShop } from "./useCases/local-shop";
 import { customerPortal } from "./useCases/customer-portal";
 import { digitalBookkeeping } from "./useCases/digital-bookkeeping";
 import { automation } from "./useCases/automation";
+import { regionalWebdesign } from "./useCases/regional-webdesign";
+import { localSearch } from "./useCases/local-search";
+import { regionalDigitalisation } from "./useCases/regional-digitalisation";
 
 /**
  * Use cases ("Anwendungsfälle", 2026-12-22, asked for: subpages for cases to
@@ -19,7 +22,9 @@ import { automation } from "./useCases/automation";
  * Ladengeschäft". Each page meets one such search, answers it first and leads
  * to the service behind it. One page per situation, never one per town or
  * industry: a page without its own substance competes with its siblings and
- * reads as filler (tds-ops quality standard).
+ * reads as filler (tds-ops quality standard). The regional pages (2026-12-30,
+ * asked for: local findability) keep to that: one per SERVICE (web design,
+ * local search, digitalisation), never the same text for another town.
  *
  * ### The rules this content keeps (tests: `useCases.test.ts`)
  *
@@ -47,7 +52,10 @@ export type UseCaseId =
   | "local-shop"
   | "customer-portal"
   | "digital-bookkeeping"
-  | "automation";
+  | "automation"
+  | "regional-webdesign"
+  | "local-search"
+  | "regional-digitalisation";
 
 export interface UseCaseContent {
   /** The H1. */
@@ -99,6 +107,9 @@ export const useCaseDefinitions: readonly UseCaseDefinition[] = [
   customerPortal,
   digitalBookkeeping,
   automation,
+  regionalWebdesign,
+  localSearch,
+  regionalDigitalisation,
 ];
 
 /** `/leistungen/<slug>` or `/en/services/<slug>`. */
